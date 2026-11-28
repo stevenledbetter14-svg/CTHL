@@ -181,10 +181,10 @@ const same = (row, label) => {
 };
 ok(res.bioBad.length === 0 && res.bioN > 600, `BIO values are strings or numbers and contain no $ (${res.bioN} rows)`, res.bioBad.slice(0, 4).join(', '));
 same(res.cam, 'Caminero');
-ok(res.cam.lines[0] === `HT: 6'1" WT: 220 AGE: 23 BATS: RIGHT THROWS: RIGHT` && res.cam.lines[1] === 'ACQ: VIA TRADE (CLE), 2021 BORN: 7-5-03, SANTO DOMINGO, D.R.' && !/DRFT:|HOME:/.test(res.cam.lines.join(' ')),
+ok(res.cam.lines[0] === `HT: 6'1" WT: 220 AGE: 23 BATS: RIGHT THROWS: RIGHT` && res.cam.lines[1] === 'ACQ: Trade from CLE 2021 BORN: 7-5-03, SANTO DOMINGO, D.R.' && !/DRFT:|HOME:/.test(res.cam.lines.join(' ')),
   'Caminero bar is the known line, with no DRFT and no HOME', JSON.stringify(res.cam.lines));
 same(res.br, 'Brown');
-ok(res.br.lines[0] === `HT: 6'2" WT: 220 AGE: 28 BATS: RIGHT THROWS: RIGHT DRFT: HOU RD 5, 2019` && res.br.lines[1] === 'ACQ: VIA DRAFT BORN: 8-29-98, DETROIT, MI HOME: SAINT CLAIR SHORES, MI',
+ok(res.br.lines[0] === `HT: 6'2" WT: 220 AGE: 28 BATS: RIGHT THROWS: RIGHT DRFT: HOU RD 5, 2019` && res.br.lines[1] === 'ACQ: Drafted 2019 BORN: 8-29-98, DETROIT, MI HOME: SAINT CLAIR SHORES, MI',
   'Brown bar carries DRFT, ACQ and HOME', JSON.stringify(res.br.lines));
 same(res.jazz, 'Chisholm');
 ok(!/ACQ:|DRFT:|HOME:/.test(res.jazz.lines.join(' ')) && /BORN: 2-1-98, NASSAU, BAHAMAS/.test(res.jazz.lines.join(' ')),
@@ -209,6 +209,18 @@ const deskGap = await ev(`(()=>{
   return { gap: +(n2.left - n1.right).toFixed(2), banner: document.getElementById('cbName').textContent };
 })()`);
 ok(deskGap.gap >= 3, 'desktop: banner position span has a visible gap after the name', JSON.stringify(deskGap));
+
+const deskTris = await ev(`(()=>{
+  openPick('pd3bf6d0'); fitCardBanner();
+  const back=document.getElementById('cardBack');
+  const boxes=['.cb-ban','.cb-body','.cb-info'].map(s=>back.querySelector(s).getBoundingClientRect());
+  const tris=[...back.querySelectorAll('.cb-tri')].map(el=>el.getBoundingClientRect());
+  const overlap=(a,b)=>a.left<b.right-0.25 && a.right>b.left+0.25 && a.top<b.bottom-0.25 && a.bottom>b.top+0.25;
+  const bad=[];
+  tris.forEach((t,i)=>boxes.forEach((b,j)=>{ if(overlap(t,b)) bad.push(i+'x'+j); }));
+  return { n: tris.length, bad, w: tris.map(t=>+t.width.toFixed(1)), h: tris.map(t=>+t.height.toFixed(1)) };
+})()`);
+ok(deskTris.n === 4 && deskTris.bad.length === 0, 'desktop: 4 triangles do not intersect banner, body, or info bar', JSON.stringify(deskTris));
 
 await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
 await sleep(400);
@@ -254,21 +266,79 @@ const phoneFit = await ev(`(()=>{
     });
     const infoEl=back.querySelector('.cb-info');
     const info=infoEl.getBoundingClientRect();
-    const bdg=back.querySelector('.cb-info .bdg').getBoundingClientRect();
+    const bdgEl=back.querySelector('.cb-info .bdg');
+    const bdg=bdgEl.getBoundingClientRect();
     const lines=linesOf(document.getElementById('cbBio'));
     const lineBad=lines.filter(r => r.t < info.top-1 || r.b > info.bottom+1 || r.l < info.left-1 || r.r > info.right+1
       || (r.r > bdg.left+0.5 && r.l < bdg.right-0.5 && r.b > bdg.top+0.5 && r.t < bdg.bottom-0.5));
+    const span=bdgEl.querySelector('span');
+    const tnode=[...span.childNodes].find(n=>n.nodeType===3);
+    const trRange=document.createRange();
+    trRange.selectNodeContents(tnode);
+    const tr=trRange.getClientRects()[0];
+    const text={l:tr.left,t:tr.top,r:tr.right,b:tr.bottom};
+    const margin=Math.min(text.l-bdg.left, bdg.right-text.r, text.t-bdg.top, bdg.bottom-text.b);
+    const cp=getComputedStyle(bdgEl).clipPath||'';
+    let pts=[...cp.matchAll(/(-?[\\d.]+)px\\s+(-?[\\d.]+)px/g)].map(m=>({x:bdg.left+(+m[1]), y:bdg.top+(+m[2])}));
+    if(pts.length<3){
+      const W=bdg.width, H=bdg.height;
+      pts=[
+        {x:bdg.left, y:bdg.top+2},
+        {x:bdg.left+W-23, y:bdg.top+2},
+        {x:bdg.left+W-2.83, y:bdg.top+H/2},
+        {x:bdg.left+W-23, y:bdg.top+H-2},
+        {x:bdg.left, y:bdg.top+H-2}
+      ];
+    }
+    const pin=(x,y)=>{
+      let c=false;
+      for(let i=0,j=pts.length-1;i<pts.length;j=i++){
+        const xi=pts[i].x, yi=pts[i].y, xj=pts[j].x, yj=pts[j].y;
+        if(((yi>y)!==(yj>y)) && (x < (xj-xi)*(y-yi)/((yj-yi)||1e-9)+xi)) c=!c;
+      }
+      return c;
+    };
+    const cx=(text.l+text.r)/2, cy=(text.t+text.b)/2;
+    const inPoly=[[text.l,text.t],[text.r,text.t],[text.r,text.b],[text.l,text.b]].every(([x,y])=>{
+      const dx=x<cx?0.4:-0.4, dy=y<cy?0.4:-0.4;
+      return pin(x+dx, y+dy);
+    });
+    const edgeX=(y,side)=>{
+      const xs=[];
+      for(let i=0,j=pts.length-1;i<pts.length;j=i++){
+        const a=pts[j], bp=pts[i];
+        if((a.y<=y && bp.y>y) || (bp.y<=y && a.y>y)) xs.push(a.x+(bp.x-a.x)*(y-a.y)/((bp.y-a.y)||1e-9));
+      }
+      if(!xs.length) return side==='l'?bdg.left:bdg.right;
+      return side==='l'?Math.min(...xs):Math.max(...xs);
+    };
+    const slant=Math.max(edgeX(text.t,'l')-bdg.left, edgeX(text.b,'l')-bdg.left);
+    const leftClear=text.l >= bdg.left + slant - 0.5;
+    const bioHit=lines.some(r => text.r > r.l+0.5 && text.l < r.r-0.5 && text.b > r.t+0.5 && text.t < r.b-0.5);
+    const padR=parseFloat(getComputedStyle(document.getElementById('cbBio')).paddingRight);
     const tris=triOf(back);
+    const banR=back.querySelector('.cb-ban').getBoundingClientRect();
+    const bodyR=back.querySelector('.cb-body').getBoundingClientRect();
+    const overlap=(a,b)=>a.left<b.right-0.25 && a.right>b.left+0.25 && a.top<b.bottom-0.25 && a.bottom>b.top+0.25;
+    const triRects=[...back.querySelectorAll('.cb-tri')].map(el=>el.getBoundingClientRect());
+    const triClear=triRects.length===4 && triRects.every(t=>![banR,bodyR,info].some(b=>overlap(t,b)));
     return {
       cellN, cellBad: cellBad.slice(0, 4),
       lineN: lines.length, lineBad: lineBad.slice(0, 3),
       triN: tris.length, trisOk: tris.length===4 && tris.every(t=>t.ok),
-      triSizeOk: tris.every(t => Math.abs(t.w-12)<1 && Math.abs(t.h-18)<1),
+      triSizeOk: tris.every(t => Math.abs(t.w-10)<1 && Math.abs(t.h-14)<1),
+      triClear,
       infoH: +info.height.toFixed(1), bdgW: +bdg.width.toFixed(1),
-      font: parseFloat(getComputedStyle(back.querySelector('.cb-grid table')).fontSize)
+      font: parseFloat(getComputedStyle(back.querySelector('.cb-grid table')).fontSize),
+      cthl: {
+        font: parseFloat(getComputedStyle(span).fontSize),
+        margin: +margin.toFixed(2), inPoly, leftClear, slant: +slant.toFixed(2), bioHit, padR,
+        text: [+text.l.toFixed(1), +text.t.toFixed(1), +text.r.toFixed(1), +text.b.toFixed(1)],
+        bdg: [+bdg.left.toFixed(1), +bdg.top.toFixed(1), +bdg.right.toFixed(1), +bdg.bottom.toFixed(1)]
+      }
     };
   };
-  const rook=measure('pd3bf6d0'), br=measure('p298cb3a');
+  const rook=measure('pd3bf6d0'), br=measure('p298cb3a'), jazz=measure('pd39630d');
   openPick('p594ec5d'); fitCardTable();
   const note=document.querySelector('#cardBack .cb-empty');
   const box=note && note.closest('.cb-grid');
@@ -284,13 +354,17 @@ const phoneFit = await ev(`(()=>{
       weight: cs.fontWeight, transform: cs.textTransform, family: cs.fontFamily
     };
   }
-  return { rook, br, taira, w: innerWidth };
+  return { rook, br, jazz, taira, w: innerWidth };
 })()`);
-for(const [label, row] of [['Rooker', phoneFit.rook], ['Brown', phoneFit.br]]){
+for(const [label, row] of [['Rooker', phoneFit.rook], ['Brown', phoneFit.br], ['Chisholm', phoneFit.jazz]]){
   ok(row && row.cellN > 0 && row.cellBad.length === 0, `390 ${label}: every stat cell is inside the stat box`, JSON.stringify({ cellN: row && row.cellN, bad: row && row.cellBad, font: row && row.font }));
   ok(row.lineN > 0 && row.lineBad.length === 0, `390 ${label}: info-bar lines sit inside the bar and clear the CTHL cap`, JSON.stringify({ lineN: row.lineN, bad: row.lineBad, infoH: row.infoH, bdgW: row.bdgW }));
-  ok(row.trisOk && row.triSizeOk, `390 ${label}: 4 triangles sit in the notches at 12×18`, JSON.stringify({ triN: row.triN, trisOk: row.trisOk, triSizeOk: row.triSizeOk }));
+  ok(row.trisOk && row.triSizeOk, `390 ${label}: 4 triangles sit in the notches at 10×14`, JSON.stringify({ triN: row.triN, trisOk: row.trisOk, triSizeOk: row.triSizeOk }));
+  ok(row.triClear, `390 ${label}: 4 triangles do not intersect banner, body, or info bar`, JSON.stringify({ triN: row.triN, triClear: row.triClear }));
   ok(Math.abs(row.bdgW - 84) < 1.5 && row.infoH >= 52, `390 ${label}: info bar is at least 52px and the end cap is 84px`, `h ${row.infoH} bdg ${row.bdgW}`);
+  const c=row.cthl;
+  ok(!!c && c.font>=16 && c.font<=18 && c.margin>=4 && c.inPoly && c.leftClear && !c.bioHit && c.padR >= row.bdgW+4,
+    `390 ${label}: CTHL glyph box is inside the badge polygon, 16–18px, and clear of the bio`, JSON.stringify(c));
 }
 ok(phoneFit.taira && /No 2025/.test(phoneFit.taira.text) && phoneFit.taira.inside && phoneFit.taira.inGrid
   && phoneFit.taira.weight === '700' && phoneFit.taira.transform === 'uppercase' && /Barlow Condensed/.test(phoneFit.taira.family),

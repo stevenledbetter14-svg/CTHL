@@ -43,6 +43,7 @@ node tools/test-top100-pr.mjs           # AL Top 100 players in the pool carry p
 node tools/test-rotoworld-links.mjs [--expect 617/723]   # Rotoworld link coverage via the app's rotoUrl() + the 11/28 id fixes and name/slug mismatch guard (pool 722 → 723; Griffin unlinked)
 node tools/test-seed-clubs-1128.mjs     # seed rows: Bubic CLE, Gil DET, Gausman DET, Chisholm TOR, none struck (2026-11-28)
 node tools/test-card-bio.mjs            # card-back info bar (data/bio-2027.js) and Topps back layout (2026-11-28)
+node tools/test-bio-acq.mjs              # ACQ labels (Drafted / Trade from / Free agent / Intl FA / Waivers from / Rule 5 from), zip-code HOME, Chisholm write-up (2026-11-28)
 python3 tools/bio-build.py --check      # data/bio-2027.js is current
 node tools/test-keeper-aav-fallback.mjs   # un-kept keeper shows curve k, display only (3.6, 2026-11-20)
 ```

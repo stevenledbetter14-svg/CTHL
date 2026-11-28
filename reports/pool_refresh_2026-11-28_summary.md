@@ -1,6 +1,6 @@
 # CTHL pool refresh 11/28: summary
 
-Branch `build-1128` (preview only; not merged, no room sync). `APP_VER` **2026.11.28-1**, `SEED_VER` **2027-actuals.12**, **723** seed players, Draft List **650** (was 647). Steamer is still the **11/20** FanGraphs pull (11/28 retry: HTTP 403). Solved pot **$3,037.54** (H $2,259.14 / P $778.40), implied inflation **1.1819** (was $3,043.96 / 1.1844 on 11/25; `reports/aav_run_2026-11-28.md`). Keepers **48 / $512**. Cash check $512 + $2,058 = **$2,570**.
+Branch `build-1128` (preview only; not merged, no room sync). `APP_VER` **2026.11.28-2**, `SEED_VER` **2027-actuals.13** (src for Kim, Loáisiga and Bohm now the official statsapi tx), **723** seed players, Draft List **650** (was 647). Steamer is still the **11/20** FanGraphs pull (11/28 retry: HTTP 403). Solved pot **$3,037.54** (H $2,259.14 / P $778.40), implied inflation **1.1819** (was $3,043.96 / 1.1844 on 11/25; `reports/aav_run_2026-11-28.md`). Keepers **48 / $512**. Cash check $512 + $2,058 = **$2,570**.
 
 ## Adds and restorations
 
@@ -41,3 +41,12 @@ Local only, not uploaded: `/workspace/db2027/refresh-1128/CTHL 2027 Draft List -
 - Rotoworld harvest for Griffin (unlinked; coverage 617/723).
 - Write-ups for Gausman/Griffin/Chisholm beyond the 11/28 batch; Peter's batch to follow.
 - Merge / room sync / OneDrive upload (Steven's own go).
+
+## 11/28 follow-ups (Eno review of 7b3d0d3)
+
+- Phone (390px): CTHL badge text 17px, upright, inside the badge; bio text clears the badge; tests measure both.
+- Chisholm write-up: elig 2B/MI; "He is listed at second base." sentence; contract led with MLB.com (Matheson 11/27): 1 yr, $20M ($12.5M salary + $6M bonus + $1.5M buyout), 2028 player option $16M (club option $40M if declined). approved_by null.
+- Kim (DET 951280), Loáisiga (NYY 951125), Bohm (KC 951257): src is `statsapi tx <id> (date, club signed free agent)`. Gausman, Griffin, Chisholm stay REPORTED with ACQ blank. `SEED_VER` .12 -> .13.
+- ACQ rule final: only official transactions TR, SFA, CLW, R5 (and DR on a December Rule 5 date) to the current club; hidden otherwise. Hide-only signals: a later RTN to another club voids the moves in between; a later "elected free agency"/release hides ACQ; non-MLB (winter-league) moves never count. Labels: Drafted YYYY, Trade from XXX YYYY, Free agent YYYY, Intl FA YYYY (non-draft-eligible amateur signing only), Waivers from XXX YYYY, Rule 5 from XXX YYYY. Transactions: `/workspace/db2027/cards/bio/pulltx2.py`.
+- A zip code is never shown as HOME or birthplace (Chandler Simpson).
+- Gutter between banner/body/info bar 28px -> 18px, triangles 12x16 (phone 10x14) centered in it.

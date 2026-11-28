@@ -6,11 +6,11 @@
 <title>CTHL 2027</title>
 <style>
 /* Card-back faces only (2026-11-28). The rest of the app stays on --font. */
-@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.11.28-1') format('woff2')}
-@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.11.28-1') format('woff2')}
-@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.11.28-1') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.11.28-1') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.11.28-1') format('woff2')}
+@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.11.28-2') format('woff2')}
+@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.11.28-2') format('woff2')}
+@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.11.28-2') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.11.28-2') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.11.28-2') format('woff2')}
 :root{
   --bg:#f2f3f5; --panel:#ffffff; --panel2:#f4f6f8; --line:#d9dbde;
   --text:#232323; --dim:#757678; --accent:#004ace; --navy:#00259e; --link:#3787d9;
@@ -467,8 +467,8 @@ a{color:var(--link)}
 .cb-ban .n1,.cb-ban .n2{white-space:nowrap;flex:0 0 auto}
 .cb-ban .n1{font:800 1em/1 Archivo,sans-serif;font-stretch:125%;letter-spacing:.5px;text-transform:uppercase;text-shadow:1px 1px 0 #13296b}
 .cb-ban .n2{font:800 .7em/1 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;margin-left:.35em}
-.cb-gap{position:relative;height:28px}
-.cb-tri{position:absolute;top:2px;width:16px;height:24px;display:block;pointer-events:none}
+.cb-gap{position:relative;height:18px}
+.cb-tri{position:absolute;top:50%;transform:translateY(-50%);width:12px;height:16px;display:block;pointer-events:none}
 .cb-tri.l{left:0}
 .cb-tri.r{right:0}
 .cb-body{position:relative;clip-path:polygon(0 12px,12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px))}
@@ -518,8 +518,9 @@ a{color:var(--link)}
   .cb-grid td.l{white-space:normal}
   .cb-info{display:flex;align-items:center;height:auto;min-height:52px}
   .cb-info .bio{font-size:13.5px;line-height:1.2;white-space:normal;height:auto;align-self:center;overflow-wrap:break-word;padding:8px 98px 8px 26px}
-  .cb-info .bdg{position:absolute;top:0;bottom:0;right:0;width:84px;height:auto;flex:none;z-index:2}
-  .cb-tri{width:12px;height:18px;top:5px}
+  .cb-info .bdg{position:absolute;top:0;bottom:0;right:0;width:84px;height:auto;flex:none;z-index:2;padding:0 18px 0 12px}
+  .cb-info .bdg span{font-size:17px;letter-spacing:0;transform:none}
+  .cb-tri{width:10px;height:14px}
   .cb-wu,.cb-wu.long{font-size:15.5px}
 }
 .pc-sec{font-size:13.5px;text-transform:uppercase;letter-spacing:.7px;color:var(--dim);font-weight:700;border-bottom:2px solid #e8ebf0;padding-bottom:5px;margin:14px 0 9px}
@@ -857,20 +858,20 @@ a{color:var(--link)}
      club logos, card write-ups) lives in data/*.js: one plain script each, loaded in order
      before the app. Every ?v= below must equal APP_VER: bump them together on
      each deploy so a browser never runs new code on an old cached data file. -->
-<script src="data/seed-2027.js?v=2026.11.28-1"></script>
-<script src="data/aav-2027.js?v=2026.11.28-1"></script>
-<script src="data/cards-2027.js?v=2026.11.28-1"></script>
-<script src="data/keepers-2027.js?v=2026.11.28-1"></script>
-<script src="data/rotoid.js?v=2026.11.28-1"></script>
-<script src="data/logos.js?v=2026.11.28-1"></script>
-<script src="data/writeups-2027.js?v=2026.11.28-1"></script>
-<script src="data/bio-2027.js?v=2026.11.28-1"></script>
+<script src="data/seed-2027.js?v=2026.11.28-2"></script>
+<script src="data/aav-2027.js?v=2026.11.28-2"></script>
+<script src="data/cards-2027.js?v=2026.11.28-2"></script>
+<script src="data/keepers-2027.js?v=2026.11.28-2"></script>
+<script src="data/rotoid.js?v=2026.11.28-2"></script>
+<script src="data/logos.js?v=2026.11.28-2"></script>
+<script src="data/writeups-2027.js?v=2026.11.28-2"></script>
+<script src="data/bio-2027.js?v=2026.11.28-2"></script>
 <script>
 /* App build stamp (footer). Bump APP_VER on every deployed build: open pages
    fetch index.html now and then, and a different APP_VER shows the "New
    version" banner. Independent of SEED_VER, which is about the player pool.
    The data <script> tags above carry ?v=<APP_VER>: change them with it. */
-const APP_VER = '2026.11.28-1';
+const APP_VER = '2026.11.28-2';
 const APP_BUILT = '2026-11-25';
 /* Data-file guard (2026-11-16). If a data file is missing, failed to load or
    is tagged for a different build, the app does not start: "CTHL" in the
@@ -1171,7 +1172,7 @@ function fillMissingBakedKeepers(){
     if(!taken && n < max) S.picks.push(JSON.parse(JSON.stringify(b)));
   });
 }
-const SEED_VER = '2027-actuals.12';
+const SEED_VER = '2027-actuals.13';
 /* APP_VER / APP_BUILT: defined in the data-file guard script above. */
 function seedState(){
   const s = SEED2026 ? JSON.parse(JSON.stringify(SEED2026)) : blankState();
