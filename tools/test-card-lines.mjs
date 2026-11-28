@@ -43,7 +43,7 @@ const srv = http.createServer((q, r) => {
   if(p === '/favicon.ico'){ r.writeHead(204); r.end(); return; }
   const f = path.join(ROOT, path.normalize(p === '/' ? '/index.html' : p));
   if(!f.startsWith(ROOT) || !fs.existsSync(f)){ r.writeHead(404); r.end(); return; }
-  r.writeHead(200, { 'content-type': f.endsWith('.js') ? 'text/javascript' : 'text/html' }); r.end(fs.readFileSync(f));
+  r.writeHead(200, { 'content-type': f.endsWith('.js') ? 'text/javascript' : f.endsWith('.woff2') ? 'font/woff2' : 'text/html' }); r.end(fs.readFileSync(f));
 }).listen(0);
 const PORT = 9950 + Math.floor(Math.random() * 40);
 const chrome = spawn('google-chrome', ['--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', `--remote-debugging-port=${PORT}`, `--user-data-dir=/tmp/card-lines-${Date.now()}`, 'about:blank'], { stdio: 'ignore' });
@@ -81,13 +81,17 @@ const res = await ev(`(()=>{
   const hk = r => (r[11]===''||r[11]==null||r[12]===''||r[12]==null||+r[12]===0) ? NA : (r[11]/r[12]).toFixed(2);
   const wh = r => { const [w,f]=String(r[7]).split('.'), o=(+w)*3+(+(f||0)); if(!o) return '';
     return (Math.round((r[12]+r[15])*3/o*100+1e-9)/100).toFixed(2); };
-  const out=[], bad=[], dollar=[], price=[], hist=[], hkbb=[], nop=[]; let hrowsN=0;
+  const out=[], bad=[], dollar=[], price=[], hist=[], hkbb=[], nop=[], foot=[]; let hrowsN=0;
   for(const p of S.players){
     openPick(p.id);
     const back=document.getElementById('cardBack'), q=p.p27;
     const wu=document.getElementById('cbWriteup'), wt=wu.textContent, appr=WRITEUPS2027[p.id];
     const rest=back.textContent.replace(wt,'');
     if(/\\$/.test(rest) || (wt && (!appr || wt!==appr.text || /\\$\\d+(?!\\d)(?![,.]\\d)(?!\\s?(?:M\\b|million|billion))/.test(wt)))) dollar.push(p.name);
+    if(/Steamer|Crabtown Tagliaboo/i.test(rest)) foot.push(p.name+' footnote');
+    const bdg=back.querySelector('.cb-info .bdg');
+    if(!bdg || bdg.textContent.trim()!=='CTHL') foot.push(p.name+' badge');
+    if(getComputedStyle(document.getElementById('cbName')).justifyContent!=='center') foot.push(p.name+' banner');
     if(!p.pick && document.getElementById('dlgPrice').value!=='') price.push(p.name+'='+document.getElementById('dlgPrice').value);
     const grids=[...back.querySelectorAll('.cb-grid')];
     if(grids.some(g=>/2027/.test(g.querySelector('caption').textContent))) bad.push(p.name+' still has a separate 2027 box');
@@ -129,7 +133,7 @@ const res = await ev(`(()=>{
     const g=(v==null||!isFinite(v)) ? '' : (+v).toFixed(2);
     if(g!==e) pool.push(p.name+' got '+g+' want '+e); }
   const cro=S.players.find(p=>p.name==='Garrett Crochet');
-  return {out,bad,dollar,price,hist,hkbb,nop,hrowsN,pool,cro:(+poolStat(cro,'KBB')).toFixed(2),undrafted:S.players.filter(p=>!p.pick).length};
+  return {out,bad,dollar,price,hist,hkbb,nop,hrowsN,pool,foot,cro:(+poolStat(cro,'KBB')).toFixed(2),undrafted:S.players.filter(p=>!p.pick).length};
 })()`);
 ok(res.bad.length === 0, `all ${res.out.length} cards: one table per side, one header, 2027 = italic last row; 2027 cells = SEED2026 p27 (K/BB from unrounded SO/BB)`, res.bad.slice(0, 5).join(' ; '));
 ok(res.hist.length === 0, `2025-26 pitching rows (${res.hrowsN}): L / H / ER / WHIP filled from the statsapi backfill, WHIP = (BB+H)/IP`, res.hist.slice(0, 5).join(', '));
@@ -139,6 +143,7 @@ const dash = res.out.filter(r => r.type === 'pitcher' && r.cells && r.cells[PH.i
 console.log(`2027 K/BB "—": ${dash.length} pitchers: ${dash.map(r => r.name).join(', ')}`);
 console.log(`"No 2027 projection": ${res.nop.length} cards: ${res.nop.join(', ')}`);
 ok(res.dollar.length === 0, `no CTHL $ on any card back (${res.out.length} cards; real money only inside an approved write-up)`, res.dollar.slice(0, 5).join(', '));
+ok(res.foot.length === 0, 'banner centered; CTHL badge on the info bar; no Steamer footnote and no league footer', res.foot.slice(0, 5).join(', '));
 ok(res.price.length === 0, `Sold price box opens blank on all ${res.undrafted} undrafted cards`, res.price.slice(0, 5).join(', '));
 
 // check CSV: one row per pool player, the 2027 line as shown on the card

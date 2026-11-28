@@ -1,0 +1,222 @@
+#!/usr/bin/env python3
+"""Build data/bio-2027.js (BIO): the card-back info bar, keyed by pool id. 2026-11-28.
+
+Every value comes from the MLB Stats API (statsapi.mlb.com) and nothing else:
+  * /workspace/db2027/notes/player_bio.csv + notes/bio_raw/people_*.json (Eno's pull,
+    people?personIds=..&hydrate=currentTeam,draft,transactions,education), primary.
+  * Pool players that file does not cover (struck NL/FA rows, the 46 ids that had no
+    MLBAM in db2027) use the same API, pulled by MLBAM into
+    /workspace/db2027/cards/bio/cache/{people,tx}/<mlbam>.json.
+  * pool id -> MLBAM: /workspace/db2027/cards/mlbam-map-2026-11-28.csv (722 + adds, all
+    verified by id: 2026 stat line, club and/or transaction; never by name alone).
+Text that is not from the API (e.g. the NPB draft/school lines in player_bio.csv) is
+ignored. Blank fields are left out (the card hides them). No $ and no ranks.
+
+Fields (strings, already formatted for the bar):
+  ht "6'1\"", wt "220", age 23 (on AGE_ASOF), bats/throws RIGHT|LEFT|SWITCH,
+  drft "HOU RD 5, 2019" (Rule 4 draft only; RD, never an overall pick),
+  acq  per ACQ_LABEL below (only when the move was to the player's current pool club),
+  born "7-5-03, SANTO DOMINGO, D.R.", home "SAINT CLAIR SHORES, MI" (draft record only).
+
+Usage: python3 tools/bio-build.py [--check]
+Rerun after every pool refresh (after Eno's bio_pull.py/bio_build.py, or after adding the
+new MLBAMs to the map and the cache). --check exits 1 if data/bio-2027.js is stale.
+"""
+import csv, datetime, glob, json, os, re, subprocess, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, 'data', 'bio-2027.js')
+NOTES = '/workspace/db2027/notes'
+BIO_CSV = os.path.join(NOTES, 'player_bio.csv')
+MAP_CSV = '/workspace/db2027/cards/mlbam-map-2026-11-28.csv'
+CACHE = '/workspace/db2027/cards/bio/cache'
+AGE_ASOF = datetime.date(2027, 4, 1)   # Opening Day 2027
+
+# Acquisition label by player_bio.csv acquisition_type (Stats API typeDesc). PROVISIONAL until
+# Eno rules on the codes in /workspace/db2027/cards/tx-type-codes-2026-11-28.md. A type not
+# listed here (incl. "Reported ..." agreements with no API transaction) hides ACQ.
+ACQ_LABEL = {
+    'Trade': 'VIA TRADE ({frm}), {yr}',
+    'Signed as Free Agent': 'VIA FREE AGENT, {yr}',
+    'Claimed Off Waivers': 'VIA WAIVERS, {yr}',
+    'Rule 5 Selection': 'VIA RULE 5, {yr}',
+    'Drafted': 'VIA RULE 5, {yr}',
+    'Draft': 'VIA DRAFT',
+    'Signed': 'VIA SIGNING, {yr}',
+}
+TYPE_OF_CODE = {'TR': 'Trade', 'SFA': 'Signed as Free Agent', 'CLW': 'Claimed Off Waivers', 'R5': 'Rule 5 Selection', 'DR': 'Drafted'}
+AL = {'BAL': 110, 'BOS': 111, 'CHW': 145, 'CLE': 114, 'DET': 116, 'HOU': 117, 'KCR': 118, 'LAA': 108,
+      'MIN': 142, 'NYY': 147, 'ATH': 133, 'SEA': 136, 'TBR': 139, 'TEX': 140, 'TOR': 141}
+ABBR = {108: 'LAA', 109: 'AZ', 110: 'BAL', 111: 'BOS', 112: 'CHC', 113: 'CIN', 114: 'CLE', 115: 'COL', 116: 'DET',
+        117: 'HOU', 118: 'KC', 119: 'LAD', 120: 'WSH', 121: 'NYM', 133: 'ATH', 134: 'PIT', 135: 'SD', 136: 'SEA',
+        137: 'SF', 138: 'STL', 139: 'TB', 140: 'TEX', 141: 'TOR', 142: 'MIN', 143: 'PHI', 144: 'ATL', 145: 'CWS',
+        146: 'MIA', 147: 'NYY', 158: 'MIL'}
+US = {'Alabama': 'AL', 'Alaska': 'AK', 'Arizona': 'AZ', 'Arkansas': 'AR', 'California': 'CA', 'Colorado': 'CO',
+      'Connecticut': 'CT', 'Delaware': 'DE', 'District of Columbia': 'DC', 'Florida': 'FL', 'Georgia': 'GA',
+      'Hawaii': 'HI', 'Idaho': 'ID', 'Illinois': 'IL', 'Indiana': 'IN', 'Iowa': 'IA', 'Kansas': 'KS',
+      'Kentucky': 'KY', 'Louisiana': 'LA', 'Maine': 'ME', 'Maryland': 'MD', 'Massachusetts': 'MA',
+      'Michigan': 'MI', 'Minnesota': 'MN', 'Mississippi': 'MS', 'Missouri': 'MO', 'Montana': 'MT',
+      'Nebraska': 'NE', 'Nevada': 'NV', 'New Hampshire': 'NH', 'New Jersey': 'NJ', 'New Mexico': 'NM',
+      'New York': 'NY', 'North Carolina': 'NC', 'North Dakota': 'ND', 'Ohio': 'OH', 'Oklahoma': 'OK',
+      'Oregon': 'OR', 'Pennsylvania': 'PA', 'Rhode Island': 'RI', 'South Carolina': 'SC', 'South Dakota': 'SD',
+      'Tennessee': 'TN', 'Texas': 'TX', 'Utah': 'UT', 'Vermont': 'VT', 'Virginia': 'VA', 'Washington': 'WA',
+      'West Virginia': 'WV', 'Wisconsin': 'WI', 'Wyoming': 'WY', 'Puerto Rico': 'PR'}
+COUNTRY = {'Dominican Republic': 'D.R.', 'Republic of Korea': 'KOREA', 'VEN': 'VENEZUELA', 'Puerto Rico': 'P.R.'}
+HAND = {'R': 'RIGHT', 'L': 'LEFT', 'S': 'SWITCH'}
+
+
+def load_seed():
+    src = open(os.path.join(ROOT, 'data', 'seed-2027.js'), encoding='utf-8').read()
+    m = re.search(r'^const SEED2026 = (\{.*\});$', src, re.M)
+    return json.loads(m.group(1))['players']
+
+
+def team_overrides():
+    html = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    block = html[html.index('const POOL_OVERRIDES = {'):html.index('END POOL OVERRIDES')]
+    team = block[block.index('"team": {'):block.index('"status": {')]
+    status = block[block.index('"status": {'):]
+    return (dict(re.findall(r'"(p[0-9a-f]+)":\s*"([A-Z]+)"', team)),
+            dict(re.findall(r'"(p[0-9a-f]+)":\s*"([^"]+)"', status)))
+
+
+def ht(s):
+    m = re.match(r"(\d+)' ?(\d+)\"", s or '')
+    return f"{m.group(1)}'{m.group(2)}\"" if m else ''
+
+
+def born(bd, city, state, country):
+    if not bd:
+        return ''
+    d = datetime.date.fromisoformat(bd)
+    out = f'{d.month}-{d.day}-{d.year % 100:02d}'
+    place = (city or '').strip()
+    if country in ('USA', 'Canada') and state:
+        place += ', ' + (US.get(state, state) if len(state) > 2 else state)
+    elif country == 'Puerto Rico':
+        place += ', P.R.'
+    elif country:
+        place += ', ' + COUNTRY.get(country, country)
+    return (out + (', ' + place.strip(', ') if place.strip(', ') else '')).upper()
+
+
+def age(bd):
+    if not bd:
+        return None
+    b = datetime.date.fromisoformat(bd)
+    return AGE_ASOF.year - b.year - ((AGE_ASOF.month, AGE_ASOF.day) < (b.month, b.day))
+
+
+def draft_and_home(person):
+    dr = [d for d in (person.get('drafts') or []) if (d.get('draftType') or {}).get('code') in (None, 'JR')]
+    if not dr:
+        return '', ''
+    d = dr[-1] if len(dr) > 1 else dr[0]
+    d = sorted(dr, key=lambda x: x.get('year', ''))[-1]   # the draft he signed out of = the latest
+    tid = (d.get('team') or {}).get('id')
+    drft = f"{ABBR.get(tid, '')} RD {d['pickRound']}, {d['year']}" if tid in ABBR and d.get('pickRound') and d.get('year') else ''
+    h = d.get('home') or {}
+    home = ''
+    if h.get('city') and h.get('country') == 'USA' and h.get('state') in US:
+        home = f"{h['city']}, {US[h['state']]}".upper()
+    return drft, home
+
+
+def acq_from_tx(txs, org, kind=None):
+    """Latest counted acquisition to the pool club (same rule as Eno's bio_build.py)."""
+    acq = [t for t in txs if t.get('typeCode') in TYPE_OF_CODE and (t.get('toTeam') or {}).get('id') == org]
+    if not acq:
+        return None
+    t = acq[-1]
+    return TYPE_OF_CODE[t['typeCode']], t.get('date', ''), (t.get('fromTeam') or {}).get('id')
+
+
+def acq_label(typ, date, frm):
+    pat = ACQ_LABEL.get(typ)
+    if not pat:
+        return ''
+    if '{frm}' in pat and frm not in ABBR:
+        pat = pat.replace(' ({frm})', '')
+    if '{yr}' in pat and not date:
+        return ''
+    return pat.format(frm=ABBR.get(frm, ''), yr=date[:4])
+
+
+def main():
+    players = load_seed()
+    tov, struck = team_overrides()
+    mp = {r['pool_id']: r['mlbam'] for r in csv.DictReader(open(MAP_CSV, encoding='utf-8')) if r['mlbam']}
+    bio = {r['mlbam']: r for r in csv.DictReader(open(BIO_CSV, encoding='utf-8'))}
+    raw = {}
+    for f in sorted(glob.glob(os.path.join(NOTES, 'bio_raw', 'people_*.json'))):
+        raw.update(json.load(open(f, encoding='utf-8')))
+    out, gaps, src_count = {}, [], {'player_bio.csv': 0, 'cache': 0}
+    for p in players:
+        mid = mp.get(p['id'])
+        if not mid:
+            gaps.append((p['id'], p['name'], 'no MLBAM'))
+            continue
+        team = tov.get(p['id'], p['team'])
+        org = None if (p['id'] in struck and p['id'] not in tov) else AL.get(team)   # struck NL/FA: no ACQ
+        r = bio.get(mid)
+        person = raw.get(mid)
+        if person is None:
+            fp = os.path.join(CACHE, 'people', f'{mid}.json')
+            if os.path.exists(fp):
+                person = json.load(open(fp, encoding='utf-8'))['people'][0]
+        if person is None:
+            gaps.append((p['id'], p['name'], f'MLBAM {mid} not pulled'))
+            continue
+        if str(person.get('id')) != str(mid):
+            sys.exit(f'id mismatch {p["name"]} {mid} {person.get("id")}')
+        b = {}
+        h = ht(person.get('height'))
+        if h: b['ht'] = h
+        if person.get('weight'): b['wt'] = str(person['weight'])
+        a = age(person.get('birthDate'))
+        if a is not None: b['age'] = a
+        if (person.get('batSide') or {}).get('code') in HAND: b['bats'] = HAND[person['batSide']['code']]
+        if (person.get('pitchHand') or {}).get('code') in HAND: b['throws'] = HAND[person['pitchHand']['code']]
+        drft, home = draft_and_home(person)
+        if drft: b['drft'] = drft
+        # ACQ: only for an AL pool club, only a move to that club, only an API transaction.
+        acq = ''
+        if org:
+            if r is not None and r.get('team') == team:
+                typ, date = r.get('acquisition_type', ''), r.get('acquired_date', '')
+                frm = None
+                if typ == 'Trade':
+                    for t in person.get('transactions') or []:
+                        if t.get('typeCode') == 'TR' and t.get('date') == date and (t.get('toTeam') or {}).get('id') == org:
+                            frm = (t.get('fromTeam') or {}).get('id')
+                acq = acq_label(typ, date, frm)
+            elif r is None:
+                fp = os.path.join(CACHE, 'tx', f'{mid}.json')
+                txs = json.load(open(fp, encoding='utf-8')).get('transactions', []) if os.path.exists(fp) else []
+                hit = acq_from_tx(txs, org)
+                if hit:
+                    acq = acq_label(*hit)
+                elif drft and drft.startswith(ABBR.get(org, '?') + ' '):
+                    acq = ACQ_LABEL['Draft']
+        if acq: b['acq'] = acq
+        bn = born(person.get('birthDate'), person.get('birthCity'), person.get('birthStateProvince'), person.get('birthCountry'))
+        if bn: b['born'] = bn
+        if home: b['home'] = home
+        out[p['id']] = b
+        src_count['player_bio.csv' if r is not None else 'cache'] += 1
+    js = ('/* CTHL Auction Manager data file: data/bio-2027.js\n'
+          '   BIO: card-back info bar, keyed by pool id. Built by tools/bio-build.py from the MLB Stats API\n'
+          '   (statsapi.mlb.com) only. Blank fields are absent and hidden on the card. ACQ labels are provisional.\n'
+          f'   Age as of {AGE_ASOF.isoformat()}. Values only: no code. Do not edit by hand. */\n'
+          'const BIO = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':'), sort_keys=True) + ';\n')
+    if '--check' in sys.argv:
+        cur = open(OUT, encoding='utf-8').read() if os.path.exists(OUT) else ''
+        print('OK' if cur == js else 'STALE'); sys.exit(0 if cur == js else 1)
+    open(OUT, 'w', encoding='utf-8').write(js)
+    n = {k: sum(1 for v in out.values() if k in v) for k in ('ht', 'wt', 'age', 'bats', 'throws', 'drft', 'acq', 'born', 'home')}
+    print(f'wrote data/bio-2027.js: {len(out)} players ({src_count}); field counts {n}')
+    print(f'gaps {len(gaps)}: {gaps}')
+
+
+if __name__ == '__main__':
+    main()

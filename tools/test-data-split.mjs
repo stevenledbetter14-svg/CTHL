@@ -27,7 +27,9 @@ const FILES = [['seed-2027.js', 'SEED2026'], ['aav-2027.js', 'AAV_2027'], ['card
 /* 2026-11-20: data/writeups-2027.js (WRITEUPS2027, Eno-approved card write-ups) is new in this
    build, so it has no old-build baseline: it is in the tag / guard / values-only checks only.
    2026-11-24: data/elig-2027.js stays in the repo but the app no longer loads it. */
-const ALL_FILES = FILES.concat([['writeups-2027.js', 'WRITEUPS2027']]);
+/* 2026-11-28: data/bio-2027.js (BIO, card-back info bar) is new, so it has no
+   old-build baseline: tag / guard / values-only checks only. */
+const ALL_FILES = FILES.concat([['writeups-2027.js', 'WRITEUPS2027'], ['bio-2027.js', 'BIO']]);
 const OFFICIAL_ROOM = 'cthl-2027-draft-7dc86b95ad994b0e2663b4d963bd8551';
 /* 2026-11-20 rank removal (spec zuck_2026-11-20_package.md 1.2): CARDS.t (provisional Top 100
    rank) is gone and the 51 CARDS.w recaps that led with "No. N on the provisional Top 100
@@ -245,7 +247,7 @@ const srv = http.createServer((q, r) => {
   if(!f.startsWith(ROOT) || !fs.existsSync(f) || (hide && p === '/data/' + hide)){ r.writeHead(404, { 'content-type': 'text/html' }); r.end('<h1>404</h1>'); return; }
   let body = fs.readFileSync(f);
   if(rewrite && p === '/index.html') body = rewrite(body.toString());
-  r.writeHead(200, { 'content-type': f.endsWith('.js') ? 'text/javascript' : 'text/html' }); r.end(body);
+  r.writeHead(200, { 'content-type': f.endsWith('.js') ? 'text/javascript' : f.endsWith('.woff2') ? 'font/woff2' : 'text/html' }); r.end(body);
 }).listen(0);
 const HTTP = `http://127.0.0.1:${srv.address().port}/index.html?room=local`;
 const open = async (url, wait = 4000) => { errs = []; await send('Page.navigate', { url }); for(let i = 0; i < wait / 200; i++){ await sleep(200); if(await ev(`document.readyState==='complete'`).catch(() => false)) break; } await sleep(1500); };

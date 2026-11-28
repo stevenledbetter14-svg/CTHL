@@ -1,0 +1,6 @@
+Fonts in this folder are self-hosted copies (Latin subset, WOFF2) of Google Fonts families,
+downloaded 2026-11-28 from fonts.gstatic.com. Licensed under the SIL Open Font License 1.1
+(https://openfontlicense.org):
+  Archivo (variable: wght 100-900, wdth 62-125; normal + italic), Omnibus-Type
+  Barlow 500 and Barlow Condensed 700 / 800, Jeremy Tribby
+The app loads them only from this folder (no font CDN at runtime).

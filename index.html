@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CTHL 2027</title>
 <style>
+/* Card-back faces only (2026-11-28). The rest of the app stays on --font. */
+@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.11.28-1') format('woff2')}
+@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.11.28-1') format('woff2')}
+@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.11.28-1') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.11.28-1') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.11.28-1') format('woff2')}
 :root{
   --bg:#f2f3f5; --panel:#ffffff; --panel2:#f4f6f8; --line:#d9dbde;
   --text:#232323; --dim:#757678; --accent:#004ace; --navy:#00259e; --link:#3787d9;
@@ -355,7 +361,7 @@ a{color:var(--link)}
    Rookies). The landscape back is the dominant face and takes the rest of
    the popup; the front is never larger than it. Side by side on desktop,
    stacked on a phone (front capped, back full width). */
-#pickDlg{padding:0;border:none;border-radius:14px;width:min(1160px,96vw);max-width:96vw;max-height:96vh;margin:auto;overflow:auto;background:#26303d;box-shadow:0 22px 70px rgba(0,0,0,.5)}
+#pickDlg{padding:0;border:none;border-radius:14px;width:min(1240px,96vw);max-width:96vw;max-height:96vh;margin:auto;overflow:auto;background:#26303d;box-shadow:0 22px 70px rgba(0,0,0,.5)}
 #pickDlg::backdrop{background:rgba(10,20,40,.6)}
 #pickDlg label{font-size:12.5px;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:.5px}
 .cf{padding:10px 10px 0}
@@ -397,7 +403,7 @@ a{color:var(--link)}
 .cf-front.fs .fs-w{position:relative;display:inline-block}
 /* two copies of the words: a thick dark outline underneath, the gradient
    fill on top (a stroke on the filled copy eats the thin script strokes) */
-.cf-front.fs .fs-o,.cf-front.fs .fs-txt{display:inline-block;font:italic 900 29px/1.1 'Segoe Script','Kaushan Script','Marker Felt','Brush Script MT',cursive;letter-spacing:-.5px;padding:0 4px}
+.cf-front.fs .fs-o,.cf-front.fs .fs-txt{display:inline-block;font:italic 900 29px/1.1 'Segoe Script','Marker Felt','Brush Script MT',serif;letter-spacing:-.5px;padding:0 4px}
 .cf-front.fs .fs-o{position:absolute;left:0;top:0;color:#2a1a08;-webkit-text-stroke:4px #2a1a08;text-shadow:2px 2px 0 #2a1a08}
 .cf-front.fs .fs-txt,.cf-front.fs .fs-star{position:relative;-webkit-background-clip:text;background-clip:text;color:transparent}
 .cf-front.fs .fs-txt{background-image:linear-gradient(90deg,#1f9a8a 0%,#4fae4a 22%,#c9c23c 42%,#f2c63a 55%,#ef7d2b 78%,#d1322e 100%)}
@@ -446,42 +452,69 @@ a{color:var(--link)}
 .cf-saleact .btn{font-size:17px;padding:8px 22px}
 .cf-news{padding:8px 10px 0}
 .cf-news:empty{display:none}
-/* back: gray stock, royal-blue banner, yellow grid (1987 Topps) */
-.cf-back{background:#bdbdac;background-image:radial-gradient(rgba(0,0,0,.06) 1px,transparent 1px);background-size:5px 5px;border:3px solid #6d6a62;padding:12px 12px 10px;color:#1a1a1a}
+/* back: 1987 Topps. Stock, chamfered royal banner, yellow stat box, lavender
+   write-up, yellow info bar. Triangles sit in the V notches between the
+   banner and the body, and between the body and the info bar. Light colors
+   keep g >= r so the purple sweep (b>150 && r>90 && g<r) stays quiet. */
+.cf-back{background:#c4c4b0;background-image:radial-gradient(rgba(0,0,0,.06) 1px,transparent 1px);background-size:5px 5px;border:3px solid #6d6a62;border-radius:10px;padding:14px 26px 14px;color:#14246b}
+.cb-stack{position:relative}
 .cb-top{display:block}
-.cb-ban{width:100%;background:#1d3f9e;color:#fff;border-radius:4px;padding:8px 12px}
-.cb-ban .nm{font-size:28px;font-weight:900;text-transform:uppercase;letter-spacing:.3px;line-height:1.15;text-align:left;white-space:nowrap}
-.cb-grid{margin-top:10px;overflow-x:auto;background:#ece27a;border:2px solid #1d3f9e;color:#102048}
-.cb-grid table{border-collapse:collapse;width:100%;font-size:12.5px;font-variant-numeric:tabular-nums}
-.cb-grid caption{caption-side:top;text-align:left;font-size:11.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#1d3f9e;padding:4px 6px 0}
-.cb-grid th{background:#1d3f9e;color:#ece27a;font-weight:800;padding:3px 4px;text-align:right;white-space:nowrap}
-.cb-grid td{padding:2px 4px;text-align:right;white-space:nowrap;border-bottom:1px solid rgba(29,63,158,.28);color:#102048}
+.cb-ban{position:relative;height:54px}
+.cb-ban .o,.cb-ban .i{position:absolute;inset:0}
+.cb-ban .o{background:#13296b;clip-path:polygon(0 27px,27px 0,calc(100% - 27px) 0,100% 27px,calc(100% - 27px) 100%,27px 100%)}
+.cb-ban .i{background:#1d3f9e;clip-path:polygon(2.83px 27px,27.83px 2px,calc(100% - 27.83px) 2px,calc(100% - 2.83px) 27px,calc(100% - 27.83px) 52px,27.83px 52px)}
+.cb-ban .nm{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;gap:0;padding:0 36px;color:#f6f6d8;white-space:nowrap;font-size:30px;line-height:1}
+.cb-ban .n1,.cb-ban .n2{white-space:nowrap;flex:0 0 auto}
+.cb-ban .n1{font:800 1em/1 Archivo,sans-serif;font-stretch:125%;letter-spacing:.5px;text-transform:uppercase;text-shadow:1px 1px 0 #13296b}
+.cb-ban .n2{font:800 .7em/1 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase}
+.cb-gap{position:relative;height:28px}
+.cb-tri{position:absolute;top:2px;width:16px;height:24px;display:block;pointer-events:none}
+.cb-tri.l{left:0}
+.cb-tri.r{right:0}
+.cb-body{position:relative;clip-path:polygon(0 12px,12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px))}
+.cb-body .o,.cb-body .i{position:absolute;inset:0;pointer-events:none}
+.cb-body .o{background:#13296b;clip-path:polygon(0 12px,12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px))}
+.cb-body .i{background:#d4d7e0;clip-path:polygon(2px 12.83px,12.83px 2px,calc(100% - 12.83px) 2px,calc(100% - 2px) 12.83px,calc(100% - 2px) calc(100% - 12.83px),calc(100% - 12.83px) calc(100% - 2px),12.83px calc(100% - 2px),2px calc(100% - 12.83px))}
+.cb-body .c{position:relative;padding:2px}
+.cb-grid{overflow-x:auto;background:#ece27a;color:#14246b;padding:8px 14px 6px;clip-path:polygon(0 10.5px,10.5px 0,calc(100% - 10.5px) 0,100% 10.5px,100% 100%,0 100%);border-bottom:2px solid #13296b}
+.cb-grid table{border-collapse:collapse;width:100%;font:700 19px/1.25 'Barlow Condensed',sans-serif;font-variant-numeric:tabular-nums;color:#14246b}
+.cb-grid caption{caption-side:top;text-align:left;font:700 14px/1.1 'Barlow Condensed',sans-serif;letter-spacing:.8px;text-transform:uppercase;color:#14246b;padding:0 0 4px}
+.cb-grid th{background:transparent;color:#14246b;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;text-transform:uppercase;text-align:right;border-bottom:2px solid #13296b;padding:0 4px 1px;white-space:nowrap}
+.cb-grid td{padding:1px 4px;text-align:right;white-space:nowrap;border-bottom:none;color:#14246b;background:transparent}
 .cb-grid th.l,.cb-grid td.l{text-align:left}
-.cb-grid tr.tot td{font-weight:800;border-top:1px solid #1d3f9e}
+.cb-grid tr.tot td{font-weight:800}
 .cb-grid tr.mlb td{font-weight:700}
-.cb-grid tr.proj td{font-style:italic;background:rgba(255,255,255,.35);border-top:2px solid #1d3f9e}
-.cb-grid td.none{text-align:left;color:#555;font-style:italic}
-.cb-empty{margin-top:10px;font-style:italic;color:#444;font-size:14px}
-.cb-wu{margin-top:10px;font-style:italic;font-size:15px;line-height:1.45;color:#1d3f9e;background:transparent;border-left:4px solid #1d3f9e;padding:8px 10px;min-height:2.9em}
-/* Bottom strip, 1987 Topps vitals band: cream, thin royal outline, same
-   width as the stat grid. The old left oval is the badge at the right end
-   (the Topps spot). Cream green is held level with red — #f4efb8 itself
-   trips the dialog purple sweep (b>150 and g<r). */
-.cb-foot{display:flex;align-items:center;gap:8px;margin-top:10px;padding:2px 2px 2px 8px;
-  background:#f4f4b8;border:1px solid #1d3f9e;border-radius:2px;
-  font-size:12px;font-weight:700;line-height:1.15;color:#1d3f9e}
-.cb-foot .tx{flex:1 1 auto;min-width:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cb-foot .mk{flex:0 0 auto;display:flex;align-items:center;justify-content:center;height:28px;padding:0 8px 1px;
-  background:#13296b;color:#fff;border-radius:4px;white-space:nowrap;overflow:hidden;
-  font:400 15px/1 Pacifico,'Lobster Two','Kaushan Script',cursive;letter-spacing:.2px}
+.cb-grid tr.proj td{font-style:italic;background:transparent;border-top:2px solid #13296b}
+.cb-grid td.none{text-align:left;font-style:italic}
+.cb-grid tr:hover td,.cb-grid tr.proj:hover td{background:transparent}
+.cb-empty{font-style:normal;color:#14246b;font:500 15px/1.4 Barlow,sans-serif;padding:6px 10px}
+.cb-wu{font-family:Barlow,sans-serif;font-weight:500;font-style:normal;font-size:18px;line-height:1.42;color:#14246b;padding:10px 18px 12px;background:transparent;border:none}
+.cb-wu.long{font-size:17px}
+.cb-wu:empty{padding:5px 14px;min-height:0}
+.cb-info{position:relative;min-height:64px;display:flex;align-items:stretch}
+.cb-info .o,.cb-info .i{position:absolute;inset:0;pointer-events:none}
+.cb-info .o{background:#13296b;clip-path:polygon(0 50%,22px 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,22px 100%)}
+.cb-info .i{background:#ece27a;clip-path:polygon(2.83px 50%,23px 2px,calc(100% - 23px) 2px,calc(100% - 2.83px) 50%,calc(100% - 23px) calc(100% - 2px),23px calc(100% - 2px))}
+.cb-info .bio{position:relative;z-index:1;flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:6px 8px 6px 32px;font:700 17px/1.15 'Barlow Condensed',sans-serif;letter-spacing:.3px;text-transform:uppercase;color:#14246b;white-space:nowrap}
+.cb-info .bio span{margin-right:14px}
+.cb-info .bio b{font-weight:800}
+.cb-info .bdg{position:relative;z-index:1;flex:0 0 122px;width:122px;background:#1d3f9e;color:#fff;clip-path:polygon(0 2px,calc(100% - 23px) 2px,calc(100% - 2.83px) 50%,calc(100% - 23px) calc(100% - 2px),0 calc(100% - 2px));display:flex;align-items:center;justify-content:center;padding-right:16px}
+.cb-info .bdg span{font:900 24px/1 Archivo,sans-serif;font-stretch:112%;font-style:italic;color:#fff;letter-spacing:1px;transform:skewX(-6deg)}
 .pc-body{background:#fff;padding:16px 22px 18px}
+@media(max-width:900px){
+  .cb-wu,.cb-wu.long{font-size:17px}
+}
 @media(max-width:520px){
   .cf{padding:6px 6px 0}
-  .cb-grid table{font-size:10.5px}
-  .cb-grid th,.cb-grid td{padding:2px 2px}
-  .cb-ban .nm{font-size:20px}
-  .cb-foot{font-size:11px;padding:2px 2px 2px 6px}
-  .cb-foot .mk{height:25px;font-size:13px;padding:0 6px 1px}
+  .cf-back{padding:10px 12px}
+  .cb-ban{height:44px}
+  .cb-ban .o{clip-path:polygon(0 22px,22px 0,calc(100% - 22px) 0,100% 22px,calc(100% - 22px) 100%,22px 100%)}
+  .cb-ban .i{clip-path:polygon(2.83px 22px,22.83px 2px,calc(100% - 22.83px) 2px,calc(100% - 2.83px) 22px,calc(100% - 22.83px) 42px,22.83px 42px)}
+  .cb-ban .nm{font-size:20px;padding:0 26px}
+  .cb-info .bio{font-size:13.5px;white-space:normal}
+  .cb-info .bdg{flex-basis:84px;width:84px}
+  .cb-tri{width:12px;height:18px;top:5px}
+  .cb-wu,.cb-wu.long{font-size:15.5px}
 }
 .pc-sec{font-size:13.5px;text-transform:uppercase;letter-spacing:.7px;color:var(--dim);font-weight:700;border-bottom:2px solid #e8ebf0;padding-bottom:5px;margin:14px 0 9px}
 .pc-sec:first-child{margin-top:0}
@@ -786,12 +819,22 @@ a{color:var(--link)}
       </div>
     </section>
     <section class="cf-face cf-back" id="cardBack" aria-label="Card back">
-      <div class="cb-top">
-        <div class="cb-ban"><div class="nm" id="cbName"></div></div>
+      <div class="cb-stack">
+        <div class="cb-top"><div class="cb-ban"><div class="o"></div><div class="i"></div><div class="nm" id="cbName"></div></div></div>
+        <div class="cb-gap">
+          <svg class="cb-tri l" viewBox="0 0 16 24" aria-hidden="true"><polygon points="1.2,1.2 14.8,12 1.2,22.8" fill="#ece27a" stroke="#13296b" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <svg class="cb-tri r" viewBox="0 0 16 24" aria-hidden="true"><polygon points="14.8,1.2 1.2,12 14.8,22.8" fill="#ece27a" stroke="#13296b" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="cb-body"><div class="o"></div><div class="i"></div><div class="c">
+          <div id="cbStats"></div>
+          <div class="cb-wu" id="cbWriteup"></div>
+        </div></div>
+        <div class="cb-gap">
+          <svg class="cb-tri l" viewBox="0 0 16 24" aria-hidden="true"><polygon points="1.2,1.2 14.8,12 1.2,22.8" fill="#ece27a" stroke="#13296b" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <svg class="cb-tri r" viewBox="0 0 16 24" aria-hidden="true"><polygon points="14.8,1.2 1.2,12 14.8,22.8" fill="#ece27a" stroke="#13296b" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="cb-info"><div class="o"></div><div class="i"></div><div class="bio" id="cbBio"></div><div class="bdg"><span>CTHL</span></div></div>
       </div>
-      <div id="cbStats"></div>
-      <div class="cb-wu" id="cbWriteup"></div>
-      <div class="cb-foot"><span class="tx">Crabtown Tagliaboo Haters · 2027</span><span class="mk">CTHL</span></div>
     </section>
    </div>
   </div>
@@ -815,6 +858,7 @@ a{color:var(--link)}
 <script src="data/rotoid.js?v=2026.11.28-1"></script>
 <script src="data/logos.js?v=2026.11.28-1"></script>
 <script src="data/writeups-2027.js?v=2026.11.28-1"></script>
+<script src="data/bio-2027.js?v=2026.11.28-1"></script>
 <script>
 /* App build stamp (footer). Bump APP_VER on every deployed build: open pages
    fetch index.html now and then, and a different APP_VER shows the "New
@@ -834,7 +878,8 @@ const DATA_FAIL = (function(){
     'keepers-2027.js': typeof KEEPERS2027 !== 'undefined',
     'rotoid.js': typeof ROTOID !== 'undefined',
     'logos.js': typeof LOGO !== 'undefined',
-    'writeups-2027.js': typeof WRITEUPS2027 !== 'undefined'
+    'writeups-2027.js': typeof WRITEUPS2027 !== 'undefined',
+    'bio-2027.js': typeof BIO !== 'undefined'
   };
   const bad = [];
   const tags = [...document.querySelectorAll('script[src^="data/"]')].map(s => s.getAttribute('src'));
@@ -1296,29 +1341,55 @@ function fitCardBanner(){
   el.style.fontSize='';
   el.style.whiteSpace='nowrap';
   el.style.overflowWrap='';
+  el.style.flexWrap='';
+  el.querySelectorAll('.n1,.n2').forEach(s=>{ s.style.whiteSpace=''; s.style.overflowWrap=''; s.style.flex=''; s.style.minWidth=''; s.style.maxWidth=''; s.style.textAlign=''; });
   if(!el.clientWidth) return;
-  let size=parseFloat(getComputedStyle(el).fontSize)||28;
+  let size=parseFloat(getComputedStyle(el).fontSize)||30;
   while(size>15 && el.scrollWidth>el.clientWidth+1){
     size-=0.5;
     el.style.fontSize=size+'px';
   }
+  /* Floor is 15px. A name that still overflows may wrap; the phone test
+     requires it to fit without going smaller. */
   if(el.scrollWidth>el.clientWidth+1){
     el.style.whiteSpace='normal';
     el.style.overflowWrap='break-word';
+    el.style.flexWrap='wrap';
+    el.querySelectorAll('.n1,.n2').forEach(s=>{
+      s.style.whiteSpace='normal';
+      s.style.overflowWrap='anywhere';
+      s.style.flex='1 1 100%';
+      s.style.minWidth='0';
+      s.style.maxWidth='100%';
+      s.style.textAlign='center';
+    });
   }
+}
+/* Info bar. BIO values are already display strings (age is a number). Blank
+   keys are omitted, label and all. Nothing is computed here. */
+function cardBioHTML(b){
+  if(!b) return '';
+  const line = pairs => pairs.map(([lab,k]) => {
+    const v = b[k];
+    if(v == null || String(v) === '') return '';
+    return `<span><b>${lab}:</b> ${cardEsc(v)}</span>`;
+  }).filter(Boolean).join(' ');
+  const l1 = line([['HT','ht'],['WT','wt'],['AGE','age'],['BATS','bats'],['THROWS','throws'],['DRFT','drft']]);
+  const l2 = line([['ACQ','acq'],['BORN','born'],['HOME','home']]);
+  return (l1 ? `<div>${l1}</div>` : '') + (l2 ? `<div>${l2}</div>` : '');
 }
 function cardBack(p){
   /* Banner is one line: NAME • POS (1987 Topps). Team and Hitter/Pitcher
-     stay off this row; the club stays in the grid's Club column. */
+     stay off this row; the club stays in the grid's Club column. No number. */
   const pos=dispElig(p);
-  $('cbName').textContent=(p.name+(pos?' • '+pos:'')).toUpperCase();
+  $('cbName').innerHTML = '<span class="n1">'+cardEsc(String(p.name).toUpperCase())+'</span>'+(pos?'<span class="n2"> • '+cardEsc(String(pos).toUpperCase())+'</span>':'');
   const rows=CARDS.s[p.id]||[], q=p.p27;
   const qSide = q ? (('PA' in q)?'H':'P') : p.kind;
   const sides=[qSide]; rows.forEach(r=>{ if(!sides.includes(r[1])) sides.push(r[1]); });
   let html = rows.length ? '' : '<div class="cb-empty">No 2025–26 MLB or minor-league line on file.</div>';
   sides.forEach(sd=>{
     const cc = CARD_COLS[sd], sr = rows.filter(r=>r[1]===sd);
-    let t = `<div class="cb-grid"><table><caption>${sd==='H'?'Batting':'Pitching'} record</caption><thead><tr><th class="l">Year</th><th class="l">Club</th><th class="l">Lvl</th>${cc.map(c=>`<th>${c[0]}</th>`).join('')}</tr></thead><tbody>`;
+    let t = `<div class="cb-grid"><table><caption>Complete major league ${sd==='H'?'Batting':'Pitching'} record</caption><thead><tr><th class="l">Year</th><th class="l">Club</th><th class="l">Lvl</th>${cc.map(c=>`<th>${c[0]}</th>`).join('')}</tr></thead><tbody>`;
     sr.forEach(r=>{
       const cls = r[2] ? 'tot' : (r[3]==='MLB' ? 'mlb' : '');
       const v = cc.map(c=>c[1]==='KBB' ? cardHistKBB(r) : c[1]==null ? '' : (r[c[1]] ?? ''));
@@ -1334,10 +1405,15 @@ function cardBack(p){
   $('cbStats').innerHTML = html;
   /* 2026-11-20 (spec 4.3): the write-up slot reads only WRITEUPS2027
      (data/writeups-2027.js, Eno-approved text keyed by pool id). No entry =
-     blank slot. Never falls back to the old CARDS.w auto recap. Card back
-     only: not on the Draft List or the printed PDF. */
+     blank slot (the lavender panel stays as a slim strip). Never falls back
+     to the old CARDS.w auto recap. Card back only. Over 900 characters steps
+     the type down one pixel. */
   const wu=WRITEUPS2027[p.id];
-  $('cbWriteup').textContent = (wu && wu.text) || '';
+  const text=(wu && wu.text) || '';
+  const wuel=$('cbWriteup');
+  wuel.textContent = text;
+  wuel.classList.toggle('long', text.length > 900);
+  $('cbBio').innerHTML = cardBioHTML(typeof BIO === 'undefined' ? null : BIO[p.id]);
 }
 /* ================= DRAFTING ================= */
 let dlgPlayer=null;

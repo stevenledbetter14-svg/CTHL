@@ -22,7 +22,7 @@ const srv = http.createServer((q, r) => {
   if(p === '/favicon.ico'){ r.writeHead(204); r.end(); return; }
   const f = path.join(ROOT, path.normalize(p === '/' ? '/index.html' : p));
   if(!f.startsWith(ROOT) || !fs.existsSync(f)){ r.writeHead(404); r.end(); return; }
-  r.writeHead(200, { 'content-type': f.endsWith('.js') ? 'text/javascript' : 'text/html' }); r.end(fs.readFileSync(f));
+  r.writeHead(200, { 'content-type': f.endsWith('.js') ? 'text/javascript' : f.endsWith('.woff2') ? 'font/woff2' : 'text/html' }); r.end(fs.readFileSync(f));
 }).listen(0);
 const PORT = 9960 + Math.floor(Math.random() * 20);
 const chrome = spawn('google-chrome', ['--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', `--remote-debugging-port=${PORT}`, `--user-data-dir=/tmp/card-back-${Date.now()}`, 'about:blank'], { stdio: 'ignore' });
@@ -89,8 +89,11 @@ const CARD = `(()=>{
     const parse=c=>{ const m=String(c||'').match(/rgba?\\(\\s*([\\d.]+)[,\\s]+([\\d.]+)[,\\s]+([\\d.]+)/); return m?[+m[1],+m[2],+m[3]]:null; };
     const lin=c=>{ c/=255; return c<=0.03928?c/12.92:Math.pow((c+0.055)/1.055,2.4); };
     const lum=(r,g,b)=>0.2126*lin(r)+0.7152*lin(g)+0.0722*lin(b);
-    const strip=back.querySelector('.cb-foot');
-    const badge=strip&&strip.querySelector('.mk');
+    const strip=back.querySelector('.cb-info');
+    const badge=strip&&strip.querySelector('.bdg');
+    const banR=back.querySelector('.cb-ban').getBoundingClientRect();
+    const bodyR=back.querySelector('.cb-body').getBoundingClientRect();
+    const infoR=strip?strip.getBoundingClientRect():null;
     const bg=badge?parse(getComputedStyle(badge).backgroundColor):null;
     const fg=badge?parse(getComputedStyle(badge).color):null;
     const br=badge?badge.getBoundingClientRect():null;
@@ -116,12 +119,15 @@ const CARD = `(()=>{
       lines: Math.round(nm.getBoundingClientRect().height / parseFloat(getComputedStyle(nm).lineHeight)),
       both: !!document.getElementById('cardFront') && getComputedStyle(document.getElementById('cardFront')).display!=='none'
         && getComputedStyle(back).display!=='none',
-      banBg: getComputedStyle(back.querySelector('.cb-ban')).backgroundColor,
+      banBg: getComputedStyle(back.querySelector('.cb-ban .i')).backgroundColor,
       purples: purples.slice(0, 8),
       purpleN: purples.length,
       marks: marks.length,
       stripW: sr?sr.width:null,
       gridW: gr?gr.width:null,
+      aligned: !!(banR && bodyR && infoR && Math.abs(banR.width-bodyR.width)<=1 && Math.abs(bodyR.width-infoR.width)<=1 && Math.abs(banR.left-bodyR.left)<=1 && Math.abs(infoR.left-bodyR.left)<=1),
+      banW: banR.width, bodyW: bodyR.width, infoW: infoR&&infoR.width,
+      steamer: /Steamer|Crabtown Tagliaboo/i.test(rest),
       badge: badge ? {
         text: badge.textContent.trim(),
         bg, fg,
@@ -156,7 +162,8 @@ const want = (row, label) => {
     ok(b.gap >= -0.5 && b.gap <= 12 && b.inStrip && b.inside, `${label}: badge flush right inside the strip and inside #cardBack`, `gap ${b.gap}px`);
   }
   ok(row.marks === 1, `${label}: exactly one CTHL mark on the back`, String(row.marks));
-  ok(row.gridW == null || Math.abs(row.stripW - row.gridW) <= 1, `${label}: footer strip matches the stat grid width`, `strip ${row.stripW} grid ${row.gridW}`);
+  ok(row.aligned, `${label}: banner, body frame and info bar share one outer width`, `ban ${row.banW} body ${row.bodyW} info ${row.infoW}`);
+  ok(!row.steamer, `${label}: no Steamer footnote and no old league footer`);
 };
 want(desk.paredes, 'Paredes');
 // CBS 2027 elig is 3B/CI (was 1B/3B/CI). dispElig hides CI, so the banner is 3B.
