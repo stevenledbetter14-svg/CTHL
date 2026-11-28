@@ -201,6 +201,100 @@ const fontReqs = res.urls.filter(u => /fonts\/|fonts\.google|gstatic/.test(u));
 ok(fontReqs.some(u => /data\/fonts\/Archivo/.test(u)) && fontReqs.some(u => /data\/fonts\/Barlow/.test(u)) && !fontReqs.some(u => /fonts\.googleapis|fonts\.gstatic/.test(u)),
   'fonts load from data/fonts, not a font CDN', fontReqs.filter(u => /google|gstatic|data\/fonts/.test(u)).slice(0, 8).join(' '));
 ok(!res.emptyBar || (res.emptyBar.bio === '' && res.emptyBar.cthl.trim() === 'CTHL'), 'a player with no BIO row shows only the CTHL cap', JSON.stringify(res.emptyBar));
+
+const deskGap = await ev(`(()=>{
+  openPick('pd3bf6d0'); fitCardBanner();
+  const n1=document.querySelector('#cbName .n1').getBoundingClientRect();
+  const n2=document.querySelector('#cbName .n2').getBoundingClientRect();
+  return { gap: +(n2.left - n1.right).toFixed(2), banner: document.getElementById('cbName').textContent };
+})()`);
+ok(deskGap.gap >= 3, 'desktop: banner position span has a visible gap after the name', JSON.stringify(deskGap));
+
+await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+await sleep(400);
+const phoneFit = await ev(`(()=>{
+  const triOf = back => {
+    const ban=back.querySelector('.cb-ban').getBoundingClientRect();
+    const body=back.querySelector('.cb-body').getBoundingClientRect();
+    const info=back.querySelector('.cb-info').getBoundingClientRect();
+    return [...back.querySelectorAll('.cb-tri')].map(el=>{
+      const r=el.getBoundingClientRect();
+      const top=r.top>=ban.bottom-1 && r.bottom<=body.top+1;
+      const bot=r.top>=body.bottom-1 && r.bottom<=info.top+1;
+      const outerL=Math.abs(r.left-body.left)<=3;
+      const outerR=Math.abs(r.right-body.right)<=3;
+      return { ok: (top||bot) && (outerL||outerR) && !(top&&bot) && !(outerL&&outerR), w: +r.width.toFixed(2), h: +r.height.toFixed(2) };
+    });
+  };
+  const linesOf = bio => {
+    const range=document.createRange(), out=[];
+    const walker=document.createTreeWalker(bio, NodeFilter.SHOW_TEXT);
+    let node;
+    while((node=walker.nextNode())){
+      if(!node.textContent.trim()) continue;
+      range.selectNodeContents(node);
+      for(const r of range.getClientRects()){
+        if(r.width<0.5 || r.height<0.5) continue;
+        out.push({ l:r.left, t:r.top, r:r.right, b:r.bottom, s:node.textContent.slice(0, 20) });
+      }
+    }
+    return out;
+  };
+  const measure = id => {
+    openPick(id); fitCardBanner(); fitCardTable();
+    const back=document.getElementById('cardBack');
+    let cellN=0, cellBad=[];
+    back.querySelectorAll('.cb-grid').forEach(g=>{
+      const edge=g.getBoundingClientRect().right;
+      g.querySelectorAll('th,td').forEach(td=>{
+        const right=td.getBoundingClientRect().right;
+        cellN++;
+        if(right > edge + 0.5) cellBad.push({ t:td.textContent, over: +(right-edge).toFixed(2) });
+      });
+    });
+    const infoEl=back.querySelector('.cb-info');
+    const info=infoEl.getBoundingClientRect();
+    const bdg=back.querySelector('.cb-info .bdg').getBoundingClientRect();
+    const lines=linesOf(document.getElementById('cbBio'));
+    const lineBad=lines.filter(r => r.t < info.top-1 || r.b > info.bottom+1 || r.l < info.left-1 || r.r > info.right+1
+      || (r.r > bdg.left+0.5 && r.l < bdg.right-0.5 && r.b > bdg.top+0.5 && r.t < bdg.bottom-0.5));
+    const tris=triOf(back);
+    return {
+      cellN, cellBad: cellBad.slice(0, 4),
+      lineN: lines.length, lineBad: lineBad.slice(0, 3),
+      triN: tris.length, trisOk: tris.length===4 && tris.every(t=>t.ok),
+      triSizeOk: tris.every(t => Math.abs(t.w-12)<1 && Math.abs(t.h-18)<1),
+      infoH: +info.height.toFixed(1), bdgW: +bdg.width.toFixed(1),
+      font: parseFloat(getComputedStyle(back.querySelector('.cb-grid table')).fontSize)
+    };
+  };
+  const rook=measure('pd3bf6d0'), br=measure('p298cb3a');
+  openPick('p594ec5d'); fitCardTable();
+  const note=document.querySelector('#cardBack .cb-empty');
+  const box=note && note.closest('.cb-grid');
+  const stats=document.getElementById('cbStats');
+  let taira=null;
+  if(note && box){
+    const nr=note.getBoundingClientRect(), gb=box.getBoundingClientRect();
+    const cs=getComputedStyle(note);
+    taira={
+      text: note.textContent,
+      inside: nr.top>=gb.top-1 && nr.bottom<=gb.bottom+1 && nr.left>=gb.left-1 && nr.right<=gb.right+1,
+      inGrid: !!box && stats.firstElementChild===box,
+      weight: cs.fontWeight, transform: cs.textTransform, family: cs.fontFamily
+    };
+  }
+  return { rook, br, taira, w: innerWidth };
+})()`);
+for(const [label, row] of [['Rooker', phoneFit.rook], ['Brown', phoneFit.br]]){
+  ok(row && row.cellN > 0 && row.cellBad.length === 0, `390 ${label}: every stat cell is inside the stat box`, JSON.stringify({ cellN: row && row.cellN, bad: row && row.cellBad, font: row && row.font }));
+  ok(row.lineN > 0 && row.lineBad.length === 0, `390 ${label}: info-bar lines sit inside the bar and clear the CTHL cap`, JSON.stringify({ lineN: row.lineN, bad: row.lineBad, infoH: row.infoH, bdgW: row.bdgW }));
+  ok(row.trisOk && row.triSizeOk, `390 ${label}: 4 triangles sit in the notches at 12×18`, JSON.stringify({ triN: row.triN, trisOk: row.trisOk, triSizeOk: row.triSizeOk }));
+  ok(Math.abs(row.bdgW - 84) < 1.5 && row.infoH >= 52, `390 ${label}: info bar is at least 52px and the end cap is 84px`, `h ${row.infoH} bdg ${row.bdgW}`);
+}
+ok(phoneFit.taira && /No 2025/.test(phoneFit.taira.text) && phoneFit.taira.inside && phoneFit.taira.inGrid
+  && phoneFit.taira.weight === '700' && phoneFit.taira.transform === 'uppercase' && /Barlow Condensed/.test(phoneFit.taira.family),
+  'Taira: No 2025–26 note is inside the yellow stat box', JSON.stringify(phoneFit.taira));
 ok(writes.length === 0, '0 Firebase writes', writes.slice(0, 3).join(' | '));
 ok(errs.length === 0, '0 console errors after the cards', errs.slice(0, 4).join(' | '));
 

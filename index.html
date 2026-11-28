@@ -466,7 +466,7 @@ a{color:var(--link)}
 .cb-ban .nm{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;gap:0;padding:0 36px;color:#f6f6d8;white-space:nowrap;font-size:30px;line-height:1}
 .cb-ban .n1,.cb-ban .n2{white-space:nowrap;flex:0 0 auto}
 .cb-ban .n1{font:800 1em/1 Archivo,sans-serif;font-stretch:125%;letter-spacing:.5px;text-transform:uppercase;text-shadow:1px 1px 0 #13296b}
-.cb-ban .n2{font:800 .7em/1 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase}
+.cb-ban .n2{font:800 .7em/1 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;margin-left:.35em}
 .cb-gap{position:relative;height:28px}
 .cb-tri{position:absolute;top:2px;width:16px;height:24px;display:block;pointer-events:none}
 .cb-tri.l{left:0}
@@ -487,7 +487,7 @@ a{color:var(--link)}
 .cb-grid tr.proj td{font-style:italic;background:transparent;border-top:2px solid #13296b}
 .cb-grid td.none{text-align:left;font-style:italic}
 .cb-grid tr:hover td,.cb-grid tr.proj:hover td{background:transparent}
-.cb-empty{font-style:normal;color:#14246b;font:500 15px/1.4 Barlow,sans-serif;padding:6px 10px}
+.cb-empty{font:700 13px/1.25 'Barlow Condensed',sans-serif;letter-spacing:.5px;text-transform:uppercase;color:#14246b;padding:3px 2px 2px}
 .cb-wu{font-family:Barlow,sans-serif;font-weight:500;font-style:normal;font-size:18px;line-height:1.42;color:#14246b;padding:10px 18px 12px;background:transparent;border:none}
 .cb-wu.long{font-size:17px}
 .cb-wu:empty{padding:5px 14px;min-height:0}
@@ -511,8 +511,14 @@ a{color:var(--link)}
   .cb-ban .o{clip-path:polygon(0 22px,22px 0,calc(100% - 22px) 0,100% 22px,calc(100% - 22px) 100%,22px 100%)}
   .cb-ban .i{clip-path:polygon(2.83px 22px,22.83px 2px,calc(100% - 22.83px) 2px,calc(100% - 2.83px) 22px,calc(100% - 22.83px) 42px,22.83px 42px)}
   .cb-ban .nm{font-size:20px;padding:0 26px}
-  .cb-info .bio{font-size:13.5px;white-space:normal}
-  .cb-info .bdg{flex-basis:84px;width:84px}
+  .cb-grid{overflow-x:hidden;padding:4px 3px 3px}
+  .cb-grid table{width:100%;max-width:100%;font-size:13px;line-height:1.08;font-variant-numeric:tabular-nums}
+  .cb-grid th{font-size:.92em;padding:0 1px}
+  .cb-grid td{padding:0 1px}
+  .cb-grid td.l{white-space:normal}
+  .cb-info{display:flex;align-items:center;height:auto;min-height:52px}
+  .cb-info .bio{font-size:13.5px;line-height:1.2;white-space:normal;height:auto;align-self:center;overflow-wrap:break-word;padding:8px 98px 8px 26px}
+  .cb-info .bdg{position:absolute;top:0;bottom:0;right:0;width:84px;height:auto;flex:none;z-index:2}
   .cb-tri{width:12px;height:18px;top:5px}
   .cb-wu,.cb-wu.long{font-size:15.5px}
 }
@@ -1365,6 +1371,26 @@ function fitCardBanner(){
     });
   }
 }
+/* Phone: shrink the stat table until every column sits inside the yellow box. */
+function fitCardTable(){
+  const phone = window.matchMedia('(max-width:520px)').matches;
+  document.querySelectorAll('#cardBack .cb-grid').forEach(box => {
+    const table = box.querySelector('table');
+    if(!table || !box.clientWidth) return;
+    table.style.fontSize = '';
+    if(!phone) return;
+    let size = 13;
+    const fits = () => {
+      const edge = box.getBoundingClientRect().right + 0.5;
+      return [...table.querySelectorAll('th,td')].every(td => td.getBoundingClientRect().right <= edge);
+    };
+    table.style.fontSize = size + 'px';
+    while(size > 8 && !fits()){
+      size -= 0.5;
+      table.style.fontSize = size + 'px';
+    }
+  });
+}
 /* Info bar. BIO values are already display strings (age is a number). Blank
    keys are omitted, label and all. Nothing is computed here. */
 function cardBioHTML(b){
@@ -1386,7 +1412,8 @@ function cardBack(p){
   const rows=CARDS.s[p.id]||[], q=p.p27;
   const qSide = q ? (('PA' in q)?'H':'P') : p.kind;
   const sides=[qSide]; rows.forEach(r=>{ if(!sides.includes(r[1])) sides.push(r[1]); });
-  let html = rows.length ? '' : '<div class="cb-empty">No 2025–26 MLB or minor-league line on file.</div>';
+  let html = '';
+  const emptyNote = rows.length ? '' : '<div class="cb-empty">No 2025–26 MLB or minor-league line on file.</div>';
   sides.forEach(sd=>{
     const cc = CARD_COLS[sd], sr = rows.filter(r=>r[1]===sd);
     let t = `<div class="cb-grid"><table><caption>Complete major league ${sd==='H'?'Batting':'Pitching'} record</caption><thead><tr><th class="l">Year</th><th class="l">Club</th><th class="l">Lvl</th>${cc.map(c=>`<th>${c[0]}</th>`).join('')}</tr></thead><tbody>`;
@@ -1400,7 +1427,7 @@ function cardBack(p){
       if(!q) t += `<tr class="proj">${lead}<td class="none" colspan="${cc.length}">No 2027 projection</td></tr>`;
       else t += `<tr class="proj">${lead}${cardProjLine(p,sd).map(x=>`<td>${cardEsc(x)}</td>`).join('')}</tr>`;
     }
-    html += t + '</tbody></table></div>';
+    html += t + '</tbody></table>' + emptyNote + '</div>';
   });
   $('cbStats').innerHTML = html;
   /* 2026-11-20 (spec 4.3): the write-up slot reads only WRITEUPS2027
@@ -1513,6 +1540,7 @@ function openPick(id, mode){
   cardFront(p); cardBack(p);
   $('pickDlg').showModal();
   fitCardBanner();
+  fitCardTable();
   if(!p.pick && !dlgTaxiMode && !dlgKeepMode) $('dlgPrice').focus();
 }
 /* ================= PLAYER CARD =================
@@ -3164,7 +3192,7 @@ $('dlgPrice').oninput=updateDlgMax;
 $('tsTeam').onchange=renderTeamSummary;
 $('addKind').onchange=renderEligBoxes; renderEligBoxes();
 $('keepBoardSearch').oninput=renderKeepers;
-window.addEventListener('resize', ()=>{ const d=$('pickDlg'); if(d&&d.open) fitCardBanner(); });
+window.addEventListener('resize', ()=>{ const d=$('pickDlg'); if(d&&d.open){ fitCardBanner(); fitCardTable(); } });
 </script>
 <script>
 if(DATA_FAIL) throw new Error(DATA_FAIL);   /* data-file guard */
