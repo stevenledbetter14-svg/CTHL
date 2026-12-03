@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // No prospect ranks + card write-ups (2026-11-20, spec zuck_2026-11-20_package.md 1.4 / 4.4).
 // Headless Chrome over http, room=local, every Firebase call failed as offline. Checks:
-//   1. app loads, 0 console errors; APP_VER 2026.11.28-2; eight data <script> tags, each
+//   1. app loads, 0 console errors; APP_VER 2026.12.02-1; eight data <script> tags, each
 //      ?v=APP_VER, writeups-2027.js and bio-2027.js among them and in the data-file guard (elig-2027.js is not loaded);
 //   2. CARDS has no t; the app source never reads CARDS.t;
 //   3. every Future Stars card (CARDS.f[id]==='f'): banner still shown, cfTag empty, and the
@@ -48,7 +48,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const APP_VER = (html.match(/const APP_VER = '([^']+)'/) || [])[1];
-ok(APP_VER === '2026.11.28-2', `APP_VER ${APP_VER}`);
+ok(APP_VER === '2026.12.02-1', `APP_VER ${APP_VER}`);
 const tags = [...html.matchAll(/<script src="(data\/[^"]+)"><\/script>/g)].map(m => m[1]);
 ok(tags.length === 8 && tags.every(t => t.endsWith('?v=' + APP_VER)) && tags.includes(`data/writeups-2027.js?v=${APP_VER}`) && tags.includes(`data/bio-2027.js?v=${APP_VER}`) && !tags.some(t => t.includes('elig-2027.js')),
   `eight data files, each ?v=APP_VER, writeups-2027.js and bio-2027.js included, elig-2027.js not loaded`, tags.join(' '));
@@ -166,7 +166,7 @@ const fl = await ev(`(()=>{
 const floorShown = [...FLOOR_IDS].filter(id => !fl.priced.includes(id)).sort();
 ok(JSON.stringify(fl.priced) === JSON.stringify(['p6587b4a']) && JSON.stringify(fl.ids) === JSON.stringify(floorShown),
   '$1 prospect floor: frozen 10, Ryan Sloan dropped because val > 0', `shown ${fl.ids.join(' ')} priced ${fl.priced.join(' ')}`);
-ok(fl.cells.every(c => /^\$1 \| /.test(c) && !/#\d|PR\s?\d|Top.?100/i.test(c)), '$1 flag shows no rank', fl.cells[0]);
+ok(fl.cells.every(c => c.startsWith('—') && !/pfloor|#\d|PR\s?\d|Top.?100/i.test(c)), 'prospect floor names render as a dash (purple $1 retired), no rank', fl.cells[0]);
 
 /* ---- 6. write-ups ---- */
 const pilot = fs.existsSync(PILOT) ? new Set([...fs.readFileSync(PILOT, 'utf8').matchAll(/\*\*.+?\*\*\n(.+)/g)].map(m => m[1].trim())) : null;

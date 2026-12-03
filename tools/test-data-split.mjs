@@ -80,7 +80,7 @@ const RW_ADD = {};
 { const [hd, ...rows] = fs.readFileSync(path.join(ROOT, RW_CSV), 'utf8').trim().split('\n').map(l => l.split(','));
   const c = Object.fromEntries(hd.map((h, i) => [h, i]));
   for(const r of rows) if(r[c.id]) RW_ADD[knormJs(r[c.name])] = [r[c.slug], r[c.id]]; }
-const SEED_VER_BASE = '2027-actuals.13';   // 11/28 refresh (11/25 was .11, 11/24 .10)
+const SEED_VER_BASE = '2027-actuals.14';   // 12/02 dynasty AAV (11/28 was .13, 11/25 .11, 11/24 .10)
 /* 11/25: p.pr on 9 AL Top 100 players the 11/3 import missed. Existing pr on
    the other 42 is still compared to the refresh ref. tools/test-top100-pr.mjs
    pins the nine values. */
@@ -106,7 +106,16 @@ const keeperBase = (name, old, cur) => {
   }
   // Royce Lewis (pa72991b) was struck on 11/24 and is in neither AAV object. Copying
   // structuredClone(undefined) would invent an own key that deep-equal sees.
-  if(name === 'AAV_2027') for(const id of KEEPER_AAV_MOVED) if(id in cur) old[id] = structuredClone(cur[id]);
+  // 2026-12-02 dynasty reprice: same pool ids as the 11/28 board, new dollars.
+  // Dollars are checked against the run CSV (tests/single_pass_test.mjs) and
+  // tests/dynasty_aav_test.mjs. Here the id set must still match d02c1e6.
+  if(name === 'AAV_2027'){
+    const same = Object.keys(old).length === Object.keys(cur).length && Object.keys(old).every(id => id in cur);
+    if(same){
+      for(const id of Object.keys(old)) delete old[id];
+      for(const id of Object.keys(cur)) old[id] = structuredClone(cur[id]);
+    } else for(const id of KEEPER_AAV_MOVED) if(id in cur) old[id] = structuredClone(cur[id]);
+  }
   if(name === 'ROTOID') Object.assign(old, RW_ADD);
   if(name === 'CARDS'){ delete old.t; for(const id in old.w) if(RANK_RE.test(old.w[id])) old.w[id] = cur.w[id]; }
   return old;
@@ -161,8 +170,8 @@ for(const [f, name] of FILES){
   const pk = new Map(sd.picks.map(k => [k.pid, k]));
   const badPick = sd.players.filter(p => { const k = pk.get(p.id); return k ? !(p.pick && p.pick.team === k.team && p.pick.price === k.price && p.pick.keeper === !!k.keeper) : !!p.pick; });
   ok(badPick.length === 0, 'SEED2026 players[].pick matches picks (one per pick, none extra)', badPick.slice(0, 5).map(p => p.name).join(', '));
-  ok(aav.pabd0d7f.k === 55 && aav.p6377140.a === 8 && aav.p6377140.k === undefined && aav.p2020362.k !== undefined && aav.p4720771.k === undefined,
-    'AAV_2027: Caminero {k:55} (11/28 rerun), Jenkins {a:8} (not k); McGonigle still k, Martinez still not');
+  ok(aav.pabd0d7f.k === 55 && aav.p6377140.a === 10 && aav.p6377140.k === undefined && aav.p2020362.k !== undefined && aav.p4720771.k === undefined,
+    'AAV_2027: Caminero {k:55}, Jenkins {a:10} (12/02, not k); McGonigle still k, Martinez still not');
 }
 {
   const pl = vm.runInContext('SEED2026', NEW).players.filter(p => p.p27);

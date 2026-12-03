@@ -14,6 +14,11 @@ USAGE (from the repo root)
                       2027_pit.json (FanGraphs JSON export, same format as the Steamer
                       pull). Missing -> the run stops; it never falls back to Steamer.
   --root DIR          where data/ and reports/ live (default: this repo; tests use a copy).
+  --dynasty on|off    second stage (default on). off reproduces today's board exactly,
+                      including the $1 stash flag in data/aav-2027.js.
+  --dynasty-ranked P  ranked pool CSV (default /workspace/db2027/dynasty/ranked_pool.csv).
+  --dynasty-overrides P
+                      overrides CSV (default /workspace/db2027/dynasty/overrides.csv).
 
   Winter refresh order: drop new projection JSON in /workspace/db2027/steamer (or atc/),
   run steamer/match.py and steamer/valuation.py there, then this script. If the stored
@@ -72,6 +77,12 @@ ap.add_argument('--engine', default=str(DB / 'excel_method'), help='v3.1 engine 
 ap.add_argument('--keepers', default=str(KEEPERS_CSV), help='likely-keeper CSV')
 ap.add_argument('--atc-dir', default=str(ATC_DIR))
 ap.add_argument('--root', default=str(ROOT), help='dir holding data/ and reports/')
+ap.add_argument('--dynasty', choices=['on', 'off'], default='on',
+                help='dynasty second stage (default on). off reproduces the pre-dynasty board')
+ap.add_argument('--dynasty-ranked', default='/workspace/db2027/dynasty/ranked_pool.csv',
+                help='ranked pool CSV keyed by pool_id')
+ap.add_argument('--dynasty-overrides', default='/workspace/db2027/dynasty/overrides.csv',
+                help='dynasty overrides CSV (mlbam, scenario_weights, risk)')
 args = ap.parse_args()
 OUT = Path(args.root)
 
@@ -283,6 +294,19 @@ def board(keepers, pots, sal):
 ksal = int(sum(keepers.values()))
 pots, sal = solve(keepers)
 out, meta, ints = board(keepers, pots, sal)
+dyn = None
+if args.dynasty == 'on':
+    import dynasty_stage
+    dyn = dynasty_stage.apply_dynasty(
+        ps, out, ints, meta, valid, team_bb, keepers,
+        args.dynasty_ranked, args.dynasty_overrides,
+        POTS, GAMMA, v.RP_CAP, v2.rp_type, BASIS)
+    out, ints = dyn['out'], dyn['ints']
+    for _side in 'HP':
+        _got = sum(ints[i] for i, (_k, _x) in out.items() if _k != 'keeper' and byid[i].side == _side)
+        _exp = int(round(POTS[_side] - sal[_side]))
+        if _got != _exp:
+            die(f'{_side} non-keeper AAV {_got} != {POTS[_side]:.0f} - side keeper salaries {_exp}')
 nonkeeper = int(sum(ints[i] for i, (k, x) in out.items() if k != 'keeper'))
 cash = ksal + nonkeeper
 assert cash == BASIS, cash
@@ -297,6 +321,18 @@ for p in ps:
     cur[p.id] = dict(pool_id=p.id, player=p.name, team=p.team, side=p.side, status=k, aav=ints.get(p.id, 0),
                      unrounded=round(x, 6), keeper_salary=int(p.salary) if p.keeper else '', owner=owner.get(p.id, ''),
                      rp='Y' if isrp(p) else '', projections=args.projections)
+if dyn is not None:
+    for p in ps:
+        rec = dyn['by_id'][p.id]
+        cur[p.id].update(
+            status=rec['final'], aav=int(rec['new']), unrounded=round(rec['u'], 6),
+            rw=rec['rw'], ba=rec['ba'],
+            bdr='' if rec['bdr'] is None else round(rec['bdr'], 4),
+            pipe_eta=rec['pipe_eta'],
+            E='' if rec['E'] is None else round(rec['E'], 4),
+            base=round(rec['base'], 4),
+            premium=round(rec['prem'], 4),
+            old_aav=rec['old_aav'], new_aav=int(rec['new']))
 
 # ---------- previous run (or the v3.1 baseline) ----------
 rep = OUT / 'reports'
@@ -337,7 +373,8 @@ pot_line = (f"Pot: solved {f(pot_tot)} (H {f(pots['H'])} / P {f(pots['P'])}) | r
 ranked = sorted((r for r in cur.values() if r['status'] != 'none'), key=lambda r: (-r['aav'], r['player']))
 st = lambda d: '-' if not on(d) else (f"${d['aav']}" + {'keeper': ' K', 'stash': ' S'}.get(d['status'], ''))
 stamp = now.strftime('%Y-%m-%d') + (f" {now.strftime('%H:%M')}" if args.write else '')
-md = f"""# CTHL AAV run — {stamp}
+if dyn is None:
+    md = f"""# CTHL AAV run — {stamp}
 
 Generator: `tools/aav_single_pass.py{' --projections ' + args.projections if args.projections != 'steamer' else ''}` (one pass, all 250 slots, keepers included).
 Projections: {PROJ_LABEL}. Keepers: `{kpath}` ({len(keepers)} / ${ksal}; {'matches' if app_match else '**DOES NOT MATCH**'} the app's SEED2026.picks). Cutoff: {cutoff_note}.
@@ -371,6 +408,39 @@ ${ksal} keeper salaries ({len(keepers)}) + ${nonkeeper:,} non-keeper AAVs = **${
 | Side | Pot | Keepers | Keeper $ | Paid | Stashes | Replacement SGP | Scale |
 |---|---:|---:|---:|---:|---:|---:|---:|
 """ + ''.join(f"| {s} | {f(m['pot'])} | {m['keepers']} | ${m['keeper_salary']:.0f} | {m['paid']} | {m['stashes']} | {m['replacement_sgp']:.4f} | {m['scale']:.6f} |\n" for s, m in meta.items())
+else:
+    proj_flag = (' --projections ' + args.projections) if args.projections != 'steamer' else ''
+    slot_h = sum(1 for i, (k, x) in out.items() if byid[i].side == 'H' and (ints[i] > 0 or k == 'keeper'))
+    slot_p = sum(1 for i, (k, x) in out.items() if byid[i].side == 'P' and (ints[i] > 0 or k == 'keeper'))
+    md = f"""# CTHL AAV run — {stamp}
+
+Generator: `tools/aav_single_pass.py --dynasty on{proj_flag}` (engine pass, then dynasty stage). Ranked pool: `{args.dynasty_ranked}`. Overrides: `{args.dynasty_overrides}`.
+Projections: {PROJ_LABEL}. Keepers: `{kpath}` ({len(keepers)} / ${ksal}; {'matches' if app_match else '**DOES NOT MATCH**'} the app's SEED2026.picks). Cutoff: {cutoff_note}.
+
+## Pot / inflation
+
+{pot_line}
+
+Solved pot = the per-side pot at which the engine's non-keeper curve totals exactly $2,570 - keeper salaries. Dynasty then reprices inside that curve. The reference pot is the keeper-inflation estimate to use before keepers are final; implied inflation = solved pot / $2,570.
+
+## Cash check
+
+${ksal} keeper salaries ({len(keepers)}) + ${nonkeeper:,} non-keeper AAVs = **${cash:,}**; 250 slots ({slot_h}H / {slot_p}P). Keeper AAVs (`k`) are display only (never cash). Dynasty 2028-29 value is priced inside `a` only.
+
+{dynasty_stage.format_sections(dyn)}
+## Diff vs previous
+
+{diff_line}.
+
+""" + (('| Player | Side | Was | Now | Change |\n|---|---|---:|---:|---:|\n' +
+        ''.join(f"| {nm(i)} | {cur[i]['side']} | {st(prev[i])} | {st(cur[i])} | {cur[i]['aav'] - prev[i]['aav']:+d} |\n" for i in moved) + '\n')
+       if moved else 'No price moved.\n\n') + \
+    f"Added (now in the 250): {', '.join(f'{nm(i)} {st(cur[i])}' for i in added) or 'none'}.\n\n" + \
+    f"Dropped (out of the 250): {', '.join(f'{nm(i)} (was {st(prev[i])})' for i in dropped) or 'none'}.\n\n" + \
+    (f"Pool changes: new {', '.join(nm(i) for i in pool_new) or 'none'}; gone {', '.join(nm(i) for i in pool_gone) or 'none'}.\n\n" if runs and (pool_new or pool_gone) else '') + \
+    (f"Projected on the other side (no line, unpriced): {', '.join(side_mismatch)}.\n\n" if side_mismatch else '') + \
+    "## Top 25 by AAV (K = keeper AAV, display only)\n\n| # | Player | Team | Side | AAV |\n|---:|---|---|---|---:|\n" + \
+    ''.join(f"| {n} | {r['player']} | {r['team']} | {r['side']} | ${r['aav']}{' K' if r['status'] == 'keeper' else ''} |\n" for n, r in enumerate(ranked[:25], 1))
 print(md)
 
 # ---------- write ----------
@@ -381,9 +451,16 @@ if args.write:
     blk = {}
     for p in sorted(ps, key=lambda p: p.id):
         k = cur[p.id]['status']
-        if k == 'keeper': blk[p.id] = {'k': ints[p.id]}
-        elif k == 'stash': blk[p.id] = {'a': 1, 's': 1}
-        else: blk[p.id] = {'a': ints.get(p.id, 0)}
+        if dyn is None:
+            if k == 'keeper': blk[p.id] = {'k': ints[p.id]}
+            elif k == 'stash': blk[p.id] = {'a': 1, 's': 1}
+            else: blk[p.id] = {'a': ints.get(p.id, 0)}
+        elif k == 'keeper':
+            blk[p.id] = {'k': int(cur[p.id]['aav'])}
+        else:
+            blk[p.id] = {'a': int(cur[p.id]['aav'])}
+    if dyn is not None and any('s' in entry for entry in blk.values()):
+        die('dynasty AAV block contains an s key')
     rep.mkdir(exist_ok=True)
     stem = f"aav_run_{now:%Y-%m-%d}"
     if (rep / f'{stem}.md').exists() or (rep / f'{stem}.csv').exists(): stem += f"_{now:%H%M}"
@@ -393,16 +470,30 @@ if args.write:
         data_note = 'data/aav-2027.js unchanged (no price changed)'
     else:
         js = json.dumps(blk, separators=(',', ':'))
-        head = ('/* ================= AAV 2027 — DATA BLOCK =================\n'
-                '   CTHL AAV = 2027 auction price, ONE pass (Eno single-pass spec, 11/14/2026;\n'
-                f'   tools/aav_single_pass.py, {args.projections}, run {now:%Y-%m-%d %H:%M}). All 250 slots,\n'
-                '   keepers included, priced on one curve. Keyed by pool id.\n'
-                '   a = auction AAV, k = keeper AAV (what a kept player would fetch if not kept;\n'
-                '   display only, never cash), s = budgeted $1 prospect stash. Read at render time,\n'
-                '   never written into S.players, so replacing this block needs no SEED_VER bump.\n'
-                f"   Pot: solved {f(pot_tot)} (H {f(pots['H'])} / P {f(pots['P'])}) vs\n"
-                f"   pre-final 2570 x {RATE} = {f(potR_tot)}. Report: reports/{stem}.md.\n"
-                f"   Totals: ${ksal} keepers/{len(keepers)} + ${nonkeeper:,} auction = ${cash:,} / 250 slots. */\n")
+        if dyn is None:
+            head = ('/* ================= AAV 2027 — DATA BLOCK =================\n'
+                    '   CTHL AAV = 2027 auction price, ONE pass (Eno single-pass spec, 11/14/2026;\n'
+                    f'   tools/aav_single_pass.py, {args.projections}, run {now:%Y-%m-%d %H:%M}). All 250 slots,\n'
+                    '   keepers included, priced on one curve. Keyed by pool id.\n'
+                    '   a = auction AAV, k = keeper AAV (what a kept player would fetch if not kept;\n'
+                    '   display only, never cash), s = budgeted $1 prospect stash. Read at render time,\n'
+                    '   never written into S.players, so replacing this block needs no SEED_VER bump.\n'
+                    f"   Pot: solved {f(pot_tot)} (H {f(pots['H'])} / P {f(pots['P'])}) vs\n"
+                    f"   pre-final 2570 x {RATE} = {f(potR_tot)}. Report: reports/{stem}.md.\n"
+                    f"   Totals: ${ksal} keepers/{len(keepers)} + ${nonkeeper:,} auction = ${cash:,} / 250 slots. */\n")
+        else:
+            head = ('/* ================= AAV 2027 — DATA BLOCK =================\n'
+                    '   CTHL AAV = 2027 auction price, ONE pass (Eno single-pass\n'
+                    f'   spec, 11/14/2026; tools/aav_single_pass.py, {args.projections}, run {now:%Y-%m-%d %H:%M}).\n'
+                    '   All 250 slots, keepers included, priced on one curve. Keyed by pool id.\n'
+                    '   a = auction AAV. 2028-29 value is priced inside a only, per\n'
+                    '   the 2026-12-02 build spec. k = keeper AAV (what a kept player\n'
+                    '   would fetch if not kept; display only, never cash). Read at render time,\n'
+                    '   never written into S.players. The SEED_VER bump on this build is a\n'
+                    '   room-sync precaution.\n'
+                    f"   Pot: solved {f(pot_tot)} (H {f(pots['H'])} / P {f(pots['P'])}) vs\n"
+                    f"   pre-final 2570 x {RATE} = {f(potR_tot)}. Report: reports/{stem}.md.\n"
+                    f"   Totals: ${ksal} keepers/{len(keepers)} + ${nonkeeper:,} auction = ${cash:,} / 250 slots. */\n")
         new, n = re.subn(r'/\* =+ AAV 2027 — DATA BLOCK =+\n.*?\*/\nconst AAV_2027 = \{.*?\};\n',
                          lambda m: head + 'const AAV_2027 = ' + js + ';\n', aav_js, count=1, flags=re.S)
         assert n == 1
@@ -411,6 +502,8 @@ if args.write:
     md += f"\n## Written\n\n`reports/{stem}.md`, `reports/{stem}.csv`; {data_note}.\n"
     (rep / f'{stem}.md').write_text(md)
     cols = ['pool_id', 'player', 'team', 'side', 'status', 'aav', 'unrounded', 'keeper_salary', 'owner', 'rp', 'projections']
+    if dyn is not None:
+        cols += ['rw', 'ba', 'bdr', 'pipe_eta', 'E', 'base', 'premium', 'old_aav', 'new_aav']
     with (rep / f'{stem}.csv').open('w', newline='') as fh:
         w = csv.DictWriter(fh, cols); w.writeheader()
         w.writerows(sorted(cur.values(), key=lambda r: (r['status'] == 'none', -r['aav'], r['player'])))

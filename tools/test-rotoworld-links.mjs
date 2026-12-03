@@ -9,7 +9,8 @@
 //   5. every ROTOID / seed rw id is numeric or UUID-style, every slug is lower-case-hyphen;
 //   6. no ROTOID entry stored at --base (default f8aca68, live main) was changed or dropped;
 //   7. index.html loads data/rotoid.js with ?v=APP_VER;
-//   8. the 11/28 fixes (Jacob Wilson 242595, Julio Rodriguez 48480, Jose Ramirez 48521);
+//   8. the 11/28 fixes (Jacob Wilson 242595, Julio Rodriguez 48480, Jose Ramirez 48521)
+//      and Travis Bazzana 271791;
 //   9. no seed rwId disagrees with ROTOID (allowlist aside) and every slug matches its player's name.
 //   node tools/test-rotoworld-links.mjs [--expect 616/713] [--base <rev>]
 //        [--csv reports/rotoid_harvest_2026-11-20.csv] [--unresolved reports/rotoworld_unresolved_2026-11-20.csv]
@@ -88,6 +89,9 @@ for(const [id, [name, url]] of Object.entries(FIX_1128)){
   const p = byId[id], u = p && rotoUrl(p);
   ok(!!p && p.name === name && u.direct && u.url === url, `${name} (${id}) -> ${url}`, u ? u.url : 'not in pool');
 }
+const bazzana = P.find(p => p.name === 'Travis Bazzana'), bazzanaUrl = bazzana && rotoUrl(bazzana);
+ok(!!bazzana && bazzanaUrl.direct && bazzanaUrl.url === 'https://www.nbcsports.com/mlb/travis-bazzana/271791/news',
+  'Travis Bazzana -> https://www.nbcsports.com/mlb/travis-bazzana/271791/news', bazzanaUrl ? bazzanaUrl.url : 'not in pool');
 /* 9: mismatch guards. (a) A seed rwId that disagrees with ROTOID for the same name fails unless
    allowlisted (the harvest checked those pages). (b) Every direct link's slug must match the pool
    player's own name (knorm of the slug = knorm of the name), so a link to another player fails. */

@@ -1,3 +1,4 @@
 backups/
 tools/.cache/
 tools/out/
+tools/__pycache__/

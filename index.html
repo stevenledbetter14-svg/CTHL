@@ -6,11 +6,11 @@
 <title>CTHL 2027</title>
 <style>
 /* Card-back faces only (2026-11-28). The rest of the app stays on --font. */
-@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.11.28-2') format('woff2')}
-@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.11.28-2') format('woff2')}
-@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.11.28-2') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.11.28-2') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.11.28-2') format('woff2')}
+@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.02-1') format('woff2')}
+@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.02-1') format('woff2')}
+@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.02-1') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.02-1') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.02-1') format('woff2')}
 :root{
   --bg:#f2f3f5; --panel:#ffffff; --panel2:#f4f6f8; --line:#d9dbde;
   --text:#232323; --dim:#757678; --accent:#004ace; --navy:#00259e; --link:#3787d9;
@@ -175,9 +175,6 @@ table.pool.fixw th.pl,table.pool.fixw td.pl{width:auto;min-width:0;max-width:non
 table.pool td.st{font-variant-numeric:tabular-nums}
 table.pool th.aav,table.pool td.aav{border-left:1px solid #e8ebf0;border-right:1px solid #e8ebf0;background:#fafbfd}
 table.pool td.aav b{font-size:22px;color:var(--navy)}
-/* $1 prospect floor — a flag, not a pot dollar, so it reads in the prospect
-   purple rather than the navy every real AAV uses */
-table.pool td.aav b.pfloor{color:#6b2fb5}
 table.pool th{position:sticky;top:0;background:#eef2f7;z-index:2}
 table.pool th.aav{background:#e6ecf5}
 /* Money Check — read-across-the-room table, same no-slack column model as
@@ -858,20 +855,20 @@ a{color:var(--link)}
      club logos, card write-ups) lives in data/*.js: one plain script each, loaded in order
      before the app. Every ?v= below must equal APP_VER: bump them together on
      each deploy so a browser never runs new code on an old cached data file. -->
-<script src="data/seed-2027.js?v=2026.11.28-2"></script>
-<script src="data/aav-2027.js?v=2026.11.28-2"></script>
-<script src="data/cards-2027.js?v=2026.11.28-2"></script>
-<script src="data/keepers-2027.js?v=2026.11.28-2"></script>
-<script src="data/rotoid.js?v=2026.11.28-2"></script>
-<script src="data/logos.js?v=2026.11.28-2"></script>
-<script src="data/writeups-2027.js?v=2026.11.28-2"></script>
-<script src="data/bio-2027.js?v=2026.11.28-2"></script>
+<script src="data/seed-2027.js?v=2026.12.02-1"></script>
+<script src="data/aav-2027.js?v=2026.12.02-1"></script>
+<script src="data/cards-2027.js?v=2026.12.02-1"></script>
+<script src="data/keepers-2027.js?v=2026.12.02-1"></script>
+<script src="data/rotoid.js?v=2026.12.02-1"></script>
+<script src="data/logos.js?v=2026.12.02-1"></script>
+<script src="data/writeups-2027.js?v=2026.12.02-1"></script>
+<script src="data/bio-2027.js?v=2026.12.02-1"></script>
 <script>
 /* App build stamp (footer). Bump APP_VER on every deployed build: open pages
    fetch index.html now and then, and a different APP_VER shows the "New
    version" banner. Independent of SEED_VER, which is about the player pool.
    The data <script> tags above carry ?v=<APP_VER>: change them with it. */
-const APP_VER = '2026.11.28-2';
+const APP_VER = '2026.12.02-1';
 const APP_BUILT = '2026-11-25';
 /* Data-file guard (2026-11-16). If a data file is missing, failed to load or
    is tagged for a different build, the app does not start: "CTHL" in the
@@ -1172,7 +1169,7 @@ function fillMissingBakedKeepers(){
     if(!taken && n < max) S.picks.push(JSON.parse(JSON.stringify(b)));
   });
 }
-const SEED_VER = '2027-actuals.13';
+const SEED_VER = '2027-actuals.14';
 /* APP_VER / APP_BUILT: defined in the data-file guard script above. */
 function seedState(){
   const s = SEED2026 ? JSON.parse(JSON.stringify(SEED2026)) : blankState();
@@ -1917,22 +1914,19 @@ function computeProspectFloor(){
   const ids=new Set(PROSPECT_FLOOR_IDS);
   (S.players||[]).filter(p=>ids.has(p.id) && !((p.val||0)>0)).forEach(p=>{ PFLOOR[p.id]=1; });
 }
-function floorVal(p){ return PFLOOR[p.id]||0; }
 /* What the AAV column should print for a player: his keeper salary if he's
-   kept, his AAV if he has one, the $1 prospect flag if he earned one, else a
-   dash. Shared so the Pool and the Taxi Board can't drift apart. */
+   kept, his AAV if he has one, else a dash. Shared so the Pool and the Taxi
+   Board can't drift apart. */
 function aavCellHTML(p){
   if(p.pick && p.pick.keeper) return `<b>🔒 ${fmt$(p.pick.price)}</b>`;
   if(p.val>0) return `<b>${fmt$(p.val)}</b>`;
-  if(floorVal(p)) return `<b class="pfloor" title="Prospect with no market price — flagged as worth a roster spot at the $1 minimum. Not drawn from the $2,570 pot.">$1</b>`;
   return '—';
 }
 /* CTHL AAV column (AAV_2027): kept players show their keeper display $
-   (salary is in the Steamer/owner cells), $1 stashes are flagged. */
+   (salary is in the Steamer/owner cells). */
 function aav27CellHTML(p){
   if(p.pick && p.pick.keeper) return `<b title="Keeper salary. Ranked by AAV ${fmt$(aav27Num(p))}.">🔒 ${fmt$(p.pick.price)}</b>`;
   const a=aavOf(p); if(!a) return '—';
-  if(a.s) return `<b class="pfloor" title="Budgeted $1 prospect stash">${fmt$(a.a||1)}</b>`;
   const v=aav27Shown(p);
   return v>0 ? `<b${a.a>0?'':' title="Keeper-list curve AAV (not kept). Display only: not in the pot until the next AAV run."'}>${fmt$(v)}</b>` : '—';
 }
