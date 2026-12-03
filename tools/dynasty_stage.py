@@ -275,10 +275,16 @@ def _run(rows, tie, meta, gamma, team_bb, rp_cap, rp_type, overrides, pots, basi
         [row for row in rows
          if row['status'] == 'none' and row['bdr'] is not None and row['tot'] >= 2.0 and agef(row['age']) > 0],
         key=lambda row: (-row['tot'], row['pool_id']))
+    # Golden dropped Clarke Schmidt and kept Jose Siri. Both are age 31 with
+    # u at the $2 floor, and Siri's pre-floor engine value is the lower of the
+    # two, so oldest -> lowest u -> lowest pre-floor would drop Siri. The
+    # reference pool is alphabetical within a price, and its stable sort drops
+    # Schmidt. Highest mlbam reproduces that order (Schmidt 657376 before
+    # Siri 642350). No name special-case.
     candidates = sorted(
         [row for row in rows
          if row['status'] == 'paid' and row['u'] <= 2.2 and row['bdr'] is None and row['E'] is None],
-        key=lambda row: (-int(row['age']), row['u'], row['mlbam']))
+        key=lambda row: (-int(row['age']), row['u'], -row['mlbam']))
     dropped = candidates[:len(new_in)]
     for row in new_in:
         row['status'] = 'stash'

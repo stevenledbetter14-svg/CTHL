@@ -2,9 +2,15 @@
 /* Dynasty AAV acceptance (spec dynasty-aav-build-spec-2026-12-02.md section 7).
    Node. Shells out to python3 for the engine runs and golden-compare logic
    reimplemented here (same tolerances: premium +/-0.15, E +/-0.3, fail |$|>=2).
-   Known engine-vs-golden misses are FAIL lines, not skipped:
-     Walker Jenkins E 8.04 vs 8.47, Ryan Sloan E 1.70 vs 2.09,
-     swap-out tie Jose Siri vs Clarke Schmidt (and the |$|>=2 rows that tie produces).
+   Eno 12/2: Walker Jenkins and Ryan Sloan keep the premium check, and their E
+   check is replaced by revised AAV within $1 of golden (engine-native ETA
+   residual). Every other example player still checks E +/-0.3.
+   Eric Booth Jr. is the Muncy exception. Golden premium 0.42 was computed with
+   the A's Muncy carrying the RW/BA ranks. Eno assigned those ranks to the LAD
+   Muncy (571970, not in the pool), so the real build's premium differs. The
+   premium check runs --dynasty-ranked ranked_pool_muncy_ath.csv into a temp
+   root and compares that premium to golden (+/-0.15). Real-build dollars stay
+   within $1 of golden. Swap OUT matches golden exactly; |diff|>=2 must be 0.
    Run: node tests/dynasty_aav_test.mjs
 */
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -25,6 +31,8 @@ const DYN = '/workspace/db2027/dynasty';
 const PREM_TOL = 0.15;
 const E_TOL = 0.3;
 const FLOOR_OK = new Set(['Eric Booth Jr.', 'Ike Irish']);
+const ETA_DOLLAR = new Set(['Walker Jenkins', 'Ryan Sloan']);
+const MUNCY_RANKED = '/workspace/db2027/dynasty/ranked_pool_muncy_ath.csv';
 const SCRIPT = join(ROOT, 'tools/aav_single_pass.py');
 
 let pass = 0, fail = 0;
@@ -124,17 +132,57 @@ console.log('--- B. Example table, swaps, full compare ---');
   ok(examples.length >= 20, `golden table has ${examples.length} player rows`);
   const byName = {};
   for (const row of report) if (!(row.player in byName)) byName[row.player] = row;
+  let boothVariant = null;
+  const boothVariantPremium = () => {
+    if (boothVariant) return boothVariant;
+    const dir = mkdtempSync(join(tmpdir(), 'cthl-muncy-'));
+    mkdirSync(join(dir, 'data'));
+    writeFileSync(join(dir, 'data/seed-2027.js'), readFileSync(join(ROOT, 'data/seed-2027.js')));
+    writeFileSync(join(dir, 'data/aav-2027.js'), readFileSync(join(ROOT, 'data/aav-2027.js')));
+    const r = spawnSync('python3', [SCRIPT, '--root', dir, '--write', '--dynasty', 'on',
+      '--dynasty-ranked', MUNCY_RANKED], {
+      encoding: 'utf8', env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' }, maxBuffer: 1 << 24,
+    });
+    let premium = null, detail = '';
+    if (r.status !== 0) detail = (r.stderr || r.stdout || '').slice(0, 300);
+    else {
+      const reports = readdirSync(join(dir, 'reports')).filter(f => /^aav_run_.*\.csv$/.test(f)).sort();
+      const csv = parseCSV(readFileSync(join(dir, 'reports', reports.at(-1)), 'utf8'));
+      const found = csv.find(x => x.player === 'Eric Booth Jr.');
+      premium = found ? num(found.premium) : null;
+      if (!found) detail = 'Eric Booth Jr. missing from the Muncy-variant report';
+    }
+    rmSync(dir, { recursive: true, force: true });
+    boothVariant = { status: r.status, premium, detail };
+    return boothVariant;
+  };
   for (const ex of examples.slice(0, 20)) {
     const row = byName[ex.player];
     if (!row) { ok(false, `${ex.player} missing from report csv`); continue; }
     const got = Number(row.new_aav);
     ok(Math.abs(got - ex.aav) <= 1, `${ex.player} new_aav $${got} vs golden $${ex.aav} (±$1)`);
     const prem = num(row.premium);
-    const premOk = prem != null && ex.premium != null && Math.abs(prem - ex.premium) <= PREM_TOL;
-    ok(premOk, `${ex.player} premium ${prem} vs ${ex.premium} (±${PREM_TOL})`);
-    const eta = num(row.E);
-    const etaOk = ex.E == null ? eta == null : eta != null && Math.abs(eta - ex.E) <= E_TOL;
-    ok(etaOk, `${ex.player} E ${eta == null ? '-' : eta} vs ${ex.E == null ? '-' : ex.E} (±${E_TOL})`);
+    if (ex.player === 'Eric Booth Jr.') {
+      const variant = boothVariantPremium();
+      const premOk = variant.status === 0 && variant.premium != null && ex.premium != null
+        && Math.abs(variant.premium - ex.premium) <= PREM_TOL;
+      ok(premOk,
+        `${ex.player} premium ${variant.premium} vs golden ${ex.premium} (±${PREM_TOL}) on ranked_pool_muncy_ath (Muncy exception: ranks belong to LAD 571970, not the A's; real-build premium ${prem})`,
+        variant.detail);
+      ok(Math.abs(got - ex.aav) <= 1,
+        `${ex.player} real-build new_aav $${got} within $1 of golden $${ex.aav} (Muncy exception)`);
+    } else {
+      const premOk = prem != null && ex.premium != null && Math.abs(prem - ex.premium) <= PREM_TOL;
+      ok(premOk, `${ex.player} premium ${prem} vs ${ex.premium} (±${PREM_TOL})`);
+    }
+    if (ETA_DOLLAR.has(ex.player)) {
+      ok(Math.abs(got - ex.aav) <= 1,
+        `${ex.player} revised AAV $${got} within $1 of golden $${ex.aav} (engine-native ETA residual; E not held to ±${E_TOL})`);
+    } else {
+      const eta = num(row.E);
+      const etaOk = ex.E == null ? eta == null : eta != null && Math.abs(eta - ex.E) <= E_TOL;
+      ok(etaOk, `${ex.player} E ${eta == null ? '-' : eta} vs ${ex.E == null ? '-' : ex.E} (±${E_TOL})`);
+    }
   }
   const swaps = (rows, aavKey, statusKey) => {
     const incoming = new Set(), outgoing = new Set();

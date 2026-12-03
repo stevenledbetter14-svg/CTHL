@@ -19,6 +19,8 @@ USAGE (from the repo root)
   --dynasty-ranked P  ranked pool CSV (default /workspace/db2027/dynasty/ranked_pool.csv).
   --dynasty-overrides P
                       overrides CSV (default /workspace/db2027/dynasty/overrides.csv).
+  --force-report      overwrite reports/aav_run_YYYY-MM-DD.md and .csv if that
+                      day's files already exist (default is to add _HHMM).
 
   Winter refresh order: drop new projection JSON in /workspace/db2027/steamer (or atc/),
   run steamer/match.py and steamer/valuation.py there, then this script. If the stored
@@ -83,6 +85,8 @@ ap.add_argument('--dynasty-ranked', default='/workspace/db2027/dynasty/ranked_po
                 help='ranked pool CSV keyed by pool_id')
 ap.add_argument('--dynasty-overrides', default='/workspace/db2027/dynasty/overrides.csv',
                 help='dynasty overrides CSV (mlbam, scenario_weights, risk)')
+ap.add_argument('--force-report', action='store_true',
+                help='overwrite reports/aav_run_YYYY-MM-DD.md and .csv when they already exist')
 args = ap.parse_args()
 OUT = Path(args.root)
 
@@ -336,7 +340,14 @@ if dyn is not None:
 
 # ---------- previous run (or the v3.1 baseline) ----------
 rep = OUT / 'reports'
-runs = sorted(rep.glob('aav_run_*.csv')) if rep.is_dir() else []
+# Stem of the file this run would write. --force-report overwrites
+# aav_run_YYYY-MM-DD.csv, so that file is not the previous run; the previous
+# run is the newest reports/aav_run_*.csv with a different name (11/28 here).
+# A same-day _HHMM write still diffs against the date file.
+today_stem = f"aav_run_{now:%Y-%m-%d}"
+date_taken = rep.is_dir() and ((rep / f'{today_stem}.md').exists() or (rep / f'{today_stem}.csv').exists())
+out_stem = today_stem if args.force_report or not date_taken else f"{today_stem}_{now:%H%M}"
+runs = sorted(p for p in rep.glob('aav_run_*.csv') if p.name != f'{out_stem}.csv') if rep.is_dir() else []
 if runs:
     prev_label = f'previous run `reports/{runs[-1].name}`'
     prev = {r['pool_id']: dict(player=r['player'], status=r['status'], aav=int(r['aav'])) for r in csv.DictReader(runs[-1].open())}
@@ -462,9 +473,9 @@ if args.write:
     if dyn is not None and any('s' in entry for entry in blk.values()):
         die('dynasty AAV block contains an s key')
     rep.mkdir(exist_ok=True)
-    stem = f"aav_run_{now:%Y-%m-%d}"
-    if (rep / f'{stem}.md').exists() or (rep / f'{stem}.csv').exists(): stem += f"_{now:%H%M}"
-    if (rep / f'{stem}.csv').exists(): die(f'reports/{stem}.csv already exists; wait a minute and rerun')
+    stem = out_stem
+    if not args.force_report and (rep / f'{stem}.csv').exists():
+        die(f'reports/{stem}.csv already exists; wait a minute and rerun')
     old = json.loads(re.search(r'const AAV_2027 = (\{.*?\});\n', aav_js).group(1))
     if old == blk:
         data_note = 'data/aav-2027.js unchanged (no price changed)'

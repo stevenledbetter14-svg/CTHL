@@ -38,9 +38,9 @@ p3451d01,Joe Ryan,MIN,P,paid,23,22.778557,,,,steamer,122,114,118.0,,,22.7786,0.0
 p98289fc,Munetaka Murakami,CHW,H,keeper,23,23.108067,12,BozOs,,steamer,126,161,143.5,,,23.1081,0.0,23,23
 p6b44680,Shea Langeliers,ATH,H,paid,23,23.770495,,,,steamer,81,54,67.5,,,23.7705,0.0,24,23
 p7b8444d,Andres Munoz,SEA,P,paid,22,22.099885,,,Y,steamer,106,150,128.0,,,22.0999,0.0,22,22
+pe39639b,David Bednar,NYY,P,paid,22,21.753588,,,Y,steamer,123,144,133.5,,,21.7536,0.0,22,22
 p83239ef,Brandon Nimmo,TEX,H,paid,21,21.541269,,,,steamer,268,321,294.5,,,21.5413,0.0,22,21
 p15b40ae,Byron Buxton,MIN,H,paid,21,22.13537,,,,steamer,107,135,121.0,,,22.1354,0.0,22,21
-pe39639b,David Bednar,NYY,P,paid,21,21.753588,,,Y,steamer,123,144,133.5,,,21.7536,0.0,22,21
 p9d33a01,Isaac Paredes,HOU,H,paid,21,21.767386,,,,steamer,186,170,178.0,,,21.7674,0.0,22,21
 p7ebff20,Ceddanne Rafaela,BOS,H,keeper,20,19.818911,8,Fruitdaloom,,steamer,166,129,147.5,,,19.8189,0.0,20,20
 pe7e8f9f,Dylan Cease,TOR,P,paid,20,20.410758,,,,steamer,70,62,66.0,,,20.4108,0.0,20,20
@@ -64,6 +64,7 @@ p1a61dbe,Aroldis Chapman,BOS,P,paid,18,18.142537,,,Y,steamer,217,250,233.5,,,18.
 pd3bf6d0,Brent Rooker,ATH,H,paid,18,18.709354,,,,steamer,145,238,191.5,,,18.7094,0.0,19,18
 pe8bec9,Cal Raleigh,SEA,H,keeper,18,18.187622,12,Fruitdaloom,,steamer,138,140,139.0,,,18.1876,0.0,18,18
 p68739f,Jose Altuve,HOU,H,paid,18,18.568372,,,,steamer,386,411,398.5,,,18.5684,0.0,19,18
+p8aa4248,Reid Detmers,LAA,P,paid,18,17.699395,,,,steamer,98,69,83.5,,,17.6994,0.0,18,18
 p4cdd205,Roman Anthony,BOS,H,keeper,18,17.583041,5,Sisolak & Son,,steamer,52,65,58.5,,,17.583,0.0,18,18
 p8cdb305,Steven Kwan,CLE,H,paid,18,19.046748,,,,steamer,296,280,288.0,,,19.0467,0.0,19,18
 p8dd63cb,Corey Seager,TEX,H,paid,17,17.926451,,,,steamer,163,237,200.0,,,17.9265,0.0,18,17
@@ -72,7 +73,6 @@ pbd7c94a,Jake Bauers,BOS,H,paid,17,17.614695,,,,steamer,190,177,183.5,,,17.6147,
 p76b3e3,Jo Adell,CLE,H,keeper,17,17.109067,12,Dealers,,steamer,214,220,217.0,,,17.1091,0.0,17,17
 p8604871,Kade Anderson,SEA,P,paid,17,16.967388,,,,steamer,46,53,49.5,2026,16.9674,16.9674,0.0,17,17
 p7d103,Kody Clemens,MIN,H,paid,17,17.219709,,,,steamer,366,265,315.5,,,17.2197,0.0,17,17
-p8aa4248,Reid Detmers,LAA,P,paid,17,17.699395,,,,steamer,98,69,83.5,,,17.6994,0.0,18,17
 p7f26144,Sam Antonacci,CHW,H,paid,17,18.138772,,,,steamer,129,122,125.5,,,18.1388,0.0,18,17
 pbd0561e,Travis Bazzana,CLE,H,keeper,17,17.095182,3,Birdland,,steamer,134,120,127.0,,,17.0952,0.0,17,17
 p506bf2e,Caleb Durbin,BOS,H,paid,16,16.697698,,,,steamer,233,198,215.5,,,16.6977,0.0,17,16
@@ -85,7 +85,6 @@ pe5cfedf,Jacob Wilson,ATH,H,paid,15,15.162801,,,,steamer,349,416,382.5,,,15.1628
 p7e9ee51,Kazuma Okamoto,TOR,H,paid,15,15.802524,,,,steamer,191,171,181.0,,,15.8025,0.0,16,15
 pb64ce42,Sonny Gray,MIN,P,paid,15,15.208463,,,,steamer,231,306,268.5,,,15.2085,0.0,15,15
 pdd27a6,Spencer Torkelson,DET,H,keeper,15,15.473726,12,Domers,,steamer,392,282,337.0,,,15.4737,0.0,15,15
-p16d2bea,Alec Bohm,KCR,H,paid,14,14.029385,,,,steamer,482,,554.3,,,14.0294,0.0,14,14
 p2a96fb1,Brayan Rocchio,CLE,H,keeper,14,13.932253,8,Never Catch Up,,steamer,288,222,255.0,,,13.9323,0.0,14,14
 p1038f0b,Dominic Canzone,SEA,H,paid,14,14.844467,,,,steamer,292,215,253.5,,,14.8445,0.0,15,14
 p5daf106,Ezequiel Duran,TEX,H,paid,14,14.695337,,,,steamer,325,263,294.0,,,14.6953,0.0,15,14
@@ -93,6 +92,7 @@ pb401ba8,Josh Jung,TEX,H,paid,14,14.803882,,,,steamer,368,381,374.5,,,14.8039,0.
 pe8c1474,Kaelen Culpepper,MIN,H,keeper,14,13.681957,2,Sisolak & Son,,steamer,235,259,247.0,2026,,13.682,0.0,14,14
 p873be07,Maikel Garcia,SEA,H,paid,14,14.538256,,,,steamer,,221,254.15,,,14.5383,0.0,15,14
 p2085963,Max Fried,NYY,P,paid,14,14.09058,,,,steamer,87,166,126.5,,,14.0906,0.0,14,14
+p16d2bea,Alec Bohm,KCR,H,paid,13,14.029385,,,,steamer,482,,554.3,,,14.0294,0.0,14,13
 p46e4099,Cole Young,SEA,H,paid,13,13.223127,,,,steamer,287,212,249.5,,,13.2231,0.0,13,13
 pa09f76b,Jordan Westburg,BAL,H,keeper,13,13.331986,5,Fruitdaloom,,steamer,238,354,296.0,,,13.332,0.0,13,13
 p5b06258,Nolan Schanuel,LAA,H,paid,13,13.150996,,,,steamer,429,441,435.0,,,13.151,0.0,13,13
@@ -110,7 +110,6 @@ p39016fa,Christian Encarnacion-Strand,BAL,H,paid,11,11.60589,,,,steamer,,,,,,11.
 p17f5e83,Colson Montgomery,CHW,H,paid,11,11.20733,,,,steamer,201,225,213.0,,,11.2073,0.0,11,11
 p90fbbd1,Dillon Dingler,DET,H,paid,11,11.635211,,,,steamer,243,141,192.0,,,11.6352,0.0,12,11
 pa99dce3,Foster Griffin,CLE,P,paid,11,11.508419,,,,steamer,311,310,310.5,,,11.5084,0.0,12,11
-p77216e9,George Lombard Jr.,NYY,H,paid,11,10.894886,,,,steamer,141,145,143.0,,,10.8949,0.0,11,11
 p298cb3a,Hunter Brown,HOU,P,paid,11,11.381839,,,,steamer,158,106,132.0,,,11.3818,0.0,11,11
 pf373ca5,Salvador Perez,KCR,H,paid,11,11.122215,,,,steamer,,,,,,11.1222,0.0,11,11
 p14f4733,Trevor Story,BOS,H,paid,11,11.006338,,,,steamer,387,465,426.0,,,11.0063,0.0,11,11
@@ -118,6 +117,7 @@ p19f9919,Yainer Diaz,HOU,H,paid,11,11.187559,,,,steamer,390,278,334.0,,,11.1876,
 p67ec326,Alejandro Kirk,TOR,H,paid,10,10.294315,,,,steamer,435,386,410.5,,,10.2943,0.0,10,10
 p451abd8,Braden Montgomery,CHW,H,keeper,10,9.642355,3,Xpress,,steamer,254,297,275.5,,,9.6424,0.0,10,10
 pcc011cd,Curtis Mead,BOS,H,paid,10,9.910405,,,,steamer,176,162,169.0,,,9.9104,0.0,10,10
+p77216e9,George Lombard Jr.,NYY,H,paid,10,10.894886,,,,steamer,141,145,143.0,,,10.8949,0.0,11,10
 p6760136,Nathan Eovaldi,TEX,P,paid,10,9.999331,,,,steamer,328,317,322.5,,,9.9993,0.0,10,10
 p9fc2d0a,Ryan Jeffers,MIN,H,paid,10,10.751002,,,,steamer,335,277,306.0,,,10.751,0.0,11,10
 p6377140,Walker Jenkins,MIN,H,paid,10,8.035799,,,,steamer,76,70,73.0,2026,8.0358,8.0358,2.4695,8,10
@@ -215,7 +215,6 @@ p353c631,Brice Matthews,HOU,H,paid,2,2.0,,,,steamer,,,,,,2.0,0.0,2,2
 p1ff2347,Bryan Hudson,CHW,P,paid,2,2.0,,,Y,steamer,,,,,,2.0,0.0,2,2
 p84b2805,Bryce Miller,KCR,P,paid,2,2.0,,,,steamer,322,228,275.0,,,2.0,0.0,2,2
 pbe4c5ce,Carlos Rodon,NYY,P,paid,2,2.0,,,,steamer,249,178,213.5,,,2.0,0.0,2,2
-pfe3c9c8,Clarke Schmidt,NYY,P,paid,2,2.0,,,Y,steamer,,,,,,2.0,0.0,2,2
 p5b4b1b7,Danny Jansen,TEX,H,paid,2,2.0,,,,steamer,,,,,,2.0,0.0,2,2
 p332dd33,Denzer Guzman,LAA,H,paid,2,2.166155,,,,steamer,,,,,,2.1662,0.0,2,2
 pba6785e,Dustin May,CHW,P,paid,2,2.273614,,,,steamer,,,,,,2.2736,0.0,2,2
@@ -226,6 +225,7 @@ pdf2a8b7,Gage Jump,ATH,P,paid,2,2.0,,,,steamer,221,289,255.0,,,2.0,0.0,2,2
 pae2eb15,Garrett Whitlock,BOS,P,paid,2,2.0,,,Y,steamer,,,,,,2.0,0.0,2,2
 pc770242,Grayson Rodriguez,LAA,P,paid,2,2.0,,,,steamer,,,,,,2.0,0.0,2,2
 p449d239,Ha-Seong Kim,DET,H,paid,2,2.315347,,,,steamer,,,,,,2.3153,0.0,2,2
+p06afd4a,Jose Siri,LAA,H,paid,2,2.0,,,,steamer,,,,,,2.0,0.0,2,2
 pcfbf336,Jose Soriano,TOR,P,paid,2,2.174685,,,,steamer,245,172,208.5,,,2.1747,0.0,2,2
 p70c1dca,Josh Smith,TOR,H,paid,2,2.0,,,,steamer,,,,,,2.0,0.0,2,2
 p2b872c6,Joshua Kuroda-Grauer,ATH,H,paid,2,2.340322,,,,steamer,,,,,,2.3403,0.0,2,2
@@ -337,6 +337,7 @@ pece81c2,Christian Cairo,TOR,H,none,0,0.0,,,,steamer,,,,,,0.0,0.0,0,0
 pa12b410,Christian Franklin,BAL,H,none,0,0.0,,,,steamer,,,,,,0.0,0.0,0,0
 pe295c80,Christian Koss,TBR,H,none,0,0.0,,,,steamer,,,,,,0.0,0.0,0,0
 pbb2313f,Christian Moore,LAA,H,none,0,0.0,,,,steamer,485,,557.75,,,0.0,0.0,0,0
+pfe3c9c8,Clarke Schmidt,NYY,P,none,0,2.0,,,Y,steamer,,,,,,2.0,0.0,2,0
 p3836e86,Cody Bradford,TEX,P,none,0,0.0,,,Y,steamer,,,,,,0.0,0.0,0,0
 p756b728,Cody Freeman,TEX,H,none,0,0.0,,,,steamer,,,,,,0.0,0.0,0,0
 pea839c8,Cole Conn,ATH,H,none,0,0.0,,,,steamer,,,,,,0.0,0.0,0,0
@@ -452,7 +453,6 @@ p7cbd1f5,Jose Corniell,TEX,P,none,0,0.0,,,Y,steamer,,,,,,0.0,0.0,0,0
 p1e53c2e,Jose Cuas,KCR,P,none,0,0.0,,,Y,steamer,,,,,,0.0,0.0,0,0
 pa2eddbb,Jose Fermin,LAA,P,none,0,0.0,,,Y,steamer,,,,,,0.0,0.0,0,0
 p333b2ff,Jose Rodriguez,TOR,P,none,0,0.0,,,Y,steamer,,,,,,0.0,0.0,0,0
-p06afd4a,Jose Siri,LAA,H,none,0,2.0,,,,steamer,,,,,,2.0,0.0,2,0
 pe7b3e25,Joseph Dzierwa,BAL,P,none,0,0.0,,,,steamer,226,287,256.5,2027,,0.0,0.1135,0,0
 p1dc013e,Josh Hammond,KCR,H,none,0,0.0,,,,steamer,,,,2029,,0.0,0.0,0,0
 pb91da9d,Josh Hendrickson,HOU,P,none,0,0.0,,,Y,steamer,,,,,,0.0,0.0,0,0
