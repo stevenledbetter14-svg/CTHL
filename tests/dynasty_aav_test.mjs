@@ -264,16 +264,16 @@ console.log('--- C. Invariants ---');
   const onlyMuncy = diffs.length === 1 && diffs[0].pool_id === 'p844a703' && diffs[0].player === 'Max Muncy';
   ok(onlyMuncy, 'crosswalk vs name-join differs only for the documented Max Muncy row',
     diffs.map(r => `${r.pool_id} ${r.player}`).join('; '));
-  const join = Object.fromEntries(parseCSV(readFileSync(JOIN, 'utf8')).map(r => [r.pool_id, r]));
+  const joinById = Object.fromEntries(parseCSV(readFileSync(JOIN, 'utf8')).map(r => [r.pool_id, r]));
   const rankedJoin = Object.fromEntries(ranked.map(r => [r.pool_id, r]));
   const unexplained = [];
   for (const id of Object.keys(rankedJoin)) {
-    const a = rankedJoin[id], b = join[id];
+    const a = rankedJoin[id], b = joinById[id];
     if (!b) { unexplained.push(id + ' missing from join'); continue; }
     const changed = ['rw', 'ba', 'pipe_eta'].filter(f => (a[f] || '').trim() !== (b[f] || '').trim());
     if (changed.length && id !== 'p844a703') unexplained.push(`${id} ${changed.join('+')}`);
   }
-  ok(unexplained.length === 0 && Object.keys(join).length === Object.keys(rankedJoin).length,
+  ok(unexplained.length === 0 && Object.keys(joinById).length === Object.keys(rankedJoin).length,
     'matched (pool_id, rw, ba, pipe_eta) equals pool_dynasty_join.csv except documented Muncy',
     unexplained.slice(0, 5).join('; '));
 }

@@ -4,7 +4,8 @@
 // data/seed-2027.js + data/rotoid.js and checks:
 //   1. coverage: pool players with a direct /mlb/{slug}/{id}/news link (printed; --expect N/M asserts);
 //   2. every matched row of the harvest csv still in the pool resolves to exactly its source_url;
-//   3. every row of the unresolved csv stays on the generic player-news fallback (no auto-pick);
+//   3. every row of the unresolved csv stays on the generic player-news fallback (no auto-pick),
+//      except Travis Bazzana, linked by hand on 12/02 (ROTOID travisbazzana / 271791);
 //   4. no ROTOID key is reached by two pool players (a knorm collision needs a seed rwId/rwSlug);
 //   5. every ROTOID / seed rw id is numeric or UUID-style, every slug is lower-case-hyphen;
 //   6. no ROTOID entry stored at --base (default f8aca68, live main) was changed or dropped;
@@ -50,10 +51,15 @@ const wrong = inPool.filter(r => rotoUrl(byId[r.pool_id]).url !== r.source_url);
 ok(wrong.length === 0, `${CSV}: ${inPool.length}/${matched.length} matched rows in the pool, each resolves to its source_url`, wrong.slice(0, 5).map(r => r.name).join(', '));
 ok(matched.every(r => r.source_url === `https://www.nbcsports.com/mlb/${r.slug}/${r.id}/news`), `${CSV}: source_url = /mlb/{slug}/{id}/news on every matched row`);
 
-/* 3 */
+/* 3. The 11/20 unresolved list must not be auto-picked. Travis Bazzana is the one
+   row resolved later, by the 12/02 ROTOID append, not by the harvest. */
 const unres = readCsv(UNRES), stillPool = unres.filter(r => byId[r.pool_id]);
-const picked = stillPool.filter(r => rotoUrl(byId[r.pool_id]).direct);
-ok(picked.length === 0, `${UNRES}: ${stillPool.length} unresolved rows all stay on the generic fallback (none auto-picked)`, picked.map(r => r.name).join(', '));
+const HAND_1202 = new Set(['Travis Bazzana']);
+const picked = stillPool.filter(r => rotoUrl(byId[r.pool_id]).direct && !HAND_1202.has(r.name));
+ok(picked.length === 0, `${UNRES}: unresolved rows stay on the generic fallback except the 12/02 Bazzana link (none auto-picked)`, picked.map(r => r.name).join(', '));
+const bazzanaRow = stillPool.filter(r => r.name === 'Travis Bazzana');
+ok(bazzanaRow.length === 1 && rotoUrl(byId[bazzanaRow[0].pool_id]).url === 'https://www.nbcsports.com/mlb/travis-bazzana/271791/news',
+  'Travis Bazzana (unresolved on 11/20) now resolves to /mlb/travis-bazzana/271791/news');
 ok(new Set(unres.map(r => r.pool_id)).size === unres.length && unres.every(r => !matched.some(m => m.pool_id === r.pool_id)), `${UNRES}: no duplicate ids, disjoint from the matched rows`);
 
 /* 4 */

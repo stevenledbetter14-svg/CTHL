@@ -116,7 +116,11 @@ const keeperBase = (name, old, cur) => {
       for(const id of Object.keys(cur)) old[id] = structuredClone(cur[id]);
     } else for(const id of KEEPER_AAV_MOVED) if(id in cur) old[id] = structuredClone(cur[id]);
   }
-  if(name === 'ROTOID') Object.assign(old, RW_ADD);
+  if(name === 'ROTOID'){
+    Object.assign(old, RW_ADD);
+    // 12/02: Travis Bazzana appended after the harvest keys (not in the 11/20 csv).
+    old.travisbazzana = ['travis-bazzana', '271791'];
+  }
   if(name === 'CARDS'){ delete old.t; for(const id in old.w) if(RANK_RE.test(old.w[id])) old.w[id] = cur.w[id]; }
   return old;
 };
@@ -160,7 +164,7 @@ for(const [, name] of FILES){ OLD[name] = keeperBase(name, OLD[name], vm.runInCo
 }
 for(const [f, name] of FILES){
   const v = stripCardVal(name, structuredClone(vm.runInContext(name, NEW)));
-  ok(util.isDeepStrictEqual(v, OLD[name]) && JSON.stringify(v) === OLDJSON[name], `${name}: value deep-equal to the old embedded object (key order too)${name === 'SEED2026' ? ', minus the p27 card-line fields, the 11/16 keeper sync, the 11/24 CBS hitter elig, and the 11/25 p.pr on 9 AL Top 100' : name === 'AAV_2027' ? ', minus the 16 entries the 11/16 keeper rerun moved' : name === 'ROTOID' ? ', plus the 11/20 harvest keys' : ''}`);
+  ok(util.isDeepStrictEqual(v, OLD[name]) && JSON.stringify(v) === OLDJSON[name], `${name}: value deep-equal to the old embedded object (key order too)${name === 'SEED2026' ? ', minus the p27 card-line fields, the 11/16 keeper sync, the 11/24 CBS hitter elig, and the 11/25 p.pr on 9 AL Top 100' : name === 'AAV_2027' ? ', minus the 16 entries the 11/16 keeper rerun moved' : name === 'ROTOID' ? ', plus the 11/20 harvest keys and the 12/02 Travis Bazzana key' : ''}`);
 }
 {
   const sd = vm.runInContext('SEED2026', NEW), aav = vm.runInContext('AAV_2027', NEW);
