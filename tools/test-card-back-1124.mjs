@@ -22,7 +22,7 @@ const srv = http.createServer((q, r) => {
   if(p === '/favicon.ico'){ r.writeHead(204); r.end(); return; }
   const f = path.join(ROOT, path.normalize(p === '/' ? '/index.html' : p));
   if(!f.startsWith(ROOT) || !fs.existsSync(f)){ r.writeHead(404); r.end(); return; }
-  r.writeHead(200, { 'content-type': f.endsWith('.js') ? 'text/javascript' : f.endsWith('.woff2') ? 'font/woff2' : 'text/html' }); r.end(fs.readFileSync(f));
+  r.writeHead(200, { 'content-type': f.endsWith('.js') ? 'text/javascript' : f.endsWith('.woff2') ? 'font/woff2' : f.endsWith('.webp') ? 'image/webp' : 'text/html' }); r.end(fs.readFileSync(f));
 }).listen(0);
 const PORT = 9960 + Math.floor(Math.random() * 20);
 const chrome = spawn('google-chrome', ['--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', `--remote-debugging-port=${PORT}`, `--user-data-dir=/tmp/card-back-${Date.now()}`, 'about:blank'], { stdio: 'ignore' });
@@ -61,7 +61,8 @@ const CARD = `(()=>{
     if(!m) return false;
     const r=+m[1], g=+m[2], b=+m[3], a=m[4]==null?1:+m[4];
     if(a===0) return false;
-    return b>150 && r>90 && g<r;
+    // Same stock colors as test-card-bio: blue must lead, or tan/cream reads as purple.
+    return b>150 && r>90 && g<r && b>r && b>g;
   };
   const props=['color','backgroundColor','borderTopColor','borderRightColor','borderBottomColor','borderLeftColor','outlineColor'];
   const open = name => {
@@ -101,7 +102,7 @@ const CARD = `(()=>{
     const cr=back.getBoundingClientRect();
     const grid=back.querySelector('.cb-grid');
     const gr=grid?grid.getBoundingClientRect():null;
-    const ref=lum(29,63,158);
+    // build-1206 §6: washed royal #3356a8 replaces #1d3f9e; badge type is cream #f3eed4.
     const marks=[...back.querySelectorAll('*')].filter(el=>!el.querySelector('*') && el.textContent.trim()==='CTHL');
     return {
       name:p.name, team:p.team, pos:dispElig(p),
@@ -131,8 +132,8 @@ const CARD = `(()=>{
       badge: badge ? {
         text: badge.textContent.trim(),
         bg, fg,
-        navy: !!(bg && bg[0]<60 && bg[1]<80 && bg[2]>=80 && lum(bg[0],bg[1],bg[2])<=ref+1e-9),
-        white: !!(fg && fg.every(v=>v>=250)),
+        navy: !!(bg && bg[0]===51 && bg[1]===86 && bg[2]===168),
+        white: !!(fg && fg[0]===243 && fg[1]===238 && fg[2]===212),
         gap: br&&sr ? +(sr.right-br.right).toFixed(2) : null,
         inside: !!(br && br.left>=cr.left-0.5 && br.right<=cr.right+0.5 && br.top>=cr.top-0.5 && br.bottom<=cr.bottom+0.5),
         inStrip: !!(br && sr && br.left>=sr.left-0.5 && br.right<=sr.right+0.5 && br.top>=sr.top-0.5 && br.bottom<=sr.bottom+0.5)
@@ -157,8 +158,8 @@ const want = (row, label) => {
   ok(!!b, `${label}: CTHL badge exists on the footer strip`);
   if(b){
     ok(b.text === 'CTHL', `${label}: badge text is CTHL`, b.text);
-    ok(b.navy, `${label}: badge background is navy, not lighter than #1d3f9e`, JSON.stringify(b.bg));
-    ok(b.white, `${label}: badge text is white`, JSON.stringify(b.fg));
+    ok(b.navy, `${label}: badge background is washed royal #3356a8`, JSON.stringify(b.bg));
+    ok(b.white, `${label}: badge text is cream #f3eed4`, JSON.stringify(b.fg));
     ok(b.gap >= -0.5 && b.gap <= 12 && b.inStrip && b.inside, `${label}: badge flush right inside the strip and inside #cardBack`, `gap ${b.gap}px`);
   }
   ok(row.marks === 1, `${label}: exactly one CTHL mark on the back`, String(row.marks));
@@ -172,7 +173,7 @@ want(desk.crochet, 'Crochet');
 ok(desk.crochet.banner === 'GARRETT CROCHET • SP', 'Crochet banner is GARRETT CROCHET • SP', desk.crochet.banner);
 ok(!desk.crochet.wholeDollar, 'Crochet back text has no $', desk.crochet.banner);
 want(desk.long, 'Encarnacion-Strand');
-ok(/^rgb\(29,\s*63,\s*158\)$/.test(desk.paredes.banBg), 'banner background is royal blue #1d3f9e', desk.paredes.banBg);
+ok(/^rgb\(51,\s*86,\s*168\)$/.test(desk.paredes.banBg), 'banner background is washed royal #3356a8 (build-1206 §6)', desk.paredes.banBg);
 ok(errs.length === 0, '0 console errors after the desktop cards', errs.slice(0, 3).join(' | '));
 
 await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });

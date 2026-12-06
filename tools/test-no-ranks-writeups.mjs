@@ -1,26 +1,23 @@
 #!/usr/bin/env node
 // No prospect ranks + card write-ups (2026-11-20, spec zuck_2026-11-20_package.md 1.4 / 4.4).
 // Headless Chrome over http, room=local, every Firebase call failed as offline. Checks:
-//   1. app loads, 0 console errors; APP_VER 2026.12.02-1; eight data <script> tags, each
-//      ?v=APP_VER, writeups-2027.js and bio-2027.js among them and in the data-file guard (elig-2027.js is not loaded);
+//   1. app loads, 0 console errors; APP_VER 2026.12.06-1; nine data <script> tags, each
+//      ?v=APP_VER, writeups-2027.js, bio-2027.js and prospects-2027.js among them and in the data-file guard (elig-2027.js is not loaded);
 //   2. CARDS has no t; the app source never reads CARDS.t;
 //   3. every Future Stars card (CARDS.f[id]==='f'): banner still shown, cfTag empty, and the
 //      document text has no "Provisional", no "Top 100 prospect", no PR+digits badge;
 //      no card at all shows any of those (whole pool);
-//   4. Projections tab (Steven 1:08 PM 11/20: "The Top Prospect button stays"): the
-//      ★ Top Prospects button is there; clicking it filters the pool to p.pr players only
-//      (0 < count < full pool, hitters and pitchers); the tab text and every title/tooltip,
-//      filter on and off, has no "Provisional", "Top 100", PR+digits or "#N" rank (the
+//   4. Projections tab (Steven 12/6, build-1206 spec §2: the ★ Top Prospects button
+//      is gone; prospects live only on Future Stars). The tab text and every
+//      title/tooltip has no "Provisional", "Top 100", PR+digits or "#N" rank (the
 //      overall-rank column is checked to be the whole-pool rank, not a prospect rank);
 //   5. $1 prospect floor: PROSPECT_FLOOR_IDS is still the 10 names from 11/18. A name with
 //      val > 0 drops the flag (Ryan Sloan, val 1, after the 11/20 re-pull).
 //      and its cell shows $1 with no rank;
-//   6. write-ups: the 136 ids each show WRITEUPS2027[id].text exactly in #cbWriteup.
-//      The original 10 pilots (approved_by Eno) match a block of pilot_2026-11-19.md when
-//      /workspace/db2027 is present. The other 51 of the original 61 are approved_by Steven
-//      and are not checked against that file. The 44 from batch 2026-11-24, the 9 from batch 2026-11-25, the 22 from batch 2026-11-28 and
-//      Caminero (pilot, stamp cleared 11/28; not matched to the pilot file) are approved_by
-//      null and approved_date null. No CTHL $ amount, no "Provisional Top 100"; every other
+//   6. write-ups: the 234 ids each show WRITEUPS2027[id].text exactly in #cbWriteup.
+//      12/06 build-1206: the import stamps every entry (Eno or Steven, date set). The nine
+//      still dated 2026-11-19 match a block of pilot_2026-11-19.md when /workspace/db2027
+//      is present. No CTHL $ amount, no "Provisional Top 100"; every other
 //      card's slot is empty (no CARDS.w fallback); no write-up text on the Draft List tab;
 //   7. guard: data/writeups-2027.js missing -> DATA_FAIL names it;
 //   8. 0 console errors after all of it.
@@ -34,31 +31,26 @@ const WebSocket = require('ws');
 const ROOT = path.dirname(path.dirname(new URL(import.meta.url).pathname));
 const PILOT = '/workspace/db2027/writeups/pilot_2026-11-19.md';
 const FLOOR_IDS = ['pdc823df', 'p6587b4a', 'p6ccee2a', 'p96f7374', 'p8985064', 'p5b997e0', 'p9c8df46', 'p4da2d2a', 'p5d22ea3', 'pec92b6a'];
-const WU_IDS = ['p301850c', 'p5c9bcf3', 'pabd0d7f', 'p87322e2', 'p8c74fc1', 'p7f1b103', 'pf97704', 'p9ccea09', 'p28aaca5', 'pbd68516', 'pf29d0da', 'p895e8b6', 'p95e60af', 'p953f48f', 'p2020362', 'pf10637c', 'p8fcd7f4', 'p4ba2e16', 'p3672d6a', 'p537390e', 'pe315128', 'p6bae4b5', 'p988af3f', 'p5d39d0a', 'p82b3359', 'pb4d19ec', 'pba6785e', 'p18b962a', 'p86b38f3', 'pf977fae', 'p7c99a58', 'pd726c86', 'pe225715', 'pf0ce583', 'p8c38fb2', 'p6b44680', 'p83239ef', 'p15b40ae', 'pd70820f', 'p9d33a01', 'p8aa4248', 'p7abec53', 'p7ebff20', 'p66c1494', 'p6aa8b9e', 'p8604871', 'p873be07', 'pe0cfab4', 'p8b0d590', 'pc7a2ea2', 'pbd6b881', 'pd3bf6d0', 'pa5aa3c8', 'p9a2ef80', 'p3488f87', 'p518ae45', 'p68739f', 'peaefc4d', 'p8cdb305', 'p930d6ea', 'pe8bec9', 'p98289fc', 'p7d103', 'pa4b9a9c', 'p8dd63cb', 'pb8dee08', 'p243d357', 'pae3a2b7', 'pfd56a92', 'pd3ac94a', 'p9d1de2a', 'pe8c1474', 'p6377140', 'pdc823df', 'p5d22ea3', 'pe7e8f9f', 'p27e9e06', 'p76b3e3', 'pbd0561e', 'p4bc46e0', 'p0a2b0d2', 'p3f9d52f', 'pf12b4da', 'p64ab4f3', 'p2085963', 'p48b4a89', 'p4cdd205', 'pbd7c94a', 'p218e0b7', 'pda33ea0', 'pe7b3e25', 'pf92e233', 'p30f9705', 'p19f9919', 'p119a72d', 'pa7773b6', 'p5daf106', 'pd82e198', 'p90fbbd1', 'pbd62888', 'p77216e9', 'p6587b4a', 'p2a96fb1', 'p3451d01', 'pdf0a965', 'p506bf2e', 'p298cb3a', 'p7f26144', 'p1f52526', 'p7e9ee51', 'pe5cfedf', 'p1200339', 'p176e0ac', 'p1038f0b',
-  // 11/28 batch (22, approved_by null); Foster Griffin re-keyed 656492 -> pa99dce3
-  'p16d2bea', 'p594ec5d', 'p7bdc968', 'p449d239', 'p4929ced', 'pfc2e6a5', 'pa99dce3', 'pd39630d', 'p42761d6', 'pf2c1fb7', 'pd5d3116', 'pe295c80', 'p2db3997', 'p5163c4e', 'p2838955', 'pac24c44', 'pd8ea18b', 'pa09f76b', 'pe7b812a', 'p46e4099', 'pb401ba8', 'pdd27a6'];
-const PILOT_IDS = new Set(WU_IDS.slice(0, 10));
-// 11/28: Caminero (pabd0d7f) is no longer Eno-approved (stamp cleared; text edited 11/25), so he
-// is checked like the unapproved entries and not against pilot_2026-11-19.md.
-const UNSTAMPED_PILOT = new Set(['pabd0d7f']);
-const NEW_IDS = new Set(WU_IDS.slice(61));
+const WU_IDS = ["p301850c","p5c9bcf3","pabd0d7f","p87322e2","p8c74fc1","p7f1b103","pf97704","p9ccea09","p28aaca5","pbd68516","pf29d0da","p895e8b6","p95e60af","p953f48f","p2020362","pf10637c","p8fcd7f4","p4ba2e16","p3672d6a","p537390e","pe315128","p6bae4b5","p988af3f","p5d39d0a","p82b3359","pb4d19ec","pba6785e","p18b962a","p86b38f3","pf977fae","p7c99a58","pd726c86","pe225715","pf0ce583","p8c38fb2","p6b44680","p83239ef","p15b40ae","pd70820f","p9d33a01","p8aa4248","p7abec53","p7ebff20","p66c1494","p6aa8b9e","p8604871","p873be07","pe0cfab4","p8b0d590","pc7a2ea2","pbd6b881","pd3bf6d0","pa5aa3c8","p9a2ef80","p3488f87","p518ae45","p68739f","peaefc4d","p8cdb305","p930d6ea","pe8bec9","p98289fc","p7d103","pa4b9a9c","p8dd63cb","pb8dee08","p243d357","pae3a2b7","pfd56a92","pd3ac94a","p9d1de2a","pe8c1474","p6377140","pdc823df","p5d22ea3","pe7e8f9f","p27e9e06","p76b3e3","pbd0561e","p4bc46e0","p0a2b0d2","p3f9d52f","pf12b4da","p64ab4f3","p2085963","p48b4a89","p4cdd205","pbd7c94a","p218e0b7","pda33ea0","pe7b3e25","pf92e233","p30f9705","p19f9919","p119a72d","pa7773b6","p5daf106","pd82e198","p90fbbd1","pbd62888","p77216e9","p6587b4a","p2a96fb1","p3451d01","pdf0a965","p506bf2e","p298cb3a","p7f26144","p1f52526","p7e9ee51","pe5cfedf","p1200339","p176e0ac","p1038f0b","p16d2bea","p594ec5d","p7bdc968","p449d239","p4929ced","pfc2e6a5","pa99dce3","pd39630d","p42761d6","pf2c1fb7","pd5d3116","pe295c80","p2db3997","p5163c4e","p2838955","pac24c44","pd8ea18b","pa09f76b","pe7b812a","p46e4099","pb401ba8","pdd27a6","p9b2bd6c","p7b8444d","pe39639b","p831d03b","p5b06258","pfaf5549","pe5a3863","p5f55720","pb34e8ec","p17f5e83","p67ec326","pcc011cd","pa7abe1c","p09cafb6","pb0a844e","p4a23d59","pb3cf309","pb02e3d8","pb967190","p973f798","pdfd43f3","pc717c06","pae97ba9","pb91ee9e","pcda6c6f","p9c1caaf","p9bca3cb","p8f3c4be","p70d710","p616499c","pf7b103d","pd788ba9","p3926305","p451abd8","p5790f82","p26b94c7","p5712424","pf3aed0b","pcca2a92","p4720771","pb64ce42","pe7a4630","p84b2805","p795e822","pa4766c5","p626467b","pab6286c","pfa7f0ea","pc2216b0","pbe4c5ce","pb645dd7","p6b4cb24","p54dd0ba","p46dd022","p726e25","ped9047","peab477d","pd2ed2af","p263cfa5","p256badf","pa49636a","pa881315","p830e07b","pd5ab8b4","pf21ddb","p5b4b1b7","pc770242","pfc891b4","p06afd4a","p70c1dca","p5685d62","p6f0e228","p8483f8b","p4fd58db","p353c631","p41866cc","p1292618","pa12b410","pfe3c9c8","pf341e07","pd51b181","pe201552","p66269dc","p59a54a7","p570dc19","pc7ac149","p83f73f1","pbdcc0c5","pbcda75c","pe44441f","p98c595e","p981785f","p1f82226","p1dc013e","pf692abd","pdb965ac","p4eb24eb","pe569e5e"];
+// 12/06 build-1206: these 234 ids replace the old 136-id list. No ranks.
 let fails = 0;
 const ok = (c, msg, extra = '') => { if(!c) fails++; console.log(`${c ? 'PASS' : 'FAIL'}  ${msg}${extra ? '  — ' + extra : ''}`); };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const APP_VER = (html.match(/const APP_VER = '([^']+)'/) || [])[1];
-ok(APP_VER === '2026.12.02-1', `APP_VER ${APP_VER}`);
+ok(APP_VER === '2026.12.06-1', `APP_VER ${APP_VER}`);   // 12/06 build-1206: build stamp
 const tags = [...html.matchAll(/<script src="(data\/[^"]+)"><\/script>/g)].map(m => m[1]);
-ok(tags.length === 8 && tags.every(t => t.endsWith('?v=' + APP_VER)) && tags.includes(`data/writeups-2027.js?v=${APP_VER}`) && tags.includes(`data/bio-2027.js?v=${APP_VER}`) && !tags.some(t => t.includes('elig-2027.js')),
-  `eight data files, each ?v=APP_VER, writeups-2027.js and bio-2027.js included, elig-2027.js not loaded`, tags.join(' '));
+ok(tags.length === 9 && tags.every(t => t.endsWith('?v=' + APP_VER)) && tags.includes(`data/writeups-2027.js?v=${APP_VER}`) && tags.includes(`data/bio-2027.js?v=${APP_VER}`) && tags.includes(`data/prospects-2027.js?v=${APP_VER}`) && !tags.some(t => t.includes('elig-2027.js')),
+  `nine data files, each ?v=APP_VER, writeups, bio and prospects included, elig-2027.js not loaded`, tags.join(' '));
 ok(html.includes(`'writeups-2027.js': typeof WRITEUPS2027 !== 'undefined'`), 'data-file guard checks WRITEUPS2027');
 ok(html.includes(`'bio-2027.js': typeof BIO !== 'undefined'`), 'data-file guard checks BIO');
+ok(html.includes(`'prospects-2027.js': typeof PROSPECTS2027 !== 'undefined'`), 'data-file guard checks PROSPECTS2027');
 ok(!html.includes('elig-2027.js') && !html.includes('ELIG2027'), 'data-file guard does not load ELIG2027');
 ok(!/CARDS\.t\b/.test(html), 'index.html never reads CARDS.t');
 ok(!/cardProspectRank|cardProspectTitle|prospectBadge|prospectTitle/.test(html), 'no PR badge / prospect-title code left in index.html');
-ok(/toggleProspectOnly\(\)" title="Show only top prospects">★ Top Prospects</.test(html) && /\.filter\(p=>!poolProspectOnly \|\| isProspect\(p\)\)/.test(html),
-  'Top Prospects button + filter present, tooltip "Show only top prospects"');
+ok(!/toggleProspectOnly/.test(html) && !/poolProspectOnly/.test(html) && !/>★ Top Prospects</.test(html),
+  'Top Prospects button and poolProspectOnly filter are gone (Steven 12/6, spec §2)');
 
 let hide = null;
 const srv = http.createServer((q, r) => {
@@ -66,7 +58,7 @@ const srv = http.createServer((q, r) => {
   if(p === '/favicon.ico'){ r.writeHead(204); r.end(); return; }
   const f = path.join(ROOT, path.normalize(p === '/' ? '/index.html' : p));
   if(!f.startsWith(ROOT) || !fs.existsSync(f) || (hide && p === '/data/' + hide)){ r.writeHead(404); r.end(); return; }
-  r.writeHead(200, { 'content-type': f.endsWith('.js') ? 'text/javascript' : f.endsWith('.woff2') ? 'font/woff2' : 'text/html' }); r.end(fs.readFileSync(f));
+  r.writeHead(200, { 'content-type': f.endsWith('.js') ? 'text/javascript' : f.endsWith('.woff2') ? 'font/woff2' : f.endsWith('.webp') ? 'image/webp' : 'text/html' }); r.end(fs.readFileSync(f));
 }).listen(0);
 const PORT = 9950 + Math.floor(Math.random() * 40);
 const chrome = spawn('google-chrome', ['--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', `--remote-debugging-port=${PORT}`, `--user-data-dir=/tmp/no-ranks-${Date.now()}`, 'about:blank'], { stdio: 'ignore' });
@@ -120,9 +112,9 @@ const fs3 = await ev(`(()=>{
 ok(fs3.fsN === 51 && fs3.n === 51 && fs3.bad.length === 0, `all ${fs3.n} Future Stars cards: banner kept, cfTag empty`, fs3.bad.slice(0, 5).join(' ; '));
 ok(fs3.any.length === 0, 'no card (whole pool) shows "Provisional", "Top 100 prospect" or a PR+digits badge', fs3.any.slice(0, 5).join(' ; '));
 
-/* ---- 4. Projections tab: Top Prospects button kept, no rank shown ---- */
+/* ---- 4. Projections tab: Top Prospects removed 2026-12-06, no rank shown ---- */
 const NUM_RE = String.raw`Provisional|Top 100|\bPR\s?\d+\b|#\d+`;
-const proj = await ev(`(()=>{ show('draft'); poolProspectOnly=false; $('search').value=''; $('hideDrafted').checked=false;
+const proj = await ev(`(()=>{ show('draft'); $('search').value=''; $('hideDrafted').checked=false;
   const re=new RegExp(${JSON.stringify(NUM_RE)},'i'), v=document.getElementById('view-draft'), out={};
   // the td.rank column is the whole-pool overall rank (every player, not a prospect rank):
   // left out of the text scan, but each cell must equal '#'+overallRank(p), never renumbered
@@ -134,28 +126,15 @@ const proj = await ev(`(()=>{ show('draft'); poolProspectOnly=false; $('search')
     document.body.appendChild(c); const txt=c.innerText; c.remove();
     if(re.test(txt)) hits.push(tag+' text: '+txt.match(re)[0]);
     v.querySelectorAll('[title]').forEach(e=>{ if(re.test(e.title)) hits.push(tag+' title: '+e.title.slice(0,80)); }); return hits; };
-  const btn=()=>[...v.querySelectorAll('#poolPos button')].find(b=>/★ Top Prospects/.test(b.textContent));
   const hits=[];
   for(const m of ['H','P']){
     poolSet('mode',m); poolSet('pos',''); poolSet('mlb','');
-    const full=S.players.filter(p=>p.kind===m).length, cnt=()=>+($('poolCount').textContent.match(/\\d+/)||[0])[0];
-    const b0=btn(), n0=cnt(); hits.push(...scan(m+' off'));
-    if(b0) b0.click();
-    const b1=btn(), n1=cnt();
-    const want=S.players.filter(p=>p.kind===m && isProspect(p)).length;
-    hits.push(...scan(m+' on'));
-    out[m]={btn:!!b0, title:b0&&b0.title, on:!!(b1&&b1.classList.contains('on')), full, n0, n1, want, flag:poolProspectOnly};
-    if(b1) b1.click();
-    out[m].back=cnt(); out[m].off=!poolProspectOnly;
+    hits.push(...scan(m));
   }
+  out.btns=[...document.querySelectorAll('#poolPos button')].map(b=>b.textContent.trim());
   out.hits=hits; return out; })()`);
-for(const m of ['H', 'P']){
-  const r = proj[m];
-  ok(r.btn && r.title === 'Show only top prospects', `Projections ${m}: ★ Top Prospects button present, tooltip "Show only top prospects"`, JSON.stringify(r.title));
-  ok(r.on && r.flag && r.n0 === r.full && r.n1 === r.want && r.n1 > 0 && r.n1 < r.full && r.back === r.full && r.off,
-    `Projections ${m}: click filters to prospects only (${r.n1} of ${r.full}), click again restores`, JSON.stringify(r));
-}
-ok(proj.hits.length === 0, 'Projections tab, filter on and off: no Provisional / Top 100 / PR+digits / #N in text or tooltips', proj.hits.slice(0, 5).join(' ; '));
+ok(!proj.btns.some(t => /Top Prospects/.test(t)), 'Projections: no ★ Top Prospects button (Steven 12/6, spec §2)', proj.btns.join(' | '));
+ok(proj.hits.length === 0, 'Projections tab: no Provisional / Top 100 / PR+digits / #N in text or tooltips', proj.hits.slice(0, 5).join(' ; '));
 
 /* ---- 5. $1 prospect floor ---- */
 const fl = await ev(`(()=>{
@@ -183,24 +162,28 @@ const wu = await ev(`(()=>{
   return {keys:Object.keys(WRITEUPS2027).sort(), out, empty, fallback, others:S.players.length-ids.length,
     w:Object.keys(CARDS.w).filter(k=>!ids.includes(k)).length};
 })()`);
-ok(WU_IDS.length === 136 && NEW_IDS.size === 75 && JSON.stringify(wu.keys) === JSON.stringify([...WU_IDS].sort()) && wu.out.length === 136, 'WRITEUPS2027 holds exactly these 136 ids, all in the pool', wu.keys.join(' '));
+ok(WU_IDS.length === 234 && JSON.stringify(wu.keys) === JSON.stringify([...WU_IDS].sort()) && wu.out.length === 234, 'WRITEUPS2027 holds exactly these 234 ids, all in the pool', wu.keys.join(' '));   // 12/06 build-1206: 234-entry import replaces the 136-id list
 // CTHL $ = a bare auction-sized dollar figure ($N, not $N,NNN / $N.NM / $N million real money)
 const CTHL$ = /\$\d+(?!\d)(?![,.]\d)(?!\s?(?:M\b|million|billion))/;
 for(const r of wu.out){
   // Same exceptions as CTHL$: $3.2 million is a signing bonus, not the auction $3.
   const realOnly = !CTHL$.test(r.back) && r.money.every(m => !new RegExp(`\\$${m}(?!\\d)(?![,.]\\d)(?!\\s?(?:M\\b|million|billion))`).test(r.back));
-  const isPilot = PILOT_IDS.has(r.id);
-  const isNew = NEW_IDS.has(r.id) || UNSTAMPED_PILOT.has(r.id);
-  const isPilotStamped = isPilot && !UNSTAMPED_PILOT.has(r.id);
-  const apOk = isPilotStamped ? r.ap === 'Eno' : (isNew ? r.ap == null && r.ad == null : r.ap === 'Steven');
-  const who = isPilotStamped ? 'Eno' : (isNew ? 'null' : 'Steven');
-  const pilotOk = !isPilotStamped || !pilot || pilot.has(r.slot);
+  // 12/06 build-1206: every import entry is stamped Eno or Steven. Only 2026-11-19 still matches the pilot file.
+  const apOk = (r.ap === 'Eno' || r.ap === 'Steven') && !!r.ad;
+  const who = r.ap === 'Eno' ? 'Eno' : 'Steven';
+  const pilotOk = r.ad !== '2026-11-19' || !pilot || pilot.has(r.slot);
   ok(r.slot === r.want && apOk && pilotOk && realOnly && !/Provisional Top 100/i.test(r.back),
-    `${r.name}: card back shows the exact approved text${isPilotStamped && pilot ? ' (= pilot_2026-11-19.md)' : ''}, approved_by ${who}, no CTHL $, no Provisional Top 100`,
+    `${r.name}: card back shows the exact approved text${r.ad === '2026-11-19' && pilot ? ' (= pilot_2026-11-19.md)' : ''}, approved_by ${who}, no CTHL $, no Provisional Top 100`,
     r.slot === r.want ? (r.back.match(CTHL$) || [''])[0] : 'slot: ' + r.slot.slice(0, 80));
 }
+{
+  const stamps = {};
+  for(const r of wu.out){ const k = r.ap + '|' + r.ad; stamps[k] = (stamps[k] || 0) + 1; }
+  ok(stamps['Eno|2026-11-19'] === 9 && stamps['Eno|2026-12-06'] === 183 && stamps['Steven|2026-11-20'] === 13 && stamps['Steven|2026-11-23'] === 29 && Object.keys(stamps).length === 4,
+    '12/06 build-1206: write-up stamps are the 234-entry import (no null stamps)', JSON.stringify(stamps));
+}
 ok(wu.empty.length === 0, `the other ${wu.others} cards: write-up slot empty`, wu.empty.slice(0, 5).join(', '));
-ok(wu.fallback.length === 0 && wu.w > 500, `no fallback to CARDS.w (${wu.w} old recaps in the file, none shown)`, wu.fallback.slice(0, 5).join(', '));
+ok(wu.fallback.length === 0 && wu.w === 411, `no fallback to CARDS.w (${wu.w} old recaps in the file, none shown)`, wu.fallback.slice(0, 5).join(', '));   // 12/06 build-1206: 234 ids overlap CARDS.w, leaving 411 unused recaps (was >500 at 136 ids)
 const dl = await ev(`(()=>{ show('list'); const texts=Object.values(WRITEUPS2027).map(w=>w.text.slice(0,40)), hit=[];
   const clubs=[...document.querySelectorAll('#dlTeams [onclick]')].length; let seen=0;
   for(const c of [...new Set(S.players.map(p=>p.team))]){ dlClub=c; renderDraftList(); seen++;

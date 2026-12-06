@@ -5,6 +5,11 @@ Reads the Rotoworld and Baseball America top-500 lists, the MLB Pipeline
 top 100, player bios, and the Steamer pool crosswalk. Writes the dynasty
 input files under /workspace/db2027/dynasty/.
 
+The priced pool comes from --pool-src (default steamer/values_2027_steamer.csv),
+joined to the seed. Ages missing from notes/player_bio.csv are filled from
+data/bio-2027.js or a Stats API birthDate as of 2027-04-01 and written only
+to dynasty/bio.csv. notes/player_bio.csv is never written.
+
 Multi-candidate names are never auto-matched. They resolve only through
 manual_resolutions.csv, which this script rewrites from the table below
 and then reads back. --muncy-as-athletics keeps that file on the Dodgers
@@ -17,7 +22,9 @@ import json
 import re
 import sys
 import unicodedata
+import urllib.request
 from collections import defaultdict
+from datetime import date
 from pathlib import Path
 
 csv.field_size_limit(10_000_000)
@@ -27,8 +34,15 @@ RW_SRC = Path("/workspace/db2027/specs/dynasty_work/rotoworld_top500.csv")
 BA_SRC = Path("/workspace/db2027/specs/dynasty_work/ba_top500.csv")
 PIPE_SRC = Path("/workspace/db2027/prospects/mlb_pipeline_top100_2026-11-11.json")
 BIO_SRC = Path("/workspace/db2027/notes/player_bio.csv")
-POOL_SRC = Path("/workspace/CTHL-v2/reports/aav_run_2026-11-28.csv")
+POOL_SRC = Path("/workspace/db2027/steamer/values_2027_steamer.csv")
 STEAMER_VALUES = Path("/workspace/db2027/steamer/values_2027_steamer.csv")
+SEED_JS = Path("/workspace/CTHL-v2/data/seed-2027.js")
+BIO_JS = Path("/workspace/CTHL-v2/data/bio-2027.js")
+BUILT_JSON = Path("/workspace/db2027/built.json")
+KEEPERS_CSV = Path("/workspace/db2027/keepers/keeper_split_2026-11-20_room.csv")
+PEOPLE_CACHE = Path("/workspace/db2027/cards/bio/cache/people")
+AGE_ASOF = date(2027, 4, 1)
+PITCH_POS = ('LHP', 'RHP', 'P', 'SP', 'RP')
 BAT_SRC = Path("/workspace/db2027/steamer/2027_bat.json")
 PIT_SRC = Path("/workspace/db2027/steamer/2027_pit.json")
 JOIN_SRC = Path("/workspace/db2027/specs/dynasty_work/pool_dynasty_join.csv")
@@ -348,47 +362,149 @@ def resolve_row(code, row, index, manual, pool_names, muncy_as_athletics):
     }
 
 
-def load_pool_crosswalk(bio_by_id):
-    pool = read_csv(POOL_SRC)
-    if len(pool) != 648:
-        raise SystemExit(f"pool has {len(pool)} rows, expected 648")
-    by_pool = defaultdict(set)
-    for row in read_csv(STEAMER_VALUES):
+def age_on(birth, asof=AGE_ASOF):
+    year, month, day = (int(part) for part in str(birth)[:10].split("-"))
+    return asof.year - year - ((asof.month, asof.day) < (month, day))
+
+
+def load_seed_ids():
+    text = SEED_JS.read_text(encoding="utf-8")
+    blob = text[text.index("const SEED2026 = ") + len("const SEED2026 = "):]
+    blob = blob[:blob.index(";\n")]
+    return {player["id"] for player in json.loads(blob)["players"]}
+
+
+def load_bio_ages():
+    """pool id -> age from data/bio-2027.js. Empty when the file is absent."""
+    if not BIO_JS.is_file():
+        return {}
+    text = BIO_JS.read_text(encoding="utf-8")
+    marker = "const BIO = "
+    blob = text[text.index(marker) + len(marker):]
+    blob = blob[:blob.index(";\n")]
+    data = json.loads(blob)
+    return {pid: rec.get("age") for pid, rec in data.items() if isinstance(rec, dict)}
+
+
+def birth_from_people(mlbam):
+    """Birth date from the people cache, or one Stats API GET if the file is absent."""
+    path = PEOPLE_CACHE / f"{mlbam}.json"
+    if path.is_file():
+        person = json.loads(path.read_text(encoding="utf-8"))["people"][0]
+    else:
+        url = f"https://statsapi.mlb.com/api/v1/people/{mlbam}?hydrate=currentTeam,draft,education"
+        with urllib.request.urlopen(url, timeout=30) as handle:
+            payload = json.load(handle)
+        person = payload["people"][0]
+        if str(person.get("id")) != str(mlbam):
+            raise SystemExit(f"statsapi id mismatch for {mlbam}: {person.get('id')}")
+        PEOPLE_CACHE.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+    if str(person.get("id")) != str(mlbam):
+        raise SystemExit(f"people cache id mismatch for {mlbam}: {person.get('id')}")
+    return person.get("birthDate") or ""
+
+
+def engine_side(group, mlbam, positions):
+    """Same side rule as excel_method/aav_model.current()."""
+    if group:
+        return "H" if group == "hitter" else "P"
+    pos = positions.get(str(mlbam), "")
+    if not pos:
+        raise SystemExit(f"missing side for mlbam {mlbam}")
+    return "P" if pos in PITCH_POS else "H"
+
+
+def extend_bio(bio_by_id, pool_rows):
+    """Ages for priced-pool mlbams that notes/player_bio.csv does not have.
+
+    Writes nothing. The caller appends the returned rows to dynasty/bio.csv only.
+    """
+    bio_ages = None
+    added = []
+    for row in pool_rows:
         mlbam = norm_id(row.get("mlbam"))
-        if row.get("pool_id") and mlbam:
-            by_pool[row["pool_id"]].add(mlbam)
-    if len(by_pool) != len(pool):
-        missing = [row["pool_id"] for row in pool if row["pool_id"] not in by_pool]
-        raise SystemExit(f"steamer values are not 1:1 with the pool; missing {missing[:8]}")
+        name = row.get("player") or row.get("name") or row.get("pool_id")
+        if not mlbam:
+            raise SystemExit(f"{row.get('pool_id')} {name} has blank mlbam")
+        bio = bio_by_id.get(mlbam)
+        age = (bio or {}).get("age_2027-04-01", "")
+        if bio and str(age).strip() != "":
+            continue
+        if bio_ages is None:
+            bio_ages = load_bio_ages()
+        js_age = bio_ages.get(row["pool_id"])
+        if js_age is not None and str(js_age).strip() != "":
+            age = str(int(js_age))
+            source = "bio-2027.js"
+        else:
+            birth = birth_from_people(mlbam)
+            if not birth:
+                raise SystemExit(f"{row['pool_id']} {name} mlbam {mlbam} has no bio age")
+            age = str(age_on(birth))
+            source = "statsapi birthDate"
+        bio_by_id[mlbam] = {"mlbam": mlbam, "name": name, "age_2027-04-01": age}
+        added.append({"mlbam": mlbam, "age_2027-04-01": age, "pool_id": row["pool_id"], "name": name, "source": source})
+    return added
+
+
+def load_pool_crosswalk(bio_by_id, pool_rows):
+    """Priced pool from --pool-src, mlbam filled from the values file, side from the engine rule."""
+    if not pool_rows:
+        raise SystemExit("pool source is empty")
+    values = {row["pool_id"]: row for row in read_csv(STEAMER_VALUES)}
+    positions = {str(row["id"]): row["pos"] for row in json.loads(BUILT_JSON.read_text(encoding="utf-8"))["T"]}
+    keepers = {row["pid"]: row for row in read_csv(KEEPERS_CSV)}
+    seed_ids = load_seed_ids()
+    missing_seed = [row["pool_id"] for row in pool_rows if row["pool_id"] not in seed_ids]
+    if missing_seed:
+        raise SystemExit(f"pool ids not in the seed: {missing_seed[:8]}")
     used = defaultdict(list)
     crosswalk = []
-    for row in pool:
-        ids = by_pool.get(row["pool_id"], set())
-        if len(ids) != 1:
-            raise SystemExit(f"{row['pool_id']} has mlbam set {sorted(ids)}")
-        mlbam = next(iter(ids))
-        used[mlbam].append(row["pool_id"])
+    seen = set()
+    for row in pool_rows:
+        pid = row["pool_id"]
+        if pid in seen:
+            raise SystemExit(f"duplicate pool id {pid}")
+        seen.add(pid)
+        values_row = values.get(pid, {})
+        mlbam = norm_id(row.get("mlbam")) or norm_id(values_row.get("mlbam"))
+        name = row.get("player") or row.get("name") or values_row.get("name") or ""
+        if not mlbam:
+            raise SystemExit(f"{pid} {name} has blank mlbam")
+        if "group" in row:
+            group = (row.get("group") or "").strip()
+        else:
+            group = (values_row.get("group") or "").strip()
+        if "group" not in row and row.get("side") in ("H", "P"):
+            side = row["side"]
+        else:
+            side = engine_side(group, mlbam, positions)
+        if pid in keepers and keepers[pid]["kind"] != side:
+            raise SystemExit(f"keeper side mismatch {name}: pool {side}, keeper list {keepers[pid]['kind']}")
+        status = "keeper" if pid in keepers else "none"
+        used[mlbam].append(pid)
         bio = bio_by_id.get(mlbam)
         age = (bio or {}).get("age_2027-04-01", "")
         if not bio or str(age).strip() == "":
-            raise SystemExit(f"{row['pool_id']} {row['player']} mlbam {mlbam} has no bio age")
-        audit = row["player"]
-        if n(row["player"]) != n(bio.get("name", "")):
-            audit = f"{row['player']} | bio:{bio.get('name', '')}"
+            raise SystemExit(f"{pid} {name} mlbam {mlbam} has no bio age")
+        audit = name
+        if n(name) != n(bio.get("name", "")):
+            audit = f"{name} | bio:{bio.get('name', '')}"
         crosswalk.append({
             "mlbam": mlbam,
-            "pool_id": row["pool_id"],
+            "pool_id": pid,
             "name_audit": audit,
             "match_method": "steamer",
-            "player": row["player"],
-            "side": row["side"],
-            "status": row["status"],
+            "player": name,
+            "side": side,
+            "status": status,
             "age_bio": str(age).strip(),
         })
     dupes = {mlbam: ids for mlbam, ids in used.items() if len(ids) > 1}
     if dupes:
         raise SystemExit(f"mlbam maps to more than one pool id: {dupes}")
-    return pool, crosswalk
+    return pool_rows, crosswalk
 
 
 def lookup_leo(bio_rows):
@@ -409,7 +525,7 @@ def pick_list_row(rows):
     return min(rows, key=lambda row: int(row["rank"]))
 
 
-def build(muncy_as_athletics):
+def build(muncy_as_athletics, pool_src):
     DYN.mkdir(parents=True, exist_ok=True)
     rw_rows = read_csv(RW_SRC)
     ba_rows = read_csv(BA_SRC)
@@ -424,8 +540,10 @@ def build(muncy_as_athletics):
         if mlbam in bio_by_id:
             raise SystemExit(f"duplicate bio mlbam {mlbam}")
         bio_by_id[mlbam] = row
-    pool, crosswalk = load_pool_crosswalk(bio_by_id)
-    pool_names = {n(row["player"]) for row in pool}
+    pool_rows = read_csv(pool_src)
+    added_ages = extend_bio(bio_by_id, pool_rows)
+    pool, crosswalk = load_pool_crosswalk(bio_by_id, pool_rows)
+    pool_names = {n(row["player"]) for row in crosswalk}
     pool_mlbams = {row["mlbam"] for row in crosswalk}
     pipe_by_id = {}
     for row in pipeline_rows:
@@ -455,11 +573,13 @@ def build(muncy_as_athletics):
         ["mlbam", "scenario_weights", "risk"],
         [{"mlbam": leo, "scenario_weights": "0.06@400;0.30@250;0.64@0", "risk": "0.75"}],
     )
-    write_csv(
-        DYN / "bio.csv",
-        ["mlbam", "age_2027-04-01"],
-        [{"mlbam": norm_id(row["mlbam"]), "age_2027-04-01": row.get("age_2027-04-01", "")} for row in bio_rows],
-    )
+    bio_out = [{"mlbam": norm_id(row["mlbam"]), "age_2027-04-01": row.get("age_2027-04-01", "")} for row in bio_rows]
+    have_age = {row["mlbam"] for row in bio_out}
+    for row in added_ages:
+        if row["mlbam"] not in have_age:
+            bio_out.append({"mlbam": row["mlbam"], "age_2027-04-01": row["age_2027-04-01"]})
+            have_age.add(row["mlbam"])
+    write_csv(DYN / "bio.csv", ["mlbam", "age_2027-04-01"], bio_out)
     write_csv(
         DYN / "crosswalk.csv",
         ["mlbam", "pool_id", "name_audit", "match_method"],
@@ -564,11 +684,19 @@ def build(muncy_as_athletics):
     )
 
     join_rows = {row["pool_id"]: row for row in read_csv(JOIN_SRC)}
-    if set(join_rows) != {row["pool_id"] for row in ranked}:
-        raise SystemExit("pool_dynasty_join.csv pool ids do not match the ranked pool")
+    ranked_ids = {row["pool_id"] for row in ranked}
+    new_ids = sorted(ranked_ids - set(join_rows))
+    left_ids = sorted(set(join_rows) - ranked_ids)
+    print(f"name-join intersection {len(ranked_ids & set(join_rows))}; new pool ids {len(new_ids)}; left the priced pool {len(left_ids)}")
+    if new_ids:
+        print("not in pool_dynasty_join.csv: " + ", ".join(new_ids))
+    if left_ids:
+        print("in pool_dynasty_join.csv but not in the priced pool: " + ", ".join(left_ids))
     diffs = []
     for row in ranked:
-        old = join_rows[row["pool_id"]]
+        old = join_rows.get(row["pool_id"])
+        if old is None:
+            continue
         changed = []
         for field in ("rw", "ba", "pipe_eta"):
             old_value = (old.get(field) or "").strip()
@@ -621,6 +749,10 @@ def build(muncy_as_athletics):
     print(f"not in pool {len(not_in_pool)} (matched outside pool {outside}; no candidate {blank})")
     print(f"unresolved {len(unresolved)}")
     print(f"ranked pool players {ranked_n} of {len(ranked)}")
+    print(f"priced pool rows {len(pool)}")
+    print(f"bio ages added beyond player_bio.csv: {len(added_ages)}")
+    for row in added_ages:
+        print(f"  {row['pool_id']} {row['name']} {row['mlbam']} age {row['age_2027-04-01']} ({row['source']})")
     print(f"crosswalk differences {len(diffs)}")
     print(f"leo de vries mlbam {leo}")
     print(f"prospect eligible {sum(1 for row in eligibility if row['prospect_eligible'] == '1')} of {len(eligibility)}")
@@ -644,8 +776,13 @@ def main():
         action="store_true",
         help="Map both Max Muncy list rows to Athletics 691777 instead of Dodgers 571970.",
     )
+    parser.add_argument(
+        "--pool-src",
+        default=str(POOL_SRC),
+        help="priced pool CSV (default steamer/values_2027_steamer.csv), joined to the seed for id coverage",
+    )
     args = parser.parse_args()
-    unresolved = build(args.muncy_as_athletics)
+    unresolved = build(args.muncy_as_athletics, Path(args.pool_src))
     if unresolved:
         print(f"unresolved rows remain: {unresolved}", file=sys.stderr)
         return 1

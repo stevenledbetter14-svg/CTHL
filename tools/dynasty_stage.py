@@ -496,7 +496,7 @@ def format_sections(dyn):
     for side in 'HP':
         bits.append(f"{side} cash ${dyn['side_cash'][side]:,.0f} scale {dyn['scales'][side]:.4f} "
                     f"(side total ${dyn['side_total'][side]:,} = target)")
-    lines.append('Per-side shrink on the above-$2 part: ' + '; '.join(bits) + '.')
+    lines.append(f'Per-side shrink on the above-${FLOOR:.0f} part: ' + '; '.join(bits) + '.')
     lines.append('')
     if dyn['tie_aav'] or dyn['tie_dyn']:
         lines.append(f"dyn$ tie-break (bdr, mlbam) vs the reference's player-name tie-break: "

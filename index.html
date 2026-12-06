@@ -6,11 +6,11 @@
 <title>CTHL 2027</title>
 <style>
 /* Card-back faces only (2026-11-28). The rest of the app stays on --font. */
-@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.02-1') format('woff2')}
-@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.02-1') format('woff2')}
-@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.02-1') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.02-1') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.02-1') format('woff2')}
+@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.06-1') format('woff2')}
+@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.06-1') format('woff2')}
+@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.06-1') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.06-1') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.06-1') format('woff2')}
 :root{
   --bg:#f2f3f5; --panel:#ffffff; --panel2:#f4f6f8; --line:#d9dbde;
   --text:#232323; --dim:#757678; --accent:#004ace; --navy:#00259e; --link:#3787d9;
@@ -453,50 +453,50 @@ a{color:var(--link)}
    write-up, yellow info bar. Triangles sit in the V notches between the
    banner and the body, and between the body and the info bar. Light colors
    keep g >= r so the purple sweep (b>150 && r>90 && g<r) stays quiet. */
-.cf-back{background:#c4c4b0;background-image:radial-gradient(rgba(0,0,0,.06) 1px,transparent 1px);background-size:5px 5px;border:3px solid #6d6a62;border-radius:10px;padding:14px 26px 14px;color:#14246b}
+.cf-back{background-color:#d2c6a4;background-image:linear-gradient(180deg,rgba(90,70,30,.05),rgba(255,250,230,.04) 40%,rgba(70,50,20,.08)),var(--card-tex);background-size:auto,cover;background-position:center;border:3px solid #6a5e4a;border-radius:8px;padding:14px 26px 14px;color:#1c2f62}
 .cb-stack{position:relative}
 .cb-top{display:block}
 .cb-ban{position:relative;height:54px}
 .cb-ban .o,.cb-ban .i{position:absolute;inset:0}
-.cb-ban .o{background:#13296b;clip-path:polygon(0 27px,27px 0,calc(100% - 27px) 0,100% 27px,calc(100% - 27px) 100%,27px 100%)}
-.cb-ban .i{background:#1d3f9e;clip-path:polygon(2.83px 27px,27.83px 2px,calc(100% - 27.83px) 2px,calc(100% - 2.83px) 27px,calc(100% - 27.83px) 52px,27.83px 52px)}
-.cb-ban .nm{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;gap:0;padding:0 36px;color:#f6f6d8;white-space:nowrap;font-size:30px;line-height:1}
+.cb-ban .o{background:#1c2f62;clip-path:polygon(0 27px,27px 0,calc(100% - 27px) 0,100% 27px,calc(100% - 27px) 100%,27px 100%)}
+.cb-ban .i{background:#3356a8;clip-path:polygon(2.83px 27px,27.83px 2px,calc(100% - 27.83px) 2px,calc(100% - 2.83px) 27px,calc(100% - 27.83px) 52px,27.83px 52px)}
+.cb-ban .nm{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;gap:0;padding:0 36px;color:#f3eed4;white-space:nowrap;font-size:30px;line-height:1}
 .cb-ban .n1,.cb-ban .n2{white-space:nowrap;flex:0 0 auto}
-.cb-ban .n1{font:800 1em/1 Archivo,sans-serif;font-stretch:125%;letter-spacing:.5px;text-transform:uppercase;text-shadow:1px 1px 0 #13296b}
+.cb-ban .n1{font:800 1em/1 Archivo,sans-serif;font-stretch:125%;letter-spacing:.5px;text-transform:uppercase;text-shadow:1px 1px 0 #1c2f62}
 .cb-ban .n2{font:800 .7em/1 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;margin-left:.35em}
-.cb-gap{position:relative;height:18px}
-.cb-tri{position:absolute;top:50%;transform:translateY(-50%);width:12px;height:16px;display:block;pointer-events:none}
+.cb-gap{position:relative;height:16px}
+.cb-tri{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:32px;display:block;pointer-events:none}
 .cb-tri.l{left:0}
 .cb-tri.r{right:0}
 .cb-body{position:relative;clip-path:polygon(0 12px,12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px))}
 .cb-body .o,.cb-body .i{position:absolute;inset:0;pointer-events:none}
-.cb-body .o{background:#13296b;clip-path:polygon(0 12px,12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px))}
-.cb-body .i{background:#d4d7e0;clip-path:polygon(2px 12.83px,12.83px 2px,calc(100% - 12.83px) 2px,calc(100% - 2px) 12.83px,calc(100% - 2px) calc(100% - 12.83px),calc(100% - 12.83px) calc(100% - 2px),12.83px calc(100% - 2px),2px calc(100% - 12.83px))}
+.cb-body .o{background:#1c2f62;clip-path:polygon(0 12px,12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px))}
+.cb-body .i{background:#d5d4c8;clip-path:polygon(2px 12.83px,12.83px 2px,calc(100% - 12.83px) 2px,calc(100% - 2px) 12.83px,calc(100% - 2px) calc(100% - 12.83px),calc(100% - 12.83px) calc(100% - 2px),12.83px calc(100% - 2px),2px calc(100% - 12.83px))}
 .cb-body .c{position:relative;padding:2px}
-.cb-grid{overflow-x:auto;background:#ece27a;color:#14246b;padding:8px 14px 6px;clip-path:polygon(0 10.5px,10.5px 0,calc(100% - 10.5px) 0,100% 10.5px,100% 100%,0 100%);border-bottom:2px solid #13296b}
-.cb-grid table{border-collapse:collapse;width:100%;font:700 19px/1.25 'Barlow Condensed',sans-serif;font-variant-numeric:tabular-nums;color:#14246b}
-.cb-grid caption{caption-side:top;text-align:left;font:700 14px/1.1 'Barlow Condensed',sans-serif;letter-spacing:.8px;text-transform:uppercase;color:#14246b;padding:0 0 4px}
-.cb-grid th{background:transparent;color:#14246b;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;text-transform:uppercase;text-align:right;border-bottom:2px solid #13296b;padding:0 4px 1px;white-space:nowrap}
-.cb-grid td{padding:1px 4px;text-align:right;white-space:nowrap;border-bottom:none;color:#14246b;background:transparent}
+.cb-grid{overflow-x:auto;background-color:#e2d36a;background-image:var(--card-tex);background-size:cover;background-blend-mode:soft-light;color:#1c2f62;padding:8px 14px 6px;clip-path:polygon(0 10.5px,10.5px 0,calc(100% - 10.5px) 0,100% 10.5px,100% 100%,0 100%);border-bottom:2px solid #1c2f62}
+.cb-grid table{border-collapse:collapse;width:100%;font:700 19px/1.25 'Barlow Condensed',sans-serif;font-variant-numeric:tabular-nums;color:#1c2f62}
+.cb-grid caption{caption-side:top;text-align:left;font:700 14px/1.1 'Barlow Condensed',sans-serif;letter-spacing:.8px;text-transform:uppercase;color:#1c2f62;padding:0 0 4px}
+.cb-grid th{background:transparent;color:#1c2f62;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;text-transform:uppercase;text-align:right;border-bottom:2px solid #1c2f62;padding:0 4px 1px;white-space:nowrap}
+.cb-grid td{padding:1px 4px;text-align:right;white-space:nowrap;border-bottom:none;color:#1c2f62;background:transparent}
 .cb-grid th.l,.cb-grid td.l{text-align:left}
 .cb-grid tr.tot td{font-weight:800}
 .cb-grid tr.mlb td{font-weight:700}
-.cb-grid tr.proj td{font-style:italic;background:transparent;border-top:2px solid #13296b}
+.cb-grid tr.proj td{font-style:italic;background:transparent;border-top:2px solid #1c2f62}
 .cb-grid td.none{text-align:left;font-style:italic}
 .cb-grid tr:hover td,.cb-grid tr.proj:hover td{background:transparent}
-.cb-empty{font:700 13px/1.25 'Barlow Condensed',sans-serif;letter-spacing:.5px;text-transform:uppercase;color:#14246b;padding:3px 2px 2px}
-.cb-wu{font-family:Barlow,sans-serif;font-weight:500;font-style:normal;font-size:18px;line-height:1.42;color:#14246b;padding:10px 18px 12px;background:transparent;border:none}
+.cb-empty{font:700 13px/1.25 'Barlow Condensed',sans-serif;letter-spacing:.5px;text-transform:uppercase;color:#1c2f62;padding:3px 2px 2px}
+.cb-wu{font-family:Barlow,sans-serif;font-weight:500;font-style:normal;font-size:18px;line-height:1.42;color:#1c2f62;padding:10px 18px 12px;background:transparent;border:none}
 .cb-wu.long{font-size:17px}
 .cb-wu:empty{padding:5px 14px;min-height:0}
 .cb-info{position:relative;min-height:64px;display:flex;align-items:stretch}
 .cb-info .o,.cb-info .i{position:absolute;inset:0;pointer-events:none}
-.cb-info .o{background:#13296b;clip-path:polygon(0 50%,22px 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,22px 100%)}
-.cb-info .i{background:#ece27a;clip-path:polygon(2.83px 50%,23px 2px,calc(100% - 23px) 2px,calc(100% - 2.83px) 50%,calc(100% - 23px) calc(100% - 2px),23px calc(100% - 2px))}
-.cb-info .bio{position:relative;z-index:1;flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:6px 8px 6px 32px;font:700 17px/1.15 'Barlow Condensed',sans-serif;letter-spacing:.3px;text-transform:uppercase;color:#14246b;white-space:nowrap}
+.cb-info .o{background:#1c2f62;clip-path:polygon(0 50%,22px 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,22px 100%)}
+.cb-info .i{background-color:#e2d36a;background-image:var(--card-tex);background-size:cover;background-blend-mode:soft-light;clip-path:polygon(2.83px 50%,23px 2px,calc(100% - 23px) 2px,calc(100% - 2.83px) 50%,calc(100% - 23px) calc(100% - 2px),23px calc(100% - 2px))}
+.cb-info .bio{position:relative;z-index:1;flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:6px 8px 6px 32px;font:700 17px/1.15 'Barlow Condensed',sans-serif;letter-spacing:.3px;text-transform:uppercase;color:#1c2f62;white-space:nowrap}
 .cb-info .bio span{margin-right:14px}
 .cb-info .bio b{font-weight:800}
-.cb-info .bdg{position:relative;z-index:1;flex:0 0 122px;width:122px;background:#1d3f9e;color:#fff;clip-path:polygon(0 2px,calc(100% - 23px) 2px,calc(100% - 2.83px) 50%,calc(100% - 23px) calc(100% - 2px),0 calc(100% - 2px));display:flex;align-items:center;justify-content:center;padding-right:16px}
-.cb-info .bdg span{font:900 24px/1 Archivo,sans-serif;font-stretch:112%;font-style:italic;color:#fff;letter-spacing:1px;transform:skewX(-6deg)}
+.cb-info .bdg{position:relative;z-index:1;flex:0 0 122px;width:122px;background:#3356a8;color:#f3eed4;clip-path:polygon(0 2px,calc(100% - 23px) 2px,calc(100% - 2.83px) 50%,calc(100% - 23px) calc(100% - 2px),0 calc(100% - 2px));display:flex;align-items:center;justify-content:center;padding-right:16px}
+.cb-info .bdg span{font:900 24px/1 Archivo,sans-serif;font-stretch:112%;font-style:italic;color:#f3eed4;letter-spacing:1px;transform:skewX(-6deg)}
 .pc-body{background:#fff;padding:16px 22px 18px}
 @media(max-width:900px){
   .cb-wu,.cb-wu.long{font-size:17px}
@@ -517,7 +517,6 @@ a{color:var(--link)}
   .cb-info .bio{font-size:13.5px;line-height:1.2;white-space:normal;height:auto;align-self:center;overflow-wrap:break-word;padding:8px 98px 8px 26px}
   .cb-info .bdg{position:absolute;top:0;bottom:0;right:0;width:84px;height:auto;flex:none;z-index:2;padding:0 18px 0 12px}
   .cb-info .bdg span{font-size:17px;letter-spacing:0;transform:none}
-  .cb-tri{width:10px;height:14px}
   .cb-wu,.cb-wu.long{font-size:15.5px}
 }
 .pc-sec{font-size:13.5px;text-transform:uppercase;letter-spacing:.7px;color:var(--dim);font-weight:700;border-bottom:2px solid #e8ebf0;padding-bottom:5px;margin:14px 0 9px}
@@ -563,6 +562,39 @@ a{color:var(--link)}
   .dlhead,.dlcols{grid-template-columns:1fr}
   .dlhc:not(:first-child){display:none}
 }
+
+/* Future Stars page — Bo Jackson homage, CSS only. No Topps wordmark, no club logos. */
+.fs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.fscard{cursor:pointer;border-radius:8px;border:8px solid transparent;padding:0;
+  background:linear-gradient(#f1f2f2,#f1f2f2) padding-box,
+    repeating-linear-gradient(90deg,#b49c76 0 2px,#d8c098 2px 5px,#c8b088 5px 8px,#d0b890 8px 11px) border-box;
+  color:#1c2f62}
+.fscard .fs-mark{padding:8px 12px 0}
+.fscard .fs-fu,.fscard .fs-st{font-family:'Segoe Script','Brush Script MT',Georgia,serif;font-style:italic;font-weight:900;font-size:28px;line-height:1}
+.fscard .fs-fu{background:linear-gradient(90deg,#4a7770,#798560,#a29c59,#d0a860);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1px #1a1208}
+.fscard .fs-st{color:#d0a860;-webkit-text-stroke:1px #1a1208}
+.fscard .fs-star{color:#d8a058;-webkit-text-stroke:1px #1a1208;font-size:26px;margin-left:2px}
+.fscard .fs-plate{margin:6px 10px 0;background:#e0a860;color:#111;font-weight:900;letter-spacing:.4px;text-transform:uppercase;padding:4px 8px}
+.fscard .fs-fields,.fscard .fs-badges{display:flex;flex-wrap:wrap;gap:6px 12px;padding:8px 12px 0;font-size:14px;font-weight:700}
+.fscard .fs-fields b,.fscard .fs-r5 b{font-size:11px;letter-spacing:.4px;text-transform:uppercase;color:#5c5346;margin-right:4px}
+.fs-40.yes{background:#4a7770;color:#fff;border-radius:4px;padding:2px 8px;font-weight:800}
+.fs-40.no{color:#3d2a0c;font-weight:800}
+.fs-draft,.cb-draft{display:inline-block;border:2px solid #1c2f62;color:#1c2f62;font:900 12px/1 Archivo,sans-serif;letter-spacing:1px;padding:3px 6px}
+.cb-draft[hidden],.fs-draft[hidden]{display:none}
+.fscard .fs-wu{margin:8px 10px 12px;padding:8px 10px;background-color:#d2c6a4;background-image:var(--card-tex);background-size:cover;border-radius:4px;font-family:Barlow,sans-serif;font-weight:500;font-size:16px;line-height:1.4;color:#1c2f62;white-space:pre-wrap}
+
+.txban{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:8px 16px;background:#1c2f62;color:#f3eed4;position:sticky;top:0;z-index:40}
+.txban[hidden]{display:none}
+.txban .k{display:block;font-size:10px;letter-spacing:.6px;text-transform:uppercase;opacity:.75;font-weight:800}
+.txban b{font-size:18px;font-weight:800}
+.txban .btn{margin-left:auto}
+
+.txgrid{border-collapse:collapse;width:100%;font-size:14px}
+.txgrid th,.txgrid td{border:1px solid #d9dbde;padding:6px 8px;vertical-align:top;text-align:left;background:#fff}
+.txgrid thead th{background:#eef2f7;font-size:12px;letter-spacing:.3px}
+.txgrid td.on{background:#e2d36a;box-shadow:inset 0 0 0 2px #1c2f62}
+.txgrid .pn{display:block;font-size:11px;font-weight:800;color:#757678}
+.txgrid .nm{display:block;font-weight:700;color:#1c2f62}
 </style>
 </head>
 <body>
@@ -575,6 +607,7 @@ a{color:var(--link)}
     <span id="clubChips" style="display:contents"></span>
   </div>
 </header>
+<div id="taxiBanner" class="txban" hidden></div>
 <main>
 
 <!-- ============ DRAFT LIST ============ -->
@@ -698,30 +731,22 @@ a{color:var(--link)}
   </div>
 </div>
 
-<!-- ============ TAXI ============ -->
-<div class="view" id="view-taxi">
-  <div class="draftgrid">
-    <div class="card">
-      <!-- 2026-08-16: the standalone "Taxi Draft Order" strip card that used to
-           sit above this was removed — it cost a full card (heading + two rows)
-           to show information that's now baked into these cards, which are laid
-           out in draft order and numbered 1-10. Nothing was lost, and the board
-           moved a card-height up the page. -->
-      <h2>Taxi Tracker <span class="muted" id="taxiFillCount"></span> <span class="muted" style="font-weight:600">· in draft order, worst to first</span></h2>
-      <div class="teamgrid tx3" id="taxiTeamCards"></div>
-    </div>
-    <div class="card">
-      <h2>Taxi Board <span class="muted">— best available, click a name to assign a team</span></h2>
-      <div class="row" style="margin-bottom:10px">
-        <div class="filterbar" id="taxiBoardMode" style="margin-bottom:0"></div>
-        <input id="taxiBoardSearch" placeholder="Search player…" style="width:200px">
-      </div>
-      <div class="filterbar" id="taxiBoardPos"></div>
-      <div class="filterbar" id="taxiMlbFilter"></div>
-      <div class="poolscroll">
-        <table id="taxiBoardTable" class="pool fixw"></table>
-      </div>
-    </div>
+<!-- ============ FUTURE STARS ============ -->
+<div class="view" id="view-futures">
+  <div class="card">
+    <h2>Future Stars <span class="muted" id="fsCount"></span></h2>
+    <p class="muted" style="margin-bottom:10px">Sorted by ETA, then overall pool rank. A player leaves this page once drafted.</p>
+    <div class="filterbar" id="fsFilters"><button type="button" id="fs40Btn" onclick="toggleFs40()">On 40-man</button></div>
+    <div class="fs-grid" id="fsGrid"></div>
+  </div>
+</div>
+
+<!-- ============ TAXI PICKS ============ -->
+<div class="view" id="view-taxipicks">
+  <div class="card">
+    <h2>Taxi Picks</h2>
+    <p class="muted" style="margin-bottom:10px">Five rounds, ten teams, straight 1–10. The highlighted cell is on the clock.</p>
+    <div class="poolscroll"><div id="taxiPickGrid"></div></div>
   </div>
 </div>
 
@@ -804,8 +829,9 @@ a{color:var(--link)}
       <div class="cf-sale">
         <div id="dlgSaleSection">
           <div class="pc-sec" id="dlgSaleLabel">Enter the sale</div>
+          <div id="dlgTaxiAssign" class="statline" hidden></div>
           <div class="cf-entry">
-            <div style="flex:1;min-width:0"><label style="display:block;margin-bottom:3px">Team</label><select id="dlgTeam"></select></div>
+            <div id="dlgTeamWrap" style="flex:1;min-width:0"><label style="display:block;margin-bottom:3px">Team</label><select id="dlgTeam"></select></div>
             <div id="dlgPriceWrap"><label style="display:block;margin-bottom:3px">Price $</label><input type="number" id="dlgPrice" min="1" placeholder="—" autocomplete="off"></div>
           </div>
           <div class="muted" id="dlgMax" style="margin:6px 0 0;font-size:14px"></div>
@@ -826,16 +852,17 @@ a{color:var(--link)}
       <div class="cb-stack">
         <div class="cb-top"><div class="cb-ban"><div class="o"></div><div class="i"></div><div class="nm" id="cbName"></div></div></div>
         <div class="cb-gap">
-          <svg class="cb-tri l" viewBox="0 0 16 24" aria-hidden="true"><polygon points="1.2,1.2 14.8,12 1.2,22.8" fill="#ece27a" stroke="#13296b" stroke-width="1.6" stroke-linejoin="round"/></svg>
-          <svg class="cb-tri r" viewBox="0 0 16 24" aria-hidden="true"><polygon points="14.8,1.2 1.2,12 14.8,22.8" fill="#ece27a" stroke="#13296b" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <svg class="cb-tri l" viewBox="0 0 30 32" aria-hidden="true"><polygon points="1.4,1.5 28.2,16 1.4,30.5" fill="#e2d36a" stroke="#1c2f62" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          <svg class="cb-tri r" viewBox="0 0 30 32" aria-hidden="true"><polygon points="28.6,1.5 1.8,16 28.6,30.5" fill="#e2d36a" stroke="#1c2f62" stroke-width="1.7" stroke-linejoin="round"/></svg>
         </div>
         <div class="cb-body"><div class="o"></div><div class="i"></div><div class="c">
           <div id="cbStats"></div>
+          <div class="cb-draft" id="cbDraft" hidden>DRAFT</div>
           <div class="cb-wu" id="cbWriteup"></div>
         </div></div>
         <div class="cb-gap">
-          <svg class="cb-tri l" viewBox="0 0 16 24" aria-hidden="true"><polygon points="1.2,1.2 14.8,12 1.2,22.8" fill="#ece27a" stroke="#13296b" stroke-width="1.6" stroke-linejoin="round"/></svg>
-          <svg class="cb-tri r" viewBox="0 0 16 24" aria-hidden="true"><polygon points="14.8,1.2 1.2,12 14.8,22.8" fill="#ece27a" stroke="#13296b" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <svg class="cb-tri l" viewBox="0 0 30 32" aria-hidden="true"><polygon points="1.4,1.5 28.2,16 1.4,30.5" fill="#e2d36a" stroke="#1c2f62" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          <svg class="cb-tri r" viewBox="0 0 30 32" aria-hidden="true"><polygon points="28.6,1.5 1.8,16 28.6,30.5" fill="#e2d36a" stroke="#1c2f62" stroke-width="1.7" stroke-linejoin="round"/></svg>
         </div>
         <div class="cb-info"><div class="o"></div><div class="i"></div><div class="bio" id="cbBio"></div><div class="bdg"><span>CTHL</span></div></div>
       </div>
@@ -855,21 +882,23 @@ a{color:var(--link)}
      club logos, card write-ups) lives in data/*.js: one plain script each, loaded in order
      before the app. Every ?v= below must equal APP_VER: bump them together on
      each deploy so a browser never runs new code on an old cached data file. -->
-<script src="data/seed-2027.js?v=2026.12.02-1"></script>
-<script src="data/aav-2027.js?v=2026.12.02-1"></script>
-<script src="data/cards-2027.js?v=2026.12.02-1"></script>
-<script src="data/keepers-2027.js?v=2026.12.02-1"></script>
-<script src="data/rotoid.js?v=2026.12.02-1"></script>
-<script src="data/logos.js?v=2026.12.02-1"></script>
-<script src="data/writeups-2027.js?v=2026.12.02-1"></script>
-<script src="data/bio-2027.js?v=2026.12.02-1"></script>
+<script src="data/seed-2027.js?v=2026.12.06-1"></script>
+<script src="data/aav-2027.js?v=2026.12.06-1"></script>
+<script src="data/cards-2027.js?v=2026.12.06-1"></script>
+<script src="data/keepers-2027.js?v=2026.12.06-1"></script>
+<script src="data/rotoid.js?v=2026.12.06-1"></script>
+<script src="data/logos.js?v=2026.12.06-1"></script>
+<script src="data/writeups-2027.js?v=2026.12.06-1"></script>
+<script src="data/bio-2027.js?v=2026.12.06-1"></script>
+<script src="data/prospects-2027.js?v=2026.12.06-1"></script>
 <script>
 /* App build stamp (footer). Bump APP_VER on every deployed build: open pages
    fetch index.html now and then, and a different APP_VER shows the "New
    version" banner. Independent of SEED_VER, which is about the player pool.
    The data <script> tags above carry ?v=<APP_VER>: change them with it. */
-const APP_VER = '2026.12.02-1';
-const APP_BUILT = '2026-12-02';
+const APP_VER = '2026.12.06-1';
+document.documentElement.style.setProperty('--card-tex', 'url("data/topps-cardboard-texture-2026-12-03.webp?v=' + APP_VER + '")');
+const APP_BUILT = '2026-12-06';
 /* Data-file guard (2026-11-16). If a data file is missing, failed to load or
    is tagged for a different build, the app does not start: "CTHL" in the
    header turns red and a red box says what failed. Both app scripts below
@@ -883,7 +912,8 @@ const DATA_FAIL = (function(){
     'rotoid.js': typeof ROTOID !== 'undefined',
     'logos.js': typeof LOGO !== 'undefined',
     'writeups-2027.js': typeof WRITEUPS2027 !== 'undefined',
-    'bio-2027.js': typeof BIO !== 'undefined'
+    'bio-2027.js': typeof BIO !== 'undefined',
+    'prospects-2027.js': typeof PROSPECTS2027 !== 'undefined'
   };
   const bad = [];
   const tags = [...document.querySelectorAll('script[src^="data/"]')].map(s => s.getAttribute('src'));
@@ -908,8 +938,10 @@ const DATA_FAIL = (function(){
 <script>
 if(DATA_FAIL) throw new Error(DATA_FAIL);   /* data-file guard above */
 /* ================= STATE ================= */
+const TAXI_ORDER = ["Xpress","Sweathogs","Never Catch Up","Dealers","Domers","Birdland","Sisolak & Son","BozOs","Fruitdaloom","Money Bags"];
 const DEFAULTS = {
   budget:260, slots:25, maxKeep:5, taxiRounds:5,
+  taxiOrder: TAXI_ORDER.slice(),
   rosterSlots:"C,C,1B,2B,3B,SS,MI,CI,OF,OF,OF,OF,OF,DH,P,P,P,P,P,P",
   basis:2570, hitShare:0.75, nH:172, nP:78, gH:1.40, gP:1.55,
   wts:{AVG:1,HR:1,R:1,RBI:1,SB:1,ERA:1,KBB:1,SV:1,W:1},
@@ -1002,7 +1034,19 @@ const POOL_OVERRIDES = {
     "p7bdc968": "CLE",   // Kris Bubic (was NL)
     "p2db3997": "DET",   // Luis Gil (was NYY)
     "pfc2e6a5": "DET",   // Kevin Gausman (was NL)
-    "pd39630d": "TOR"   // Jazz Chisholm Jr. (was NYY)
+    "pd39630d": "TOR",   // Jazz Chisholm Jr. (was NYY)
+    "p9b2bd6c": "TEX",   // Luke Raley (was SEA) 2026-11-30 TEX
+    "pc6e50df": "TEX",   // Cedric Mullins (was TBR) 2026-11-30 TEX
+    "p31dec4f": "TBR",   // Jeffrey Springs (was ATH) 2026-12-01 TBR
+    "pa84e7a9": "NYY",   // Philip Abner (was BAL) 2026-11-30 NYY
+    "p7178ba0": "NYY",   // Victor Robles (was SEA) 2026-12-01 NYY
+    "p44d82a5": "DET",   // Davis Schneider (was TOR) 2026-12-01 DET
+    "pb4d66a3": "ATH",   // George Valera (was CLE) 2026-12-01 ATH
+    "p303bef8": "DET",   // Jake Miller (was DET) 2026-11-26 DET
+    "p38fc373": "DET",   // Trey Sweeney (was DET) 2026-11-26 DET
+    "pe7a4630": "SEA",   // Jose Caballero (was NYY) 2026-11-30 SEA
+    "p641cbf1": "NYY",   // Michael Rucker (was SEA) 2026-11-30 NYY
+    "p5051c1c": "SEA"   // Korey Lee (was CHW) 2026-12-01 SEA
   },
   "status": {
     "p18f135d": "nl:WSH",   // Connelly Early (NL) - Traded to NL (WSH)
@@ -1016,18 +1060,18 @@ const POOL_OVERRIDES = {
     "paa05e11": "fa",   // Austin Hays (NL) - FA
     "pe8e25d9": "fa",   // Andrew Kittredge (BAL) - FA
     "p6513270": "fa",   // Chris Bassitt (BAL) - FA
-    "p269e0d3": "fa",   // Trevor Rogers (BAL) - FA
+    "p269e0d3": "nl:CHC",   // Trevor Rogers (BAL) - Signed with NL (CHC) 2026-11-25
     "p11e20b8": "fa",   // Zach Eflin (BAL) - FA
     "p72fdf20": "fa",   // Rhys Hoskins (CLE) - FA
-    "pb0c4312": "fa",   // Gleyber Torres (DET) - FA
+    "pb0c4312": "nl:PHI",   // Gleyber Torres (DET) - Traded to NL (PHI) 2026-12-02
     "p153e7c2": "fa",   // Jack Flaherty (DET) - FA
-    "p8f2c6ec": "fa",   // Bryan Abreu (HOU) - FA
-    "pe531696": "fa",   // Daulton Varsho (HOU) - FA
+    "p8f2c6ec": "nl:SDP",   // Bryan Abreu (HOU) - Signed with NL (SDP) 2026-11-30
+    "pe531696": "nl:PHI",   // Daulton Varsho (HOU) - Signed with NL (PHI) 2026-12-01
     "pb12aa1f": "fa",   // Carlos Estevez (KCR) - FA
     "p2587be6": "fa",   // Jonathan India (KCR) - FA
     "p6693403": "fa",   // Adam Frazier (LAA) - FA
     "p4787f93": "fa",   // Jorge Soler (LAA) - FA
-    "p7e26f36": "fa",   // Yoan Moncada (LAA) - FA
+    "p7e26f36": "nl:CHC",   // Yoan Moncada (LAA) - Signed with NL (CHC) 2026-12-01
     "p9c3a23c": "fa",   // Josh Bell (MIN) - FA
     "p3a12917": "fa",   // Taylor Rogers (MIN) - FA
     "peffddee": "fa",   // Paul Goldschmidt (NYY) - FA
@@ -1035,23 +1079,18 @@ const POOL_OVERRIDES = {
     "p73c1cd2": "fa",   // J.P. Crawford (SEA) - FA
     "pe4ddf9b": "fa",   // Randy Arozarena (SEA) - FA
     "p8e81973": "fa",   // Taylor Ward (SEA) - FA
-    "p7178ba0": "fa",   // Victor Robles (SEA) - FA
     "p2789d05": "fa",   // Jake Fraley (TBR) - FA
     "p6e7836a": "fa",   // Chris Martin (TEX) - FA
     "pccb1c51": "fa",   // George Springer (TOR) - FA
     "p74c9df6": "fa",   // Lenyn Sosa (TOR) - FA
     "peb25f8a": "fa",   // Max Scherzer (TOR) - FA
     "pe05b3e1": "fa",   // Shane Bieber (TOR) - FA
-    "pc6e50df": "fa",   // Cedric Mullins (TBR) - FA
     "p5a9196f": "fa",   // Jeff McNeil (ATH) - FA
-    "p31dec4f": "fa",   // Jeffrey Springs (ATH) - FA
     "p254b0c4": "fa",   // Kenley Jansen (DET) - FA
     "p6bd8c67": "fa",   // Kyle Higashioka (TEX) - FA
     "p93bd04c": "fa",   // Ryan Mountcastle (BAL) - FA
     "pf2a74de": "nl:ATL",   // Cameron Foster (BAL) - Traded to NL (ATL)
-    "pa84e7a9": "nl:WSH",   // Philip Abner (BAL) - Traded to NL (WSH)
     "p19e9619": "fa",   // Rece Hinds (BAL) - FA
-    "pb4d66a3": "fa",   // George Valera (CLE) - FA
     "p2c1eea1": "nl:COL",   // Luis Castillo (CHW) - Traded to NL (COL)
     "peeeacbe": "nl:COL",   // Davis Martin (CHW) - Traded to NL (COL)
     "p4274a3e": "fa",   // Jesse Scholtens (TBR) - FA
@@ -1064,20 +1103,24 @@ const POOL_OVERRIDES = {
     "p838f5d1": "nl:CHC",   // Joey Bart (CHW) - Traded to NL (CHC)
     "pd42fddb": "fa",   // Nick Mears (KCR) - FA
     "pacaab5e": "nl:NYM",   // Yunior Tur (ATH) - Traded to NL (NYM)
-    "p303bef8": "fa",   // Jake Miller (DET) - FA
-    "p38fc373": "fa",   // Trey Sweeney (DET) - FA
-    "p6d76b07": "fa",   // Connor Wong (BOS) - FA
+    "p6d76b07": "nl:PIT",   // Connor Wong (BOS) - Signed with NL (PIT) 2026-11-30
     "p1276a52": "fa",   // Anthony Gose (KCR) - FA
     "p459c945": "nl:COL",   // Chase Lee (TOR) - Traded to NL (COL)
     "pf179f2d": "fa",   // Cole Sulser (TBR) - FA
-    "p44d82a5": "fa",   // Davis Schneider (TOR) - FA
     "pf26149e": "fa",   // Fernando Cruz (NYY) - FA
     "p8f6d055": "nl:ARI",   // Johan Oviedo (BOS) - Traded to NL (ARI)
     "pc1d3fcf": "nl:PHI",   // Jordan Leasure (CHW) - Traded to NL (PHI)
     "pa365141": "fa",   // José Buttó (TEX) - FA
     "pb239f3c": "fa",   // Kyle Isbel (KCR) - FA
-    "p9b2bd6c": "fa",   // Luke Raley (SEA) - FA
-    "p2607679": "fa"   // Taylor Trammell (HOU) - FA
+    "p2607679": "nl:ATL",   // Taylor Trammell (HOU) - Signed with NL (ATL) 2026-12-01
+    "p8673472": "nl:SDP",   // Jarren Duran (BOS) - Traded to NL (SDP) 2026-12-01
+    "p727d834": "nl:ARI",   // Anthony Banda (MIN) - Signed with NL (ARI) 2026-12-01
+    "p521b4ab": "nl:SFG",   // Brendan Cellucci (TOR) - Traded to NL (SFG) 2026-12-01
+    "p771c474": "nl:PIT",   // Nolan Hoffman (KCR) - Traded to NL (PIT) 2026-12-01
+    "p71d904f": "nl:COL",   // Rikuu Nishida (CHW) - Traded to NL (COL) 2026-12-01
+    "pabd8121": "nl:ATL",   // José Tena (CLE) - Claimed by NL (ATL) 2026-11-30
+    "p9fb9af5": "nl:ATL",   // Michael Helman (TEX) - Traded to NL (ATL) 2026-11-26
+    "pde0972c": "fa"   // Garrett Acton (MIN) - FA 2026-12-01
   },
   "exclude": [
 
@@ -1169,7 +1212,7 @@ function fillMissingBakedKeepers(){
     if(!taken && n < max) S.picks.push(JSON.parse(JSON.stringify(b)));
   });
 }
-const SEED_VER = '2027-actuals.14';
+const SEED_VER = '2027-actuals.15';
 /* APP_VER / APP_BUILT: defined in the data-file guard script above. */
 function seedState(){
   const s = SEED2026 ? JSON.parse(JSON.stringify(SEED2026)) : blankState();
@@ -1438,6 +1481,7 @@ function cardBack(p){
   const wuel=$('cbWriteup');
   wuel.textContent = text;
   wuel.classList.toggle('long', text.length > 900);
+  const draftEl = $('cbDraft'); if(draftEl) draftEl.hidden = !writeupDraft(p.id);
   $('cbBio').innerHTML = cardBioHTML(typeof BIO === 'undefined' ? null : BIO[p.id]);
 }
 /* ================= DRAFTING ================= */
@@ -1486,11 +1530,15 @@ function openPick(id, mode){
   $('dlgRw').textContent = ru.direct ? 'Rotoworld' : 'Rotoworld ↗search';
 
   const confirmBtn=$('dlgConfirmBtn');
+  confirmBtn.style.display = '';
+  const teamWrap=$('dlgTeamWrap'); if(teamWrap) teamWrap.style.display='';
+  const assign=$('dlgTaxiAssign'); if(assign){ assign.hidden=true; assign.textContent=''; }
   if(!p.pick){
-    // undrafted — "enter the sale" flow, or (2026-08-08) a taxi-assignment
-    // flow when opened from the Taxi Board: no price/budget, just pick a
-    // team and land on that team's next open taxi round
-    dlgTaxiMode = !!taxiMode; dlgKeepMode = !!keepMode2;
+    // undrafted — auction sale, unless 250 salaried players are already on
+    // rosters. Then this card is only a $0 taxi assignment to the team on
+    // the clock (no price, no team picker, no max-bid math).
+    const forceTaxi = taxiPhaseOn() && !keepMode2;
+    dlgTaxiMode = forceTaxi || !!taxiMode; dlgKeepMode = !!keepMode2 && !forceTaxi;
     $('dlgSaleSection').style.display=''; $('dlgOwnedSection').style.display='none';
     $('dlgSaleLabel').textContent = dlgTaxiMode ? 'Add to taxi squad'
       : dlgKeepMode ? 'Declare keeper' : 'Enter the sale';
@@ -1516,6 +1564,20 @@ function openPick(id, mode){
     if(dlgTaxiMode){ confirmBtn.textContent='Add to Taxi ✔'; confirmBtn.onclick=confirmTaxiPick; }
     else if(dlgKeepMode){ confirmBtn.textContent='Keep 🔒'; confirmBtn.onclick=confirmKeeperPick; }
     else { confirmBtn.textContent='Sold ✔'; confirmBtn.onclick=confirmPick; }
+    if(forceTaxi){
+      $('dlgSaleLabel').textContent = 'Taxi assignment';
+      $('dlgPriceWrap').style.display = 'none';
+      if(teamWrap) teamWrap.style.display = 'none';
+      $('dlgBud').innerHTML = '';
+      $('dlgMax').style.display = 'none';
+      const clock = taxiClock();
+      if(assign){
+        assign.hidden = false;
+        assign.textContent = clock ? ('Pick '+clock.pick+' · Round '+clock.round+' · '+clock.team+' · $0') : 'Taxi draft is complete';
+      }
+      if(!clock) confirmBtn.style.display = 'none';
+      else { confirmBtn.style.display = ''; confirmBtn.textContent = 'Assign $0'; confirmBtn.onclick = confirmTaxiPick; }
+    }
   } else if(p.pick.taxi){
     // taxi picks aren't priced/slotted like auction picks — the existing
     // correction path for those is remove-and-return, not Move
@@ -1557,6 +1619,10 @@ function maxBid(team, addPrice){
   return { spent, slotsLeft, max: st.budget - spent - (slotsLeft-1), left: st.budget-spent };
 }
 function updateDlgMax(){
+  if(dlgTaxiMode && taxiPhaseOn()){
+    $('dlgBud').innerHTML=''; $('dlgMax').style.display='none';
+    return;
+  }
   const team=$('dlgTeam').value;
   $('dlgBud').innerHTML=''; $('dlgMax').style.display='';
   if(dlgTaxiMode){
@@ -1623,11 +1689,20 @@ function confirmKeeperPick(){
   $('pickDlg').close(); save(); renderAll();
 }
 function confirmTaxiPick(){
-  const team=$('dlgTeam').value;
-  const rounds=S.settings.taxiRounds;
-  if(S.taxi.filter(t=>t.team===team).length>=rounds){ alert(`${team}'s taxi is full (${rounds}/${rounds}).`); return; }
-  let round=1;
-  while(S.taxi.find(t=>t.round===round&&t.team===team)) round++;
+  let team, round;
+  if(taxiPhaseOn()){
+    const clock = taxiClock();
+    if(!clock){ alert('The taxi draft is full.'); return; }
+    team = clock.team;
+    round = clock.round;
+    if((S.taxi||[]).some(t => t.round===round && t.team===team)){ alert('That taxi pick is already filled.'); return; }
+  } else {
+    team=$('dlgTeam').value;
+    const rounds=S.settings.taxiRounds;
+    if(S.taxi.filter(t=>t.team===team).length>=rounds){ alert(`${team}'s taxi is full (${rounds}/${rounds}).`); return; }
+    round=1;
+    while(S.taxi.find(t=>t.round===round&&t.team===team)) round++;
+  }
   dlgPlayer.pick={team,price:0,keeper:false,taxi:true};
   S.taxi.push({round,team,pid:dlgPlayer.id,name:dlgPlayer.name});
   S.picks.push({pid:dlgPlayer.id,name:dlgPlayer.name,team,price:0,keeper:false,taxi:true,t:Date.now()});
@@ -1706,7 +1781,13 @@ function dropKeeper(pid){
    Pick), which just needs a team — the round is whatever's next open for
    THAT team, so no global pick-number bookkeeping is needed here anymore.
    The Taxi Tracker (renderTaxi, teamcard grid) is a pure read/undo view. */
-function taxiOrder(){ return [...S.settings.teams].reverse(); }
+function taxiOrder(){
+  /* Baked order is the source of truth (settings.taxiOrder / TAXI_ORDER).
+     A saved state that never got the key falls back to the constant.
+     Straight 1-10 every round. Not the display-team list turned around. */
+  const o = (S && S.settings && Array.isArray(S.settings.taxiOrder) && S.settings.taxiOrder.length) ? S.settings.taxiOrder : TAXI_ORDER;
+  return o.slice();
+}
 function taxiTotal(){ return taxiOrder().length * S.settings.taxiRounds; }
 function taxiRoundClear(team, round){
   const existing=S.taxi.find(t=>t.round===round&&t.team===team); if(!existing) return;
@@ -1758,8 +1839,8 @@ function taxiCmp(a,b){
    2026-11-20 (Steven: "lose the verbiage 'provisional top 100 prospect' and a
    ranking"): no prospect rank is shown anywhere — no PR badge, no Top 100
    title, no card-front tag. The card-front rank map is gone from the card data.
-   Steven 1:08 PM 11/20: "The Top Prospect button stays in the projections tab"
-   — the ★ Top Prospects filter is back, with no rank or "Provisional" shown. */
+   2026-12-06 (Steven): the ★ Top Prospects filter is removed. Prospects live
+   only on the Future Stars page. p.pr stays a sort input and is never shown. */
 function isProspect(p){ return Array.isArray(p.pr); }
 function bestProspectRank(p){
   if(!isProspect(p)) return null;
@@ -2048,7 +2129,7 @@ function dl(content,name,type){
 /* ================= RENDER ================= */
 // 'best' and 'rosters' removed 2026-08-16 — superseded by the Player Pool and
 // the Team Summary respectively.
-const NAVS=[['list','Draft List'],['draft','Projections'],['money','Money Check'],['team','Team Summary'],['standings','Standings'],['keepers','Keepers'],['taxi','Taxi Draft'],['settings','Settings']];
+const NAVS=[['list','Draft List'],['draft','Projections'],['money','Money Check'],['team','Team Summary'],['standings','Standings'],['keepers','Keepers'],['futures','Future Stars'],['taxipicks','Taxi Picks'],['settings','Settings']];
 let activeView='list', mlbSel='';
 
 function show(v){
@@ -2118,8 +2199,7 @@ function renderMeter(){
    and MLB filters, search, count. Owner now rides in the Player column instead
    of a separate Status column. Stat sorting survives via the Sort-by control,
    since Projected Stats is one column. */
-let poolMode='H', poolPos='', poolSortKey='val', poolSortDir=-1, poolProspectOnly=false;
-function toggleProspectOnly(){ poolProspectOnly=!poolProspectOnly; renderPool(); }
+let poolMode='H', poolPos='', poolSortKey='val', poolSortDir=-1;
 // stat columns per mode — each one is clickable, CBS-style
 /* 2026-11-05: Projections tab shows 2027 Steamer (p27) by default. No year
    toggle existed; 2026 lines stay on the player card. Columns match the
@@ -2234,7 +2314,6 @@ function renderPool(){
   const posList = poolMode==='H' ? ['C','1B','2B','3B','SS','MI','CI','OF','DH'] : ['SP','RP'];
   $('poolPos').innerHTML=[`<button class="${!poolPos?'on':''}" onclick="poolSet('pos','')">ALL</button>`]
     .concat(posList.map(x=>`<button class="${poolPos===x?'on':''}" onclick="poolSet('pos','${x}')">${x}</button>`))
-    .concat([`<button class="${poolProspectOnly?'on':''}" onclick="toggleProspectOnly()" title="Show only top prospects">★ Top Prospects</button>`])
     .join('');
   const clubs=[...new Set(S.players.map(p=>p.team))].filter(Boolean).sort();
   $('mlbFilter').innerHTML=[`<button class="${!mlbSel?'on':''}" onclick="poolSet('mlb','')">ALL</button>`]
@@ -2245,8 +2324,7 @@ function renderPool(){
     .filter(p=>!poolPos || ((poolPos==='SP'||poolPos==='RP') ? (p.elig||'').split('/').includes(poolPos) : slotEligible(p,poolPos)))
     .filter(p=>!q || p.name.toLowerCase().includes(q))
     .filter(p=>!mlbSel || p.team===mlbSel)
-    .filter(p=>!hide || !p.pick)
-    .filter(p=>!poolProspectOnly || isProspect(p));
+    .filter(p=>!hide || !p.pick);
   rows.sort((a,b)=>{
     const x=poolVal(a,poolSortKey), y=poolVal(b,poolSortKey);
     const c=(typeof x==='string')? String(x).localeCompare(String(y)) : (x||0)-(y||0);
@@ -3170,17 +3248,129 @@ function poolRestorePicked(){
   });
 }
 
+
+let fs40Only = false;
+function toggleFs40(){ fs40Only = !fs40Only; renderFutureStars(); }
+function prospectMeta(id){
+  const r = (typeof PROSPECTS2027 !== 'undefined' && PROSPECTS2027[id]) || {};
+  return { eta: r.eta || '', on40: r.on40 || '', rule5: r.rule5 || '' };
+}
+function writeupDraft(id){
+  const wu = (typeof WRITEUPS2027 !== 'undefined') && WRITEUPS2027[id];
+  if(!wu || !String(wu.text || '').trim()) return false;
+  return wu.approved_by == null || wu.approved_by === '';
+}
+function renderFutureStars(){
+  const host = $('fsGrid'); if(!host) return;
+  const btn = $('fs40Btn'); if(btn) btn.classList.toggle('on', fs40Only);
+  let rows = S.players.filter(p => CARDS.f && CARDS.f[p.id] === 'f' && !p.pick);
+  if(fs40Only) rows = rows.filter(p => prospectMeta(p.id).on40 === 'Y');
+  rows.sort((a, b) => {
+    const na = parseInt(prospectMeta(a.id).eta, 10), nb = parseInt(prospectMeta(b.id).eta, 10);
+    const fa = Number.isFinite(na) ? na : 9999, fb = Number.isFinite(nb) ? nb : 9999;
+    if(fa !== fb) return fa - fb;
+    const ra = overallRank(a) || 99999, rb = overallRank(b) || 99999;
+    if(ra !== rb) return ra - rb;
+    return lastKey(a.name).localeCompare(lastKey(b.name));
+  });
+  const nEl = $('fsCount'); if(nEl) nEl.textContent = '— ' + rows.length + (fs40Only ? ' on the 40-man' : '');
+  host.innerHTML = rows.map(p => {
+    const m = prospectMeta(p.id);
+    const bio = (typeof BIO !== 'undefined') ? BIO[p.id] : null;
+    const age = (bio && bio.age != null && String(bio.age) !== '') ? String(bio.age) : '';
+    const wu = (typeof WRITEUPS2027 !== 'undefined' && WRITEUPS2027[p.id] && WRITEUPS2027[p.id].text) || '';
+    const rule = (m.on40 === 'Y' || !m.rule5) ? '' : m.rule5;
+    const forty = m.on40 === 'Y' ? '<span class="fs-40 yes">On 40-man Yes</span>'
+      : (m.on40 === 'N' ? '<span class="fs-40 no">On 40-man No</span>' : '');
+    const draft = writeupDraft(p.id) ? '<span class="fs-draft">DRAFT</span>' : '';
+    return '<article class="fscard" data-id="' + p.id + '" onclick="openPick(\'' + p.id + '\')">'
+      + '<div class="fs-mark"><span class="fs-fu">Future</span> <span class="fs-st">Stars</span><span class="fs-star" aria-hidden="true">★</span></div>'
+      + '<div class="fs-plate">' + cardEsc(p.name) + '</div>'
+      + '<div class="fs-fields">'
+      + '<span><b>Team</b> ' + cardEsc(p.team || '') + '</span>'
+      + '<span><b>Position</b> ' + cardEsc(dispElig(p) || '') + '</span>'
+      + (age ? '<span><b>Age</b> ' + cardEsc(age) + '</span>' : '')
+      + (m.eta ? '<span><b>ETA</b> ' + cardEsc(m.eta) + '</span>' : '')
+      + '</div>'
+      + '<div class="fs-badges">' + forty + (rule ? '<span class="fs-r5"><b>Rule 5</b> ' + cardEsc(rule) + '</span>' : '') + draft + '</div>'
+      + '<div class="fs-wu">' + cardEsc(wu) + '</div>'
+      + '</article>';
+  }).join('');
+}
+
+function salariedCount(){ return (S.picks||[]).filter(k => k && !k.taxi).length; }
+function taxiPhaseOn(){ return salariedCount() >= 250; }
+function taxiRoundsN(){ return (S.settings && S.settings.taxiRounds) || 5; }
+function taxiSlotAt(index){
+  const order = taxiOrder(), n = order.length || 10;
+  const r = Math.floor(index / n) + 1, s = (index % n) + 1;
+  return { pick: 250 + (r - 1) * n + s, round: r, slot: s, team: order[s - 1] || '' };
+}
+function taxiClock(){
+  const made = (S.taxi||[]).length, total = taxiOrder().length * taxiRoundsN();
+  if(made >= total) return null;
+  return taxiSlotAt(made);
+}
+function taxiNext(clock){
+  if(!clock) return null;
+  const total = taxiOrder().length * taxiRoundsN(), idx = clock.pick - 251;
+  if(idx + 1 >= total) return null;
+  return taxiSlotAt(idx + 1);
+}
+function lastTaxiPick(){
+  const xs = (S.picks||[]).filter(k => k && k.taxi);
+  if(!xs.length){ const t = S.taxi||[]; return t.length ? t[t.length-1] : null; }
+  return xs.reduce((a,b) => (Number(b.t)||0) >= (Number(a.t)||0) ? b : a);
+}
+function undoLastTaxi(){
+  const k = lastTaxiPick();
+  if(!k || !k.pid) return;
+  removePick(k.pid);
+}
+function renderTaxiBanner(){
+  const el = $('taxiBanner'); if(!el) return;
+  if(!taxiPhaseOn()){ el.hidden = true; el.innerHTML = ''; return; }
+  el.hidden = false;
+  const clock = taxiClock(), nxt = taxiNext(clock), last = lastTaxiPick();
+  const undo = '<button type="button" class="btn" id="taxiUndo" onclick="undoLastTaxi()"' + (last ? '' : ' disabled') + '>Undo</button>';
+  if(!clock){ el.innerHTML = '<span><span class="k">Taxi draft</span> <b>Complete</b></span>' + undo; return; }
+  el.innerHTML = '<span><span class="k">Pick</span> <b id="taxiBanPick">' + clock.pick + '</b></span>'
+    + '<span><span class="k">Round</span> <b id="taxiBanRound">' + clock.round + '</b></span>'
+    + '<span><span class="k">On the clock</span> <b id="taxiBanTeam">' + cardEsc(clock.team) + '</b></span>'
+    + '<span><span class="k">Next</span> <b id="taxiBanNext">' + (nxt ? cardEsc(nxt.team) : '—') + '</b></span>'
+    + undo;
+}
+
+function renderTaxiPicks(){
+  const host = $('taxiPickGrid'); if(!host) return;
+  const order = taxiOrder(), rounds = taxiRoundsN();
+  const clock = taxiPhaseOn() ? taxiClock() : null;
+  let html = '<table class="txgrid"><thead><tr><th></th>';
+  order.forEach(t => { html += '<th>' + cardEsc(t) + '</th>'; });
+  html += '</tr></thead><tbody>';
+  for(let r = 1; r <= rounds; r++){
+    html += '<tr><th>R' + r + '</th>';
+    order.forEach((team, i) => {
+      const pick = 250 + (r - 1) * order.length + (i + 1);
+      const pk = (S.taxi||[]).find(x => x.round === r && x.team === team);
+      const on = clock && clock.pick === pick;
+      html += '<td class="' + (on ? 'on' : '') + '" data-pick="' + pick + '"><span class="pn">' + pick + '</span><span class="nm">' + (pk ? cardEsc(pk.name) : '') + '</span></td>';
+    });
+    html += '</tr>';
+  }
+  html += '</tbody></table>';
+  host.innerHTML = html;
+}
 function renderAll(){
   // isolate view renders so one failure can't blank the others
   const safe=f=>{ try{ f(); }catch(e){ console.error(f.name, e); } };
   safe(poolRestorePicked);
-  [renderMeter,renderPool,renderTeams,renderLog,renderKeepers,renderTaxi,renderTaxiBoard,renderTeamSummary,renderStandings,renderMoney,renderClubs,renderDraftList].forEach(safe);
+  [renderMeter,renderPool,renderTeams,renderLog,renderKeepers,renderFutureStars,renderTaxiBanner,renderTaxiPicks,renderTeamSummary,renderStandings,renderMoney,renderClubs,renderDraftList].forEach(safe);
 }
 
 /* ================= INIT ================= */
 load(); renderNav(); renderAll(); show('list');
 $('search').oninput=renderPool;
-$('taxiBoardSearch').oninput=renderTaxiBoard;
 $('hideDrafted').onchange=renderPool;
 $('dlgTeam').onchange=updateDlgMax;
 $('dlgPrice').oninput=updateDlgMax;

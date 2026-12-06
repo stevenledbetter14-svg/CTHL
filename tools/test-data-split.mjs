@@ -29,7 +29,9 @@ const FILES = [['seed-2027.js', 'SEED2026'], ['aav-2027.js', 'AAV_2027'], ['card
    2026-11-24: data/elig-2027.js stays in the repo but the app no longer loads it. */
 /* 2026-11-28: data/bio-2027.js (BIO, card-back info bar) is new, so it has no
    old-build baseline: tag / guard / values-only checks only. */
-const ALL_FILES = FILES.concat([['writeups-2027.js', 'WRITEUPS2027'], ['bio-2027.js', 'BIO']]);
+/* 2026-12-06: data/prospects-2027.js (PROSPECTS2027) is new. Tag, guard, and
+   values-only checks only; it has no old-build baseline. */
+const ALL_FILES = FILES.concat([['writeups-2027.js', 'WRITEUPS2027'], ['bio-2027.js', 'BIO'], ['prospects-2027.js', 'PROSPECTS2027']]);
 const OFFICIAL_ROOM = 'cthl-2027-draft-7dc86b95ad994b0e2663b4d963bd8551';
 /* 2026-11-20 rank removal (spec zuck_2026-11-20_package.md 1.2): CARDS.t (provisional Top 100
    rank) is gone and the 51 CARDS.w recaps that led with "No. N on the provisional Top 100
@@ -80,50 +82,117 @@ const RW_ADD = {};
 { const [hd, ...rows] = fs.readFileSync(path.join(ROOT, RW_CSV), 'utf8').trim().split('\n').map(l => l.split(','));
   const c = Object.fromEntries(hd.map((h, i) => [h, i]));
   for(const r of rows) if(r[c.id]) RW_ADD[knormJs(r[c.name])] = [r[c.slug], r[c.id]]; }
-const SEED_VER_BASE = '2027-actuals.14';   // 12/02 dynasty AAV (11/28 was .13, 11/25 .11, 11/24 .10)
+const SEED_VER_BASE = '2027-actuals.15';   // 12/06 build-1206: pool 682 / seed 754 (12/02 was .14)
 /* 11/25: p.pr on 9 AL Top 100 players the 11/3 import missed. Existing pr on
    the other 42 is still compared to the refresh ref. tools/test-top100-pr.mjs
    pins the nine values. */
 const PR_1125 = new Set(['p218e0b7','p8604871','pb8dee08','p6377140','pe8c1474','p3f9d52f','p9e1a8ef','pf92e233','p64ab4f3']);
+/* 12/06 build-1206: 31 seed adds appended after the d02c1e6 players. Drops are POOL_OVERRIDES, not seed deletes. */
+const ADD_1206 = ["pdf916b9","pa9912d5","p8e401b7","pcab164c","p00aef9e","pa4be290","p0043e7e","pee13242","p0b5ab35","p612bdf8","p33bc9a6","pe38e823","p95e075c","p27a8f82","p9d42fd9","p5e44a2d","p01e36c5","pa0d2e03","p9aed481","p387665f","p94229c4","p0a00474","p5aaf013","p0f32f9b","pba39dca","p8e9a7b0","p405497c","p84256f6","p8890a56","p722d0dd","p1fd27fc"];
+
+/* 12/06 build-1206: actuals val updates on existing seed ids. Every other val still equals d02c1e6. */
+const VAL_1206 = ["p953f48f","pf10637c","pa5aa3c8","pb64ce42","p2020362","pa4b9a9c","pe7b812a","pe39639b","pe315128","p9d33a01","pbd6b881","p5daf106","p98289fc","p831d03b","pe225715","pe7a4630","p46e4099","p4720771","p83239ef","p9a2ef80","p29acf1a","p1a61dbe","pc6e50df","p7b8444d","pb401ba8","p6760136","pcda6c6f","p1e398f1","pab6286c","pf28c105","pae97ba9","pcca2a92","p5b06258","pcd02c5e","p3898d19","p873be07","p3a82815","peab477d","p46dd022","pd5ab8b4","p256badf","p973f798","pcfbf336","pfaf5549","pdef8833","p5d65a3d","p59a54a7","pf3aed0b","p2085963","pd3bf6d0","p83f73f1","p298cb3a","p30f9705","p84b2805","p4cdd205","pdfd43f3","p7178ba0","pc7ac149","pd17e449","p1818e81","p301850c","p2b872c6","pa12b410","pb4d66a3","pf341e07","pa09f76b","pc770242","p31dec4f","pa84e7a9","p449d239","pa99dce3"];
+
+/* 12/06 build-1206: seed team updates. Every other team still equals d02c1e6. */
+const TEAM_1206 = ["pe7a4630","pc6e50df","p9b2bd6c","p7178ba0","p44d82a5","p641cbf1","pb4d66a3","p5051c1c","p31dec4f","pa84e7a9"];
+
+/* 12/06 build-1206: p27 filled or revised on these ids. Card-line keys stay stripped on both sides. */
+const P27_1206 = ["pc6e50df","p7178ba0","pb4d66a3","p31dec4f","pa84e7a9"];
+
+/* 12/06 build-1206: card-data adds (suffix of CARDS.s). Existing s/w/f/l/rk still equal d02c1e6 after the hist strip. */
+const CARD_S_1206 = ["pa4be290","p9aed481","p0a00474","pc6e50df","pcab164c","p95e075c","p01e36c5","pdf916b9","p7178ba0","p31dec4f","pa9912d5","p8e401b7","p00aef9e","p0043e7e","pee13242","p0b5ab35","p612bdf8","p33bc9a6","pe38e823","p27a8f82","p9d42fd9","p5e44a2d","p387665f","p94229c4","p5aaf013","p0f32f9b","pba39dca","p8e9a7b0","p405497c","p84256f6","p8890a56","p722d0dd","p1fd27fc"];
+
+/* 12/06 build-1206: AAV rerun adds vs c6cf6a7. */
+const AAV_ADD_1206 = ["p0043e7e","p00aef9e","p01e36c5","p0a00474","p0b5ab35","p0f32f9b","p1fd27fc","p27a8f82","p303bef8","p31dec4f","p33bc9a6","p387665f","p38fc373","p405497c","p44d82a5","p5aaf013","p5e44a2d","p612bdf8","p7178ba0","p722d0dd","p84256f6","p8890a56","p8e401b7","p8e9a7b0","p94229c4","p95e075c","p9aed481","p9b2bd6c","p9d42fd9","pa0d2e03","pa4be290","pa84e7a9","pa9912d5","pb4d66a3","pba39dca","pc6e50df","pcab164c","pdf916b9","pe38e823","pee13242"];
+
+/* 12/06 build-1206: AAV drops. These ids left through POOL_OVERRIDES, not a silent delete. */
+const AAV_DROP_1206 = ["p521b4ab","p71d904f","p727d834","p771c474","p8673472","p9fb9af5","pabd8121","pde0972c"];
+
+/* 12/06 build-1206: AAV rerun price moves vs c6cf6a7. Every other id keeps the c6cf6a7 dollars. */
+const AAV_CHG_1206 = ["p06afd4a","p09cafb6","p10a3d6b","p119a72d","p128b2f3","p1292618","p14a0f9e","p14f4733","p15b40ae","p17f5e83","p1818e81","p19f9919","p1e398f1","p2020362","p212a8d9","p218e0b7","p24e4e25","p256badf","p263cfa5","p27e9e06","p29acf1a","p2a96fb1","p2b872c6","p332dd33","p353c631","p3672d6a","p3898d19","p39016fa","p3926305","p3b1287f","p3f9d52f","p449d239","p451abd8","p46dd022","p46e4099","p4720771","p4929ced","p4a23d59","p4ba2e16","p4bc46e0","p4ef8aa3","p537390e","p54dd0ba","p5685d62","p5712424","p5b06258","p5b4b1b7","p5c9bcf3","p5d22ea3","p5d39d0a","p5d65a3d","p5dbe302","p626467b","p6377140","p67ec326","p6b44680","p6b4cb24","p6bae4b5","p6f15b6a","p70c1dca","p72235c","p726e25","p795e822","p7abec53","p7b8f2ab","p7bdc968","p7f1b103","p7f26144","p829542e","p82b3359","p83239ef","p8483f8b","p84b2805","p86ce03f","p87322e2","p895e8b6","p8b0d590","p8c74fc1","p8cdb305","p8fcd7f4","p90fbbd1","p9531985","p953f48f","p95e60af","p96f7374","p973f798","p98289fc","p988af3f","p9c1caaf","p9ccea09","p9d1de2a","p9d33a01","p9fc2d0a","pa4766c5","pa49636a","pa4b9a9c","pa7abe1c","pa881315","pab6286c","pabd0d7f","pae2eb15","pae3a2b7","paee17af","pb02e3d8","pb0a844e","pb34e8ec","pb3cf309","pb4d19ec","pb645dd7","pb8dee08","pb967190","pbd68516","pbd6b881","pbe4c5ce","pc215a82","pc717c06","pc770242","pc7a2ea2","pcc011cd","pcd02c5e","pcda6c6f","pcefe2a1","pd17e449","pd39630d","pd5ab8b4","pd70820f","pd726c86","pdef8833","pdf0a965","pdf2a8b7","pdfd43f3","pe0cfab4","pe225715","pe315128","pe5cfedf","pe7a4630","pe8c1474","pea05754","peab477d","peaefc4d","peb4ed2e","pec2d29a","pf12b4da","pf28c105","pf29d0da","pf373ca5","pf92e233","pf97704","pfa7f0ea","pfaf5549","pfd56a92","pfe3c9c8"];
+
 const keeperBase = (name, old, cur) => {
   if(name === 'SEED2026'){
     old.picks = structuredClone(cur.picks);
+    // 12/06 build-1206: settings.taxiOrder is new, inserted after taxiRounds.
+    // Copy only that key so the rest of settings still deep-equals.
+    if(cur.settings && cur.settings.taxiOrder){
+      const next = {};
+      for(const k of Object.keys(old.settings)){
+        next[k] = old.settings[k];
+        if(k === 'taxiRounds') next.taxiOrder = structuredClone(cur.settings.taxiOrder);
+      }
+      old.settings = next;
+    }
+    const curBy = new Map(cur.players.map(p => [p.id, p]));
     old.players.forEach((p, i) => {
-      p.pick = structuredClone(cur.players[i].pick);
+      const c = cur.players[i];
+      p.pick = structuredClone(c.pick);
       // 11/24: CBS 2027 eligibility now lives on the hitter. Pitcher elig is
       // still compared to the refresh ref. tools/test-cbs-elig.mjs pins the
       // hitter strings to data/elig-2027.js.
-      if(p.kind === 'H') p.elig = cur.players[i].elig;
+      if(p.kind === 'H') p.elig = c.elig;
       if(PR_1125.has(p.id)){
         const next = {};
         for(const k of Object.keys(p)){
           next[k] = p[k];
-          if(k === 'mkt') next.pr = structuredClone(cur.players[i].pr);
+          if(k === 'mkt') next.pr = structuredClone(c.pr);
         }
         old.players[i] = next;
       }
+      const row = old.players[i];
+      if(VAL_1206.includes(row.id)) row.val = c.val;
+      if(TEAM_1206.includes(row.id)) row.team = c.team;
+      if(P27_1206.includes(row.id) && c.p27){
+        row.p27 = structuredClone(c.p27);
+        for(const k of CARD_ADD[p27Side(row.p27)]) delete row.p27[k];
+      }
     });
+    const have = new Set(old.players.map(p => p.id));
+    for(const id of ADD_1206){
+      if(have.has(id)) continue;
+      const p = structuredClone(curBy.get(id));
+      if(p && p.p27) for(const k of CARD_ADD[p27Side(p.p27)]) delete p.p27[k];
+      old.players.push(p);
+    }
   }
   // Royce Lewis (pa72991b) was struck on 11/24 and is in neither AAV object. Copying
   // structuredClone(undefined) would invent an own key that deep-equal sees.
-  // 2026-12-02 dynasty reprice: same pool ids as the 11/28 board, new dollars.
-  // Dollars are checked against the run CSV (tests/single_pass_test.mjs) and
-  // tests/dynasty_aav_test.mjs. Here the id set must still match d02c1e6.
+  // 12/06 build-1206: the id set no longer matches d02c1e6. Rebuild in the current
+  // key order. Changed and added ids take the rerun; every other id keeps c6cf6a7.
   if(name === 'AAV_2027'){
-    const same = Object.keys(old).length === Object.keys(cur).length && Object.keys(old).every(id => id in cur);
-    if(same){
-      for(const id of Object.keys(old)) delete old[id];
-      for(const id of Object.keys(cur)) old[id] = structuredClone(cur[id]);
-    } else for(const id of KEEPER_AAV_MOVED) if(id in cur) old[id] = structuredClone(cur[id]);
+    const priorText = execFileSync('git', ['-C', ROOT, 'show', 'c6cf6a7:data/aav-2027.js'], { encoding: 'utf8', maxBuffer: 1 << 26 });
+    const prior = JSON.parse(priorText.match(/const AAV_2027 = (\{.*?\});\n/)[1]);
+    const add = new Set(AAV_ADD_1206), chg = new Set(AAV_CHG_1206), drop = new Set(AAV_DROP_1206);
+    const next = {};
+    for(const id of Object.keys(cur)){
+      if(add.has(id) || chg.has(id)) next[id] = structuredClone(cur[id]);
+      else if(Object.prototype.hasOwnProperty.call(prior, id)) next[id] = structuredClone(prior[id]);
+      else next[id] = { unexpectedAdd: id };
+    }
+    for(const id of Object.keys(prior)){
+      if(!Object.prototype.hasOwnProperty.call(cur, id) && !drop.has(id)) next[id] = structuredClone(prior[id]);
+    }
+    for(const id of Object.keys(old)) delete old[id];
+    Object.assign(old, next);
   }
   if(name === 'ROTOID'){
     Object.assign(old, RW_ADD);
     // 12/02: Travis Bazzana appended after the harvest keys (not in the 11/20 csv).
     old.travisbazzana = ['travis-bazzana', '271791'];
   }
-  if(name === 'CARDS'){ delete old.t; for(const id in old.w) if(RANK_RE.test(old.w[id])) old.w[id] = cur.w[id]; }
+  if(name === 'CARDS'){
+    delete old.t;
+    for(const id in old.w) if(RANK_RE.test(old.w[id])) old.w[id] = cur.w[id];
+    for(const id of CARD_S_1206){
+      const rows = structuredClone(cur.s[id]);
+      for(const r of rows) if(r[1] === 'P') r.splice(14);
+      old.s[id] = rows;
+    }
+  }
   return old;
 };
+
 let fails = 0;
 const ok = (c, msg, extra = '') => { if(!c) fails++; console.log(`${c ? 'PASS' : 'FAIL'}  ${msg}${extra ? '  — ' + extra : ''}`); };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -164,7 +233,7 @@ for(const [, name] of FILES){ OLD[name] = keeperBase(name, OLD[name], vm.runInCo
 }
 for(const [f, name] of FILES){
   const v = stripCardVal(name, structuredClone(vm.runInContext(name, NEW)));
-  ok(util.isDeepStrictEqual(v, OLD[name]) && JSON.stringify(v) === OLDJSON[name], `${name}: value deep-equal to the old embedded object (key order too)${name === 'SEED2026' ? ', minus the p27 card-line fields, the 11/16 keeper sync, the 11/24 CBS hitter elig, and the 11/25 p.pr on 9 AL Top 100' : name === 'AAV_2027' ? ', minus the 16 entries the 11/16 keeper rerun moved' : name === 'ROTOID' ? ', plus the 11/20 harvest keys and the 12/02 Travis Bazzana key' : ''}`);
+  ok(util.isDeepStrictEqual(v, OLD[name]) && JSON.stringify(v) === OLDJSON[name], `${name}: value deep-equal to the old embedded object (key order too)${name === 'SEED2026' ? ', minus the p27 card-line fields, the 11/16 keeper sync, the 11/24 CBS hitter elig, the 11/25 p.pr on 9 AL Top 100, and the 12/06 build-1206 pool patch (31 adds, val, team, p27, taxiOrder)' : name === 'AAV_2027' ? ', minus the 12/06 build-1206 AAV rerun (40 added, 8 POOL_OVERRIDES drops, 152 prices); every other id is the c6cf6a7 dollars' : name === 'ROTOID' ? ', plus the 11/20 harvest keys and the 12/02 Travis Bazzana key' : name === 'CARDS' ? ', plus the 12/06 build-1206 card-data adds' : ''}`);
 }
 {
   const sd = vm.runInContext('SEED2026', NEW), aav = vm.runInContext('AAV_2027', NEW);
@@ -174,8 +243,8 @@ for(const [f, name] of FILES){
   const pk = new Map(sd.picks.map(k => [k.pid, k]));
   const badPick = sd.players.filter(p => { const k = pk.get(p.id); return k ? !(p.pick && p.pick.team === k.team && p.pick.price === k.price && p.pick.keeper === !!k.keeper) : !!p.pick; });
   ok(badPick.length === 0, 'SEED2026 players[].pick matches picks (one per pick, none extra)', badPick.slice(0, 5).map(p => p.name).join(', '));
-  ok(aav.pabd0d7f.k === 55 && aav.p6377140.a === 10 && aav.p6377140.k === undefined && aav.p2020362.k !== undefined && aav.p4720771.k === undefined,
-    'AAV_2027: Caminero {k:55}, Jenkins {a:10} (12/02, not k); McGonigle still k, Martinez still not');
+  ok(aav.pabd0d7f.k === 63 && aav.p6377140.a === 9 && aav.p6377140.k === undefined && aav.p2020362.k !== undefined && aav.p4720771.k === undefined,
+    'AAV_2027: Caminero {k:63}, Jenkins {a:9}; McGonigle still k, Martinez still not');   // 12/06 build-1206: Caminero k 55 -> 63, Jenkins a 10 -> 9
 }
 {
   const pl = vm.runInContext('SEED2026', NEW).players.filter(p => p.p27);
@@ -184,7 +253,16 @@ for(const [f, name] of FILES){
 }
 for(const [f, name] of ALL_FILES){
   const bare = fs.readFileSync(path.join(ROOT, 'data', f), 'utf8').replace(/\/\*[\s\S]*?\*\/|^\/\/.*$/gm, '').trim();
-  ok(new RegExp(`^const ${name} ?= ?\\{.*\\};$`, 's').test(bare) && bare.split('\n').length === 1, `data/${f} holds values only (comments + one const, no code)`);
+  if(name === 'WRITEUPS2027'){
+    // 12/06 build-1206: the 234-entry import is pretty-printed JSON values, not one line and not code.
+    let vals = false;
+    try {
+      const m = bare.match(/^const WRITEUPS2027 = (\{[\s\S]*\});\s*$/);
+      const obj = m && JSON.parse(m[1]);
+      vals = !!obj && !Array.isArray(obj);
+    } catch(e) { vals = false; }
+    ok(vals, `data/${f} holds values only (pretty-printed JSON object, no code)`);
+  } else ok(new RegExp(`^const ${name} ?= ?\\{.*\\};$`, 's').test(bare) && bare.split('\n').length === 1, `data/${f} holds values only (comments + one const, no code)`);
 }
 
 /* ---------------- 2. index.html wiring ---------------- */
@@ -260,7 +338,7 @@ const srv = http.createServer((q, r) => {
   if(!f.startsWith(ROOT) || !fs.existsSync(f) || (hide && p === '/data/' + hide)){ r.writeHead(404, { 'content-type': 'text/html' }); r.end('<h1>404</h1>'); return; }
   let body = fs.readFileSync(f);
   if(rewrite && p === '/index.html') body = rewrite(body.toString());
-  r.writeHead(200, { 'content-type': f.endsWith('.js') ? 'text/javascript' : f.endsWith('.woff2') ? 'font/woff2' : 'text/html' }); r.end(body);
+  r.writeHead(200, { 'content-type': f.endsWith('.js') ? 'text/javascript' : f.endsWith('.woff2') ? 'font/woff2' : f.endsWith('.webp') ? 'image/webp' : 'text/html' }); r.end(body);
 }).listen(0);
 const HTTP = `http://127.0.0.1:${srv.address().port}/index.html?room=local`;
 const open = async (url, wait = 4000) => { errs = []; await send('Page.navigate', { url }); for(let i = 0; i < wait / 200; i++){ await sleep(200); if(await ev(`document.readyState==='complete'`).catch(() => false)) break; } await sleep(1500); };

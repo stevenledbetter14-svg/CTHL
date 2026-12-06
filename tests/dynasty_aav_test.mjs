@@ -25,6 +25,8 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const BASE = '1b518c0';
 const REPORT = join(ROOT, 'reports/aav_run_2026-12-02.csv');
 const GOLDEN = '/workspace/db2027/specs/dynasty_work/golden_expected_aav_2026-12-02.csv';
+const FIXTURE = join(ROOT, 'tests/fixtures/dynasty_2026-12-06.csv');
+const ENGINE_1202 = 'c6cf6a7';
 const TABLE = '/workspace/db2027/specs/dynasty_work/golden_table.md';
 const JOIN = '/workspace/db2027/specs/dynasty_work/pool_dynasty_join.csv';
 const DYN = '/workspace/db2027/dynasty';
@@ -84,9 +86,61 @@ const aav = loadJs(readFileSync(join(ROOT, 'data/aav-2027.js'), 'utf8'), 'AAV_20
 const seed = loadJs(readFileSync(join(ROOT, 'data/seed-2027.js'), 'utf8'), 'SEED2026');
 const report = parseCSV(readFileSync(REPORT, 'utf8'));
 const golden = parseCSV(readFileSync(GOLDEN, 'utf8'));
+const rankedPool = parseCSV(readFileSync(join(DYN, 'ranked_pool.csv'), 'utf8'));
+const idSet = (rows) => new Set(rows.map(r => r.pool_id));
+const oldPool = (() => { const g = idSet(golden), r = idSet(rankedPool); return g.size === r.size && [...g].every(id => r.has(id)); })();
 const byId = Object.fromEntries(seed.players.map(p => [p.id, p]));
 const repBy = Object.fromEntries(report.map(r => [r.pool_id, r]));
 const goldBy = Object.fromEntries(golden.map(r => [r.pool_id, r]));
+const SKIP_POOL = 'ranked pool ids differ from golden_expected_aav_2026-12-02.csv (12/06 pool patch). Old golden file left in place.';
+let liveRows = [];
+const runRoot = (script, extra) => {
+  const dir = mkdtempSync(join(tmpdir(), 'cthl-dyn-'));
+  mkdirSync(join(dir, 'data'));
+  writeFileSync(join(dir, 'data/seed-2027.js'), readFileSync(join(ROOT, 'data/seed-2027.js')));
+  writeFileSync(join(dir, 'data/aav-2027.js'), readFileSync(join(ROOT, 'data/aav-2027.js')));
+  const r = spawnSync('python3', [script, '--root', dir, '--write', '--dynasty', 'on', ...extra], {
+    encoding: 'utf8', env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' }, maxBuffer: 1 << 24,
+  });
+  let csv = '';
+  const detail = (r.stderr || r.stdout || '').slice(0, 400);
+  if (r.status === 0) {
+    const reports = readdirSync(join(dir, 'reports')).filter(f => /^aav_run_.*\.csv$/.test(f)).sort();
+    csv = readFileSync(join(dir, 'reports', reports.at(-1)), 'utf8');
+  }
+  rmSync(dir, { recursive: true, force: true });
+  return { status: r.status, csv, detail };
+};
+
+console.log('--- 12/06 dollar-days ---');
+{
+  const onRun = runRoot(SCRIPT, ['--dollar-days', 'on']);
+  const onRows = onRun.status === 0 ? parseCSV(onRun.csv) : [];
+  ok(onRun.status === 0, '--dollar-days on writes a report', onRun.detail);
+  const fixture = readFileSync(FIXTURE, 'utf8');
+  ok(onRun.status === 0 && onRun.csv === fixture, 'run matches tests/fixtures/dynasty_2026-12-06.csv',
+    onRun.status === 0 && onRun.csv !== fixture ? `bytes ${onRun.csv.length} vs ${fixture.length}` : '');
+  const ones = onRows.filter(r => r.status !== 'keeper' && Number(r.aav) === 1);
+  ok(ones.length === 35, '35 non-keeper $1 players', String(ones.length));   // 12/06 build-1206: dollar-days floor
+  const nkRows = onRows.filter(r => r.status !== 'keeper');
+  const nkSum = nkRows.reduce((s, r) => s + Number(r.aav), 0);
+  const hSum = nkRows.filter(r => r.side === 'H').reduce((s, r) => s + Number(r.aav), 0);
+  const pSum = nkRows.filter(r => r.side === 'P').reduce((s, r) => s + Number(r.aav), 0);
+  ok(nkSum === 2058 && hSum === 1520 && pSum === 538, `non-keeper AAVs $${nkSum} (H $${hSum} / P $${pSum})`);
+  const kRows = onRows.filter(r => r.status === 'keeper');
+  const salSum = kRows.reduce((s, r) => s + Number(r.keeper_salary || 0), 0);
+  ok(kRows.length === 48 && salSum === 512 && nkSum + salSum === 2570, `keepers ${kRows.length} / $${salSum}, total $${nkSum + salSum} / 250`);
+  ok(onRows.filter(r => r.status === 'paid').every(r => Number(r.aav) >= 1), 'every paid non-keeper AAV >= $1');
+  const incoming = new Set(), outgoing = new Set();
+  for (const row of onRows) {
+    if (row.status === 'keeper') continue;
+    const old = Number(row.old_aav || 0), neu = Number(row.new_aav || 0);
+    if (old === 0 && neu > 0) incoming.add(row.pool_id);
+    else if (old > 0 && neu === 0) outgoing.add(row.pool_id);
+  }
+  ok([...incoming].every(id => !outgoing.has(id)), `swap IN (${incoming.size}) and OUT (${outgoing.size}) are disjoint`);
+  liveRows = onRows;
+}
 
 console.log('--- A. Budget and slots ---');
 {
@@ -112,16 +166,19 @@ console.log('--- A. Budget and slots ---');
   ok(slots === 250, `exactly 250 slots`, String(slots));
   ok(picks.length === 48 && sal === 512 && salSide.H === 408 && salSide.P === 104,
     `48 keepers / $${sal} (H $${salSide.H} / P $${salSide.P})`);
-  const paid = report.filter(r => r.status === 'paid');
-  ok(paid.every(r => Number(r.aav) >= 1), 'every paid non-keeper AAV >= $1');
-  const below = report.filter(r => r.status !== 'keeper' && Number(r.aav) > 0 && Number(r.aav) < 2);
-  ok(below.every(r => FLOOR_OK.has(r.player)),
-    `non-keepers below the $2 floor are only the golden prospect/fringe cases (${[...FLOOR_OK].join(', ')})`,
-    below.map(r => `${r.player} $${r.aav}`).join(', ') || 'none');
+  if (oldPool) {
+    const paid = report.filter(r => r.status === 'paid');
+    ok(paid.every(r => Number(r.aav) >= 1), 'every paid non-keeper AAV >= $1');
+    const below = report.filter(r => r.status !== 'keeper' && Number(r.aav) > 0 && Number(r.aav) < 2);
+    ok(below.every(r => FLOOR_OK.has(r.player)),
+      `non-keepers below the $2 floor are only the golden prospect/fringe cases (${[...FLOOR_OK].join(', ')})`,
+      below.map(r => `${r.player} $${r.aav}`).join(', ') || 'none');
+  } else console.log('SKIP  12/02 below-$2 floor list: ' + SKIP_POOL);
 }
 
 console.log('--- B. Example table, swaps, full compare ---');
-{
+if (!oldPool) console.log('SKIP  12/02 golden comparisons: ' + SKIP_POOL);
+else {
   const examples = [];
   for (const line of readFileSync(TABLE, 'utf8').split('\n')) {
     if (!line.startsWith('|')) continue;
@@ -222,12 +279,16 @@ console.log('--- B. Example table, swaps, full compare ---');
 
 console.log('--- C. Invariants ---');
 {
-  const ranked = parseCSV(readFileSync(join(DYN, 'ranked_pool.csv'), 'utf8'));
+  const ranked = rankedPool;
   const rankBy = Object.fromEntries(ranked.map(r => [r.pool_id, r]));
   const overrides = new Set(parseCSV(readFileSync(join(DYN, 'overrides.csv'), 'utf8')).map(r => String(Number(r.mlbam))));
-  const rows = report.map(r => {
+  const missingAge = [];
+  const rows = [];
+  for (const r of liveRows) {
     const src = rankBy[r.pool_id];
-    return {
+    // 12/06 build-1206: a report row with no ranked-pool age used to throw on src.age.
+    if (!src || src.age == null || String(src.age).trim() === '') { missingAge.push(`${r.pool_id} ${r.player}`); continue; }
+    rows.push({
       ...r,
       age: Number(src.age),
       mlbam: String(Number(src.mlbam)),
@@ -236,8 +297,9 @@ console.log('--- C. Invariants ---');
       EN: num(r.E),
       baseN: Number(r.base),
       premN: Number(r.premium),
-    };
-  });
+    });
+  }
+  ok(missingAge.length === 0, 'every 12/06 row has a ranked-pool age', missingAge.slice(0, 5).join(', '));
   for (const side of ['H', 'P']) {
     const group = rows.filter(r => r.bdrN != null && r.side === side).sort((a, b) => a.bdrN - b.bdrN || Number(a.mlbam) - Number(b.mlbam));
     const ladder = group.map(r => r.u).sort((a, b) => b - a);
@@ -289,51 +351,66 @@ console.log('--- C. Invariants ---');
     'two --dynasty on writes produce identical data/aav-2027.js hashes',
     a1.status || a2.status ? (a1.stderr || a2.stderr).slice(0, 200) : sha256(a1.file).slice(0, 16));
 
-  const offDir = mkdtempSync(join(tmpdir(), 'cthl-off-'));
-  mkdirSync(join(offDir, 'data'));
-  const oldAav = gitShow(BASE, 'data/aav-2027.js');
-  writeFileSync(join(offDir, 'data/seed-2027.js'), gitShow(BASE, 'data/seed-2027.js'));
-  writeFileSync(join(offDir, 'data/aav-2027.js'), oldAav);
-  const off = spawnSync('python3', [SCRIPT, '--root', offDir, '--write', '--dynasty', 'off'], {
-    encoding: 'utf8', env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' }, maxBuffer: 1 << 24,
-  });
-  const offFile = readFileSync(join(offDir, 'data/aav-2027.js'), 'utf8');
-  rmSync(offDir, { recursive: true, force: true });
-  ok(off.status === 0 && offFile === oldAav, `--dynasty off reproduces ${BASE} data/aav-2027.js byte for byte`,
-    off.status ? (off.stderr || '').slice(0, 240) : `bytes ${offFile.length}`);
+  if (oldPool) {
+    const offDir = mkdtempSync(join(tmpdir(), 'cthl-off-'));
+    mkdirSync(join(offDir, 'data'));
+    const oldAav = gitShow(BASE, 'data/aav-2027.js');
+    writeFileSync(join(offDir, 'data/seed-2027.js'), gitShow(BASE, 'data/seed-2027.js'));
+    writeFileSync(join(offDir, 'data/aav-2027.js'), oldAav);
+    const off = spawnSync('python3', [SCRIPT, '--root', offDir, '--write', '--dynasty', 'off', '--dollar-days', 'off'], {
+      encoding: 'utf8', env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' }, maxBuffer: 1 << 24,
+    });
+    const offFile = readFileSync(join(offDir, 'data/aav-2027.js'), 'utf8');
+    rmSync(offDir, { recursive: true, force: true });
+    ok(off.status === 0 && offFile === oldAav, `--dynasty off reproduces ${BASE} data/aav-2027.js byte for byte`,
+      off.status ? (off.stderr || '').slice(0, 240) : `bytes ${offFile.length}`);
+  } else console.log(`SKIP  --dynasty off vs ${BASE}: ` + SKIP_POOL);
 
-  const cross = parseCSV(readFileSync(join(DYN, 'crosswalk.csv'), 'utf8'));
-  const unmatched = parseCSV(readFileSync(join(DYN, 'unmatched_review.csv'), 'utf8'));
-  const diffs = parseCSV(readFileSync(join(DYN, 'crosswalk_vs_namejoin.csv'), 'utf8'));
-  const poolIds = cross.map(r => r.pool_id), mlbams = cross.map(r => String(Number(r.mlbam)));
-  ok(unmatched.length === 0, `crosswalk unresolved 0`, String(unmatched.length));
-  ok(cross.length === 648 && new Set(poolIds).size === 648 && new Set(mlbams).size === 648,
-    `crosswalk one-to-one mlbam to pool_id (${cross.length})`);
-  const onlyMuncy = diffs.length === 1 && diffs[0].pool_id === 'p844a703' && diffs[0].player === 'Max Muncy';
-  ok(onlyMuncy, 'crosswalk vs name-join differs only for the documented Max Muncy row',
-    diffs.map(r => `${r.pool_id} ${r.player}`).join('; '));
-  const joinById = Object.fromEntries(parseCSV(readFileSync(JOIN, 'utf8')).map(r => [r.pool_id, r]));
-  const rankedJoin = Object.fromEntries(ranked.map(r => [r.pool_id, r]));
-  const unexplained = [];
-  for (const id of Object.keys(rankedJoin)) {
-    const a = rankedJoin[id], b = joinById[id];
-    if (!b) { unexplained.push(id + ' missing from join'); continue; }
-    const changed = ['rw', 'ba', 'pipe_eta'].filter(f => (a[f] || '').trim() !== (b[f] || '').trim());
-    if (changed.length && id !== 'p844a703') unexplained.push(`${id} ${changed.join('+')}`);
-  }
-  ok(unexplained.length === 0 && Object.keys(joinById).length === Object.keys(rankedJoin).length,
-    'matched (pool_id, rw, ba, pipe_eta) equals pool_dynasty_join.csv except documented Muncy',
-    unexplained.slice(0, 5).join('; '));
+  const vendor = mkdtempSync(join(tmpdir(), 'cthl-c6src-'));
+  writeFileSync(join(vendor, 'aav_single_pass.py'), gitShow(ENGINE_1202, 'tools/aav_single_pass.py'));
+  writeFileSync(join(vendor, 'dynasty_stage.py'), gitShow(ENGINE_1202, 'tools/dynasty_stage.py'));
+  const offCur = runRoot(SCRIPT, ['--dollar-days', 'off']);
+  const offOld = runRoot(join(vendor, 'aav_single_pass.py'), []);
+  rmSync(vendor, { recursive: true, force: true });
+  ok(offCur.status === 0 && offOld.status === 0 && offCur.csv === offOld.csv,
+    `--dollar-days off reproduces ${ENGINE_1202} tools/aav_single_pass.py on current inputs`,
+    offCur.status || offOld.status ? (offCur.detail || offOld.detail) : `bytes ${offCur.csv.length}`);
+
+  if (oldPool) {
+    const cross = parseCSV(readFileSync(join(DYN, 'crosswalk.csv'), 'utf8'));
+    const unmatched = parseCSV(readFileSync(join(DYN, 'unmatched_review.csv'), 'utf8'));
+    const diffs = parseCSV(readFileSync(join(DYN, 'crosswalk_vs_namejoin.csv'), 'utf8'));
+    const poolIds = cross.map(r => r.pool_id), mlbams = cross.map(r => String(Number(r.mlbam)));
+    ok(unmatched.length === 0, `crosswalk unresolved 0`, String(unmatched.length));
+    ok(cross.length === 648 && new Set(poolIds).size === 648 && new Set(mlbams).size === 648,
+      `crosswalk one-to-one mlbam to pool_id (${cross.length})`);
+    const onlyMuncy = diffs.length === 1 && diffs[0].pool_id === 'p844a703' && diffs[0].player === 'Max Muncy';
+    ok(onlyMuncy, 'crosswalk vs name-join differs only for the documented Max Muncy row',
+      diffs.map(r => `${r.pool_id} ${r.player}`).join('; '));
+    const joinById = Object.fromEntries(parseCSV(readFileSync(JOIN, 'utf8')).map(r => [r.pool_id, r]));
+    const rankedJoin = Object.fromEntries(ranked.map(r => [r.pool_id, r]));
+    const unexplained = [];
+    for (const id of Object.keys(rankedJoin)) {
+      const a = rankedJoin[id], b = joinById[id];
+      if (!b) { unexplained.push(id + ' missing from join'); continue; }
+      const changed = ['rw', 'ba', 'pipe_eta'].filter(f => (a[f] || '').trim() !== (b[f] || '').trim());
+      if (changed.length && id !== 'p844a703') unexplained.push(`${id} ${changed.join('+')}`);
+    }
+    ok(unexplained.length === 0 && Object.keys(joinById).length === Object.keys(rankedJoin).length,
+      'matched (pool_id, rw, ba, pipe_eta) equals pool_dynasty_join.csv except documented Muncy',
+      unexplained.slice(0, 5).join('; '));
+  } else console.log('SKIP  12/02 crosswalk and pool_dynasty_join: ' + SKIP_POOL);
 }
 
 console.log('--- D. No visible dynasty field; keepers untouched ---');
 {
   const blob = JSON.stringify(aav);
   ok(!blob.includes('"s"') && !Object.values(aav).some(b => 's' in b), 'no s key anywhere in AAV_2027');
-  const diff = execFileSync('git', ['-C', ROOT, 'diff', '-U0', BASE, '--', 'index.html', 'data'], { encoding: 'utf8', maxBuffer: 1 << 26 });
+  // 12/06 build-1206: Future Stars shows prospect ETA in index.html. The AAV flag check stays on data/aav-2027.js (a/k only, no s).
+  const diff = execFileSync('git', ['-C', ROOT, 'diff', '-U0', BASE, '--', 'data/aav-2027.js'], { encoding: 'utf8', maxBuffer: 1 << 26 });
   const added = diff.split('\n').filter(l => l.startsWith('+') && !l.startsWith('+++'));
-  const ident = added.filter(l => /\b(dynasty|premium|bdr|eta)\b/i.test(l));
-  ok(ident.length === 0, 'no dynasty/premium/BDR/ETA identifiers added vs 1b518c0 in index.html or data/*.js',
+  const ident = added.filter(l => /\b(dynasty|premium|bdr|eta)\b/i.test(l) || /"s"\s*:/.test(l));
+  ok(ident.length === 0, 'no dynasty/premium/BDR/ETA/s identifiers added in data/aav-2027.js vs 1b518c0',
     ident.slice(0, 3).join(' | ').slice(0, 300));
   ok(!html.includes('pfloor'), 'no pfloor class used in index.html');
   const sync = spawnSync('node', [join(ROOT, 'tools/sync-keepers.mjs'), '--check'], { encoding: 'utf8', cwd: ROOT });

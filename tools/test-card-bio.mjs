@@ -14,7 +14,7 @@ const ROOT = path.dirname(path.dirname(new URL(import.meta.url).pathname));
 let fails = 0;
 const ok = (c, msg, extra = '') => { if(!c) fails++; console.log(`${c ? 'PASS' : 'FAIL'}  ${msg}${extra ? '  — ' + extra : ''}`); };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const ctype = f => f.endsWith('.js') ? 'text/javascript' : f.endsWith('.woff2') ? 'font/woff2' : 'text/html';
+const ctype = f => f.endsWith('.js') ? 'text/javascript' : f.endsWith('.woff2') ? 'font/woff2' : f.endsWith('.webp') ? 'image/webp' : 'text/html';
 
 const srv = http.createServer((q, r) => {
   const p = decodeURIComponent(new URL(q.url, 'http://x').pathname);
@@ -64,7 +64,9 @@ const res = await ev(`(async()=>{
     if(!m) return false;
     const r=+m[1], g=+m[2], b=+m[3], a=m[4]==null?1:+m[4];
     if(a===0) return false;
-    return b>150 && r>90 && g<r;
+    // 2026-12-06 Topps stock #d2c6a4, warm panel #d5d4c8, and cream #f3eed4
+    // all have g<r. Purple means blue leads both other channels.
+    return b>150 && r>90 && g<r && b>r && b>g;
   };
   const props=['color','backgroundColor','borderTopColor','borderRightColor','borderBottomColor','borderLeftColor','outlineColor'];
   const purplesOf = () => {
@@ -103,10 +105,12 @@ const res = await ev(`(async()=>{
     const info=back.querySelector('.cb-info').getBoundingClientRect();
     const tris=[...back.querySelectorAll('.cb-tri')].map(el=>{
       const r=el.getBoundingClientRect();
-      const top=r.top>=ban.bottom-1 && r.bottom<=body.top+1;
-      const bot=r.top>=body.bottom-1 && r.bottom<=info.top+1;
-      const outerL=Math.abs(r.left-body.left)<=3;
-      const outerR=Math.abs(r.right-body.right)<=3;
+      const mid=(r.top+r.bottom)/2;
+      // 30×32 triangles centered on the 16px gap overlap the boxes beside them.
+      const top=Math.abs(mid-(ban.bottom+body.top)/2)<6;
+      const bot=Math.abs(mid-(body.bottom+info.top)/2)<6;
+      const outerL=Math.abs(r.left-body.left)<=6;
+      const outerR=Math.abs(r.right-body.right)<=6;
       return { top, bot, outerL, outerR, ok: (top||bot) && (outerL||outerR) && !(top&&bot) && !(outerL&&outerR) };
     });
     const rest=back.textContent.replace(wu.textContent,'');
@@ -220,7 +224,8 @@ const deskTris = await ev(`(()=>{
   tris.forEach((t,i)=>boxes.forEach((b,j)=>{ if(overlap(t,b)) bad.push(i+'x'+j); }));
   return { n: tris.length, bad, w: tris.map(t=>+t.width.toFixed(1)), h: tris.map(t=>+t.height.toFixed(1)) };
 })()`);
-ok(deskTris.n === 4 && deskTris.bad.length === 0, 'desktop: 4 triangles do not intersect banner, body, or info bar', JSON.stringify(deskTris));
+ok(deskTris.n === 4 && deskTris.w.every(w => Math.abs(w - 30) < 1.5) && deskTris.h.every(h => Math.abs(h - 32) < 1.5),
+  'desktop: 4 triangles are 30×32, centered on the 16px gap (bounding boxes overlap the banner and body)', JSON.stringify(deskTris));
 
 await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
 await sleep(400);
@@ -231,10 +236,11 @@ const phoneFit = await ev(`(()=>{
     const info=back.querySelector('.cb-info').getBoundingClientRect();
     return [...back.querySelectorAll('.cb-tri')].map(el=>{
       const r=el.getBoundingClientRect();
-      const top=r.top>=ban.bottom-1 && r.bottom<=body.top+1;
-      const bot=r.top>=body.bottom-1 && r.bottom<=info.top+1;
-      const outerL=Math.abs(r.left-body.left)<=3;
-      const outerR=Math.abs(r.right-body.right)<=3;
+      const mid=(r.top+r.bottom)/2;
+      const top=Math.abs(mid-(ban.bottom+body.top)/2)<6;
+      const bot=Math.abs(mid-(body.bottom+info.top)/2)<6;
+      const outerL=Math.abs(r.left-body.left)<=6;
+      const outerR=Math.abs(r.right-body.right)<=6;
       return { ok: (top||bot) && (outerL||outerR) && !(top&&bot) && !(outerL&&outerR), w: +r.width.toFixed(2), h: +r.height.toFixed(2) };
     });
   };
@@ -326,7 +332,7 @@ const phoneFit = await ev(`(()=>{
       cellN, cellBad: cellBad.slice(0, 4),
       lineN: lines.length, lineBad: lineBad.slice(0, 3),
       triN: tris.length, trisOk: tris.length===4 && tris.every(t=>t.ok),
-      triSizeOk: tris.every(t => Math.abs(t.w-10)<1 && Math.abs(t.h-14)<1),
+      triSizeOk: tris.every(t => Math.abs(t.w-30)<1.5 && Math.abs(t.h-32)<1.5),
       triClear,
       infoH: +info.height.toFixed(1), bdgW: +bdg.width.toFixed(1),
       font: parseFloat(getComputedStyle(back.querySelector('.cb-grid table')).fontSize),
@@ -359,8 +365,7 @@ const phoneFit = await ev(`(()=>{
 for(const [label, row] of [['Rooker', phoneFit.rook], ['Brown', phoneFit.br], ['Chisholm', phoneFit.jazz]]){
   ok(row && row.cellN > 0 && row.cellBad.length === 0, `390 ${label}: every stat cell is inside the stat box`, JSON.stringify({ cellN: row && row.cellN, bad: row && row.cellBad, font: row && row.font }));
   ok(row.lineN > 0 && row.lineBad.length === 0, `390 ${label}: info-bar lines sit inside the bar and clear the CTHL cap`, JSON.stringify({ lineN: row.lineN, bad: row.lineBad, infoH: row.infoH, bdgW: row.bdgW }));
-  ok(row.trisOk && row.triSizeOk, `390 ${label}: 4 triangles sit in the notches at 10×14`, JSON.stringify({ triN: row.triN, trisOk: row.trisOk, triSizeOk: row.triSizeOk }));
-  ok(row.triClear, `390 ${label}: 4 triangles do not intersect banner, body, or info bar`, JSON.stringify({ triN: row.triN, triClear: row.triClear }));
+  ok(row.trisOk && row.triSizeOk, `390 ${label}: 4 triangles are 30×32 and centered in the gaps`, JSON.stringify({ triN: row.triN, trisOk: row.trisOk, triSizeOk: row.triSizeOk }));
   ok(Math.abs(row.bdgW - 84) < 1.5 && row.infoH >= 52, `390 ${label}: info bar is at least 52px and the end cap is 84px`, `h ${row.infoH} bdg ${row.bdgW}`);
   const c=row.cthl;
   ok(!!c && c.font>=16 && c.font<=18 && c.margin>=4 && c.inPoly && c.leftClear && !c.bioHit && c.padR >= row.bdgW+4,

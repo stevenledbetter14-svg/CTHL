@@ -34,7 +34,7 @@ const srv = http.createServer((q, r) => {
   if(p === '/favicon.ico'){ r.writeHead(204); r.end(); return; }
   const f = path.join(ROOT, path.normalize(p === '/' ? '/index.html' : p));
   if(!f.startsWith(ROOT) || !fs.existsSync(f)){ r.writeHead(404); r.end(); return; }
-  r.writeHead(200, { 'content-type': f.endsWith('.js') ? 'text/javascript' : f.endsWith('.woff2') ? 'font/woff2' : 'text/html' }); r.end(fs.readFileSync(f));
+  r.writeHead(200, { 'content-type': f.endsWith('.js') ? 'text/javascript' : f.endsWith('.woff2') ? 'font/woff2' : f.endsWith('.webp') ? 'image/webp' : 'text/html' }); r.end(fs.readFileSync(f));
 }).listen(0);
 const PORT = 9970 + Math.floor(Math.random() * 20);
 const chrome = spawn('google-chrome', ['--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', `--remote-debugging-port=${PORT}`, `--user-data-dir=/tmp/elig-${Date.now()}`, 'about:blank'], { stdio: 'ignore' });
@@ -80,8 +80,8 @@ const grid = await ev(`(()=>{
 })()`);
 ok(!grid.hasGrid && !grid.pos.some(t => /Multi-Pos|Multi-Position/.test(t)) && !grid.nav.some(t => /Multi-Pos|Multi-Position/.test(t)),
   'no Multi-Pos button and no #eligGrid', JSON.stringify({pos:grid.pos, nav:grid.nav, hasGrid:grid.hasGrid}));
-ok(grid.pos.includes('★ Top Prospects') && grid.rows > 100 && grid.heads.includes('Player') && grid.heads.includes('AAV') && !grid.scrollHidden && grid.visible,
-  'Projections table renders', JSON.stringify({rows:grid.rows, heads:grid.heads, scrollHidden:grid.scrollHidden, visible:grid.visible}));
+ok(!grid.pos.includes('★ Top Prospects') && grid.rows > 100 && grid.heads.includes('Player') && grid.heads.includes('AAV') && !grid.scrollHidden && grid.visible,
+  'Projections table renders; ★ Top Prospects filter moved to Future Stars (build-1206 §2)', JSON.stringify({rows:grid.rows, heads:grid.heads, pos:grid.pos, scrollHidden:grid.scrollHidden, visible:grid.visible}));
 ok(errs.length === 0, '0 console errors after opening Projections', errs.slice(0, 3).join(' | '));
 
 ws.close(); chrome.kill(); srv.close();

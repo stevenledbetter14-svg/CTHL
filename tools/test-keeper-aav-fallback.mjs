@@ -6,12 +6,11 @@
 // Headless Chrome over http, room=local, every Firebase call failed as offline. Checks:
 //   1. source: aav27Shown() is used only by aav27CellHTML() and openPick(); inflationFactors(),
 //      fullPoolVal(), maxBid(), renderMeter(), renderMoney() never read AAV_2027 / aavOf / aav27*;
-//   (11/28 AAV rerun: Caminero's curve k moved 53 -> 55.)
-//   2. Junior Caminero (pabd0d7f, kept $32, AAV_2027 {k:55}, no a): kept -> lock + salary;
-//      un-kept -> pool cell and card box show $55 (cell titled "Display only"), not "—".
-//      Walker Jenkins left the keeper list on 11/20 and is a regular non-keeper. The 12/02
-//      curve prices him {a:10} (was {a:8} on 11/28, {a:9} on 11/24), so he is the priced control in check 3.
-//   3. a priced non-keeper (Walker Jenkins, {a:10}) still shows a, no curve title;
+//   2. Junior Caminero (pabd0d7f, kept $32, AAV_2027 {k} from the file, no a): kept -> lock + salary;
+//      un-kept -> pool cell and card box show that k (cell titled "Display only"), not "—".
+//      Walker Jenkins left the keeper list on 11/20 and is a regular non-keeper. His {a} is
+//      read from AAV_2027, so he is the priced control in check 3.
+//   3. a priced non-keeper (Walker Jenkins) still shows a, no curve title;
 //   4. display-only: with Caminero un-kept, inflationFactors(), every team's maxBid(), every
 //      p.val, #meter, #moneyBoard, #moneyFoot are identical before and after every AAV_2027 k
 //      is set to 999, while the pool cell follows k ($999);
@@ -25,9 +24,14 @@ const WebSocket = require('ws');
 
 const ROOT = path.dirname(path.dirname(new URL(import.meta.url).pathname));
 const JENKINS = 'p6377140', CAMINERO = 'pabd0d7f';
+const AAV = new Function(fs.readFileSync(path.join(ROOT, 'data/aav-2027.js'), 'utf8') + '\nreturn AAV_2027;')();
+const CAM_K = AAV[CAMINERO].k, JEN_A = AAV[JENKINS].a;
 let fails = 0;
 const ok = (c, msg, extra = '') => { if(!c) fails++; console.log(`${c ? 'PASS' : 'FAIL'}  ${msg}${extra ? '  — ' + extra : ''}`); };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+// 12/06 build-1206: Caminero curve k 55 -> 63; Jenkins auction a 10 -> 9. Display still follows the file.
+ok(CAM_K === 63 && AAV[CAMINERO].a === undefined && Object.keys(AAV[CAMINERO]).join() === 'k', `Caminero AAV_2027 k is 63 (no auction a)`, JSON.stringify(AAV[CAMINERO]));
+ok(JEN_A === 9 && AAV[JENKINS].k === undefined && Object.keys(AAV[JENKINS]).join() === 'a', `Jenkins AAV_2027 a is 9 (not a k fallback)`, JSON.stringify(AAV[JENKINS]));
 
 /* ---- 1. source ---- */
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
@@ -45,7 +49,7 @@ const srv = http.createServer((q, r) => {
   if(p === '/favicon.ico'){ r.writeHead(204); r.end(); return; }
   const f = path.join(ROOT, path.normalize(p === '/' ? '/index.html' : p));
   if(!f.startsWith(ROOT) || !fs.existsSync(f) || (hide && p === '/data/' + hide)){ r.writeHead(404); r.end(); return; }
-  r.writeHead(200, { 'content-type': f.endsWith('.js') ? 'text/javascript' : f.endsWith('.woff2') ? 'font/woff2' : 'text/html' }); r.end(fs.readFileSync(f));
+  r.writeHead(200, { 'content-type': f.endsWith('.js') ? 'text/javascript' : f.endsWith('.woff2') ? 'font/woff2' : f.endsWith('.webp') ? 'image/webp' : 'text/html' }); r.end(fs.readFileSync(f));
 }).listen(0);
 const PORT = 9950 + Math.floor(Math.random() * 40);
 const chrome = spawn('google-chrome', ['--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', `--remote-debugging-port=${PORT}`, `--user-data-dir=/tmp/keeper-aav-${Date.now()}`, 'about:blank'], { stdio: 'ignore' });
@@ -82,17 +86,17 @@ const view = id => ev(`(()=>{ const p=S.players.find(x=>x.id===${JSON.stringify(
   const ab=document.getElementById('dlgAav'); const r={cell:aav27CellHTML(p), box:ab.textContent, label:ab.previousElementSibling.textContent, kept:!!(p.pick&&p.pick.keeper)};
   document.getElementById('pickDlg').close(); return r; })()`);
 const k0 = await view(CAMINERO);
-ok(k0.kept && /🔒 \$32/.test(k0.cell) && /Ranked by AAV \$55/.test(k0.cell) && /\$32/.test(k0.box) && k0.label === 'Keeper', 'Caminero kept: lock + $32 salary, ranked by AAV $55', JSON.stringify(k0));
-ok(await ev(`JSON.stringify(AAV_2027[${JSON.stringify(CAMINERO)}])`) === '{"k":55}', 'Caminero AAV_2027 = {k:55} (curve price, no auction a)');
-ok(await ev(`JSON.stringify(AAV_2027[${JSON.stringify(JENKINS)}])`) === '{"a":10}', 'Jenkins AAV_2027 = {a:10} (regular non-keeper, not a k fallback)');
+ok(k0.kept && /🔒 \$32/.test(k0.cell) && new RegExp('Ranked by AAV \\$' + CAM_K).test(k0.cell) && /\$32/.test(k0.box) && k0.label === 'Keeper', `Caminero kept: lock + $32 salary, ranked by AAV $${CAM_K}`, JSON.stringify(k0));
+ok(await ev(`JSON.stringify(AAV_2027[${JSON.stringify(CAMINERO)}])`) === JSON.stringify({k: CAM_K}), `Caminero AAV_2027 = {k:${CAM_K}} (curve price, no auction a)`);
+ok(await ev(`JSON.stringify(AAV_2027[${JSON.stringify(JENKINS)}])`) === JSON.stringify({a: JEN_A}), `Jenkins AAV_2027 = {a:${JEN_A}} (regular non-keeper, not a k fallback)`);
 const before = await ev(`JSON.stringify(inflationFactors())`);
 await ev(`removePick(${JSON.stringify(CAMINERO)})`);
 const k1 = await view(CAMINERO);
-ok(!k1.kept && k1.cell === '<b title="Keeper-list curve AAV (not kept). Display only: not in the pot until the next AAV run.">$55</b>', 'Caminero un-kept: pool column shows $55 (curve k), titled display-only — not "—"', k1.cell);
-ok(k1.box === '$55' && k1.label === 'CTHL AAV 2027', 'Caminero un-kept: card box shows CTHL AAV 2027 $55', JSON.stringify(k1));
+ok(!k1.kept && k1.cell === `<b title="Keeper-list curve AAV (not kept). Display only: not in the pot until the next AAV run.">$${CAM_K}</b>`, `Caminero un-kept: pool column shows $${CAM_K} (curve k), titled display-only — not "—"`, k1.cell);
+ok(k1.box === `$${CAM_K}` && k1.label === 'CTHL AAV 2027', `Caminero un-kept: card box shows CTHL AAV 2027 $${CAM_K}`, JSON.stringify(k1));
 ok(await ev(`JSON.stringify(inflationFactors())`) !== before, 'un-keeping moves inflation through the keeper salary / p.val only (expected)');
 const c = await view(JENKINS);
-ok(c.cell === '<b>$10</b>' && c.box === '$10' && c.label === 'CTHL AAV 2027', 'Jenkins (priced a=10, not kept): $10 in both, no curve title', JSON.stringify(c));
+ok(c.cell === `<b>$${JEN_A}</b>` && c.box === `$${JEN_A}` && c.label === 'CTHL AAV 2027' && !/Display only/.test(c.cell), `Jenkins (priced a=${JEN_A}, not kept): $${JEN_A} in both, no curve title`, JSON.stringify(c));
 const ghost = await ev(`(()=>{ const out=[]; for(const p of S.players){ const a=AAV_2027[p.id]; if(a || p.pick) continue; if(aav27CellHTML(p)!=='—') out.push(p.name); } return out; })()`);
 ok(ghost.length === 0, 'players with no AAV_2027 entry still show "—"', ghost.slice(0, 5).join(', '));
 

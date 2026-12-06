@@ -21,6 +21,11 @@ USAGE (from the repo root)
                       overrides CSV (default /workspace/db2027/dynasty/overrides.csv).
   --force-report      overwrite reports/aav_run_YYYY-MM-DD.md and .csv if that
                       day's files already exist (default is to add _HHMM).
+  --dollar-days on|off
+                      mild dollar-days (default on): $1 floor, hitter replacement
+                      shifted 10 spots deeper, pitcher shift 0, gamma unchanged
+                      (H 1.40 / P 1.55). Dynasty floor is $1 only when this is on.
+                      off is the previous $2-floor path.
 
   Winter refresh order: drop new projection JSON in /workspace/db2027/steamer (or atc/),
   run steamer/match.py and steamer/valuation.py there, then this script. If the stored
@@ -87,6 +92,8 @@ ap.add_argument('--dynasty-overrides', default='/workspace/db2027/dynasty/overri
                 help='dynasty overrides CSV (mlbam, scenario_weights, risk)')
 ap.add_argument('--force-report', action='store_true',
                 help='overwrite reports/aav_run_YYYY-MM-DD.md and .csv when they already exist')
+ap.add_argument('--dollar-days', choices=['on', 'off'], default='on',
+                help='mild dollar-days: $1 floor, hitter replacement shift 10 (default on). off is the c6cf6a7 path')
 args = ap.parse_args()
 OUT = Path(args.root)
 
@@ -126,7 +133,51 @@ v2 = v.v2
 
 POTS, SLOTS, GAMMA = v2.POTS, v2.SLOTS, v2.GAMMA
 assert POTS == {'H': 1928, 'P': 642} and sum(POTS.values()) == BASIS and SLOTS == {'H': 172, 'P': 78}
+assert GAMMA == {'H': 1.40, 'P': 1.55}
 assert abs((RATE_2025 + RATE_2026) / 2 - RATE) < 1e-4   # published avg uses unrounded yearly rates
+
+# Mild dollar-days (proposal 2026-12-03 §9). Used only when --dollar-days on.
+# off calls v.bounded and v2.integerize directly and does not read these.
+MIN_BID = 1
+REPL_SHIFT = {'H': 10, 'P': 0}
+
+
+def bounded_min(weights, cash, caps, minimum):
+    """Local copy of aav_v3.bounded. The floor and the cash check use `minimum`."""
+    w = np.asarray(weights, dtype=float)
+    caps = np.asarray(caps, dtype=float)
+    n = len(w)
+    if cash < minimum * n:
+        raise ValueError('Not enough cash for the paid nonstash pool')
+    if not np.any(w > 0):
+        raise ValueError('No positive weight')
+    lo = 0.
+    hi = cash / min(w[w > 0])
+    price = lambda c: np.minimum(caps, np.maximum(minimum, c * w))
+    if price(hi).sum() < cash - 1e-7:
+        raise ValueError('Caps make budget infeasible')
+    for _ in range(100):
+        c = (lo + hi) / 2
+        if price(c).sum() > cash:
+            hi = c
+        else:
+            lo = c
+    c = (lo + hi) / 2
+    out = price(c)
+    assert abs(sum(out) - cash) < 1e-7
+    return out, c
+
+
+def integerize_min(values, money, ids, minimum):
+    """Local copy of aav_v2.integerize. Every price must be >= `minimum`."""
+    f = np.floor(values + 1e-10).astype(int)
+    remaining = int(round(money - f.sum()))
+    order = sorted(range(len(f)), key=lambda j: (-(values[j] - f[j]), ids[j]))
+    assert 0 <= remaining <= len(f)
+    for j in order[:remaining]:
+        f[j] += 1
+    assert f.sum() == money and all(f >= minimum)
+    return f
 
 # ---------- pool + Steamer (v3.1 inputs, identical to aav_v3_1.py) ----------
 try:
@@ -242,12 +293,25 @@ def curve(keepers, pots):
         need = SLOTS[side] - len(kept) - len(stash)
         elig = sorted([p for p in P.values() if p.side == side and not p.keeper and p.id not in fixed and p.id in valid],
                       key=lambda p: (-scores[p.id], p.id))
-        chosen = elig[:need]; repl = scores[elig[need].id]
+        chosen = elig[:need]
+        if args.dollar_days == 'off':
+            repl = scores[elig[need].id]
+        else:
+            shift = REPL_SHIFT[side]
+            idx = need - shift
+            if idx < 0 or idx >= len(elig):
+                die(f'{side} replacement index {idx} out of range (need {need}, elig {len(elig)}, shift {shift})')
+            # Shift spots deeper than the old marginal player, so the bottom
+            # `shift` of the paid cohort sit on the replacement score.
+            repl = scores[elig[idx].id]
         wt = lambda p: max(scores.get(p.id, float('-inf')) - repl, 0) ** GAMMA[side]
         kpos = [p for p in kept if wt(p) > 0]; kzero = [p for p in kept if wt(p) == 0]
         pool = chosen + kpos
         caps = [v.RP_CAP if isrp(p) else float('inf') for p in pool]
-        vals, scale = v.bounded([wt(p) for p in pool], pots[side] - len(stash), caps)
+        if args.dollar_days == 'off':
+            vals, scale = v.bounded([wt(p) for p in pool], pots[side] - len(stash), caps)
+        else:
+            vals, scale = bounded_min([wt(p) for p in pool], pots[side] - len(stash), caps, MIN_BID)
         for p, x in zip(pool, vals): out[p.id] = ('keeper' if p.keeper else 'paid', float(x))
         for p in stash: out[p.id] = ('stash', 1.)
         for p in kzero: out[p.id] = ('keeper', 0.)       # below replacement: holds a slot at $0, as v3.1
@@ -287,7 +351,11 @@ def board(keepers, pots, sal):
         paid = sorted([i for i, (k, x) in out.items() if k == 'paid' and byid[i].side == side])
         nst = sum(1 for i, (k, x) in out.items() if k == 'stash' and byid[i].side == side)
         money = POTS[side] - sal[side] - nst
-        for i, n in zip(paid, v2.integerize(np.array([out[i][1] for i in paid]), money, paid)): ints[i] = int(n)
+        if args.dollar_days == 'off':
+            rounded = v2.integerize(np.array([out[i][1] for i in paid]), money, paid)
+        else:
+            rounded = integerize_min(np.array([out[i][1] for i in paid]), money, paid, MIN_BID)
+        for i, n in zip(paid, rounded): ints[i] = int(n)
     for i, (k, x) in out.items():
         if k == 'stash': ints[i] = 1
         elif k == 'keeper': ints[i] = int(round(x))
@@ -301,6 +369,8 @@ out, meta, ints = board(keepers, pots, sal)
 dyn = None
 if args.dynasty == 'on':
     import dynasty_stage
+    if args.dollar_days == 'on':
+        dynasty_stage.FLOOR = 1.0
     dyn = dynasty_stage.apply_dynasty(
         ps, out, ints, meta, valid, team_bb, keepers,
         args.dynasty_ranked, args.dynasty_overrides,
@@ -384,10 +454,11 @@ pot_line = (f"Pot: solved {f(pot_tot)} (H {f(pots['H'])} / P {f(pots['P'])}) | r
 ranked = sorted((r for r in cur.values() if r['status'] != 'none'), key=lambda r: (-r['aav'], r['player']))
 st = lambda d: '-' if not on(d) else (f"${d['aav']}" + {'keeper': ' K', 'stash': ' S'}.get(d['status'], ''))
 stamp = now.strftime('%Y-%m-%d') + (f" {now.strftime('%H:%M')}" if args.write else '')
+dd_flag = ' --dollar-days on' if args.dollar_days == 'on' else ''
 if dyn is None:
     md = f"""# CTHL AAV run — {stamp}
 
-Generator: `tools/aav_single_pass.py{' --projections ' + args.projections if args.projections != 'steamer' else ''}` (one pass, all 250 slots, keepers included).
+Generator: `tools/aav_single_pass.py{' --projections ' + args.projections if args.projections != 'steamer' else ''}{dd_flag}` (one pass, all 250 slots, keepers included).
 Projections: {PROJ_LABEL}. Keepers: `{kpath}` ({len(keepers)} / ${ksal}; {'matches' if app_match else '**DOES NOT MATCH**'} the app's SEED2026.picks). Cutoff: {cutoff_note}.
 
 ## Pot / inflation
@@ -425,7 +496,7 @@ else:
     slot_p = sum(1 for i, (k, x) in out.items() if byid[i].side == 'P' and (ints[i] > 0 or k == 'keeper'))
     md = f"""# CTHL AAV run — {stamp}
 
-Generator: `tools/aav_single_pass.py --dynasty on{proj_flag}` (engine pass, then dynasty stage). Ranked pool: `{args.dynasty_ranked}`. Overrides: `{args.dynasty_overrides}`.
+Generator: `tools/aav_single_pass.py --dynasty on{proj_flag}{dd_flag}` (engine pass, then dynasty stage). Ranked pool: `{args.dynasty_ranked}`. Overrides: `{args.dynasty_overrides}`.
 Projections: {PROJ_LABEL}. Keepers: `{kpath}` ({len(keepers)} / ${ksal}; {'matches' if app_match else '**DOES NOT MATCH**'} the app's SEED2026.picks). Cutoff: {cutoff_note}.
 
 ## Pot / inflation

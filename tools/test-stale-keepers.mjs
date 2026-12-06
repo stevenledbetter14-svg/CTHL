@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Two ways a current-version board can be missing McGonigle and Caminero.
-// (a) localStorage 'cthl-auction' stamped seedVer 2027-actuals.14 and bakedSet
+// (a) localStorage 'cthl-auction' stamped seedVer 2027-actuals.15 and bakedSet
 //     2027-keeperval.4, seed keepers minus those two (46). load() → migrate()
 //     must call fillMissingBakedKeepers().
 // (b) stale official-room shape: Martinez (Birdland $2) and Jenkins (Money
@@ -32,7 +32,7 @@ const srv = http.createServer((q, r) => {
   if(p === '/favicon.ico'){ r.writeHead(204); r.end(); return; }
   const f = path.join(ROOT, path.normalize(p === '/' ? '/index.html' : p));
   if(!f.startsWith(ROOT) || !fs.existsSync(f)){ r.writeHead(404); r.end(); return; }
-  r.writeHead(200, { 'content-type': f.endsWith('.js') ? 'text/javascript' : f.endsWith('.woff2') ? 'font/woff2' : 'text/html' }); r.end(fs.readFileSync(f));
+  r.writeHead(200, { 'content-type': f.endsWith('.js') ? 'text/javascript' : f.endsWith('.woff2') ? 'font/woff2' : f.endsWith('.webp') ? 'image/webp' : 'text/html' }); r.end(fs.readFileSync(f));
 }).listen(0);
 const PORT = 9960 + Math.floor(Math.random() * 30);
 const chrome = spawn('google-chrome', ['--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', `--remote-debugging-port=${PORT}`, `--user-data-dir=/tmp/stale-keepers-${Date.now()}`, 'about:blank'], { stdio: 'ignore' });
@@ -98,7 +98,7 @@ const expectBoard = (label, report) => {
 
 const local = await ev(`(()=>{
   const saved = JSON.parse(JSON.stringify(SEED2026));
-  saved.seedVer = '2027-actuals.14';
+  saved.seedVer = '2027-actuals.15';   // 12/06 build-1206: load() keeps the current seedVer
   saved.bakedSet = '2027-keeperval.4';
   saved.picks = (saved.picks||[]).filter(k=>k.pid!=='p2020362' && k.pid!=='pabd0d7f');
   const before = saved.picks.filter(k=>k.keeper).length;
@@ -111,7 +111,7 @@ const local = await ev(`(()=>{
   return body;
 })()`);
 ok(local.before === 46, 'localStorage save starts at 46 keepers (McGonigle and Caminero missing)', String(local.before));
-ok(local.seedVer === '2027-actuals.14' && local.bakedSet === '2027-keeperval.4', 'load() kept seedVer .14 and bakedSet .4', `${local.seedVer} ${local.bakedSet}`);
+ok(local.seedVer === '2027-actuals.15' && local.bakedSet === '2027-keeperval.4', 'load() kept seedVer .15 and bakedSet .4', `${local.seedVer} ${local.bakedSet}`);   // 12/06 build-1206: SEED_VER is 2027-actuals.15
 expectBoard('load()', local);
 
 const report = await ev(`(()=>{

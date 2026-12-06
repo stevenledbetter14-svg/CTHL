@@ -61,7 +61,7 @@ const srv = http.createServer((q, r) => {
   const p = decodeURIComponent(new URL(q.url, 'http://x').pathname);
   const f = p === '/index.html' ? HTML : path.join(ROOT, path.normalize(p));
   if(!f.startsWith(ROOT) || !fs.existsSync(f)){ r.writeHead(404); r.end(); return; }
-  r.writeHead(200, {'content-type': f.endsWith('.js') ? 'text/javascript' : f.endsWith('.woff2') ? 'font/woff2' : 'text/html'}); r.end(fs.readFileSync(f));
+  r.writeHead(200, {'content-type': f.endsWith('.js') ? 'text/javascript' : f.endsWith('.woff2') ? 'font/woff2' : f.endsWith('.webp') ? 'image/webp' : 'text/html'}); r.end(fs.readFileSync(f));
 }).listen(0);
 const BASE = `http://127.0.0.1:${srv.address().port}/index.html`;
 const go = async (qs, wait=3500) => { await send('Page.navigate', {url: BASE + qs}); await sleep(wait); };

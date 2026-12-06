@@ -141,7 +141,7 @@ try {
       blockIds: Object.keys(AAV_2027).length,
       keeperCount: kept.length,
     };`);
-  ok(app.seedVer === '2027-actuals.14', 'SEED_VER 2027-actuals.14', app.seedVer);   // 12/02 dynasty AAV (11/28 was .13)
+  ok(app.seedVer === '2027-actuals.15', 'SEED_VER 2027-actuals.15', app.seedVer);   // 12/06 build-1206: pool 682 / seed 754 (12/02 was .14)
 
   const byName = new Map();
   for (const p of app.players) { if (!byName.has(p.name)) byName.set(p.name, []); byName.get(p.name).push(p); }
