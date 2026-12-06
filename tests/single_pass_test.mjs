@@ -160,7 +160,7 @@ try {
     maxDiff = Math.max(maxDiff, d);
   }
   ok(missing.length === 0, 'every reference-board priced non-keeper is on the board', missing.join(', '));
-  /* ref_board_2026-12-02 (dynasty AAV): 202 priced non-keepers (250 slots − 48 keepers); update with each rebuild */
+  /* ref_board_2026-12-06 (dynasty AAV + mild dollar-days): 202 priced non-keepers (250 slots − 48 keepers); update with each rebuild */
   ok(compared === 202 && maxDiff <= 1, `non-keeper prices vs reference board: max diff $${maxDiff} (<= $1), ${moved} of ${compared} moved`, movedList.slice(0, 10).join('; '));
   /* the board is the latest aav_run (11/16 keeper rerun), not the frozen 11/14 spec report: its
      run CSV, diffed vs the reference board the same way, must match the app board */
@@ -171,7 +171,7 @@ try {
     ok(rm === moved && rx === maxDiff, `latest run (${lastRun}) diff vs reference board matches the app board`, `run max $${rx}, moved ${rm}`); }
 
   /* 2. keeper values (board k and the app's rank $) */
-  const want = { 'Nick Kurtz': 49, 'Julio Rodriguez': 40, 'Cam Schlittler': 35, 'Ben Rice': 38, 'Logan Gilbert': 35 };   // 11/28 curve (11/24 was 47/39/36/37/36)
+  const want = { 'Nick Kurtz': 56, 'Julio Rodriguez': 45, 'Cam Schlittler': 35, 'Ben Rice': 42, 'Logan Gilbert': 36 };   // 12/06 curve, dollar-days REPL_SHIFT H 10 raises hitter keeper k (11/28 was 49/40/35/38/35)
   for (const [n, w] of Object.entries(want)) {
     const p = (byName.get(n) || []).find(p => p.kept);
     ok(p && Math.abs(p.a.k - w) <= 1 && Math.abs(p.rank$ - w) <= 1, `keeper value ${n} = $${w} (±$1)`, p ? `board k $${p.a.k}, app rank $${p.rank$}` : 'not kept');
