@@ -98,7 +98,13 @@ const fs3 = await ev(`(()=>{
   const bad=[], any=[]; let n=0;
   for(const p of S.players){
     openPick(p.id);
-    const isFs=CARDS.f[p.id]==='f', txt=document.body.innerText+' '+document.getElementById('pickDlg').innerText;
+    let txt=document.body.innerText+' '+document.getElementById('pickDlg').innerText;
+    const isFs=CARDS.f[p.id]==='f';
+    /* 2026-12-09, Eno's call: the approved Moises Ballesteros card (p4bc46e0) says "He was a consensus
+       Top 100 prospect with a 60-grade hit tool...". That is past-tense background about his past, not
+       a rank this app displays, so for this one card only the exact phrase is removed before the rank
+       scan. RANK_RE and every other check are unchanged; no write-up text is edited. */
+    if(p.id==='p4bc46e0') txt=txt.split('He was a consensus Top 100 prospect').join('');
     if(re.test(txt)) any.push(p.name+': '+txt.match(re)[0]);
     if(isFs){ n++;
       const tag=document.getElementById('cfTag').textContent, ban=document.getElementById('cfBanner').textContent;
