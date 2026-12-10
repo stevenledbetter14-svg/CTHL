@@ -6,12 +6,12 @@
 <title>CTHL 2027</title>
 <style>
 /* Card-back faces only (2026-11-28). The rest of the app stays on --font. */
-@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.09-1') format('woff2')}
-@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.09-1') format('woff2')}
-@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.09-1') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.09-1') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.09-1') format('woff2')}
-@font-face{font-family:'Lobster Two';font-style:italic;font-weight:700;font-display:swap;src:url('data/fonts/LobsterTwo-BoldItalic.woff2?v=2026.12.09-1') format('woff2')}
+@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.10-1') format('woff2')}
+@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.10-1') format('woff2')}
+@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.10-1') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.10-1') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.10-1') format('woff2')}
+@font-face{font-family:'Lobster Two';font-style:italic;font-weight:700;font-display:swap;src:url('data/fonts/LobsterTwo-BoldItalic.woff2?v=2026.12.10-1') format('woff2')}
 :root{
   --bg:#f2f3f5; --panel:#ffffff; --panel2:#f4f6f8; --line:#d9dbde;
   --text:#232323; --dim:#757678; --accent:#004ace; --navy:#00259e; --link:#3787d9;
@@ -617,18 +617,7 @@ a{color:var(--link)}
   background:linear-gradient(120deg,#ff5fd2 0%,#5fe3ff 22%,#f7ff6b 45%,#7dff9e 65%,#9d7bff 85%,#ff5fd2 100%)}
 #view-futures .fs-inner{position:relative;border-radius:8px;overflow:hidden;border:2px solid #1a0f05;
   background-color:#fbf6e6;background-image:var(--card-tex);background-size:cover;color:#141a3a}
-#view-futures .fs-head{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;padding:14px 14px 8px;align-items:stretch}
-#view-futures .fs-photo{position:relative;border-radius:8px;overflow:hidden;min-width:0;border:3px solid #1a0f05;aspect-ratio:1/1;
-  background:
-    radial-gradient(circle at 50% 40%, rgba(255,255,255,.55), transparent 55%),
-    conic-gradient(from 200deg at 50% 55%, #ff4fd8, #6ff3ff, #fff36b, #7dff9a, #9a7bff, #ff8a3d, #ff4fd8);
-  box-shadow:inset 0 0 0 3px rgba(255,255,255,.65), 0 3px 8px rgba(0,0,0,.35)}
-#view-futures .fs-photo::after{content:'';position:absolute;inset:0;pointer-events:none;
-  background:repeating-linear-gradient(115deg, rgba(255,255,255,0) 0 14px, rgba(255,255,255,.28) 14px 18px, rgba(255,255,255,0) 18px 34px);
-  mix-blend-mode:screen}
-#view-futures .fs-photo img{position:absolute;left:50%;bottom:-2%;transform:translateX(-50%);height:104%;width:auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
-#view-futures .fs-np{position:absolute;left:6px;bottom:6px;z-index:2;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:12px;letter-spacing:.6px;
-  background:rgba(10,14,40,.82);color:#fff;padding:2px 6px;border-radius:3px}
+#view-futures .fs-head{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:14px 14px 8px;align-items:stretch}
 #view-futures .fs-id{display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0}
 #view-futures .fs-rankrow{display:flex;align-items:center;gap:12px}
 #view-futures .fs-rk{flex:0 0 auto;width:74px;height:74px;display:grid;place-items:center;position:relative;
@@ -672,7 +661,7 @@ a{color:var(--link)}
 }
 @media(max-width:560px){
   #view-futures{padding:12px 10px 36px}
-  #view-futures .fs-head{grid-template-columns:112px minmax(0,1fr);gap:12px;padding:10px}
+  #view-futures .fs-head{grid-template-columns:minmax(0,1fr);gap:12px;padding:10px}
   #view-futures .fs-rk{width:56px;height:56px}
   #view-futures .fs-rk b{font-size:22px}
   #view-futures .fs-name{font-size:24px}
@@ -1084,24 +1073,24 @@ a{color:var(--link)}
      club logos, card write-ups) lives in data/*.js: one plain script each, loaded in order
      before the app. Every ?v= below must equal APP_VER: bump them together on
      each deploy so a browser never runs new code on an old cached data file. -->
-<script src="data/seed-2027.js?v=2026.12.09-1"></script>
-<script src="data/aav-2027.js?v=2026.12.09-1"></script>
-<script src="data/cards-2027.js?v=2026.12.09-1"></script>
-<script src="data/keepers-2027.js?v=2026.12.09-1"></script>
-<script src="data/rotoid.js?v=2026.12.09-1"></script>
-<script src="data/logos.js?v=2026.12.09-1"></script>
-<script src="data/writeups-2027.js?v=2026.12.09-1"></script>
-<script src="data/bio-2027.js?v=2026.12.09-1"></script>
-<script src="data/prospects-2027.js?v=2026.12.09-1"></script>
-<script src="data/future-stars-2027.js?v=2026.12.09-1"></script>
+<script src="data/seed-2027.js?v=2026.12.10-1"></script>
+<script src="data/aav-2027.js?v=2026.12.10-1"></script>
+<script src="data/cards-2027.js?v=2026.12.10-1"></script>
+<script src="data/keepers-2027.js?v=2026.12.10-1"></script>
+<script src="data/rotoid.js?v=2026.12.10-1"></script>
+<script src="data/logos.js?v=2026.12.10-1"></script>
+<script src="data/writeups-2027.js?v=2026.12.10-1"></script>
+<script src="data/bio-2027.js?v=2026.12.10-1"></script>
+<script src="data/prospects-2027.js?v=2026.12.10-1"></script>
+<script src="data/future-stars-2027.js?v=2026.12.10-1"></script>
 <script>
 /* App build stamp (footer). Bump APP_VER on every deployed build: open pages
    fetch index.html now and then, and a different APP_VER shows the "New
    version" banner. Independent of SEED_VER, which is about the player pool.
    The data <script> tags above carry ?v=<APP_VER>: change them with it. */
-const APP_VER = '2026.12.09-1';
+const APP_VER = '2026.12.10-1';
 document.documentElement.style.setProperty('--card-tex', 'url("data/topps-cardboard-texture-2026-12-03.webp?v=' + APP_VER + '")');
-const APP_BUILT = '2026-12-09';
+const APP_BUILT = '2026-12-10';
 /* Data-file guard (2026-11-16). If a data file is missing, failed to load or
    is tagged for a different build, the app does not start: "CTHL" in the
    header turns red and a red box says what failed. Both app scripts below
@@ -1256,9 +1245,9 @@ const POOL_OVERRIDES = {
     "p18f135d": "nl:WSH",   // Connelly Early (NL) - Traded to NL (WSH)
     "p10c475": "nl:NYM",   // Tarik Skubal (NL) - Signed with NL (NYM) 2026-11-25
     "pe883a1d": "fa",   // Kirby Yates (NL) - FA
-    "p7b8bcdc": "nl:CHC",   // Gabriel Arias (NL) - Traded to NL (CHC)
+    "p7b8bcdc": "fa",   // Gabriel Arias - CHC non-tendered, elected free agency 2026-11-20
     "p4995239": "nl:MIL",   // Bo Naylor (NL) - Traded to NL (MIL)
-    "p6ce193c": "nl:AZ",   // Jesus Sanchez (NL) - Traded to NL (AZ)
+    "p6ce193c": "fa",   // Jesus Sanchez - elected free agency 2026-11-02
     "p174c77a": "fa",   // Lane Thomas (NL) - FA
     "p7731af1": "nl:SF",   // Marcelo Mayer (NL) - Traded to NL (SF)
     "paa05e11": "fa",   // Austin Hays (NL) - FA
@@ -2345,9 +2334,6 @@ function show(v){
   document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));
   $('view-'+v).classList.add('active');
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.v===v));
-  /* Headshots stay unset until this view is open, so other pages do not
-     request img.mlbstatic.com. */
-  if(v==='futures') fsHydratePhotos();
 }
 // Jump to a team's Team Summary from anywhere a team name is clickable
 // (Money Check, Standings).
@@ -3589,33 +3575,6 @@ function fsWriteHTML(id){
   }
   return '<div class="fs-wu fs-wu-pending">Long-form write-up pending</div>';
 }
-function fsPhotoHTML(p, meta){
-  const alt = cardEsc(p.name);
-  const mlbam = meta && meta.mlbam;
-  if(!mlbam){
-    return '<div class="fs-photo"><img src="data/no-photo.svg" alt="' + alt + '" class="sil"><span class="fs-np">No MLB photo yet</span></div>';
-  }
-  const url = 'https://img.mlbstatic.com/mlb-photos/image/upload/d_people:generic:headshot:silo:current.png/r_max/w_420,q_auto:best/v1/people/' + encodeURIComponent(mlbam) + '/headshot/silo/current';
-  return '<div class="fs-photo"><img alt="' + alt + '" data-src="' + url + '" onerror="fsPhotoErr(this)"></div>';
-}
-function fsPhotoErr(img){
-  img.onerror = null;
-  img.removeAttribute('data-src');
-  img.src = 'data/no-photo.svg';
-  img.classList.add('sil');
-  if(img.parentNode && !img.parentNode.querySelector('.fs-np')){
-    const s = document.createElement('span');
-    s.className = 'fs-np';
-    s.textContent = 'No MLB photo yet';
-    img.parentNode.appendChild(s);
-  }
-}
-function fsHydratePhotos(){
-  document.querySelectorAll('#fsGrid img[data-src]').forEach(img => {
-    if(img.getAttribute('src')) return;
-    img.src = img.getAttribute('data-src');
-  });
-}
 function fsEntries(){
   const FS = (typeof FUTURE_STARS_2027 !== 'undefined') ? FUTURE_STARS_2027 : null;
   if(!FS || !FS.players) return [];
@@ -3646,7 +3605,6 @@ function fsEntryHTML(row, i){
   if(meta.intlLeague) chips += '<span class="intl">' + cardEsc(String(meta.intlLeague)) + ' signee</span>';
   return '<article class="fs-entry" data-id="' + cardEsc(p.id) + '" data-rank="' + cardEsc(rank) + '" data-team="' + cardEsc(fsTeamKey(p.team)) + '" style="order:' + i + '" onclick="openPick(this.dataset.id)">'
     + '<div class="fs-inner"><div class="fs-head">'
-    + fsPhotoHTML(p, meta)
     + '<div class="fs-id"><div class="fs-rankrow"><div class="fs-rk' + (nr ? ' unr' : '') + '"><b>' + cardEsc(rank) + '</b></div><span class="fs-rklab">' + lab + '</span></div>'
     + '<div class="fs-namerow"><div class="fs-name">' + cardEsc(p.name) + '</div>' + fsOwnHTML(p.id) + '</div>'
     + '<div class="fs-chips">' + chips + '</div>'
@@ -3734,7 +3692,6 @@ function renderFutureStars(){
   const L = $('fsColL'), R = $('fsColR');
   if(L) L.innerHTML = left.join('');
   if(R) R.innerHTML = right.join('');
-  if(activeView === 'futures') fsHydratePhotos();
 }
 
 function salariedCount(){ return (S.picks||[]).filter(k => k && !k.taxi).length; }
