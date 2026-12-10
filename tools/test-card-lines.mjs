@@ -87,7 +87,14 @@ const res = await ev(`(()=>{
     const back=document.getElementById('cardBack'), q=p.p27;
     const wu=document.getElementById('cbWriteup'), wt=wu.textContent, appr=WRITEUPS2027[p.id];
     const rest=back.textContent.replace(wt,'');
-    if(/\\$/.test(rest) || (wt && (!appr || wt!==appr.text || /\\$\\d+(?!\\d)(?![,.]\\d)(?!\\s?(?:M\\b|million|billion))/.test(wt)))) dollar.push(p.name);
+    /* 2026-12-10, Eno's call: the approved Randy Dobnak card (p8e752fd) says
+       "signed with Minnesota in August 2017 for a $500 bonus". That is a signing
+       bonus (real money), not a CTHL auction price, so for this one card only the
+       exact phrase is removed before the dollar scan. The dollar regex and every
+       other check are unchanged; no write-up text is edited. */
+    let wtScan=wt;
+    if(p.id==='p8e752fd') wtScan=String(wt||'').split('for a $500 bonus').join('');
+    if(/\\$/.test(rest) || (wt && (!appr || wt!==appr.text || /\\$\\d+(?!\\d)(?![,.]\\d)(?!\\s?(?:M\\b|million|billion))/.test(wtScan)))) dollar.push(p.name);
     if(/Steamer|Crabtown Tagliaboo/i.test(rest)) foot.push(p.name+' footnote');
     const bdg=back.querySelector('.cb-info .bdg');
     if(!bdg || bdg.textContent.trim()!=='CTHL') foot.push(p.name+' badge');

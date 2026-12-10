@@ -20,7 +20,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const APP_VER = (html.match(/const APP_VER = '([^']+)'/) || [])[1];
-ok(APP_VER === '2026.12.09-1', `APP_VER ${APP_VER}`);   // 12/09 build-1209: build stamp
+ok(APP_VER === '2026.12.10-1', `APP_VER ${APP_VER}`);   // 12/10 build-1210: build stamp
 ok(html.includes('topps-cardboard-texture-2026-12-03.webp?v=') && html.includes("APP_VER"), 'texture URL is set with ?v=APP_VER');
 ok(!html.includes("['taxi','Taxi Draft']") && html.includes("['futures','Future Stars']") && html.includes("['taxipicks','Taxi Picks']"),
   "NAVS has Future Stars and Taxi Picks, no Taxi Draft");

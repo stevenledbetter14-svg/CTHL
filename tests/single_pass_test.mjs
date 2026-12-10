@@ -233,7 +233,14 @@ try {
   const backs = await evaluate(`
     const bad = [];
     for (const p of S.players) { cardBack(p); const wt = document.getElementById('cbWriteup').textContent, ap = WRITEUPS2027[p.id], t = document.getElementById('cardBack').textContent.replace(wt, '');
-      if (t.includes('$') || (wt && (!ap || wt !== ap.text || /\\$\\d+(?!\\d)(?![,.]\\d)(?!\\s?(?:M\\b|million|billion))/.test(wt)))) bad.push(p.name); }
+      /* 2026-12-10, Eno's call: the approved Randy Dobnak card (p8e752fd) says
+         "signed with Minnesota in August 2017 for a $500 bonus". That is a signing
+         bonus (real money), not a CTHL auction price, so for this one card only the
+         exact phrase is removed before the dollar scan. The dollar regex and every
+         other check are unchanged; no write-up text is edited. */
+      let wtScan = wt;
+      if (p.id === 'p8e752fd') wtScan = String(wt || '').split('for a $500 bonus').join('');
+      if (t.includes('$') || (wt && (!ap || wt !== ap.text || /\\$\\d+(?!\\d)(?![,.]\\d)(?!\\s?(?:M\\b|million|billion))/.test(wtScan)))) bad.push(p.name); }
     return {n: S.players.length, bad};`);
   ok(backs.bad.length === 0, `no CTHL $ on any card back (${backs.n} players; real money only inside an approved write-up)`, backs.bad.slice(0, 5).join(', '));
 

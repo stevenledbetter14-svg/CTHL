@@ -49,10 +49,10 @@ ok(zips.length === 0, 'no HOME or birthplace is a zip code', JSON.stringify(zips
 ok(BIO[byName('Chandler Simpson').id].home === undefined, 'Chandler Simpson: HOME hidden (was "30318, GA")');
 ok(BIO[byName('Hunter Brown').id].home === 'SAINT CLAIR SHORES, MI', 'a real HOME still shows (Hunter Brown)');
 
-// Chisholm write-up: 2B/MI, exact position sentence, MLB.com contract form, no $34.5M guarantee.
-// 12/09 build-1209: the 364-entry import stamps this write-up Eno Saris / 2026-12-09.
+// Chisholm write-up: 2B, exact position sentence, MLB.com contract form, no $34.5M guarantee.
+// 12/10 build-1210: the 683-entry import stamps this write-up Eno Saris (Steven approved 12/10 6:01 PM ET) / 2026-12-10.
 const cw = ctx.__W[byName('Jazz Chisholm Jr.').id];
-ok(cw && cw.elig === '2B/MI' && cw.approved_by === 'Eno Saris' && cw.approved_date === '2026-12-09', 'Chisholm write-up: elig 2B/MI, approved_by Eno Saris, approved_date 2026-12-09');
+ok(cw && cw.elig === '2B' && cw.approved_by === 'Eno Saris (Steven approved 12/10 6:01 PM ET)' && cw.approved_date === '2026-12-10', 'Chisholm write-up: elig 2B, approved_by Eno Saris (Steven approved 12/10 6:01 PM ET), approved_date 2026-12-10');
 ok(cw.text.includes('He is listed at second base, and he has always hit right-handers better than lefties, giving Toronto some lineup flexibility.'), 'Chisholm write-up: exact position sentence');
 ok(/one-year, \$20 million deal/.test(cw.text), 'Chisholm write-up: one-year $20 million deal');
 ok(!/34\.5/.test(cw.text), 'Chisholm write-up: no $34.5M guarantee wording');

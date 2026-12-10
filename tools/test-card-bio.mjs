@@ -148,10 +148,15 @@ const res = await ev(`(async()=>{
     const t=WRITEUPS2027[p.id] && WRITEUPS2027[p.id].text;
     if(t && t.length>longestLen){ longestLen=t.length; longestP=p; }
   }
-  const noneP=S.players.find(p=>!WRITEUPS2027[p.id] || !WRITEUPS2027[p.id].text);
+  // 12/10 build-1210: every pool player has a card. Temporarily delete one
+  // WRITEUPS2027 entry in this page context so the empty-slot path is still checked.
+  const noneP=S.players.find(p=>WRITEUPS2027[p.id] && WRITEUPS2027[p.id].text);
+  const noneSaved=noneP?WRITEUPS2027[noneP.id]:null;
+  if(noneP) delete WRITEUPS2027[noneP.id];
   const long=longP?open(longP.id):null;
   const longest=(!longP && longestP)?open(longestP.id):null;
   const none=noneP?open(noneP.id):null;
+  if(noneP) WRITEUPS2027[noneP.id]=noneSaved;
   const dollar=[];
   for(const p of S.players){
     cardBack(p);
