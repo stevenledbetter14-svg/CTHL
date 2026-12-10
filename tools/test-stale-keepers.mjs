@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Two ways a current-version board can be missing McGonigle and Caminero.
-// (a) localStorage 'cthl-auction' stamped seedVer 2027-actuals.15 and bakedSet
+// (a) localStorage 'cthl-auction' stamped seedVer 2027-actuals.16 and bakedSet
 //     2027-keeperval.4, seed keepers minus those two (46). load() → migrate()
 //     must call fillMissingBakedKeepers().
 // (b) stale official-room shape: Martinez (Birdland $2) and Jenkins (Money
@@ -98,7 +98,7 @@ const expectBoard = (label, report) => {
 
 const local = await ev(`(()=>{
   const saved = JSON.parse(JSON.stringify(SEED2026));
-  saved.seedVer = '2027-actuals.15';   // 12/06 build-1206: load() keeps the current seedVer
+  saved.seedVer = '2027-actuals.16';   // 12/09 build-1209: load() keeps the current seedVer
   saved.bakedSet = '2027-keeperval.4';
   saved.picks = (saved.picks||[]).filter(k=>k.pid!=='p2020362' && k.pid!=='pabd0d7f');
   const before = saved.picks.filter(k=>k.keeper).length;
@@ -111,7 +111,7 @@ const local = await ev(`(()=>{
   return body;
 })()`);
 ok(local.before === 46, 'localStorage save starts at 46 keepers (McGonigle and Caminero missing)', String(local.before));
-ok(local.seedVer === '2027-actuals.15' && local.bakedSet === '2027-keeperval.4', 'load() kept seedVer .15 and bakedSet .4', `${local.seedVer} ${local.bakedSet}`);   // 12/06 build-1206: SEED_VER is 2027-actuals.15
+ok(local.seedVer === '2027-actuals.16' && local.bakedSet === '2027-keeperval.4', 'load() kept seedVer .16 and bakedSet .4', `${local.seedVer} ${local.bakedSet}`);   // 12/09 build-1209: SEED_VER is 2027-actuals.16
 expectBoard('load()', local);
 
 const report = await ev(`(()=>{

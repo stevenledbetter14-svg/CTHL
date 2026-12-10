@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // No prospect ranks + card write-ups (2026-11-20, spec zuck_2026-11-20_package.md 1.4 / 4.4).
 // Headless Chrome over http, room=local, every Firebase call failed as offline. Checks:
-//   1. app loads, 0 console errors; APP_VER 2026.12.06-1; nine data <script> tags, each
+//   1. app loads, 0 console errors; APP_VER 2026.12.09-1; nine data <script> tags, each
 //      ?v=APP_VER, writeups-2027.js, bio-2027.js and prospects-2027.js among them and in the data-file guard (elig-2027.js is not loaded);
 //   2. CARDS has no t; the app source never reads CARDS.t;
 //   3. every Future Stars card (CARDS.f[id]==='f'): banner still shown, cfTag empty, and the
@@ -14,10 +14,9 @@
 //   5. $1 prospect floor: PROSPECT_FLOOR_IDS is still the 10 names from 11/18. A name with
 //      val > 0 drops the flag (Ryan Sloan, val 1, after the 11/20 re-pull).
 //      and its cell shows $1 with no rank;
-//   6. write-ups: the 234 ids each show WRITEUPS2027[id].text exactly in #cbWriteup.
-//      12/06 build-1206: the import stamps every entry (Eno or Steven, date set). The nine
-//      still dated 2026-11-19 match a block of pilot_2026-11-19.md when /workspace/db2027
-//      is present. No CTHL $ amount, no "Provisional Top 100"; every other
+//   6. write-ups: the 364 ids each show WRITEUPS2027[id].text exactly in #cbWriteup.
+//      12/09 build-1209: the import stamps every entry Eno Saris / 2026-12-09.
+//      No CTHL $ amount, no "Provisional Top 100"; every other
 //      card's slot is empty (no CARDS.w fallback); no write-up text on the Draft List tab;
 //   7. guard: data/writeups-2027.js missing -> DATA_FAIL names it;
 //   8. 0 console errors after all of it.
@@ -31,15 +30,15 @@ const WebSocket = require('ws');
 const ROOT = path.dirname(path.dirname(new URL(import.meta.url).pathname));
 const PILOT = '/workspace/db2027/writeups/pilot_2026-11-19.md';
 const FLOOR_IDS = ['pdc823df', 'p6587b4a', 'p6ccee2a', 'p96f7374', 'p8985064', 'p5b997e0', 'p9c8df46', 'p4da2d2a', 'p5d22ea3', 'pec92b6a'];
-const WU_IDS = ["p301850c","p5c9bcf3","pabd0d7f","p87322e2","p8c74fc1","p7f1b103","pf97704","p9ccea09","p28aaca5","pbd68516","pf29d0da","p895e8b6","p95e60af","p953f48f","p2020362","pf10637c","p8fcd7f4","p4ba2e16","p3672d6a","p537390e","pe315128","p6bae4b5","p988af3f","p5d39d0a","p82b3359","pb4d19ec","pba6785e","p18b962a","p86b38f3","pf977fae","p7c99a58","pd726c86","pe225715","pf0ce583","p8c38fb2","p6b44680","p83239ef","p15b40ae","pd70820f","p9d33a01","p8aa4248","p7abec53","p7ebff20","p66c1494","p6aa8b9e","p8604871","p873be07","pe0cfab4","p8b0d590","pc7a2ea2","pbd6b881","pd3bf6d0","pa5aa3c8","p9a2ef80","p3488f87","p518ae45","p68739f","peaefc4d","p8cdb305","p930d6ea","pe8bec9","p98289fc","p7d103","pa4b9a9c","p8dd63cb","pb8dee08","p243d357","pae3a2b7","pfd56a92","pd3ac94a","p9d1de2a","pe8c1474","p6377140","pdc823df","p5d22ea3","pe7e8f9f","p27e9e06","p76b3e3","pbd0561e","p4bc46e0","p0a2b0d2","p3f9d52f","pf12b4da","p64ab4f3","p2085963","p48b4a89","p4cdd205","pbd7c94a","p218e0b7","pda33ea0","pe7b3e25","pf92e233","p30f9705","p19f9919","p119a72d","pa7773b6","p5daf106","pd82e198","p90fbbd1","pbd62888","p77216e9","p6587b4a","p2a96fb1","p3451d01","pdf0a965","p506bf2e","p298cb3a","p7f26144","p1f52526","p7e9ee51","pe5cfedf","p1200339","p176e0ac","p1038f0b","p16d2bea","p594ec5d","p7bdc968","p449d239","p4929ced","pfc2e6a5","pa99dce3","pd39630d","p42761d6","pf2c1fb7","pd5d3116","pe295c80","p2db3997","p5163c4e","p2838955","pac24c44","pd8ea18b","pa09f76b","pe7b812a","p46e4099","pb401ba8","pdd27a6","p9b2bd6c","p7b8444d","pe39639b","p831d03b","p5b06258","pfaf5549","pe5a3863","p5f55720","pb34e8ec","p17f5e83","p67ec326","pcc011cd","pa7abe1c","p09cafb6","pb0a844e","p4a23d59","pb3cf309","pb02e3d8","pb967190","p973f798","pdfd43f3","pc717c06","pae97ba9","pb91ee9e","pcda6c6f","p9c1caaf","p9bca3cb","p8f3c4be","p70d710","p616499c","pf7b103d","pd788ba9","p3926305","p451abd8","p5790f82","p26b94c7","p5712424","pf3aed0b","pcca2a92","p4720771","pb64ce42","pe7a4630","p84b2805","p795e822","pa4766c5","p626467b","pab6286c","pfa7f0ea","pc2216b0","pbe4c5ce","pb645dd7","p6b4cb24","p54dd0ba","p46dd022","p726e25","ped9047","peab477d","pd2ed2af","p263cfa5","p256badf","pa49636a","pa881315","p830e07b","pd5ab8b4","pf21ddb","p5b4b1b7","pc770242","pfc891b4","p06afd4a","p70c1dca","p5685d62","p6f0e228","p8483f8b","p4fd58db","p353c631","p41866cc","p1292618","pa12b410","pfe3c9c8","pf341e07","pd51b181","pe201552","p66269dc","p59a54a7","p570dc19","pc7ac149","p83f73f1","pbdcc0c5","pbcda75c","pe44441f","p98c595e","p981785f","p1f82226","p1dc013e","pf692abd","pdb965ac","p4eb24eb","pe569e5e"];
-// 12/06 build-1206: these 234 ids replace the old 136-id list. No ranks.
+const WU_IDS = ["p0043e7e","p06afd4a","p09cafb6","p0a00474","p0a2b0d2","p1038f0b","p107a42d","p10a3d6b","p119a72d","p11c3db1","p1200339","p128b2f3","p1292618","p148428a","p14a0f9e","p14f4733","p15b40ae","p15bd448","p1600a35","p16d2bea","p176e0ac","p17f5e83","p1818e81","p18b962a","p19f9919","p1a61dbe","p1b4580e","p1d32900","p1dc013e","p1e398f1","p1f52526","p1f7296a","p1f82226","p1fd27fc","p1ff2347","p2020362","p2085963","p212a8d9","p218e0b7","p23b5ddc","p243d357","p24e4e25","p256badf","p263cfa5","p26b94c7","p26bb7db","p27e9e06","p2838955","p28aaca5","p29540a6","p298cb3a","p29acf1a","p2a96fb1","p2b872c6","p2db3997","p301850c","p30f9705","p3192b70","p32b74b3","p332dd33","p3451d01","p3488f87","p353c631","p3672d6a","p37dc76f","p3898d19","p39016fa","p3926305","p39a6646","p3a82815","p3b1287f","p3ba15b8","p3f9d52f","p401500c","p41866cc","p4234335","p42761d6","p449d239","p451abd8","p4561a9f","p46dd022","p46e4099","p4720771","p48b4a89","p4929ced","p49b64a0","p4a23d59","p4ba2e16","p4bc0123","p4bc46e0","p4cbd87a","p4cdd205","p4da2d2a","p4eb24eb","p4ef8aa3","p4f426dc","p4fd58db","p506bf2e","p508d889","p5163c4e","p518ae45","p537390e","p54dd0ba","p5685d62","p56a25dc","p570dc19","p5712424","p5790f82","p594ec5d","p59a54a7","p5b06258","p5b4b1b7","p5b997e0","p5c6af0","p5c9bcf3","p5d22ea3","p5d39d0a","p5d65a3d","p5daf106","p5dbe302","p5f55720","p616499c","p626467b","p6322366","p6377140","p648780b","p64ab4f3","p6587b4a","p66269dc","p66c1494","p6760136","p67ec326","p68739f","p69500b2","p6aa8b9e","p6b0a18e","p6b44680","p6b4cb24","p6bae4b5","p6ccee2a","p6f0e228","p6f15b6a","p70c1dca","p70ccec3","p70d710","p72235c","p726e25","p73ccef0","p75573fd","p76b3e3","p77216e9","p795e822","p7961fd9","p7a605a9","p7abec53","p7afb2c6","p7b8444d","p7b8f2ab","p7bdc968","p7c26847","p7c99a58","p7d103","p7e9ee51","p7ebff20","p7f1b103","p7f26144","p829542e","p82b3359","p830e07b","p831d03b","p83239ef","p83f73f1","p8483f8b","p84b2805","p8604871","p86b38f3","p86ce03f","p87322e2","p873be07","p881ed16","p892fccf","p895e8b6","p8985064","p8aa4248","p8b0d590","p8c38fb2","p8c74fc1","p8cdb305","p8dd63cb","p8f3c4be","p8fcd7f4","p8febe00","p90fbbd1","p928a216","p930d6ea","p9531985","p953f48f","p95e075c","p95e60af","p96f7374","p96fb783","p973f798","p981785f","p98289fc","p988af3f","p98c595e","p9a2ef80","p9aed481","p9b2bd6c","p9bca3cb","p9c1caaf","p9c8df46","p9ccea09","p9d1de2a","p9d33a01","p9e1a8ef","p9e34c89","p9fc2d0a","pa062728","pa09f76b","pa12b410","pa170b33","pa22738","pa4766c5","pa49636a","pa4b9a9c","pa4be290","pa5aa3c8","pa5fd453","pa7773b6","pa7abe1c","pa881315","pa906922","pa99dce3","paa66b20","paa949d0","pab6286c","pabd0d7f","pac24c44","pae2eb15","pae3a2b7","pae97ba9","paee17af","paf9ba99","pb02e3d8","pb0a844e","pb1fee08","pb34e8ec","pb3cf309","pb401ba8","pb4d19ec","pb51da83","pb645dd7","pb64ce42","pb774eb5","pb8dee08","pb91ee9e","pb967190","pb9f3635","pba6785e","pbcda75c","pbd0561e","pbd62888","pbd68516","pbd6b881","pbd7c94a","pbdcc0c5","pbe4c5ce","pc141cd7","pc215a82","pc2216b0","pc6e50df","pc717c06","pc770242","pc7a2ea2","pc7ac149","pc9d488b","pcab164c","pcb1e29","pcc011cd","pcc4169a","pcca2a92","pcd02c5e","pcda6c6f","pce5b2a9","pceaf491","pcfbf336","pd17e449","pd1bc52d","pd23f082","pd2ed2af","pd39630d","pd3ac94a","pd3bf6d0","pd51b181","pd5ab8b4","pd5d3116","pd70820f","pd70a39d","pd726c86","pd788ba9","pd82e198","pd8ea18b","pda33ea0","pdb965ac","pdc823df","pdd27a6","pdef8833","pdf0a965","pdf2a8b7","pdfd43f3","pe040015","pe0cfab4","pe201552","pe225715","pe295c80","pe315128","pe39639b","pe44441f","pe569e5e","pe590e36","pe5a3863","pe5cfedf","pe7a4630","pe7b3e25","pe7b812a","pe7e8f9f","pe8bec9","pe8c1474","pe9526a6","pea033c4","pea05754","pea33f25","peab477d","peaefc4d","peb4ed2e","pebe4773","pec2d29a","pec92b6a","ped84e91","ped9047","pf0ce583","pf10637c","pf12b4da","pf21ddb","pf23129b","pf28c105","pf29d0da","pf2c1fb7","pf341e07","pf373ca5","pf3aed0b","pf692abd","pf776006","pf7b103d","pf92e233","pf97704","pf977fae","pfa7f0ea","pfaf5549","pfc2e6a5","pfc891b4","pfd56a92","pfe3c9c8"];
+// 12/09 build-1209: these 364 ids replace the 234-id 12/06 list. No ranks.
 let fails = 0;
 const ok = (c, msg, extra = '') => { if(!c) fails++; console.log(`${c ? 'PASS' : 'FAIL'}  ${msg}${extra ? '  — ' + extra : ''}`); };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const APP_VER = (html.match(/const APP_VER = '([^']+)'/) || [])[1];
-ok(APP_VER === '2026.12.06-1', `APP_VER ${APP_VER}`);   // 12/06 build-1206: build stamp
+ok(APP_VER === '2026.12.09-1', `APP_VER ${APP_VER}`);   // 12/09 build-1209: build stamp
 const tags = [...html.matchAll(/<script src="(data\/[^"]+)"><\/script>/g)].map(m => m[1]);
 ok(tags.length === 9 && tags.every(t => t.endsWith('?v=' + APP_VER)) && tags.includes(`data/writeups-2027.js?v=${APP_VER}`) && tags.includes(`data/bio-2027.js?v=${APP_VER}`) && tags.includes(`data/prospects-2027.js?v=${APP_VER}`) && !tags.some(t => t.includes('elig-2027.js')),
   `nine data files, each ?v=APP_VER, writeups, bio and prospects included, elig-2027.js not loaded`, tags.join(' '));
@@ -162,15 +161,15 @@ const wu = await ev(`(()=>{
   return {keys:Object.keys(WRITEUPS2027).sort(), out, empty, fallback, others:S.players.length-ids.length,
     w:Object.keys(CARDS.w).filter(k=>!ids.includes(k)).length};
 })()`);
-ok(WU_IDS.length === 234 && JSON.stringify(wu.keys) === JSON.stringify([...WU_IDS].sort()) && wu.out.length === 234, 'WRITEUPS2027 holds exactly these 234 ids, all in the pool', wu.keys.join(' '));   // 12/06 build-1206: 234-entry import replaces the 136-id list
+ok(WU_IDS.length === 364 && JSON.stringify(wu.keys) === JSON.stringify([...WU_IDS].sort()) && wu.out.length === 364, 'WRITEUPS2027 holds exactly these 364 ids, all in the pool', wu.keys.join(' '));   // 12/09 build-1209: 364-entry import replaces the 234-id list
 // CTHL $ = a bare auction-sized dollar figure ($N, not $N,NNN / $N.NM / $N million real money)
 const CTHL$ = /\$\d+(?!\d)(?![,.]\d)(?!\s?(?:M\b|million|billion))/;
 for(const r of wu.out){
   // Same exceptions as CTHL$: $3.2 million is a signing bonus, not the auction $3.
   const realOnly = !CTHL$.test(r.back) && r.money.every(m => !new RegExp(`\\$${m}(?!\\d)(?![,.]\\d)(?!\\s?(?:M\\b|million|billion))`).test(r.back));
-  // 12/06 build-1206: every import entry is stamped Eno or Steven. Only 2026-11-19 still matches the pilot file.
-  const apOk = (r.ap === 'Eno' || r.ap === 'Steven') && !!r.ad;
-  const who = r.ap === 'Eno' ? 'Eno' : 'Steven';
+  // 12/09 build-1209: every import entry is stamped Eno Saris / 2026-12-09.
+  const apOk = r.ap === 'Eno Saris' && r.ad === '2026-12-09';
+  const who = r.ap;
   const pilotOk = r.ad !== '2026-11-19' || !pilot || pilot.has(r.slot);
   ok(r.slot === r.want && apOk && pilotOk && realOnly && !/Provisional Top 100/i.test(r.back),
     `${r.name}: card back shows the exact approved text${r.ad === '2026-11-19' && pilot ? ' (= pilot_2026-11-19.md)' : ''}, approved_by ${who}, no CTHL $, no Provisional Top 100`,
@@ -179,11 +178,11 @@ for(const r of wu.out){
 {
   const stamps = {};
   for(const r of wu.out){ const k = r.ap + '|' + r.ad; stamps[k] = (stamps[k] || 0) + 1; }
-  ok(stamps['Eno|2026-11-19'] === 9 && stamps['Eno|2026-12-06'] === 183 && stamps['Steven|2026-11-20'] === 13 && stamps['Steven|2026-11-23'] === 29 && Object.keys(stamps).length === 4,
-    '12/06 build-1206: write-up stamps are the 234-entry import (no null stamps)', JSON.stringify(stamps));
+  ok(stamps['Eno Saris|2026-12-09'] === 364 && Object.keys(stamps).length === 1,
+    '12/09 build-1209: write-up stamps are the 364-entry import (Eno Saris / 2026-12-09, no null stamps)', JSON.stringify(stamps));
 }
 ok(wu.empty.length === 0, `the other ${wu.others} cards: write-up slot empty`, wu.empty.slice(0, 5).join(', '));
-ok(wu.fallback.length === 0 && wu.w === 411, `no fallback to CARDS.w (${wu.w} old recaps in the file, none shown)`, wu.fallback.slice(0, 5).join(', '));   // 12/06 build-1206: 234 ids overlap CARDS.w, leaving 411 unused recaps (was >500 at 136 ids)
+ok(wu.fallback.length === 0 && wu.w === 301, `no fallback to CARDS.w (${wu.w} old recaps in the file, none shown)`, wu.fallback.slice(0, 5).join(', '));   // 12/09 build-1209: 364 ids overlap CARDS.w, leaving 301 unused recaps (was 411 at 234 ids)
 const dl = await ev(`(()=>{ show('list'); const texts=Object.values(WRITEUPS2027).map(w=>w.text.slice(0,40)), hit=[];
   const clubs=[...document.querySelectorAll('#dlTeams [onclick]')].length; let seen=0;
   for(const c of [...new Set(S.players.map(p=>p.team))]){ dlClub=c; renderDraftList(); seen++;

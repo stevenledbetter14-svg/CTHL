@@ -82,13 +82,15 @@ const RW_ADD = {};
 { const [hd, ...rows] = fs.readFileSync(path.join(ROOT, RW_CSV), 'utf8').trim().split('\n').map(l => l.split(','));
   const c = Object.fromEntries(hd.map((h, i) => [h, i]));
   for(const r of rows) if(r[c.id]) RW_ADD[knormJs(r[c.name])] = [r[c.slug], r[c.id]]; }
-const SEED_VER_BASE = '2027-actuals.15';   // 12/06 build-1206: pool 682 / seed 754 (12/02 was .14)
+const SEED_VER_BASE = '2027-actuals.16';   // 12/09 build-1209: pool 683 / seed 755 (12/06 was .15)
 /* 11/25: p.pr on 9 AL Top 100 players the 11/3 import missed. Existing pr on
    the other 42 is still compared to the refresh ref. tools/test-top100-pr.mjs
    pins the nine values. */
 const PR_1125 = new Set(['p218e0b7','p8604871','pb8dee08','p6377140','pe8c1474','p3f9d52f','p9e1a8ef','pf92e233','p64ab4f3']);
 /* 12/06 build-1206: 31 seed adds appended after the d02c1e6 players. Drops are POOL_OVERRIDES, not seed deletes. */
 const ADD_1206 = ["pdf916b9","pa9912d5","p8e401b7","pcab164c","p00aef9e","pa4be290","p0043e7e","pee13242","p0b5ab35","p612bdf8","p33bc9a6","pe38e823","p95e075c","p27a8f82","p9d42fd9","p5e44a2d","p01e36c5","pa0d2e03","p9aed481","p387665f","p94229c4","p0a00474","p5aaf013","p0f32f9b","pba39dca","p8e9a7b0","p405497c","p84256f6","p8890a56","p722d0dd","p1fd27fc"];
+/* 12/09 build-1209: JT Quinn appended after the 12/06 players. */
+const ADD_1209 = ["p892fccf"];
 
 /* 12/06 build-1206: actuals val updates on existing seed ids. Every other val still equals d02c1e6. */
 const VAL_1206 = ["p953f48f","pf10637c","pa5aa3c8","pb64ce42","p2020362","pa4b9a9c","pe7b812a","pe39639b","pe315128","p9d33a01","pbd6b881","p5daf106","p98289fc","p831d03b","pe225715","pe7a4630","p46e4099","p4720771","p83239ef","p9a2ef80","p29acf1a","p1a61dbe","pc6e50df","p7b8444d","pb401ba8","p6760136","pcda6c6f","p1e398f1","pab6286c","pf28c105","pae97ba9","pcca2a92","p5b06258","pcd02c5e","p3898d19","p873be07","p3a82815","peab477d","p46dd022","pd5ab8b4","p256badf","p973f798","pcfbf336","pfaf5549","pdef8833","p5d65a3d","p59a54a7","pf3aed0b","p2085963","pd3bf6d0","p83f73f1","p298cb3a","p30f9705","p84b2805","p4cdd205","pdfd43f3","p7178ba0","pc7ac149","pd17e449","p1818e81","p301850c","p2b872c6","pa12b410","pb4d66a3","pf341e07","pa09f76b","pc770242","p31dec4f","pa84e7a9","p449d239","pa99dce3"];
@@ -101,6 +103,8 @@ const P27_1206 = ["pc6e50df","p7178ba0","pb4d66a3","p31dec4f","pa84e7a9"];
 
 /* 12/06 build-1206: card-data adds (suffix of CARDS.s). Existing s/w/f/l/rk still equal d02c1e6 after the hist strip. */
 const CARD_S_1206 = ["pa4be290","p9aed481","p0a00474","pc6e50df","pcab164c","p95e075c","p01e36c5","pdf916b9","p7178ba0","p31dec4f","pa9912d5","p8e401b7","p00aef9e","p0043e7e","pee13242","p0b5ab35","p612bdf8","p33bc9a6","pe38e823","p27a8f82","p9d42fd9","p5e44a2d","p387665f","p94229c4","p5aaf013","p0f32f9b","pba39dca","p8e9a7b0","p405497c","p84256f6","p8890a56","p722d0dd","p1fd27fc"];
+/* 12/09 build-1209: JT Quinn card-data add (suffix of CARDS.s). */
+const CARD_S_1209 = ["p892fccf"];
 
 /* 12/06 build-1206: AAV rerun adds vs c6cf6a7. */
 const AAV_ADD_1206 = ["p0043e7e","p00aef9e","p01e36c5","p0a00474","p0b5ab35","p0f32f9b","p1fd27fc","p27a8f82","p303bef8","p31dec4f","p33bc9a6","p387665f","p38fc373","p405497c","p44d82a5","p5aaf013","p5e44a2d","p612bdf8","p7178ba0","p722d0dd","p84256f6","p8890a56","p8e401b7","p8e9a7b0","p94229c4","p95e075c","p9aed481","p9b2bd6c","p9d42fd9","pa0d2e03","pa4be290","pa84e7a9","pa9912d5","pb4d66a3","pba39dca","pc6e50df","pcab164c","pdf916b9","pe38e823","pee13242"];
@@ -149,7 +153,7 @@ const keeperBase = (name, old, cur) => {
       }
     });
     const have = new Set(old.players.map(p => p.id));
-    for(const id of ADD_1206){
+    for(const id of ADD_1206.concat(ADD_1209)){
       if(have.has(id)) continue;
       const p = structuredClone(curBy.get(id));
       if(p && p.p27) for(const k of CARD_ADD[p27Side(p.p27)]) delete p.p27[k];
@@ -184,7 +188,7 @@ const keeperBase = (name, old, cur) => {
   if(name === 'CARDS'){
     delete old.t;
     for(const id in old.w) if(RANK_RE.test(old.w[id])) old.w[id] = cur.w[id];
-    for(const id of CARD_S_1206){
+    for(const id of CARD_S_1206.concat(CARD_S_1209)){
       const rows = structuredClone(cur.s[id]);
       for(const r of rows) if(r[1] === 'P') r.splice(14);
       old.s[id] = rows;
@@ -233,7 +237,7 @@ for(const [, name] of FILES){ OLD[name] = keeperBase(name, OLD[name], vm.runInCo
 }
 for(const [f, name] of FILES){
   const v = stripCardVal(name, structuredClone(vm.runInContext(name, NEW)));
-  ok(util.isDeepStrictEqual(v, OLD[name]) && JSON.stringify(v) === OLDJSON[name], `${name}: value deep-equal to the old embedded object (key order too)${name === 'SEED2026' ? ', minus the p27 card-line fields, the 11/16 keeper sync, the 11/24 CBS hitter elig, the 11/25 p.pr on 9 AL Top 100, and the 12/06 build-1206 pool patch (31 adds, val, team, p27, taxiOrder)' : name === 'AAV_2027' ? ', minus the 12/06 build-1206 AAV rerun (40 added, 8 POOL_OVERRIDES drops, 152 prices); every other id is the c6cf6a7 dollars' : name === 'ROTOID' ? ', plus the 11/20 harvest keys and the 12/02 Travis Bazzana key' : name === 'CARDS' ? ', plus the 12/06 build-1206 card-data adds' : ''}`);
+  ok(util.isDeepStrictEqual(v, OLD[name]) && JSON.stringify(v) === OLDJSON[name], `${name}: value deep-equal to the old embedded object (key order too)${name === 'SEED2026' ? ', minus the p27 card-line fields, the 11/16 keeper sync, the 11/24 CBS hitter elig, the 11/25 p.pr on 9 AL Top 100, the 12/06 build-1206 pool patch (31 adds, val, team, p27, taxiOrder), and the 12/09 JT Quinn add' : name === 'AAV_2027' ? ', minus the 12/06 build-1206 AAV rerun (40 added, 8 POOL_OVERRIDES drops, 152 prices); every other id is the c6cf6a7 dollars' : name === 'ROTOID' ? ', plus the 11/20 harvest keys and the 12/02 Travis Bazzana key' : name === 'CARDS' ? ', plus the 12/06 build-1206 card-data adds and the 12/09 JT Quinn card rows' : ''}`);
 }
 {
   const sd = vm.runInContext('SEED2026', NEW), aav = vm.runInContext('AAV_2027', NEW);
@@ -254,7 +258,7 @@ for(const [f, name] of FILES){
 for(const [f, name] of ALL_FILES){
   const bare = fs.readFileSync(path.join(ROOT, 'data', f), 'utf8').replace(/\/\*[\s\S]*?\*\/|^\/\/.*$/gm, '').trim();
   if(name === 'WRITEUPS2027'){
-    // 12/06 build-1206: the 234-entry import is pretty-printed JSON values, not one line and not code.
+    // 12/09 build-1209: the 364-entry import is pretty-printed JSON values, not one line and not code.
     let vals = false;
     try {
       const m = bare.match(/^const WRITEUPS2027 = (\{[\s\S]*\});\s*$/);

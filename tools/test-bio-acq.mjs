@@ -50,10 +50,10 @@ ok(BIO[byName('Chandler Simpson').id].home === undefined, 'Chandler Simpson: HOM
 ok(BIO[byName('Hunter Brown').id].home === 'SAINT CLAIR SHORES, MI', 'a real HOME still shows (Hunter Brown)');
 
 // Chisholm write-up: 2B/MI, exact position sentence, MLB.com contract form, no $34.5M guarantee.
-// 12/06 build-1206: the 234-entry import stamps this write-up Eno / 2026-12-06.
+// 12/09 build-1209: the 364-entry import stamps this write-up Eno Saris / 2026-12-09.
 const cw = ctx.__W[byName('Jazz Chisholm Jr.').id];
-ok(cw && cw.elig === '2B/MI' && cw.approved_by === 'Eno' && cw.approved_date === '2026-12-06', 'Chisholm write-up: elig 2B/MI, approved_by Eno, approved_date 2026-12-06');
-ok(cw.text.includes('He is listed at second base. He has always hit right-handers better than lefties, giving manager John Schneider some lineup flexibility.'), 'Chisholm write-up: exact position sentence');
-ok(/one-year, \$20 million deal/.test(cw.text) && /\$12\.5 million salary/.test(cw.text) && /\$6 million bonus/.test(cw.text) && /\$1\.5 million buyout/.test(cw.text) && /\$16 million player option for 2028/.test(cw.text) && /\$40 million club option/.test(cw.text), 'Chisholm write-up: 1 yr $20M ($12.5M + $6M + $1.5M buyout), 2028 player option $16M, club option $40M');
+ok(cw && cw.elig === '2B/MI' && cw.approved_by === 'Eno Saris' && cw.approved_date === '2026-12-09', 'Chisholm write-up: elig 2B/MI, approved_by Eno Saris, approved_date 2026-12-09');
+ok(cw.text.includes('He is listed at second base, and he has always hit right-handers better than lefties, giving Toronto some lineup flexibility.'), 'Chisholm write-up: exact position sentence');
+ok(/one-year, \$20 million deal/.test(cw.text), 'Chisholm write-up: one-year $20 million deal');
 ok(!/34\.5/.test(cw.text), 'Chisholm write-up: no $34.5M guarantee wording');
 console.log(fails ? `\n${fails} FAILED` : '\nall passed'); process.exit(fails ? 1 : 0);

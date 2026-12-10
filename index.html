@@ -6,11 +6,11 @@
 <title>CTHL 2027</title>
 <style>
 /* Card-back faces only (2026-11-28). The rest of the app stays on --font. */
-@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.06-1') format('woff2')}
-@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.06-1') format('woff2')}
-@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.06-1') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.06-1') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.06-1') format('woff2')}
+@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.09-1') format('woff2')}
+@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.09-1') format('woff2')}
+@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.09-1') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.09-1') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.09-1') format('woff2')}
 :root{
   --bg:#f2f3f5; --panel:#ffffff; --panel2:#f4f6f8; --line:#d9dbde;
   --text:#232323; --dim:#757678; --accent:#004ace; --navy:#00259e; --link:#3787d9;
@@ -882,23 +882,23 @@ a{color:var(--link)}
      club logos, card write-ups) lives in data/*.js: one plain script each, loaded in order
      before the app. Every ?v= below must equal APP_VER: bump them together on
      each deploy so a browser never runs new code on an old cached data file. -->
-<script src="data/seed-2027.js?v=2026.12.06-1"></script>
-<script src="data/aav-2027.js?v=2026.12.06-1"></script>
-<script src="data/cards-2027.js?v=2026.12.06-1"></script>
-<script src="data/keepers-2027.js?v=2026.12.06-1"></script>
-<script src="data/rotoid.js?v=2026.12.06-1"></script>
-<script src="data/logos.js?v=2026.12.06-1"></script>
-<script src="data/writeups-2027.js?v=2026.12.06-1"></script>
-<script src="data/bio-2027.js?v=2026.12.06-1"></script>
-<script src="data/prospects-2027.js?v=2026.12.06-1"></script>
+<script src="data/seed-2027.js?v=2026.12.09-1"></script>
+<script src="data/aav-2027.js?v=2026.12.09-1"></script>
+<script src="data/cards-2027.js?v=2026.12.09-1"></script>
+<script src="data/keepers-2027.js?v=2026.12.09-1"></script>
+<script src="data/rotoid.js?v=2026.12.09-1"></script>
+<script src="data/logos.js?v=2026.12.09-1"></script>
+<script src="data/writeups-2027.js?v=2026.12.09-1"></script>
+<script src="data/bio-2027.js?v=2026.12.09-1"></script>
+<script src="data/prospects-2027.js?v=2026.12.09-1"></script>
 <script>
 /* App build stamp (footer). Bump APP_VER on every deployed build: open pages
    fetch index.html now and then, and a different APP_VER shows the "New
    version" banner. Independent of SEED_VER, which is about the player pool.
    The data <script> tags above carry ?v=<APP_VER>: change them with it. */
-const APP_VER = '2026.12.06-1';
+const APP_VER = '2026.12.09-1';
 document.documentElement.style.setProperty('--card-tex', 'url("data/topps-cardboard-texture-2026-12-03.webp?v=' + APP_VER + '")');
-const APP_BUILT = '2026-12-06';
+const APP_BUILT = '2026-12-09';
 /* Data-file guard (2026-11-16). If a data file is missing, failed to load or
    is tagged for a different build, the app does not start: "CTHL" in the
    header turns red and a red box says what failed. Both app scripts below
@@ -1050,7 +1050,7 @@ const POOL_OVERRIDES = {
   },
   "status": {
     "p18f135d": "nl:WSH",   // Connelly Early (NL) - Traded to NL (WSH)
-    "p10c475": "fa",   // Tarik Skubal (NL) - FA
+    "p10c475": "nl:NYM",   // Tarik Skubal (NL) - Signed with NL (NYM) 2026-11-25
     "pe883a1d": "fa",   // Kirby Yates (NL) - FA
     "p7b8bcdc": "nl:CHC",   // Gabriel Arias (NL) - Traded to NL (CHC)
     "p4995239": "nl:MIL",   // Bo Naylor (NL) - Traded to NL (MIL)
@@ -1067,14 +1067,14 @@ const POOL_OVERRIDES = {
     "p153e7c2": "fa",   // Jack Flaherty (DET) - FA
     "p8f2c6ec": "nl:SDP",   // Bryan Abreu (HOU) - Signed with NL (SDP) 2026-11-30
     "pe531696": "nl:PHI",   // Daulton Varsho (HOU) - Signed with NL (PHI) 2026-12-01
-    "pb12aa1f": "fa",   // Carlos Estevez (KCR) - FA
+    "pb12aa1f": "nl:SFG",   // Carlos Estevez (KCR) - Assigned to Sacramento (SFG) 2026-12-01
     "p2587be6": "fa",   // Jonathan India (KCR) - FA
     "p6693403": "fa",   // Adam Frazier (LAA) - FA
     "p4787f93": "fa",   // Jorge Soler (LAA) - FA
     "p7e26f36": "nl:CHC",   // Yoan Moncada (LAA) - Signed with NL (CHC) 2026-12-01
     "p9c3a23c": "fa",   // Josh Bell (MIN) - FA
     "p3a12917": "fa",   // Taylor Rogers (MIN) - FA
-    "peffddee": "fa",   // Paul Goldschmidt (NYY) - FA
+    "peffddee": "nl:NYM",   // Paul Goldschmidt (NYY) - Signed with NL (NYM) 2026-11-25
     "p3a56cc": "fa",   // Trent Grisham (NYY) - FA
     "p73c1cd2": "fa",   // J.P. Crawford (SEA) - FA
     "pe4ddf9b": "fa",   // Randy Arozarena (SEA) - FA
@@ -1084,9 +1084,9 @@ const POOL_OVERRIDES = {
     "pccb1c51": "fa",   // George Springer (TOR) - FA
     "p74c9df6": "fa",   // Lenyn Sosa (TOR) - FA
     "peb25f8a": "fa",   // Max Scherzer (TOR) - FA
-    "pe05b3e1": "fa",   // Shane Bieber (TOR) - FA
+    "pe05b3e1": "nl:SDP",   // Shane Bieber (TOR) - Signed with NL (SDP) 2026-12-01
     "p5a9196f": "fa",   // Jeff McNeil (ATH) - FA
-    "p254b0c4": "fa",   // Kenley Jansen (DET) - FA
+    "p254b0c4": "nl:SFG",   // Kenley Jansen (DET) - Signed with NL (SFG) 2026-12-01
     "p6bd8c67": "fa",   // Kyle Higashioka (TEX) - FA
     "p93bd04c": "fa",   // Ryan Mountcastle (BAL) - FA
     "pf2a74de": "nl:ATL",   // Cameron Foster (BAL) - Traded to NL (ATL)
@@ -1101,12 +1101,12 @@ const POOL_OVERRIDES = {
     "p47469a4": "fa",   // David Fry (CLE) - FA
     "pdfe0189": "fa",   // Matt Vierling (DET) - FA
     "p838f5d1": "nl:CHC",   // Joey Bart (CHW) - Traded to NL (CHC)
-    "pd42fddb": "fa",   // Nick Mears (KCR) - FA
+    "pd42fddb": "nl:SFG",   // Nick Mears (KCR) - Assigned to Sacramento (SFG) 2026-11-30
     "pacaab5e": "nl:NYM",   // Yunior Tur (ATH) - Traded to NL (NYM)
     "p6d76b07": "nl:PIT",   // Connor Wong (BOS) - Signed with NL (PIT) 2026-11-30
-    "p1276a52": "fa",   // Anthony Gose (KCR) - FA
+    "p1276a52": "nl:SFG",   // Anthony Gose (KCR) - Assigned to Sacramento (SFG) 2026-12-01
     "p459c945": "nl:COL",   // Chase Lee (TOR) - Traded to NL (COL)
-    "pf179f2d": "fa",   // Cole Sulser (TBR) - FA
+    "pf179f2d": "nl:CIN",   // Cole Sulser (TBR) - Signed with NL (CIN) 2026-12-01
     "pf26149e": "fa",   // Fernando Cruz (NYY) - FA
     "p8f6d055": "nl:ARI",   // Johan Oviedo (BOS) - Traded to NL (ARI)
     "pc1d3fcf": "nl:PHI",   // Jordan Leasure (CHW) - Traded to NL (PHI)
@@ -1212,7 +1212,7 @@ function fillMissingBakedKeepers(){
     if(!taken && n < max) S.picks.push(JSON.parse(JSON.stringify(b)));
   });
 }
-const SEED_VER = '2027-actuals.15';
+const SEED_VER = '2027-actuals.16';
 /* APP_VER / APP_BUILT: defined in the data-file guard script above. */
 function seedState(){
   const s = SEED2026 ? JSON.parse(JSON.stringify(SEED2026)) : blankState();

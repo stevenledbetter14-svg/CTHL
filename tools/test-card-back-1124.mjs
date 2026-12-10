@@ -114,6 +114,8 @@ const CARD = `(()=>{
       topHasRole:/Hitter|Pitcher/.test(top.textContent),
       dollar: rest.includes('\$'),
       wholeDollar: back.textContent.includes('\$'),
+      wuDollarMatches: wu.textContent.match(/[$][0-9][0-9,]* million/g) || [],
+      backDollarMatches: back.textContent.match(/[$][0-9][0-9,]* million/g) || [],
       club,
       font: parseFloat(getComputedStyle(nm).fontSize),
       fits: nm.scrollWidth<=nm.clientWidth+1,
@@ -171,7 +173,9 @@ want(desk.paredes, 'Paredes');
 ok(desk.paredes.banner === 'ISAAC PAREDES • 3B', 'Paredes banner is ISAAC PAREDES • 3B', desk.paredes.banner);
 want(desk.crochet, 'Crochet');
 ok(desk.crochet.banner === 'GARRETT CROCHET • SP', 'Crochet banner is GARRETT CROCHET • SP', desk.crochet.banner);
-ok(!desk.crochet.wholeDollar, 'Crochet back text has no $', desk.crochet.banner);
+ok(!desk.crochet.dollar && JSON.stringify(desk.crochet.backDollarMatches) === JSON.stringify(desk.crochet.wuDollarMatches) && desk.crochet.wuDollarMatches.length === 1 && desk.crochet.wuDollarMatches[0] === '$170 million',
+  'every $ on Crochet back is inside the write-up; only $ match is "$170 million" (real-contract wording)',
+  JSON.stringify({ outside: desk.crochet.dollar, wu: desk.crochet.wuDollarMatches, back: desk.crochet.backDollarMatches }));
 want(desk.long, 'Encarnacion-Strand');
 ok(/^rgb\(51,\s*86,\s*168\)$/.test(desk.paredes.banBg), 'banner background is washed royal #3356a8 (build-1206 §6)', desk.paredes.banBg);
 ok(errs.length === 0, '0 console errors after the desktop cards', errs.slice(0, 3).join(' | '));
