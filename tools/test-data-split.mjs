@@ -31,7 +31,10 @@ const FILES = [['seed-2027.js', 'SEED2026'], ['aav-2027.js', 'AAV_2027'], ['card
    old-build baseline: tag / guard / values-only checks only. */
 /* 2026-12-06: data/prospects-2027.js (PROSPECTS2027) is new. Tag, guard, and
    values-only checks only; it has no old-build baseline. */
-const ALL_FILES = FILES.concat([['writeups-2027.js', 'WRITEUPS2027'], ['bio-2027.js', 'BIO'], ['prospects-2027.js', 'PROSPECTS2027']]);
+/* 2026-12-09: data/future-stars-2027.js (FUTURE_STARS_2027) is new. Tag, guard,
+   and values-only checks only. Pretty-printed JSON, same as the write-ups file.
+   No old-build baseline. The file shape is Eno's; do not flatten it to one line. */
+const ALL_FILES = FILES.concat([['writeups-2027.js', 'WRITEUPS2027'], ['bio-2027.js', 'BIO'], ['prospects-2027.js', 'PROSPECTS2027'], ['future-stars-2027.js', 'FUTURE_STARS_2027']]);
 const OFFICIAL_ROOM = 'cthl-2027-draft-7dc86b95ad994b0e2663b4d963bd8551';
 /* 2026-11-20 rank removal (spec zuck_2026-11-20_package.md 1.2): CARDS.t (provisional Top 100
    rank) is gone and the 51 CARDS.w recaps that led with "No. N on the provisional Top 100
@@ -257,11 +260,12 @@ for(const [f, name] of FILES){
 }
 for(const [f, name] of ALL_FILES){
   const bare = fs.readFileSync(path.join(ROOT, 'data', f), 'utf8').replace(/\/\*[\s\S]*?\*\/|^\/\/.*$/gm, '').trim();
-  if(name === 'WRITEUPS2027'){
-    // 12/09 build-1209: the 364-entry import is pretty-printed JSON values, not one line and not code.
+  if(name === 'WRITEUPS2027' || name === 'FUTURE_STARS_2027'){
+    // Pretty-printed JSON values, not one line and not code.
+    // WRITEUPS2027: 12/09 build-1209 import. FUTURE_STARS_2027: 12/09 magazine data, kept in Eno's shape.
     let vals = false;
     try {
-      const m = bare.match(/^const WRITEUPS2027 = (\{[\s\S]*\});\s*$/);
+      const m = bare.match(new RegExp(`^const ${name} = (\\{[\\s\\S]*\\});\\s*$`));
       const obj = m && JSON.parse(m[1]);
       vals = !!obj && !Array.isArray(obj);
     } catch(e) { vals = false; }

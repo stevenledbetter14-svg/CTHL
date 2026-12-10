@@ -10,6 +10,7 @@ const require = createRequire('/home/box/.local/lib/node_modules/');
 const WebSocket = require('ws');
 
 const ROOT = path.dirname(path.dirname(new URL(import.meta.url).pathname));
+const PNG = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
 const ORDER = ['Xpress','Sweathogs','Never Catch Up','Dealers','Domers','Birdland','Sisolak & Son','BozOs','Fruitdaloom','Money Bags'];
 const TEAMS = ['Xpress','Fruitdaloom','Money Bags','Domers','Sisolak & Son','Sweathogs','Never Catch Up','Birdland','BozOs','Dealers'];
 let fails = 0;
@@ -57,8 +58,10 @@ ws.on('message', m => { const d = JSON.parse(m);
   if(d.method === 'Runtime.consoleAPICalled' && d.params.type === 'error') errs.push('console.error ' + d.params.args.map(a => a.value || a.description).join(' '));
   if(d.method === 'Log.entryAdded' && d.params.entry.level === 'error') errs.push('log ' + d.params.entry.text);
   if(d.method === 'Fetch.requestPaused'){
-    if(/firebaseio\.com/.test(d.params.request.url)) send('Fetch.failRequest', { requestId: d.params.requestId, errorReason: 'InternetDisconnected' });
-    else send('Fetch.continueRequest', { requestId: d.params.requestId });
+    const url = d.params.request.url, requestId = d.params.requestId;
+    if(/firebaseio\.com/.test(url)) send('Fetch.failRequest', { requestId, errorReason: 'InternetDisconnected' });
+    else if(/mlbstatic\.com/.test(url)) send('Fetch.fulfillRequest', { requestId, responseCode: 200, responseHeaders: [{ name: 'Content-Type', value: 'image/png' }], body: PNG });
+    else send('Fetch.continueRequest', { requestId });
   }
 });
 const ev = async expr => { const r = await send('Runtime.evaluate', { expression: expr, returnByValue: true, awaitPromise: true }); if(r.result.exceptionDetails) throw new Error(JSON.stringify(r.result.exceptionDetails).slice(0, 600)); return r.result.result.value; };
@@ -108,36 +111,28 @@ ok(s10.pick === 261 && s10.team === 'Xpress' && s10.round === 2, 'pick 261 is Xp
 ok(s49.pick === 300 && s49.team === 'Money Bags' && s49.round === 5, 'pick 300 is Money Bags', JSON.stringify(s49));
 ok(ord.banHidden, 'banner is hidden before 250 salaried players');
 
+// 12/09 build-1209: the magazine page replaced the ETA grid. Drafted players stay
+// (amendment 2: "<team> $<price>"), so the old "off the page / On 40-man / ETA"
+// pins no longer describe this view. The card-back DRAFT badge is unchanged.
 const fs0 = await ev(`(()=>{
   show('futures');
   const host = document.getElementById('fsGrid');
-  const cards = [...host.querySelectorAll('.fscard')];
-  const ids = cards.map(c => c.dataset.id);
-  const drafted = ids.filter(id => S.players.find(p => p.id === id).pick);
-  const proj = !!host.querySelector('table, th, .cb-grid');
-  const dollars = (host.textContent.match(/\\$[0-9]/g) || []).slice(0, 4);
-  const perry = S.players.find(p => p.name === 'Nolan Perry');
-  const lackey = S.players.find(p => p.name === 'Vahn Lackey');
-  const pc = perry && host.querySelector('[data-id="'+perry.id+'"]');
-  const lc = lackey && host.querySelector('[data-id="'+lackey.id+'"]');
-  const etas = cards.slice(0, 6).map(c => { const t = c.textContent; const m = t.match(/ETA\\s+(\\d{4})/); return m ? +m[1] : 9999; });
-  const etaSorted = etas.every((n, i) => i === 0 || n >= etas[i-1]);
+  const cards = [...host.querySelectorAll('.fs-entry')].sort((a,b) => (+a.style.order) - (+b.style.order));
+  const owned = cards.filter(c => c.querySelector('.fs-own')).map(c => c.querySelector('.fs-own').textContent);
+  const proj = !!host.querySelector('.proj, .cb-grid') || /No 2027 projection|Steamer/.test(host.innerText);
   return {
-    n: cards.length, drafted: drafted.length, proj, dollars,
+    n: cards.length,
     active: document.getElementById('view-futures').classList.contains('active'),
-    perry: pc ? pc.textContent : '',
-    lackey: lc ? lc.textContent : '',
-    perryMeta: perry && PROSPECTS2027[perry.id],
-    lackeyMeta: lackey && PROSPECTS2027[lackey.id],
-    etaSorted
+    first: cards[0] && cards[0].dataset.rank,
+    owned,
+    proj,
+    badges: !!host.querySelector('.fs-40, .fs-r5, .fs-draft'),
+    controls: !!document.getElementById('fs40Btn') || /Sorted by ETA|On 40-man/.test(document.getElementById('view-futures').innerText)
   };
 })()`);
-ok(fs0.active && fs0.n > 0 && fs0.drafted === 0 && !fs0.proj, `Future Stars shows ${fs0.n} undrafted cards and no projection table`, JSON.stringify({ n: fs0.n, drafted: fs0.drafted, proj: fs0.proj }));
-ok(fs0.etaSorted, 'Future Stars cards start in ETA order', JSON.stringify(fs0));
-ok(fs0.perryMeta && fs0.perryMeta.on40 === 'Y' && !fs0.perryMeta.rule5 && /On 40-man Yes/.test(fs0.perry) && !/Rule 5/.test(fs0.perry),
-  'Nolan Perry is On 40-man Yes with Rule 5 blank', fs0.perry.slice(0, 180));
-ok(fs0.lackeyMeta && fs0.lackeyMeta.on40 === '' && !/On 40-man/.test(fs0.lackey),
-  'an unmatched player shows no On 40-man badge', (fs0.lackey || '').slice(0, 120));
+ok(fs0.active && fs0.n === 53 && fs0.first === '1' && !fs0.proj && !fs0.badges && !fs0.controls,
+  `Future Stars shows ${fs0.n} entries in rank order, no projection table, no 40-man/ETA controls`, JSON.stringify(fs0));
+ok(fs0.owned.some(t => /Birdland \$5/.test(t)), 'a keeper stays on Future Stars with team and price', fs0.owned.join(' | '));
 
 const phase = await ev(`(()=>{
   const fs = new Set(Object.keys(CARDS.f).filter(id => CARDS.f[id] === 'f'));
@@ -179,7 +174,7 @@ const phase = await ev(`(()=>{
     onPick: (document.querySelector('#taxiPickGrid td.on') || { getAttribute(){ return ''; } }).getAttribute('data-pick')
   };
 })()`);
-ok(!phase.err && phase.n === 250 && phase.on && phase.onBoard, 'taxi phase turns on at 250 salaried, Future Stars target still on the board', JSON.stringify(phase.err || { n: phase.n, name: phase.name }));
+ok(!phase.err && phase.n === 250 && phase.on && phase.onBoard, 'taxi phase turns on at 250 salaried, Future Stars target is on the page', JSON.stringify(phase.err || { n: phase.n, name: phase.name }));
 ok(phase.price === 'none' && phase.team === 'none' && phase.bud === '' && phase.max === 'none',
   'after 250 the card hides price, team picker, budget, and max bid', JSON.stringify({ price: phase.price, team: phase.team, bud: phase.bud, max: phase.max }));
 ok(/Pick 251/.test(phase.assign) && /Xpress/.test(phase.assign) && /\$0/.test(phase.assign) && phase.btn === 'Assign $0' && !phase.assignHidden,
@@ -194,17 +189,19 @@ const one = await ev(`(()=>{
   const grid = document.querySelector('#fsGrid');
   const cell = document.querySelector('#taxiPickGrid td[data-pick="251"]');
   const ban = document.getElementById('taxiBanner').innerText.replace(/\\s+/g, ' ');
+  const own = grid.querySelector('[data-id="'+id+'"] .fs-own');
   return {
     name, id,
-    gone: !grid.querySelector('[data-id="'+id+'"]'),
+    stays: !!grid.querySelector('[data-id="'+id+'"]'),
+    own: own ? own.textContent : '',
     cell: cell.textContent, cellDollar: cell.textContent.includes('$'),
     ban, banDollar: document.getElementById('taxiBanner').textContent.includes('$'),
     gridDollar: document.getElementById('taxiPickGrid').textContent.includes('$'),
     alerts: window.__alerts || []
   };
 })()`);
-ok(one.gone && one.cell.includes(one.name) && one.cell.includes('251') && !one.cellDollar && !one.gridDollar,
-  'confirm puts the player on pick 251 and off Future Stars, grid has no $', one.cell);
+ok(one.stays && /Xpress \$0/.test(one.own) && one.cell.includes(one.name) && one.cell.includes('251') && !one.cellDollar && !one.gridDollar,
+  'confirm puts the player on pick 251, keeps him on Future Stars as Xpress $0, taxi grid has no $', one.own + ' / ' + one.cell);
 ok(/252/.test(one.ban) && /Sweathogs/.test(one.ban) && /Never Catch Up/.test(one.ban) && !one.banDollar,
   'after 251 the banner is pick 252, Sweathogs, next Never Catch Up', one.ban);
 ok(one.alerts.length === 0, 'no alert on the taxi assign', one.alerts.join(' | '));
@@ -231,7 +228,7 @@ ok(back.back && !back.cell.includes(one.name) && /251/.test(back.ban) && /Xpress
 const run = await ev(`(()=>{
   const taken = [];
   const take = () => {
-    const card = document.querySelector('#fsGrid .fscard');
+    const card = [...document.querySelectorAll('#fsGrid .fs-entry')].find(el => !el.querySelector('.fs-own'));
     const pid = card.dataset.id;
     const p = S.players.find(x => x.id === pid);
     openPick(pid); confirmTaxiPick();
@@ -283,7 +280,7 @@ const draft = await ev(`(()=>{
   cardBack(p);
   const fs = document.querySelector('#fsGrid [data-id="'+id+'"] .fs-draft');
   const cb = document.getElementById('cbDraft');
-  const shown = { fs: fs && fs.textContent, fsHidden: fs ? fs.hidden : null, cb: cb.textContent, cbHidden: cb.hidden };
+  const shown = { fs: fs && fs.textContent, cb: cb.textContent, cbHidden: cb.hidden };
   wu.approved_by = 'Eno';
   renderFutureStars();
   cardBack(p);
@@ -293,10 +290,10 @@ const draft = await ev(`(()=>{
   renderFutureStars();
   return { id, name: p.name, shown, hidden };
 })()`);
-ok(draft.shown.fs === 'DRAFT' && draft.shown.fsHidden === false && draft.shown.cb === 'DRAFT' && draft.shown.cbHidden === false,
-  'DRAFT badge shows when approved_by is null', JSON.stringify(draft.shown));
+ok(!draft.shown.fs && draft.shown.cb === 'DRAFT' && draft.shown.cbHidden === false,
+  'Future Stars has no DRAFT badge; the card back shows DRAFT when approved_by is null', JSON.stringify(draft.shown));
 ok(draft.hidden.fs === false && draft.hidden.cbHidden === true,
-  'DRAFT badge is hidden for an Eno-approved write-up', JSON.stringify(draft.hidden));
+  'card-back DRAFT badge is hidden for an Eno-approved write-up', JSON.stringify(draft.hidden));
 
 const tex = await ev(`(()=>{
   const v = getComputedStyle(document.documentElement).getPropertyValue('--card-tex');
