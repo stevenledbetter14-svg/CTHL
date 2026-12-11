@@ -6,12 +6,12 @@
 <title>CTHL 2027</title>
 <style>
 /* Card-back faces only (2026-11-28). The rest of the app stays on --font. */
-@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.11-1') format('woff2')}
-@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.11-1') format('woff2')}
-@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.11-1') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.11-1') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.11-1') format('woff2')}
-@font-face{font-family:'Lobster Two';font-style:italic;font-weight:700;font-display:swap;src:url('data/fonts/LobsterTwo-BoldItalic.woff2?v=2026.12.11-1') format('woff2')}
+@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.11-2') format('woff2')}
+@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.11-2') format('woff2')}
+@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.11-2') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.11-2') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.11-2') format('woff2')}
+@font-face{font-family:'Lobster Two';font-style:italic;font-weight:700;font-display:swap;src:url('data/fonts/LobsterTwo-BoldItalic.woff2?v=2026.12.11-2') format('woff2')}
 :root{
   --bg:#f2f3f5; --panel:#ffffff; --panel2:#f4f6f8; --line:#d9dbde;
   --text:#232323; --dim:#757678; --accent:#004ace; --navy:#00259e; --link:#3787d9;
@@ -22,11 +22,13 @@
 body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:17px}
 /* always reserve the scrollbar gutter so tall pages (Draft Room) and short
    pages (Money Check) get the exact same header layout — no reflow on nav */
-html{scrollbar-gutter:stable}
+html{scrollbar-gutter:stable;overflow-x:clip;max-width:100%}
+body{max-width:100%;overflow-x:clip}
 header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;
   grid-template-areas:"title nav meter";
   align-items:center;column-gap:18px;padding:10px 18px;
-  background:linear-gradient(90deg,var(--navy),var(--accent));border-bottom:3px solid var(--navy);position:sticky;top:0;z-index:50}
+  background:linear-gradient(90deg,var(--navy),var(--accent));border-bottom:3px solid var(--navy);position:sticky;top:0;z-index:50;
+  width:100%;max-width:100%;min-width:0}
 header h1{grid-area:title;font-size:20px;color:#fff;white-space:nowrap;text-transform:uppercase;letter-spacing:.5px}
 /* 2026-11-11: the #syncBar is gone for good. Room health shows in the title:
    "CTHL" turns red while connecting, offline or on a pool mismatch (title /
@@ -45,7 +47,7 @@ header h1{grid-area:title;font-size:20px;color:#fff;white-space:nowrap;text-tran
 /* 2026-08-07: visible (not hidden) horizontal scrollbar — on a split/narrow
    screen the tab bar can run past the edge, and a hidden scrollbar gave no
    clue there was more to reach. A thin bar you can actually grab fixes it. */
-nav{grid-area:nav;display:flex;gap:2px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.5) transparent;padding-bottom:4px}
+nav{grid-area:nav;display:flex;gap:2px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.5) transparent;padding-bottom:4px;min-width:0;max-width:100%}
 nav::-webkit-scrollbar{height:7px;display:block}
 nav::-webkit-scrollbar-track{background:transparent}
 nav::-webkit-scrollbar-thumb{background:rgba(255,255,255,.45);border-radius:4px}
@@ -69,8 +71,8 @@ nav button:hover{color:#fff}
 #meter{grid-area:meter;text-align:right;font-size:15px;color:rgba(255,255,255,.8);line-height:1.5;white-space:nowrap;padding-left:14px;border-left:1px solid rgba(255,255,255,.22)}
 #meter b{font-size:15px;color:#fff}
 #meter b.over{color:#ffb3b3}#meter b.under{color:#9be7b3}
-main{padding:16px 18px;max-width:1900px;margin:0 auto}
-.view{display:none}.view.active{display:block}
+main{padding:16px 18px;max-width:1900px;margin:0 auto;min-width:0;width:100%;box-sizing:border-box}
+.view{display:none;min-width:0;max-width:100%}.view.active{display:block}
 .grid{display:grid;gap:14px}
 .cols-2{grid-template-columns:1fr 1fr}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
@@ -348,6 +350,14 @@ a{color:var(--link)}
 .filterbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .filterbar button{background:#fff;border:1px solid var(--line);color:var(--dim);padding:8px 17px;border-radius:5px;cursor:pointer;font-size:16.5px;font-weight:700}
 .filterbar button.on{color:var(--accent);border-color:var(--accent)}
+/* Shared club-filter logo buttons (Future Stars + Projections). */
+.fs-logo{background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.55);border-radius:6px;padding:3px 8px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;height:44px;min-width:52px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:16px;letter-spacing:.6px;color:#10163a}
+.fs-logo img{height:32px;width:auto;display:block;pointer-events:none}
+.fs-logo .abbr{font-size:13px;font-weight:800;color:#10163a;letter-spacing:.3px;pointer-events:none}
+.fs-logo.on{box-shadow:0 0 0 2px #10163a;outline:2px solid #e9b23c}
+.filterbar .fs-logo{padding:3px 8px;height:44px;min-width:52px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:16px;letter-spacing:.6px;color:#10163a;background:#fff;border:1px solid #cfd3da}
+.filterbar .fs-logo.on{color:#10163a;border-color:#10163a;box-shadow:0 0 0 2px #10163a;outline:2px solid #e9b23c}
 /* ---- Player Card — two-sided (2026-11-11; front redone 2026-11-17) ----
    Back = CTHL homage to the 1987 Topps look (gray stock, royal-blue banner,
    yellow stat grid): real 2025-26 lines, the 2027 projection row and the write-up.
@@ -599,15 +609,7 @@ a{color:var(--link)}
 #view-futures .fs-fact dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;padding:8px 10px;font-size:15.5px}
 #view-futures .fs-fact dt{font-weight:800;color:#1c2f62;white-space:pre-wrap}
 #view-futures .fs-fact dd{margin:0;color:#4a4330;font-style:italic;white-space:pre-wrap}
-#view-futures .fs-srch{margin:14px 0 4px;font-family:'Barlow Condensed',sans-serif;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;font-size:14px;color:#1c2f62}
-#view-futures .fs-srcs{margin:0;padding-left:18px;font-size:13.5px;line-height:1.45;color:#3a4266}
-#view-futures .fs-srcs li{margin:0 0 4px;white-space:pre-wrap}
 #view-futures .fs-logos{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px}
-#view-futures .fs-logo{background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.55);border-radius:6px;padding:3px 8px;cursor:pointer;
-  display:inline-flex;align-items:center;justify-content:center;height:44px;min-width:52px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:16px;letter-spacing:.6px;color:#10163a}
-#view-futures .fs-logo img{height:32px;width:auto;display:block;pointer-events:none}
-#view-futures .fs-logo .abbr{font-size:13px;font-weight:800;color:#10163a;letter-spacing:.3px;pointer-events:none}
-#view-futures .fs-logo.on{box-shadow:0 0 0 2px #10163a;outline:2px solid #e9b23c}
 #view-futures .fs-fstat{margin-left:6px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:16px;letter-spacing:.8px;text-transform:uppercase;color:#e9edf7;display:inline-flex;align-items:center;gap:8px}
 #view-futures .fs-fclear{background:transparent;border:1.5px solid #e9edf7;color:#e9edf7;border-radius:4px;padding:2px 8px;font:inherit;cursor:pointer}
 #view-futures .fs-mag{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
@@ -622,21 +624,26 @@ a{color:var(--link)}
 #view-futures .fs-head{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:10px 14px 6px;align-items:stretch}
 #view-futures .fs-id{display:flex;flex-direction:column;justify-content:center;gap:5px;min-width:0}
 #view-futures .fs-rankrow{display:flex;align-items:center;gap:12px}
-#view-futures .fs-rk{flex:0 0 auto;width:74px;height:74px;display:grid;place-items:center;position:relative;
-  clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
-  background:linear-gradient(135deg,#ffd84a 0%,#f58a24 45%,#d8322a 100%);filter:drop-shadow(2px 2px 0 #1a0f05)}
-#view-futures .fs-rk b{font-family:Archivo,sans-serif;font-weight:900;font-size:30px;color:#fff;text-shadow:0 2px 0 #1a0f05;margin-top:4px}
-#view-futures .fs-rk.unr{background:linear-gradient(135deg,#e9edf4,#9aa6ba)}
-#view-futures .fs-rk.unr b{font-size:22px;color:#141a3a;text-shadow:none}
+#view-futures .fs-rk{flex:0 0 auto;width:78px;height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;
+  box-sizing:border-box;padding:4px 6px 6px;border-radius:10px 10px 18px 18px;
+  background:linear-gradient(180deg,#2a4280 0%,#1c2f62 55%,#121c42 100%);
+  border:3px solid #e9b23c;box-shadow:0 4px 8px rgba(0,0,0,.55), 0 1px 0 #0a1028}
+#view-futures .fs-rk b{font-family:Archivo,sans-serif;font-weight:900;font-size:28px;line-height:1;color:#fff;text-shadow:0 1px 0 #0a1028;margin:0}
+#view-futures .fs-rk::after{content:'RANK';font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:9px;letter-spacing:1.2px;line-height:1;color:#e9b23c;margin-top:2px}
+#view-futures .fs-rk.unr{background:linear-gradient(180deg,#f3f5f8 0%,#c5ccd8 55%,#9aa6ba 100%);border-color:#8b95a8}
+#view-futures .fs-rk.unr b{font-size:20px;color:#141a3a;text-shadow:none}
+#view-futures .fs-rk.unr::after{content:none}
 #view-futures .fs-rklab{font-family:'Barlow Condensed',sans-serif;font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:15px;line-height:1.05;color:#4a3c1e}
 #view-futures .fs-namerow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 10px}
 #view-futures .fs-name{font-family:Archivo,sans-serif;font-weight:900;font-size:32px;line-height:1.02;text-transform:uppercase;letter-spacing:.3px;color:#10163a;min-width:0}
 #view-futures .fs-own{flex:0 0 auto;margin-top:4px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:14px;letter-spacing:.4px;
   color:#1c2f62;background:#fffdf4;border:1.5px solid #1a0f05;border-radius:3px;padding:2px 7px;white-space:nowrap}
-#view-futures .fs-chips{display:flex;flex-wrap:wrap;gap:6px}
+#view-futures .fs-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 #view-futures .fs-chips span{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:17px;letter-spacing:.8px;text-transform:uppercase;
   background:#1c2f62;color:#f6f0d8;padding:3px 10px;border-radius:3px;border:1.5px solid #1a0f05}
-#view-futures .fs-chips span.tm{background:#e9b23c;color:#2a1a08}
+#view-futures .fs-chips span.tm{background:#fffdf4;color:#2a1a08;padding:2px 6px;display:inline-flex;align-items:center;justify-content:center;text-transform:none}
+#view-futures .fs-chips span.tm img{height:34px;width:auto;display:block}
+#view-futures .fs-chips span.tm .abbr{display:none}
 #view-futures .fs-chips span.intl{background:#b3261e;color:#fff}
 #view-futures .fs-stats{margin:0 14px 12px;border:2px solid #1c2f62;border-radius:6px;overflow:auto;background:#fffdf4}
 #view-futures .fs-cap{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#1c2f62;color:#f3eed4;padding:4px 10px;
@@ -649,7 +656,7 @@ a{color:var(--link)}
 #view-futures .fs-stats tr.mlb td{background:#eef3fb}
 #view-futures .fs-stats tr:last-child td{border-bottom:0}
 #view-futures .fs-wu{margin:0 14px 14px;padding:12px 14px;border:2px solid #1a0f05;border-radius:6px;background:rgba(255,253,244,.92);
-  font-family:Barlow,sans-serif;font-weight:500;font-size:16.5px;line-height:1.5;color:#171c3d}
+  font-family:Barlow,sans-serif;font-weight:500;font-size:19px;line-height:1.5;color:#171c3d}
 #view-futures .fs-wu p{margin:0 0 9px;white-space:pre-wrap}
 #view-futures .fs-wu p:last-child{margin:0}
 #view-futures .fs-pending-tag{display:inline-block;margin-top:8px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:12.5px;letter-spacing:1px;text-transform:uppercase;
@@ -661,17 +668,25 @@ a{color:var(--link)}
   #view-futures .fs-fcols{column-count:1}
   #view-futures .fs-rsrc{margin-left:0}
 }
+@media(min-width:561px) and (max-width:1100px){
+  #view-futures .fs-namerow{flex-wrap:nowrap}
+  #view-futures .fs-name{flex:1 1 0;font-size:26px}
+}
 @media(max-width:560px){
-  #view-futures{padding:12px 10px 36px}
+  #view-futures{padding:12px 10px 36px;margin-left:0;margin-right:0;width:100%;max-width:100%;overflow-x:clip}
   #view-futures .fs-head{grid-template-columns:minmax(0,1fr);gap:12px;padding:8px 10px 6px}
   #view-futures .fs-id{gap:5px}
-  #view-futures .fs-rk{width:56px;height:56px}
+  #view-futures .fs-rk{width:60px;height:50px;border-width:2px;padding:3px 4px 4px;border-radius:8px 8px 14px 14px}
   #view-futures .fs-rk b{font-size:22px}
+  #view-futures .fs-rk::after{font-size:7px;margin-top:1px}
+  #view-futures .fs-rk.unr b{font-size:16px}
   #view-futures .fs-name{font-size:24px}
   #view-futures .fs-chips span{font-size:15px;padding:2px 8px}
+  #view-futures .fs-chips span.tm{padding:1px 4px}
+  #view-futures .fs-chips span.tm img{height:26px}
   #view-futures .fs-stats{margin:0 10px 10px}
   #view-futures .fs-stats table{font-size:14.5px}
-  #view-futures .fs-wu{margin:0 10px 10px;font-size:16px}
+  #view-futures .fs-wu{margin:0 10px 10px;font-size:18px}
   #view-futures .fs-feature{padding:16px 14px}
   #view-futures .fs-feature h2{font-size:26px}
   #view-futures .fs-fact dl{grid-template-columns:1fr;gap:2px}
@@ -1076,22 +1091,22 @@ a{color:var(--link)}
      club logos, card write-ups) lives in data/*.js: one plain script each, loaded in order
      before the app. Every ?v= below must equal APP_VER: bump them together on
      each deploy so a browser never runs new code on an old cached data file. -->
-<script src="data/seed-2027.js?v=2026.12.11-1"></script>
-<script src="data/aav-2027.js?v=2026.12.11-1"></script>
-<script src="data/cards-2027.js?v=2026.12.11-1"></script>
-<script src="data/keepers-2027.js?v=2026.12.11-1"></script>
-<script src="data/rotoid.js?v=2026.12.11-1"></script>
-<script src="data/logos.js?v=2026.12.11-1"></script>
-<script src="data/writeups-2027.js?v=2026.12.11-1"></script>
-<script src="data/bio-2027.js?v=2026.12.11-1"></script>
-<script src="data/prospects-2027.js?v=2026.12.11-1"></script>
-<script src="data/future-stars-2027.js?v=2026.12.11-1"></script>
+<script src="data/seed-2027.js?v=2026.12.11-2"></script>
+<script src="data/aav-2027.js?v=2026.12.11-2"></script>
+<script src="data/cards-2027.js?v=2026.12.11-2"></script>
+<script src="data/keepers-2027.js?v=2026.12.11-2"></script>
+<script src="data/rotoid.js?v=2026.12.11-2"></script>
+<script src="data/logos.js?v=2026.12.11-2"></script>
+<script src="data/writeups-2027.js?v=2026.12.11-2"></script>
+<script src="data/bio-2027.js?v=2026.12.11-2"></script>
+<script src="data/prospects-2027.js?v=2026.12.11-2"></script>
+<script src="data/future-stars-2027.js?v=2026.12.11-2"></script>
 <script>
 /* App build stamp (footer). Bump APP_VER on every deployed build: open pages
    fetch index.html now and then, and a different APP_VER shows the "New
    version" banner. Independent of SEED_VER, which is about the player pool.
    The data <script> tags above carry ?v=<APP_VER>: change them with it. */
-const APP_VER = '2026.12.11-1';
+const APP_VER = '2026.12.11-2';
 document.documentElement.style.setProperty('--card-tex', 'url("data/topps-cardboard-texture-2026-12-03.webp?v=' + APP_VER + '")');
 const APP_BUILT = '2026-12-11';
 /* Data-file guard (2026-11-16). If a data file is missing, failed to load or
@@ -1408,7 +1423,7 @@ function fillMissingBakedKeepers(){
     if(!taken && n < max) S.picks.push(JSON.parse(JSON.stringify(b)));
   });
 }
-const SEED_VER = '2027-actuals.16';
+const SEED_VER = '2027-actuals.17';
 /* APP_VER / APP_BUILT: defined in the data-file guard script above. */
 function seedState(){
   const s = SEED2026 ? JSON.parse(JSON.stringify(SEED2026)) : blankState();
@@ -2426,6 +2441,10 @@ function poolSet(k,v){
   else if(k==='mlb') mlbSel=v;
   renderPool();
 }
+function poolSetMlb(c){
+  const k=String(c||'');
+  poolSet('mlb', (!k || mlbSel===k) ? '' : k);
+}
 function poolSort(k){
   if(poolSortKey===k) poolSortDir*=-1;
   else { poolSortKey=k; poolSortDir=POOL_ASC.has(k)?1:-1; }
@@ -2515,8 +2534,7 @@ function renderPool(){
     .concat(posList.map(x=>`<button class="${poolPos===x?'on':''}" onclick="poolSet('pos','${x}')">${x}</button>`))
     .join('');
   const clubs=[...new Set(S.players.map(p=>p.team))].filter(Boolean).sort();
-  $('mlbFilter').innerHTML=[`<button class="${!mlbSel?'on':''}" onclick="poolSet('mlb','')">ALL</button>`]
-    .concat(clubs.map(t=>`<button class="${mlbSel===t?'on':''}" onclick="poolSet('mlb','${t}')">${t}</button>`)).join('');
+  $('mlbFilter').innerHTML=clubFilterBarHTML(clubs, mlbSel, 'poolSetMlb', {allLabel:'Show All'});
 
   const q=$('search').value.toLowerCase(), hide=$('hideDrafted').checked;
   let rows=S.players.filter(p=>p.kind===poolMode)
@@ -2944,6 +2962,17 @@ function clubLogoHTML(c){
   const k=String(c).toUpperCase();
   const src=LOGO[k]||LOGO[LOGOALIAS[k]];
   return src? `<img src="${src}" alt="${k}">` : `<span class="abbr">${c}</span>`;
+}
+/* Shared MLB-club filter bar: All/Show All, then one logo button per club.
+   Future Stars and Projections both render through this so aria/class/data-club stay in lockstep. */
+function clubFilterBarHTML(clubs, selected, onClickName, opts){
+  const allLabel = (opts && opts.allLabel != null) ? opts.allLabel : 'All';
+  let h = '<button type="button" class="fs-logo all' + (selected ? '' : ' on') + '" aria-pressed="' + (selected ? 'false' : 'true') + '" onclick="' + onClickName + '(\'\')">' + allLabel + '</button>';
+  (clubs||[]).forEach(c => {
+    const on = selected === c;
+    h += '<button type="button" class="fs-logo' + (on ? ' on' : '') + '" data-club="' + c + '" title="' + c + '" aria-label="' + c + '" aria-pressed="' + (on ? 'true' : 'false') + '" onclick="' + onClickName + '(\'' + c + '\')">' + clubLogoHTML(c) + '</button>';
+  });
+  return h;
 }
 /* ---- shared two-line player cell -------------------------------------
    Club logo, then name over "TEAM · ELIGIBILITY". Introduced for the Team
@@ -3604,7 +3633,8 @@ function fsEntryHTML(row, i){
   const lab = nr ? 'Not on<br>prospect lists' : 'AL Future Stars<br>rank';
   const bio = (typeof BIO !== 'undefined') ? BIO[p.id] : null;
   const age = (bio && bio.age != null && String(bio.age) !== '') ? String(bio.age) : '';
-  let chips = '<span class="tm">' + cardEsc(p.team||'') + '</span>';
+  const tm = cardEsc(p.team||'');
+  let chips = '<span class="tm" title="' + tm + '" aria-label="' + tm + '">' + clubLogoHTML(p.team) + '</span>';
   const pos = dispElig(p);
   if(pos) chips += '<span>' + cardEsc(pos) + '</span>';
   if(age) chips += '<span>Age ' + cardEsc(age) + '</span>';
@@ -3651,11 +3681,6 @@ function fsFeatureHTML(){
   }
   (f.narrative||[]).forEach(p => { h += '<p>' + cardEsc(p) + '</p>'; });
   h += '</div>';
-  if(f.sources && f.sources.length){
-    h += '<div class="fs-srch">Sources</div><ol class="fs-srcs">';
-    f.sources.forEach(s => { h += '<li>' + cardEsc(s) + '</li>'; });
-    h += '</ol>';
-  }
   return h + '</section>';
 }
 function fsRankHTML(){
@@ -3681,10 +3706,7 @@ function fsRankHTML(){
     + '<span class="fs-rsrc">' + cardEsc(src) + '</span>';
 }
 function fsLogosHTML(){
-  let h = '<button type="button" class="fs-logo all' + (fsClub ? '' : ' on') + '" aria-pressed="' + (fsClub ? 'false' : 'true') + '" onclick="fsSetClub(\'\')">All</button>';
-  FS_CLUBS.forEach(c => {
-    h += '<button type="button" class="fs-logo' + (fsClub === c ? ' on' : '') + '" data-club="' + c + '" title="' + c + '" aria-label="' + c + '" aria-pressed="' + (fsClub === c ? 'true' : 'false') + '" onclick="fsSetClub(\'' + c + '\')">' + clubLogoHTML(c) + '</button>';
-  });
+  let h = clubFilterBarHTML(FS_CLUBS, fsClub, 'fsSetClub', {allLabel:'All'});
   if(fsClub){
     const n = fsEntries().filter(row => fsTeamKey(row.p.team) === fsClub).length;
     h += '<span class="fs-fstat" id="fsFilterStat">Showing ' + cardEsc(fsClub) + ' · ' + n + (n === 1 ? ' player' : ' players')

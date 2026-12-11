@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // No prospect ranks + card write-ups (2026-11-20, spec zuck_2026-11-20_package.md 1.4 / 4.4).
 // Headless Chrome over http, room=local, every Firebase call failed as offline. Checks:
-//   1. app loads, 0 console errors; APP_VER 2026.12.11-1; ten data <script> tags, each
+//   1. app loads, 0 console errors; APP_VER 2026.12.11-2; ten data <script> tags, each
 //      ?v=APP_VER, writeups-2027.js, bio-2027.js, prospects-2027.js and future-stars-2027.js among them and in the data-file guard (elig-2027.js is not loaded);
 //   2. CARDS has no t; the app source never reads CARDS.t;
 //   3. every Future Stars card (CARDS.f[id]==='f'): banner still shown, cfTag empty, and the
@@ -38,7 +38,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const APP_VER = (html.match(/const APP_VER = '([^']+)'/) || [])[1];
-ok(APP_VER === '2026.12.11-1', `APP_VER ${APP_VER}`);   // 12/11 build-1211: build stamp
+ok(APP_VER === '2026.12.11-2', `APP_VER ${APP_VER}`);   // 12/11 build-1211b: build stamp
 const tags = [...html.matchAll(/<script src="(data\/[^"]+)"><\/script>/g)].map(m => m[1]);
 ok(tags.length === 10 && tags.every(t => t.endsWith('?v=' + APP_VER)) && tags.includes(`data/writeups-2027.js?v=${APP_VER}`) && tags.includes(`data/bio-2027.js?v=${APP_VER}`) && tags.includes(`data/prospects-2027.js?v=${APP_VER}`) && tags.includes(`data/future-stars-2027.js?v=${APP_VER}`) && !tags.some(t => t.includes('elig-2027.js')),
   `ten data files, each ?v=APP_VER, writeups, bio, prospects and future-stars included, elig-2027.js not loaded`, tags.join(' '));
@@ -185,7 +185,9 @@ for(const r of wu.out){
   const realOnly = !CTHL$.test(backScan) && r.money.every(m => !new RegExp(`\\$${m}(?!\\d)(?![,.]\\d)(?!\\s?(?:M\\b|million|billion))`).test(backScan));
   // 12/10 build-1210: every import entry is stamped Eno Saris (Steven approved 12/10 6:01 PM ET) / 2026-12-10.
   // 12/11 build-1211: exactly the 50 rewritten thin cards (WU_1211_IDS) carry the 12/11 8:05 AM ET stamp; all others keep the 12/10 stamp.
-  const apOk = WU_1211_IDS.has(r.id)
+  const apOk = r.id === 'pa062728'
+    ? (r.ap === 'Eno Saris' && r.ad === '2026-12-11')
+    : WU_1211_IDS.has(r.id)
     ? (r.ap === STAMP_1211 && r.ad === '2026-12-11')
     : (r.ap === 'Eno Saris (Steven approved 12/10 6:01 PM ET)' && r.ad === '2026-12-10');
   const who = r.ap;
@@ -197,8 +199,15 @@ for(const r of wu.out){
 {
   const stamps = {};
   for(const r of wu.out){ const k = r.ap + '|' + r.ad; stamps[k] = (stamps[k] || 0) + 1; }
-  ok(stamps['Eno Saris (Steven approved 12/10 6:01 PM ET)|2026-12-10'] === 633 && stamps[STAMP_1211 + '|2026-12-11'] === 50 && Object.keys(stamps).length === 2 && WU_1211_IDS.size === 50,
-    '12/11 build-1211: write-up stamps are 633 x (Eno Saris (Steven approved 12/10 6:01 PM ET) / 2026-12-10) + 50 x (Eno Saris (Steven approved 12/11 8:05 AM ET) / 2026-12-11), no null stamps', JSON.stringify(stamps));
+  ok(stamps['Eno Saris (Steven approved 12/10 6:01 PM ET)|2026-12-10'] === 632 && stamps[STAMP_1211 + '|2026-12-11'] === 50 && stamps['Eno Saris|2026-12-11'] === 1 && Object.keys(stamps).length === 3 && WU_1211_IDS.size === 50,
+    '12/11b: write-up stamps are 632 x 12/10 + 50 x 12/11 8:05 AM ET + 1 x Natera Eno Saris / 2026-12-11', JSON.stringify(stamps));
+}
+{
+  const natera = wu.out.find(r => r.id === 'pa062728');
+  const rec = new Function(fs.readFileSync(path.join(ROOT, 'data/writeups-2027.js'), 'utf8') + '\nreturn WRITEUPS2027;')().pa062728;
+  const src = ((rec && rec.sources) || []).map(s => String(s.source || '')).join(' | ');
+  ok(natera && rec && natera.slot === rec.text && natera.ap === 'Eno Saris' && natera.ad === '2026-12-11' && /MLB Trade Rumors|MLBTR/i.test(src),
+    'Natera approved text + stamp Eno Saris / 2026-12-11 with MLBTR source', JSON.stringify({ ap: natera && natera.ap, ad: natera && natera.ad, src }));
 }
 ok(wu.empty.length === 0, `the other ${wu.others} cards: write-up slot empty`, wu.empty.slice(0, 5).join(', '));
 ok(wu.fallback.length === 0 && wu.w === 31, `no fallback to CARDS.w (${wu.w} old recaps in the file, none shown)`, wu.fallback.slice(0, 5).join(', '));   // 12/10 build-1210: 683 ids overlap CARDS.w, leaving 31 unused recaps (was 301 at 364 ids)

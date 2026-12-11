@@ -17,8 +17,7 @@ const ROOT = path.dirname(path.dirname(new URL(import.meta.url).pathname));
 const argv = process.argv.slice(2);
 const arg = (k, d) => argv.includes(k) ? argv[argv.indexOf(k) + 1] : d;
 const SHOTS = arg('--shots', '/tmp/shots-1209');
-const SRC = '/workspace/cthl-update-1209/data/future-stars-2027.js';
-const SHA = 'fea507156bef1f56370f4ab698133f3be6f6a3ed04e4fc1f15a02f77aba6e181';
+const SHA = '0d14b41021928580d27396b048e1654b486deee3f9de1fbdbc1f62afd55004cb';
 const PROV_SRC = 'Built from MLB Pipeline (11/11) + Bleacher Report (11/9). Consensus of Callis & Mayo, Wilson and Law replaces it when their 2027 Top 100s are out.';
 let fails = 0;
 const ok = (c, msg, extra = '') => { if(!c) fails++; console.log(`${c ? 'PASS' : 'FAIL'}  ${msg}${extra ? '  — ' + extra : ''}`); };
@@ -29,17 +28,17 @@ const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const dataPath = path.join(ROOT, 'data/future-stars-2027.js');
 const dataBuf = fs.readFileSync(dataPath);
 const sha = crypto.createHash('sha256').update(dataBuf).digest('hex');
-ok(sha === SHA && fs.readFileSync(SRC).equals(dataBuf), 'future-stars-2027.js is the current file, byte-for-byte', sha);
+ok(sha === SHA, 'future-stars-2027.js sha256', sha);
 const FS = new Function(dataBuf.toString('utf8') + '\nreturn FUTURE_STARS_2027;')();
 const ranked = Object.entries(FS.players).filter(([, m]) => m.displayRank != null).sort((a, b) => a[1].displayRank - b[1].displayRank);
 const nr = Object.entries(FS.players).filter(([, m]) => m.displayRank == null);
-ok(Object.keys(FS.players).length === 53 && ranked.length === 51 && nr.length === 2, 'data has 53 players, 51 ranked and 2 NR');
+ok(Object.keys(FS.players).length === 54 && ranked.length === 51 && nr.length === 3, 'data has 54 players, 51 ranked and 3 NR');
 ok(ranked.map(([, m]) => m.displayRank).every((n, i) => n === i + 1), 'displayRank is 1..51 with no gaps');
 ok(FS.meta && FS.meta.status === 'provisional' && FS.meta.showFeaturePlaceholder === false, 'meta is provisional and the placeholder flag is off');
 
-const tagAt = html.indexOf('data/future-stars-2027.js?v=2026.12.11-1');
+const tagAt = html.indexOf('data/future-stars-2027.js?v=2026.12.11-2');
 const appAt = html.indexOf('if(DATA_FAIL) throw');
-ok(tagAt > 0 && appAt > tagAt, 'future-stars script tag is before the app script, ?v=2026.12.11-1');
+ok(tagAt > 0 && appAt > tagAt, 'future-stars script tag is before the app script, ?v=2026.12.11-2');
 ok(html.includes(`'future-stars-2027.js': typeof FUTURE_STARS_2027 !== 'undefined'`), 'data-file guard checks FUTURE_STARS_2027');
 ok(!html.includes('mlbstatic.com/team-logos'), 'index.html does not hotlink mlbstatic.com/team-logos');
 ok(!/img\.mlbstatic\.com\/mlb-photos|\/headshot\/silo/.test(html), 'index.html does not request MLB people headshots');
@@ -54,7 +53,9 @@ ok((html.split('function writeupDraft(id)').length === 2) && html.includes('retu
 ok(/function renderAll\(\)\{[\s\S]*?renderFutureStars/.test(html), 'renderAll calls renderFutureStars');
 ok(fs.existsSync(path.join(ROOT, 'data/no-photo.svg')), 'data/no-photo.svg remains on disk (unused; nothing else referenced it)');
 ok(fs.existsSync(path.join(ROOT, 'data/fonts/LobsterTwo-BoldItalic.woff2')), 'banner wordmark font is the woff2');
-ok(html.includes("font-family:'Lobster Two'") && html.includes('LobsterTwo-BoldItalic.woff2?v=2026.12.11-1'), 'banner loads Lobster Two from data/fonts');
+ok(html.includes("font-family:'Lobster Two'") && html.includes('LobsterTwo-BoldItalic.woff2?v=2026.12.11-2'), 'banner loads Lobster Two from data/fonts');
+ok(!/#view-futures \.fs-srch/.test(html) && !/#view-futures \.fs-srcs/.test(html) && !html.includes('class="fs-srch"') && !html.includes('class="fs-srcs"'),
+  'Sources heading/list CSS and markup are gone');
 ok(!html.includes(String(FS.feature.note || '___no_note___').slice(0, 40)), 'feature.note is not copied into index.html');
 
 const ctype = f => f.endsWith('.js') ? 'text/javascript'
@@ -257,7 +258,11 @@ const page = await ev(`(async()=>{
     lis: [...root.querySelectorAll('.fs-srcs li')].map(e => e.textContent),
     wantS: f.sources||[],
     noteIn: !!(f.note && document.getElementById('view-futures').textContent.includes(f.note)),
-    srch: root.querySelector('.fs-srch').textContent,
+    srch: (root.querySelector('.fs-srch') && root.querySelector('.fs-srch').textContent) || '',
+    srcDom: !!root.querySelector('.fs-srch, .fs-srcs'),
+    rkClip: getComputedStyle(document.querySelector('#fsGrid .fs-rk')).clipPath,
+    tmLogoN: document.querySelectorAll('#fsGrid .fs-chips .tm img').length,
+    tmAbbrN: [...document.querySelectorAll('#fsGrid .fs-chips .tm')].filter(s => !s.querySelector('img') || /^[A-Z]{2,3}$/.test((s.textContent||'').trim())).length,
     gCaps: capsOf(g),
     gPending: g.querySelector('.fs-wu').textContent,
     gP: (g.querySelector('.fs-wu p') && g.querySelector('.fs-wu p').textContent) || '',
@@ -313,19 +318,23 @@ const page = await ev(`(async()=>{
   };
 })()`);
 
-ok(page.n === 53, 'page renders 53 entries', String(page.n));
-ok(same(page.ranks, [...Array(51)].map((_, i) => String(i + 1)).concat(['NR', 'NR'])), 'ranks are 1..51 then two NR', page.ranks.join(','));
-ok(page.ids[51] === 'pb0ae48e' && page.ids[52] === 'p594ec5d', 'NR order is Gamboa then Taira', page.ids.slice(51).join(','));
-ok(page.left.length === 27 && page.right.length === 26 && page.left.every(n => n % 2 === 0) && page.right.every(n => n % 2 === 1),
-  'even entries go left, odd entries go right', JSON.stringify({ L: page.left.length, R: page.right.length }));
+ok(page.n === 54, 'page renders 54 entries', String(page.n));
+ok(same(page.ranks, [...Array(51)].map((_, i) => String(i + 1)).concat(['NR', 'NR', 'NR'])), 'ranks are 1..51 then three NR', page.ranks.join(','));
+ok(page.ids[51] === 'pb0ae48e' && page.ids[52] === 'pf977fae' && page.ids[53] === 'p594ec5d', 'NR order is Gamboa, Honeycutt, Taira', page.ids.slice(51).join(','));
+ok(page.left.length === 27 && page.right.length === 27 && page.left.every(n => n % 2 === 0) && page.right.every(n => n % 2 === 1),
+  'even entries go left, odd entries go right (27-27)', JSON.stringify({ L: page.left.length, R: page.right.length }));
 ok(page.pill === 'PROVISIONAL' && page.rtxt === FS.meta.label && page.rsrc === PROV_SRC, 'provisional strip is the spec sentence plus the source note', JSON.stringify({ pill: page.pill, rtxt: page.rtxt, rsrc: page.rsrc }));
 ok(page.kicker === FS.feature.kicker && page.title === FS.feature.title && page.byline === FS.feature.byline && page.factTitle === FS.feature.factboxTitle,
   'feature kicker, title, byline and fact-box title are unmodified');
-ok(same(page.paras, page.wantP) && same(page.dts, page.wantL) && same(page.dds, page.wantV) && same(page.lis, page.wantS),
-  'feature intro, fact box, narrative and sources match the file with no trimming',
-  !same(page.paras, page.wantP) ? 'paras' : !same(page.dts, page.wantL) ? 'labels' : !same(page.dds, page.wantV) ? 'values' : 'sources');
+ok(same(page.paras, page.wantP) && same(page.dts, page.wantL) && same(page.dds, page.wantV),
+  'feature intro, fact box and narrative match the file with no trimming',
+  !same(page.paras, page.wantP) ? 'paras' : !same(page.dts, page.wantL) ? 'labels' : 'values');
 ok(page.noteIn === false, 'feature.note is not page text');
-ok(page.srch === 'Sources', 'sources list has a heading');
+ok(page.srcDom === false && page.lis.length === 0 && page.srch === '', 'Sources section is not rendered');
+ok((!page.rkClip || page.rkClip === 'none') || !/50%\s*0%/.test(page.rkClip),
+  'rank badge clip-path is not a star', page.rkClip);
+ok(page.tmLogoN === 54 && page.tmAbbrN === 0, 'every entry shows a club logo instead of a team abbreviation',
+  JSON.stringify({ logos: page.tmLogoN, abbr: page.tmAbbrN }));
 ok(page.gNr === 'NR' && page.gLab === 'Not on prospect lists' && page.tNr === 'NR', 'NR stars and the not-on-lists label', page.gLab);
 ok(page.gCaps.includes('2026 · MINORS + MLB') && page.gCaps.includes('2025 · KBO (KOREA)') && page.gDash === '—' && page.gMlb && page.gAaa && page.gTot.length === 0,
   'Gamboa has 2026 AAA+MLB (no total row in CARDS.s) and 2025 KBO with an em dash', JSON.stringify({ caps: page.gCaps, dash: page.gDash, mlb: page.gMlb, aaa: page.gAaa, tot: page.gTot }));
@@ -341,10 +350,10 @@ ok(page.photoN === 0 && page.npN === 0 && page.headshotN === 0 && page.noPhotoYe
   'Future Stars tab has no .fs-photo, no headshot img, and no "No MLB photo yet"',
   JSON.stringify({ photoN: page.photoN, npN: page.npN, headshotN: page.headshotN, noPhotoYet: page.noPhotoYet }));
 ok(page.headKids === 1 && page.headCols.split(/ (?![^()]*\))/).filter(Boolean).length === 1,
-  '.fs-head is a single column so rank star, name and info take full width',
+  '.fs-head is a single column so rank badge, name and info take full width',
   JSON.stringify({ kids: page.headKids, cols: page.headCols }));
-ok(page.holoBlend === 'color' && page.rkN === 53,
-  'holo frame on the entry and rank star stay',
+ok(page.holoBlend === 'color' && page.rkN === 54,
+  'holo frame on the entry and rank badge stay',
   JSON.stringify({ holo: page.holoBlend, rkN: page.rkN }));
 ok(page.logos.length === 16 && page.logos[0].all && page.logos[0].on && same(page.logos.slice(1).map(b => b.club), ['NYY','TOR','TBR','BAL','BOS','CLE','CHW','MIN','DET','KCR','HOU','SEA','LAA','TEX','ATH']),
   'logo row is All plus the 15 AL clubs');
@@ -355,7 +364,7 @@ ok(page.colDisplay === 'flex' && String(page.featCols) === '2' && page.cols.spli
 
 const wu = await ev(`_fsWuCheck()`);
 console.log(`info  long ${wu.long} / fallback ${wu.fallback} / none ${wu.none}`);
-ok(wu.n === 53 && wu.allOk, 'write-ups match long form, card-back fallback, or pending', JSON.stringify({ long: wu.long, fallback: wu.fallback, none: wu.none, bad: wu.bad.slice(0, 3) }));
+ok(wu.n === 54 && wu.allOk, 'write-ups match long form, card-back fallback, or pending', JSON.stringify({ long: wu.long, fallback: wu.fallback, none: wu.none, bad: wu.bad.slice(0, 3) }));
 
 const paths = await ev(`(()=>{
   const ids = [...document.querySelectorAll('#fsGrid .fs-entry')].map(c => c.dataset.id);
@@ -388,7 +397,7 @@ ok(paths.fallback.p === paths.fallback.want && paths.fallback.tag === 'Card-back
   'fallback path: card-back text and pending tag after clearing textLong', paths.id);
 ok(same(paths.longPath.ps, ['Long one.', 'Long two.']) && paths.longPath.tag === false,
   'long-form path: two paragraphs and no pending tag', JSON.stringify(paths.longPath));
-ok(paths.after.n === 53 && paths.after.allOk, 'write-ups match the data again after restore', JSON.stringify({ long: paths.after.long, fallback: paths.after.fallback, none: paths.after.none, bad: paths.after.bad.slice(0, 3) }));
+ok(paths.after.n === 54 && paths.after.allOk, 'write-ups match the data again after restore', JSON.stringify({ long: paths.after.long, fallback: paths.after.fallback, none: paths.after.none, bad: paths.after.bad.slice(0, 3) }));
 
 await ev(`(async()=>{
   if(document.fonts && document.fonts.ready) await document.fonts.ready;
@@ -404,7 +413,7 @@ await ev(`(async()=>{
 
 const head1280 = await ev(`_fsHeadCheck()`);
 ok(head1280.idDisplay === 'flex' && head1280.idDir === 'column', 'at 1280 .fs-id is a stacked flex column', JSON.stringify({ display: head1280.idDisplay, dir: head1280.idDir }));
-ok(head1280.nameBelowStar, 'at 1280 every name sits below its rank star');
+ok(head1280.nameBelowStar, 'at 1280 every name sits below its rank badge');
 ok(head1280.maxHead <= 164, 'at 1280 every .fs-head is ≤ 164px', JSON.stringify({ max: head1280.maxHead, min: head1280.minHead }));
 ok(head1280.nameWrap === 0, 'at 1280 no player name wraps', JSON.stringify(head1280.wrapIds));
 ok(head1280.tagN > 0 && head1280.tagBeside === head1280.tagN, 'at 1280 every draft tag sits beside its name', JSON.stringify({ tagN: head1280.tagN, beside: head1280.tagBeside, fail: head1280.tagFail }));
@@ -421,7 +430,7 @@ const masonryAssert = (m, label, extra = {}) => {
 };
 
 const mBase = await ev(`_fsMasonry()`);
-masonryAssert(mBase, 'masonry base', { n: 53, abs: true, balance: true });
+masonryAssert(mBase, 'masonry base', { n: 54, abs: true, balance: true });
 
 ok(page.filterStat === false && page.allPressed === 'true', 'with no filter, #fsFilterStat is absent and All is aria-pressed=true', JSON.stringify({ stat: page.filterStat, all: page.allPressed }));
 
@@ -456,7 +465,7 @@ const filt = await ev(`(()=>{
 })()`);
 ok(same(filt.on, filt.bos) && filt.on[filt.on.length - 1] === 'pb0ae48e' && filt.teams.every(t => t === 'BOS'),
   'BOS logo keeps rank order and leaves Gamboa last', JSON.stringify({ on: filt.on, ranks: filt.ranks }));
-ok(filt.cleared === 53 && filt.sea > 0 && filt.sea < 53 && filt.all === 53 && filt.allOn, 'same logo again, or All, clears the filter', JSON.stringify({ cleared: filt.cleared, sea: filt.sea, all: filt.all }));
+ok(filt.cleared === 54 && filt.sea > 0 && filt.sea < 54 && filt.all === 54 && filt.allOn, 'same logo again, or All, clears the filter', JSON.stringify({ cleared: filt.cleared, sea: filt.sea, all: filt.all }));
 
 const c4 = await ev(`(()=>{
   const none = { stat: !!document.getElementById('fsFilterStat'), all: document.querySelector('#fsLogos .fs-logo.all').getAttribute('aria-pressed'), logos: document.querySelectorAll('#fsLogos .fs-logo').length };
@@ -479,7 +488,7 @@ const c4 = await ev(`(()=>{
 ok(c4.none.stat === false && c4.none.all === 'true', 'C4: no filter means no #fsFilterStat and All aria-pressed=true', JSON.stringify(c4.none));
 ok(c4.bos.text.indexOf('Showing BOS · 3') === 0 && c4.bos.pressed === 'true' && c4.bos.logos === 16,
   'C4: BOS status line, aria-pressed, still 16 logo buttons', JSON.stringify(c4.bos));
-ok(c4.cleared.stat === false && c4.cleared.n === 53, 'C4: Show all removes the status and shows 53', JSON.stringify(c4.cleared));
+ok(c4.cleared.stat === false && c4.cleared.n === 54, 'C4: Show all removes the status and shows 54', JSON.stringify(c4.cleared));
 
 const mFilt = await ev(`(()=>{
   document.querySelector('#fsLogos [data-club="BOS"]').click();
@@ -492,7 +501,7 @@ const mFilt = await ev(`(()=>{
 })()`);
 masonryAssert(mFilt.bos, 'masonry after BOS', { n: 3, abs: true, bos: true });
 masonryAssert(mFilt.sea, 'masonry after SEA', { abs: true });
-masonryAssert(mFilt.all, 'masonry after All', { n: 53, abs: true, balance: true });
+masonryAssert(mFilt.all, 'masonry after All', { n: 54, abs: true, balance: true });
 
 await ev(`(()=>{ document.querySelector('#fsLogos [data-club="BOS"]').click(); window.scrollTo(0,0); document.getElementById('fsGrid').scrollIntoView({block:'start'}); })()`);
 await shot('fs-desktop-bos.png');
@@ -508,9 +517,9 @@ const mTab = await ev(`(()=>{
   const cleared = _fsMasonry();
   return { all, bos, cleared };
 })()`);
-masonryAssert(mTab.all, 'masonry after tab switch', { n: 53, abs: true, balance: true });
+masonryAssert(mTab.all, 'masonry after tab switch', { n: 54, abs: true, balance: true });
 masonryAssert(mTab.bos, 'masonry after tab switch with BOS', { n: 3, abs: true, bos: true });
-masonryAssert(mTab.cleared, 'masonry after tab switch then clear', { n: 53, abs: true, balance: true });
+masonryAssert(mTab.cleared, 'masonry after tab switch then clear', { n: 54, abs: true, balance: true });
 
 const live = await ev(`(()=>{
   const id = 'pdc823df';
@@ -563,18 +572,18 @@ const mobile = await ev(`(()=>{
     n: cards.length
   };
 })()`);
-ok(mobile.mq && mobile.colDisplay === 'contents' && String(mobile.featCols) === '1' && mobile.n === 53, 'at 390px the magazine is one column', JSON.stringify(mobile));
+ok(mobile.mq && mobile.colDisplay === 'contents' && String(mobile.featCols) === '1' && mobile.n === 54, 'at 390px the magazine is one column', JSON.stringify(mobile));
 ok(mobile.headCols.split(/ (?![^()]*\))/).filter(Boolean).length === 1, 'at 390px .fs-head is a single column', mobile.headCols);
-ok(same(mobile.order, [...Array(53)].map((_, i) => i)), 'narrow layout reads in rank order', mobile.order.slice(0, 8).join(',') + '…');
+ok(same(mobile.order, [...Array(54)].map((_, i) => i)), 'narrow layout reads in rank order', mobile.order.slice(0, 8).join(',') + '…');
 
 const head390 = await ev(`_fsHeadCheck()`);
 ok(head390.idDisplay === 'flex' && head390.idDir === 'column', 'at 390 .fs-id is a stacked flex column', JSON.stringify({ display: head390.idDisplay, dir: head390.idDir }));
-ok(head390.nameBelowStar, 'at 390 the header is stacked (name below rank star)');
+ok(head390.nameBelowStar, 'at 390 the header is stacked (name below rank badge)');
 ok(head390.maxHead <= 165, 'at 390 every .fs-head is ≤ 165px', JSON.stringify({ max: head390.maxHead, min: head390.minHead }));
 ok(head390.nameWrap === 0, 'at 390 no player name wraps', JSON.stringify(head390.wrapIds));
 
 const m390 = await ev(`_fsMasonry()`);
-masonryAssert(m390, 'masonry at 390', { n: 53, noAbs: true });
+masonryAssert(m390, 'masonry at 390', { n: 54, noAbs: true });
 
 await ev(`window.scrollTo(0,0); document.getElementById('fsGrid').scrollIntoView({block:'start'})`);
 await shot('fs-mobile.png');
@@ -586,7 +595,7 @@ await ev(`document.querySelector('#fsLogos .fs-logo.all').click()`);
 await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
 await sleep(300);
 const mResize = await ev(`(()=>{ show('futures'); return _fsMasonry(); })()`);
-masonryAssert(mResize, 'masonry after resize back to 1280', { n: 53, abs: true, balance: true });
+masonryAssert(mResize, 'masonry after resize back to 1280', { n: 54, abs: true, balance: true });
 
 ok(mlbHeadshots.length === 0, 'Future Stars tab made no MLB headshot image request', mlbHeadshots.slice(0, 3).join(' | '));
 ok(errs.length === 0, '0 console errors after the Future Stars checks', errs.slice(0, 4).join(' | '));

@@ -20,7 +20,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const APP_VER = (html.match(/const APP_VER = '([^']+)'/) || [])[1];
-ok(APP_VER === '2026.12.11-1', `APP_VER ${APP_VER}`);   // 12/11 build-1211: build stamp
+ok(APP_VER === '2026.12.11-2', `APP_VER ${APP_VER}`);   // 12/11 build-1211b: build stamp
 ok(html.includes('topps-cardboard-texture-2026-12-03.webp?v=') && html.includes("APP_VER"), 'texture URL is set with ?v=APP_VER');
 ok(!html.includes("['taxi','Taxi Draft']") && html.includes("['futures','Future Stars']") && html.includes("['taxipicks','Taxi Picks']"),
   "NAVS has Future Stars and Taxi Picks, no Taxi Draft");
@@ -130,7 +130,7 @@ const fs0 = await ev(`(()=>{
     controls: !!document.getElementById('fs40Btn') || /Sorted by ETA|On 40-man/.test(document.getElementById('view-futures').innerText)
   };
 })()`);
-ok(fs0.active && fs0.n === 53 && fs0.first === '1' && !fs0.proj && !fs0.badges && !fs0.controls,
+ok(fs0.active && fs0.n === 54 && fs0.first === '1' && !fs0.proj && !fs0.badges && !fs0.controls,
   `Future Stars shows ${fs0.n} entries in rank order, no projection table, no 40-man/ETA controls`, JSON.stringify(fs0));
 ok(fs0.owned.some(t => /Birdland \$5/.test(t)), 'a keeper stays on Future Stars with team and price', fs0.owned.join(' | '));
 

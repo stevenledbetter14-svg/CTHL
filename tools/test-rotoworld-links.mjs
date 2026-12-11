@@ -35,8 +35,25 @@ const fn = name => (html.match(new RegExp(`function ${name}\\([^)]*\\)\\{[\\s\\S
 const ctx = vm.createContext({});
 for(const f of ['seed-2027.js', 'rotoid.js']) vm.runInContext(fs.readFileSync(path.join(ROOT, 'data', f), 'utf8'), ctx, { filename: f });
 ok(!!fn('knorm') && !!fn('rotoUrl'), 'index.html: knorm() and rotoUrl() found');
-vm.runInContext(`${fn('knorm')}\n${fn('rotoUrl')}\nglobalThis.__k = knorm; globalThis.__r = rotoUrl; globalThis.__S = SEED2026; globalThis.__R = ROTOID;`, ctx);
-const knorm = ctx.__k, rotoUrl = ctx.__r, P = ctx.__S.players, RO = ctx.__R;
+vm.runInContext(`${fn('knorm')}\n${fn('rotoUrl')}\nglobalThis.__k = knorm; globalThis.__r = rotoUrl; globalThis.__S = SEED2026; globalThis.__R = ROTOID; globalThis.__U = (typeof ROTOURL==='undefined')?{}:ROTOURL;`, ctx);
+const knorm = ctx.__k, rotoUrl = ctx.__r, P = ctx.__S.players, RO = ctx.__R, RU = ctx.__U;
+ok(Object.keys(RO).length === 787, `ROTOID has 787 keys (got ${Object.keys(RO).length})`);
+ok(Object.keys(RU).length === 8, `ROTOURL has 8 keys (got ${Object.keys(RU).length})`);
+
+const FIXCSV = '/workspace/db2027/notes/rotoworld-link-fixes-1211.csv';
+const fixRows = (() => {
+  if(!fs.existsSync(FIXCSV)) return [];
+  const [hd, ...rows] = fs.readFileSync(FIXCSV, 'utf8').trim().split('\n').map(l => l.split(','));
+  return rows.map(r => Object.fromEntries(hd.map((h, i) => [h, r[i] ?? ''])));
+})();
+const csvResolved = new Set();
+for(const r of fixRows){
+  if(r.status === 'fixed' || r.status === 'needs-override'){
+    const p = P.find(x => x.name === r.player) || P.find(x => knorm(x.name) === knorm(r.player));
+    if(p) csvResolved.add(p.id);
+  }
+}
+const rotourlIds = new Set(P.filter(p => RU[knorm(p.name)]).map(p => p.id));
 const byId = Object.fromEntries(P.map(p => [p.id, p]));
 
 /* 1 */
@@ -55,8 +72,14 @@ ok(matched.every(r => r.source_url === `https://www.nbcsports.com/mlb/${r.slug}/
    row resolved later, by the 12/02 ROTOID append, not by the harvest. */
 const unres = readCsv(UNRES), stillPool = unres.filter(r => byId[r.pool_id]);
 const HAND_1202 = new Set(['Travis Bazzana']);
-const picked = stillPool.filter(r => rotoUrl(byId[r.pool_id]).direct && !HAND_1202.has(r.name));
-ok(picked.length === 0, `${UNRES}: unresolved rows stay on the generic fallback except the 12/02 Bazzana link (none auto-picked)`, picked.map(r => r.name).join(', '));
+const picked = stillPool.filter(r => {
+  const p = byId[r.pool_id];
+  if(!p || !rotoUrl(p).direct) return false;
+  if(HAND_1202.has(r.name)) return false;
+  if(rotourlIds.has(p.id) || csvResolved.has(p.id)) return false;
+  return true;
+});
+ok(picked.length === 0, `${UNRES}: unresolved rows stay on the generic fallback except Bazzana, the 8 ROTOURL overrides, and players the 12/11 fixes CSV now resolves`, picked.map(r => r.name).join(', '));
 const bazzanaRow = stillPool.filter(r => r.name === 'Travis Bazzana');
 ok(bazzanaRow.length === 1 && rotoUrl(byId[bazzanaRow[0].pool_id]).url === 'https://www.nbcsports.com/mlb/travis-bazzana/271791/news',
   'Travis Bazzana (unresolved on 11/20) now resolves to /mlb/travis-bazzana/271791/news');
@@ -110,11 +133,18 @@ ok(disagree.length === 0, 'no seed rwId disagrees with ROTOID for the same playe
 // Nickname slugs Rotoworld itself uses (page checked: same player).
 const SLUG_ALIAS = { 'Louis Varland': 'louie-varland', 'Jacob Latz': 'jake-latz' };
 const slugName = P.filter(p => rotoUrl(p).direct).filter(p => {
+  if(rotourlIds.has(p.id) || csvResolved.has(p.id)) return false;
   const slug = rotoUrl(p).url.split('/')[4];
   if(SLUG_ALIAS[p.name] === slug) return false;
   return knorm(slug.replace(/-/g, ' ')) !== knorm(p.name);
 });
-ok(slugName.length === 0, `every direct Rotoworld slug matches its pool player's name (${direct.length} links)`, slugName.slice(0, 8).map(p => `${p.name} -> ${rotoUrl(p).url.split('/')[4]}`).join('; '));
+ok(slugName.length === 0, `every direct Rotoworld slug matches its pool player's name, exempting ROTOURL and 12/11 CSV fixes (${direct.length} links)`, slugName.slice(0, 8).map(p => `${p.name} -> ${rotoUrl(p).url.split('/')[4]}`).join('; '));
+
+for(const [k, url] of Object.entries(RU)){
+  const p = P.find(x => knorm(x.name) === k);
+  const u = p && rotoUrl(p);
+  ok(!!p && u.direct && u.url === url, `ROTOURL ${p ? p.name : k} -> ${url}`, u ? u.url : 'not in pool');
+}
 
 console.log(fails ? `\n${fails} FAILED` : '\nALL PASS');
 process.exit(fails ? 1 : 0);

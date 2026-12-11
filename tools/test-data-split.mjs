@@ -85,7 +85,7 @@ const RW_ADD = {};
 { const [hd, ...rows] = fs.readFileSync(path.join(ROOT, RW_CSV), 'utf8').trim().split('\n').map(l => l.split(','));
   const c = Object.fromEntries(hd.map((h, i) => [h, i]));
   for(const r of rows) if(r[c.id]) RW_ADD[knormJs(r[c.name])] = [r[c.slug], r[c.id]]; }
-const SEED_VER_BASE = '2027-actuals.16';   // 12/09 build-1209: pool 683 / seed 755 (12/06 was .15)
+const SEED_VER_BASE = '2027-actuals.17';   // 12/11 build-1211b: version stamp (pool unchanged)
 /* 11/25: p.pr on 9 AL Top 100 players the 11/3 import missed. Existing pr on
    the other 42 is still compared to the refresh ref. tools/test-top100-pr.mjs
    pins the nine values. */
@@ -239,8 +239,17 @@ for(const [, name] of FILES){ OLD[name] = keeperBase(name, OLD[name], vm.runInCo
   ok(Object.values(cur.w).every(t => !RANK_RE.test(t)), 'CARDS.w: no recap mentions "provisional" or "Top 100"');
 }
 for(const [f, name] of FILES){
+  if(name === 'ROTOID'){
+    const v = vm.runInContext('ROTOID', NEW);
+    const ru = vm.runInContext('ROTOURL', NEW);
+    ok(Object.keys(v).length === 787, `ROTOID has 787 keys (got ${Object.keys(v).length})`);
+    ok(ru && typeof ru === 'object' && !Array.isArray(ru) && Object.keys(ru).length === 8, `ROTOURL has 8 keys (got ${ru ? Object.keys(ru).length : 0})`);
+    const missing = Object.keys(OLD[name]).filter(k => JSON.stringify(v[k]) !== JSON.stringify(OLD[name][k]));
+    ok(missing.length === 0, 'all previously stored ROTOID keys unchanged', missing.slice(0, 5).join(', '));
+    continue;
+  }
   const v = stripCardVal(name, structuredClone(vm.runInContext(name, NEW)));
-  ok(util.isDeepStrictEqual(v, OLD[name]) && JSON.stringify(v) === OLDJSON[name], `${name}: value deep-equal to the old embedded object (key order too)${name === 'SEED2026' ? ', minus the p27 card-line fields, the 11/16 keeper sync, the 11/24 CBS hitter elig, the 11/25 p.pr on 9 AL Top 100, the 12/06 build-1206 pool patch (31 adds, val, team, p27, taxiOrder), and the 12/09 JT Quinn add' : name === 'AAV_2027' ? ', minus the 12/06 build-1206 AAV rerun (40 added, 8 POOL_OVERRIDES drops, 152 prices); every other id is the c6cf6a7 dollars' : name === 'ROTOID' ? ', plus the 11/20 harvest keys and the 12/02 Travis Bazzana key' : name === 'CARDS' ? ', plus the 12/06 build-1206 card-data adds and the 12/09 JT Quinn card rows' : ''}`);
+  ok(util.isDeepStrictEqual(v, OLD[name]) && JSON.stringify(v) === OLDJSON[name], `${name}: value deep-equal to the old embedded object (key order too)${name === 'SEED2026' ? ', minus the p27 card-line fields, the 11/16 keeper sync, the 11/24 CBS hitter elig, the 11/25 p.pr on 9 AL Top 100, the 12/06 build-1206 pool patch (31 adds, val, team, p27, taxiOrder), and the 12/09 JT Quinn add' : name === 'AAV_2027' ? ', minus the 12/06 build-1206 AAV rerun (40 added, 8 POOL_OVERRIDES drops, 152 prices); every other id is the c6cf6a7 dollars' : name === 'CARDS' ? ', plus the 12/06 build-1206 card-data adds and the 12/09 JT Quinn card rows' : ''}`);
 }
 {
   const sd = vm.runInContext('SEED2026', NEW), aav = vm.runInContext('AAV_2027', NEW);
@@ -270,6 +279,10 @@ for(const [f, name] of ALL_FILES){
       vals = !!obj && !Array.isArray(obj);
     } catch(e) { vals = false; }
     ok(vals, `data/${f} holds values only (pretty-printed JSON object, no code)`);
+  } else if(name === 'ROTOID'){
+    const lines = bare.split('\n').map(l => l.trim()).filter(Boolean);
+    ok(lines.length === 2 && /^const ROTOID ?= ?\{.*\};$/.test(lines[0]) && /^const ROTOURL ?= ?\{.*\};$/.test(lines[1]),
+      `data/${f} holds values only (comments + two consts, no code)`);
   } else ok(new RegExp(`^const ${name} ?= ?\\{.*\\};$`, 's').test(bare) && bare.split('\n').length === 1, `data/${f} holds values only (comments + one const, no code)`);
 }
 
@@ -358,6 +371,11 @@ async function healthy(label, url){
   ok(st.ok && st.players > 600 && !st.bad, `${label}: app loads from data/*.js (${st.players} players, CTHL not red)`, JSON.stringify(st));
   ok(errs.length === 0, `${label}: 0 console errors`, errs.slice(0, 3).join(' | '));
   for(const [, name] of FILES){
+    if(name === 'ROTOID'){
+      const st = JSON.parse(await ev(`JSON.stringify({n:Object.keys(ROTOID).length,u:Object.keys(ROTOURL).length})`));
+      ok(st.n === 787 && st.u === 8, `${label}: in-page ROTOID 787 / ROTOURL 8`, JSON.stringify(st));
+      continue;
+    }
     const s = JSON.stringify(stripCardVal(name, JSON.parse(await ev(`JSON.stringify(${name})`))));
     ok(s === OLDJSON[name], `${label}: in-page ${name} equals the old embedded object (${s.length} chars)`);
   }
