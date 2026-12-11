@@ -325,8 +325,14 @@ table.pool td.aav .kstat{white-space:nowrap;font-size:12px;font-weight:700}
 #view-team .ts-active{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:8px 10px;align-items:start;min-width:0}
 #view-team .ts-col,#view-team .ts-rest{min-width:0}
 #view-team .tssec{margin-bottom:8px}
-#view-team .ts-hit{--tpl:34px minmax(0,1fr) 40px 34px 30px 32px 36px 30px 42px}
-#view-team .ts-pit{--tpl:34px minmax(0,1fr) 40px 38px 28px 28px 30px 30px 40px 44px}
+/* 2026-12-11 (Steven): name columns sized to content instead of soaking up the
+   spare width; capped at 250px, longer names ellipsize (.tspl .nm). */
+#view-team .ts-hit{--tpl:34px minmax(0,220px) 40px 34px 30px 32px 36px 30px 42px}
+#view-team .ts-pit{--tpl:34px minmax(0,220px) 40px 38px 28px 28px 30px 30px 40px 44px}
+#view-team .ts-bench{--tpl:34px minmax(0,220px)}
+/* each section is only as wide as its columns, so the spare width no longer
+   stretches the name field or opens a gap before the stats */
+#view-team .tssec{width:max-content;max-width:100%}
 #view-team .tsband{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
 #view-team .tsband span{font-size:11px;padding:3px 8px}
 #view-team .tshead>div{font-size:11px;padding:2px 3px}
@@ -343,7 +349,7 @@ table.pool td.aav .kstat{white-space:nowrap;font-size:12px;font-weight:700}
 #view-team .tsbody .tsrow.empty:nth-child(even),
 #view-team .tsbody .tsrow.empty:hover{background:transparent;background-image:none}
 #view-team .tsbody .tsrow.empty .tspl{font-size:13px;font-weight:600;padding-left:4px}
-#view-team .ts-bench{--tpl:34px minmax(0,1fr)}
+
 #view-team .ts-bench .tsband{grid-template-columns:minmax(0,1fr)}
 #view-team .tsrow.ts-ok{outline:2px solid var(--accent);background:#e7f0ff}
 #view-team .tsrow.ts-sel{outline:2px solid var(--navy);background:#fff6d8}
@@ -3499,8 +3505,7 @@ function renderTeamSummary(){
   });
   let html='<div class="ts-active" id="tsActive">'
     + '<div class="ts-col">'+hitSec(['Hitters','Hitting'], hitRows, true)+'</div>'
-    + '<div class="ts-col">'+pitSec(['Pitchers','Pitching'], pitRows, true)+'</div>'
-    + '</div><div class="ts-rest">';
+    + '<div class="ts-col ts-col-p">'+pitSec(['Pitchers','Pitching'], pitRows, true)+'<div class="ts-rest">';
 
   const taxi=r.taxi.filter(t=>t.p).map(t=>({label:'TAXI',p:{...t.p,price:0},pid:t.p.id,noClick:true}));
   const all=[...bnFilled,...taxi];
@@ -3515,7 +3520,7 @@ function renderTeamSummary(){
     });
     html+='</div></div>';
   }
-  html+='</div>';
+  html+='</div></div></div>';
   $('tsSections').innerHTML=html;
   tsBind();
 }
