@@ -6,12 +6,12 @@
 <title>CTHL 2027</title>
 <style>
 /* Card-back faces only (2026-11-28). The rest of the app stays on --font. */
-@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.11-2') format('woff2')}
-@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.11-2') format('woff2')}
-@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.11-2') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.11-2') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.11-2') format('woff2')}
-@font-face{font-family:'Lobster Two';font-style:italic;font-weight:700;font-display:swap;src:url('data/fonts/LobsterTwo-BoldItalic.woff2?v=2026.12.11-2') format('woff2')}
+@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.11-3') format('woff2')}
+@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.11-3') format('woff2')}
+@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.11-3') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.11-3') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.11-3') format('woff2')}
+@font-face{font-family:'Lobster Two';font-style:italic;font-weight:700;font-display:swap;src:url('data/fonts/LobsterTwo-BoldItalic.woff2?v=2026.12.11-3') format('woff2')}
 :root{
   --bg:#f2f3f5; --panel:#ffffff; --panel2:#f4f6f8; --line:#d9dbde;
   --text:#232323; --dim:#757678; --accent:#004ace; --navy:#00259e; --link:#3787d9;
@@ -112,6 +112,22 @@ label{font-size:14.5px;color:var(--dim)}
 /* Taxi Tracker — same box, 3 columns instead of 2 (Draft Room's Teams card stays at 2) */
 .teamgrid.tx3{grid-template-columns:repeat(3,minmax(190px,1fr))}
 @media(max-width:900px){.teamgrid.tx3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){
+  main{padding:8px}
+  .card{min-width:0}
+  .draftgrid{grid-template-columns:minmax(0,1fr)}
+  .draftgrid>.card{min-width:0}
+  .teamgrid,.teamgrid.tx3{grid-template-columns:minmax(0,1fr)}
+  #view-keepers .poolscroll{max-width:100%}
+  #keepBoardTable{table-layout:fixed;width:100%}
+  #keepBoardTable col:nth-child(1){width:42px !important}
+  #keepBoardTable col:nth-child(2){width:auto !important}
+  #keepBoardTable col:nth-child(3){width:58px !important}
+  #keepBoardTable col:nth-child(4){width:64px !important}
+  #keepBoardTable col:nth-child(5){width:0 !important}
+  #view-keepers table.pool td.pl .nm{font-size:14px}
+  #view-list,#view-keepers,#view-team,#view-money,#view-taxipicks{min-width:0}
+}
 /* Draft Room: pool takes only the width it needs, Teams fills the rest */
 .draftgrid{display:grid;grid-template-columns:auto auto;justify-content:start;gap:14px;align-items:start}
 .poolcard{min-width:0}
@@ -124,11 +140,34 @@ label{font-size:14.5px;color:var(--dim)}
    page (space-between just left one big gap between the two cards, since
    nothing was making the empty space split itself around Money Check).
    Pick Log sits in the third track, pinned to its right edge. */
-.moneygrid{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:start;margin:0 auto}
-.moneygrid>.card{grid-column:2}
-.moneygrid .logcard{grid-column:3;justify-self:end;width:clamp(330px,34vw,430px);min-width:0}
-@media(max-width:1100px){.moneygrid{grid-template-columns:1fr}.moneygrid>.card{grid-column:1}.moneygrid .logcard{width:auto;justify-self:stretch}}
-.logcol div{font-size:15px;padding:4px 0;border-bottom:1px solid #edeef2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Money Check (build-1211c): table on top, pick board underneath. The board
+   scrolls inside itself once it outgrows the viewport; the page does not. */
+.mc-page{display:flex;flex-direction:column;min-width:0;min-height:0}
+.mc-page>h2{margin-bottom:4px;padding-bottom:3px;font-size:14px}
+#moneyFoot{margin-top:4px;font-size:14px;color:var(--dim);line-height:1.25;flex:0 0 auto}
+#view-money table.money{font-size:15px;width:100%}
+#view-money table.money th,#view-money table.money td{padding:2px 8px}
+#view-money table.money th.pl,#view-money table.money td.pl{padding-right:10px}
+.mc-log{flex:1 1 auto;min-height:0;overflow:auto}
+.mc-board{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;align-items:start}
+.mc-col{min-width:0;border:1px solid var(--line);border-radius:4px;background:#fff}
+.mc-th{font-size:12px;font-weight:800;text-align:center;color:var(--navy);padding:3px 2px;background:#eef2f7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc-cell{font-size:12px;line-height:1.25;padding:2px 4px;border-top:1px solid #eee;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mc-cell:hover{background:#f0f6ff}
+.mc-cell .lock{font-size:11px}
+@media(min-width:901px){
+  body:has(#view-money.active){height:100vh;display:flex;flex-direction:column}
+  body:has(#view-money.active) main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding-top:8px;padding-bottom:8px}
+  body:has(#view-money.active) #view-money.active{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+  body:has(#view-money.active) .mc-page{flex:1 1 auto;overflow:hidden}
+  body:has(#view-money.active) #verStamp{padding:4px 8px}
+}
+@media(max-width:560px){
+  .mc-board{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #view-money table.money{font-size:13px}
+  #view-money table.money th,#view-money table.money td{padding:2px 4px}
+  #view-money table.money th.pl,#view-money table.money td.pl{padding-right:6px}
+}
 /* roomier Player Pool now that it owns the full width */
 /* Player Pool: name column absorbs all slack, stat columns shrink to content
    and centre — kills the dead white space and lets the type run bigger */
@@ -215,8 +254,7 @@ table.pool th.aav{background:#e6ecf5}
 .tsbody .tsrow{border-bottom:1px solid #eef1f5;min-height:46px}
 .tsbody .tsrow:nth-child(even){background:#fafbfc}
 .tsbody .tsrow:hover{background:#eef4fc}
-.tsbody .tsrow.empty{min-height:34px;background:repeating-linear-gradient(
-  45deg,#fcfcfd,#fcfcfd 6px,#f6f7f9 6px,#f6f7f9 12px)}
+.tsbody .tsrow.empty{min-height:28px;background:transparent}
 /* the vertical rule between the roster block and the stat block — this is the
    single biggest readability win from the ESPN layout, it gives the eye a
    hard edge to travel along instead of an open field of white */
@@ -272,6 +310,53 @@ table.pool td.aav .kstat{white-space:nowrap;font-size:12px;font-weight:700}
   .tspl .nm{font-size:17px}
   .tssec .num{font-size:18px}
 }
+/* Team Summary (build-1211c): active hitters | pitchers, bench below.
+   Stat tracks are fixed and the name track shrinks. No trailing spacer. */
+#view-team .card{padding:8px 10px}
+#view-team .card>.row{margin-bottom:4px}
+#view-team #tsSections{margin-top:6px !important}
+#view-team #tsHeader{gap:14px}
+#view-team .tsstat b{font-size:22px}
+#view-team .ts-active{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:8px 10px;align-items:start;min-width:0}
+#view-team .ts-col,#view-team .ts-rest{min-width:0}
+#view-team .tssec{margin-bottom:8px}
+#view-team .ts-hit{--tpl:34px minmax(0,1fr) 40px 34px 30px 32px 36px 30px 42px}
+#view-team .ts-pit{--tpl:34px minmax(0,1fr) 40px 38px 28px 28px 30px 30px 40px 44px}
+#view-team .tsband{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+#view-team .tsband span{font-size:11px;padding:3px 8px}
+#view-team .tshead>div{font-size:11px;padding:2px 3px}
+#view-team .tsbody .tsrow{min-height:0}
+#view-team .tssec .num{font-size:13px;padding:1px 2px}
+#view-team .tstot .num{font-size:13px}
+#view-team .slot{font-size:11px;padding:1px 3px}
+#view-team .tspl{gap:4px;padding:1px 4px}
+#view-team .tspl img,#view-team .tspl .abbr{width:16px;height:16px;flex-basis:16px}
+#view-team .tspl .nm{font-size:13px;line-height:1.1}
+#view-team .tspl .sub{font-size:10px;line-height:1.1}
+#view-team .tsrow>*{min-width:0}
+#view-team .tsbody .tsrow.empty,
+#view-team .tsbody .tsrow.empty:nth-child(even),
+#view-team .tsbody .tsrow.empty:hover{background:transparent;background-image:none}
+#view-team .tsbody .tsrow.empty .tspl{font-size:13px;font-weight:600;padding-left:4px}
+#view-team .ts-bench{--tpl:34px minmax(0,1fr)}
+#view-team .ts-bench .tsband{grid-template-columns:minmax(0,1fr)}
+#view-team .tsrow.ts-ok{outline:2px solid var(--accent);background:#e7f0ff}
+#view-team .tsrow.ts-sel{outline:2px solid var(--navy);background:#fff6d8}
+#view-team .tsrow[draggable="true"]{cursor:grab}
+#view-team .tsmove{display:none;margin-left:auto;flex:0 0 auto;font:700 11px/1 var(--font);padding:3px 6px;border-radius:4px;border:1px solid var(--accent);background:#fff;color:var(--accent);cursor:pointer}
+@media (hover:none),(pointer:coarse){
+  #view-team .tsrow.ts-sel .tsmove{display:inline-block}
+}
+@media(max-width:900px){
+  #view-team .ts-active{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:560px){
+  #view-team .ts-hit{--tpl:22px minmax(0,1.5fr) repeat(7,minmax(0,1fr))}
+  #view-team .ts-pit{--tpl:22px minmax(0,1.4fr) repeat(8,minmax(0,1fr))}
+  #view-team .tssec .num{font-size:11px;padding:1px 0}
+  #view-team .tspl .nm{font-size:12px}
+  #view-team .slot{font-size:10px;padding:1px 2px}
+}
 /* Team Summary header stats — big figures, small labels, max bid in red */
 #tsHeader{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-end}
 .tsstat{display:inline-flex;flex-direction:column;line-height:1.1}
@@ -306,11 +391,12 @@ nav button{white-space:nowrap}
   #meter .mstat .mval{font-size:17px}
 }
 @media(max-width:480px){
-  header{column-gap:8px}
+  header{column-gap:8px;grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "meter" "nav"}
   header h1{font-size:15px;letter-spacing:.2px}
-  #meter .mstat{margin-left:9px}
+  #meter{border-left:none;padding-left:0;text-align:left;white-space:normal;max-width:100%}
+  #meter .mstat{margin-left:0;margin-right:10px}
   #meter .mstat .mlab{font-size:9px;letter-spacing:.2px}
-  #meter .mstat .mval{font-size:16px}
+  #meter .mstat .mval{font-size:14px}
 }
 .over{color:var(--red)}.under{color:var(--green)}
 #log li{list-style:none;padding:5px 0;border-bottom:1px solid #edeef2;font-size:15px}
@@ -568,8 +654,15 @@ a{color:var(--link)}
 .dlrow .dlown{border-bottom:1px solid #999;font-size:13px;padding-bottom:2px}
 .dlrow .dlm{font-weight:700;text-align:right;padding-right:2px;font-size:13px}
 @media(max-width:760px){
-  .dlhead,.dlcols{grid-template-columns:1fr}
+  .dlhead,.dlcols{grid-template-columns:minmax(0,1fr)}
   .dlhc:not(:first-child){display:none}
+}
+@media(max-width:400px){
+  .dlhead,.dlcols{grid-template-columns:minmax(0,1fr);column-gap:0}
+  .dlown{flex:0 0 54px;font-size:11px}
+  .dlm{flex:0 0 26px}
+  .dlrow .dlnm,.dlname{font-size:14px}
+  .dlcard{max-width:100%}
 }
 
 /* Card-back DRAFT badge (write-up approval). Not used on the Future Stars page. */
@@ -703,6 +796,46 @@ a{color:var(--link)}
 .txgrid td.on{background:#e2d36a;box-shadow:inset 0 0 0 2px #1c2f62}
 .txgrid .pn{display:block;font-size:11px;font-weight:800;color:#757678}
 .txgrid .nm{display:block;font-weight:700;color:#1c2f62}
+/* Taxi Picks board (build-1211c). Desktop is one grid; <=560px is a round block. */
+#view-taxipicks,#view-taxipicks .card{min-width:0}
+.txboard{display:grid;grid-template-columns:26px repeat(var(--txcols, 10), minmax(0,1fr));gap:3px;min-width:0}
+.txhead,.txround,.txcells{display:contents}
+.txth,.txcorner{font-size:11px;font-weight:800;color:var(--navy);padding:3px 2px;background:#eef2f7;text-align:center;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.txrl{font-size:12px;font-weight:800;color:var(--navy);background:#eef2f7;display:flex;align-items:center;justify-content:center;min-width:0}
+.txcell{min-width:0;border:1px solid #d9dbde;background:#fff;padding:2px 3px;font-size:11px}
+.txcell.on{background:#e2d36a;box-shadow:inset 0 0 0 2px #1c2f62}
+.txtopline{display:flex;align-items:center;gap:3px;min-width:0}
+.txcell .pn{font-size:10px;font-weight:800;color:#757678}
+.txcell .nm{font-weight:700;color:#1c2f62;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.txcell .meta{display:flex;align-items:center;gap:3px;min-width:0;color:var(--dim);font-size:10px;font-weight:700;overflow:hidden}
+.txcell .meta img{height:14px;width:auto;flex:0 0 auto}
+.txcell .x{margin-left:auto;border:0;background:transparent;color:var(--red);font-weight:800;cursor:pointer;padding:0 2px;font-size:12px}
+.txwho{display:none}
+.txlist-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 8px;min-width:0}
+.txlist-bar .filterbar{margin-bottom:0}
+.txlist-bar input{width:min(220px,100%);min-width:0}
+.tx-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;min-width:0}
+#view-taxipicks .tx-entry{position:relative;border-radius:10px;padding:6px;cursor:pointer;min-width:0;
+  background:linear-gradient(135deg,#f7f9fc 0%,#b9c3d3 18%,#eef2f7 34%,#9aa6ba 52%,#f2f5fa 70%,#aab5c7 86%,#e9edf4 100%);
+  box-shadow:0 6px 14px rgba(0,0,0,.28), inset 0 0 0 2px #1a0f05}
+#view-taxipicks .tx-entry::before{content:'';position:absolute;inset:0;border-radius:10px;pointer-events:none;mix-blend-mode:color;opacity:.55;
+  background:linear-gradient(120deg,#ff5fd2 0%,#5fe3ff 22%,#f7ff6b 45%,#7dff9e 65%,#9d7bff 85%,#ff5fd2 100%)}
+#view-taxipicks .tx-inner{position:relative;border-radius:6px;border:2px solid #1a0f05;background-color:#fbf6e6;background-image:var(--card-tex);background-size:cover;color:#141a3a;display:flex;align-items:center;gap:8px;padding:6px 8px;min-width:0}
+#view-taxipicks .tx-inner .tm{flex:0 0 auto;background:#fffdf4;border:1.5px solid #1a0f05;border-radius:3px;padding:1px 4px;display:inline-flex;align-items:center}
+#view-taxipicks .tx-inner .tm img{height:22px;width:auto;display:block}
+#view-taxipicks .tx-nm{font-weight:800;font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#10163a}
+#view-taxipicks .tx-chips{display:flex;flex-wrap:wrap;gap:4px;margin-left:auto;justify-content:flex-end}
+#view-taxipicks .tx-chips span{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:13px;letter-spacing:.4px;text-transform:uppercase;background:#1c2f62;color:#f6f0d8;padding:1px 6px;border-radius:3px;border:1px solid #1a0f05}
+#txMore{margin-top:10px}
+@media(max-width:560px){
+  .txboard{display:block}
+  .txhead{display:none}
+  .txround{display:block;margin-bottom:8px}
+  .txcells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+  .txrl{display:block;justify-content:flex-start;background:transparent;text-align:left;margin:2px 0 4px}
+  .txwho{display:inline;font-weight:800;margin-left:4px;color:var(--navy)}
+  .tx-list{grid-template-columns:minmax(0,1fr)}
+}
 </style>
 </head>
 <body>
@@ -755,16 +888,12 @@ a{color:var(--link)}
 
 <!-- ============ MONEY CHECK ============ -->
 <div class="view" id="view-money">
-  <div class="moneygrid">
-    <div class="card">
-      <h2>Money Check</h2>
-      <div id="moneyBoard"></div>
-      <div id="moneyFoot" style="margin-top:12px;font-size:20px;color:var(--dim);line-height:1.5"></div>
-    </div>
-    <div class="card logcard">
-      <h2>Pick Log <span class="muted" id="logCount"></span></h2>
-      <div id="log" class="logcol"></div>
-    </div>
+  <div class="card mc-page">
+    <h2>Money Check</h2>
+    <div id="moneyBoard"></div>
+    <div id="moneyFoot"></div>
+    <h2 class="mc-logh">Pick Log <span class="muted" id="logCount"></span></h2>
+    <div id="log" class="mc-log"></div>
   </div>
 </div>
 
@@ -953,7 +1082,13 @@ a{color:var(--link)}
   <div class="card">
     <h2>Taxi Picks</h2>
     <p class="muted" style="margin-bottom:10px">Five rounds, ten teams, straight 1–10. The highlighted cell is on the clock.</p>
-    <div class="poolscroll"><div id="taxiPickGrid"></div></div>
+    <div id="taxiPickGrid"></div>
+    <div class="txlist-bar">
+      <div class="filterbar" id="txListMode"></div>
+      <input id="txListSearch" placeholder="Search player…" autocomplete="off">
+    </div>
+    <div id="txList" class="tx-list"></div>
+    <button type="button" class="btn ghost" id="txMore" hidden>Show more</button>
   </div>
 </div>
 
@@ -1052,7 +1187,7 @@ a{color:var(--link)}
           <div class="pc-sec">Already drafted</div>
           <div class="statline" id="dlgOwnedLine" style="margin:4px 0 0"></div>
         </div>
-        <div class="cf-saleact"><button class="btn" id="dlgConfirmBtn"></button></div>
+        <div class="cf-saleact"><button class="btn" id="dlgConfirmBtn"></button> <button class="btn ghost" type="button" id="dlgTaxiBtn" hidden>Add as Taxi</button></div>
       </div>
     </section>
     <section class="cf-face cf-back" id="cardBack" aria-label="Card back">
@@ -1089,22 +1224,22 @@ a{color:var(--link)}
      club logos, card write-ups) lives in data/*.js: one plain script each, loaded in order
      before the app. Every ?v= below must equal APP_VER: bump them together on
      each deploy so a browser never runs new code on an old cached data file. -->
-<script src="data/seed-2027.js?v=2026.12.11-2"></script>
-<script src="data/aav-2027.js?v=2026.12.11-2"></script>
-<script src="data/cards-2027.js?v=2026.12.11-2"></script>
-<script src="data/keepers-2027.js?v=2026.12.11-2"></script>
-<script src="data/rotoid.js?v=2026.12.11-2"></script>
-<script src="data/logos.js?v=2026.12.11-2"></script>
-<script src="data/writeups-2027.js?v=2026.12.11-2"></script>
-<script src="data/bio-2027.js?v=2026.12.11-2"></script>
-<script src="data/prospects-2027.js?v=2026.12.11-2"></script>
-<script src="data/future-stars-2027.js?v=2026.12.11-2"></script>
+<script src="data/seed-2027.js?v=2026.12.11-3"></script>
+<script src="data/aav-2027.js?v=2026.12.11-3"></script>
+<script src="data/cards-2027.js?v=2026.12.11-3"></script>
+<script src="data/keepers-2027.js?v=2026.12.11-3"></script>
+<script src="data/rotoid.js?v=2026.12.11-3"></script>
+<script src="data/logos.js?v=2026.12.11-3"></script>
+<script src="data/writeups-2027.js?v=2026.12.11-3"></script>
+<script src="data/bio-2027.js?v=2026.12.11-3"></script>
+<script src="data/prospects-2027.js?v=2026.12.11-3"></script>
+<script src="data/future-stars-2027.js?v=2026.12.11-3"></script>
 <script>
 /* App build stamp (footer). Bump APP_VER on every deployed build: open pages
    fetch index.html now and then, and a different APP_VER shows the "New
    version" banner. Independent of SEED_VER, which is about the player pool.
    The data <script> tags above carry ?v=<APP_VER>: change them with it. */
-const APP_VER = '2026.12.11-2';
+const APP_VER = '2026.12.11-3';
 document.documentElement.style.setProperty('--card-tex', 'url("data/topps-cardboard-texture-2026-12-03.webp?v=' + APP_VER + '")');
 const APP_BUILT = '2026-12-11';
 /* Data-file guard (2026-11-16). If a data file is missing, failed to load or
@@ -1421,7 +1556,7 @@ function fillMissingBakedKeepers(){
     if(!taken && n < max) S.picks.push(JSON.parse(JSON.stringify(b)));
   });
 }
-const SEED_VER = '2027-actuals.17';
+const SEED_VER = '2027-actuals.18';
 /* APP_VER / APP_BUILT: defined in the data-file guard script above. */
 function seedState(){
   const s = SEED2026 ? JSON.parse(JSON.stringify(SEED2026)) : blankState();
@@ -1808,8 +1943,14 @@ function openPick(id, mode){
      a sale. Keeper cards and already-drafted cards still show it. */
   const liveSale = !p.pick && !dlgTaxiMode && !dlgKeepMode;
   $('dlgAav').parentElement.style.display = liveSale ? 'none' : '';
+  const taxiBtn=$('dlgTaxiBtn');
+  if(taxiBtn){
+    taxiBtn.hidden=!liveSale;
+    taxiBtn.onclick=liveSale ? ()=>{ openPick(p.id, true); } : null;
+  }
   cardFront(p); cardBack(p);
-  $('pickDlg').showModal();
+  const pickDlgEl=$('pickDlg');
+  if(!pickDlgEl.open) pickDlgEl.showModal();
   fitCardBanner();
   fitCardTable();
   if(!p.pick && !dlgTaxiMode && !dlgKeepMode) $('dlgPrice').focus();
@@ -2622,21 +2763,32 @@ function renderTeams(){
   });
 }
 function renderLog(){
-  const box=$('log'); box.innerHTML='';
-  // single column next to Money Check, newest first, capped to the last 20
-  const MAX=20;
-  const all=[...S.picks].reverse();
-  all.slice(0,MAX).forEach(k=>{
-    const d=document.createElement('div');
-    d.innerHTML=`${k.keeper?'🔒':k.taxi?'🚕':'💰'} <b>${k.name}</b> → ${k.team}${k.taxi?'':' · $'+k.price}`;
-    d.style.cursor='pointer';
-    d.title=`Click to fix — move ${k.name} to another team or return to the pool`;
-    d.onclick=()=>logClick(k.pid);
-    box.appendChild(d);
+  const box=$('log'); if(!box) return;
+  const teams=S.settings.teams;
+  const all=(S.picks||[]).filter(k=>k && !k.taxi);
+  const ord=new Map(all.map((k,i)=>[k,i]));
+  const sorted=all.slice().sort((a,b)=>{
+    if(!!a.keeper!==!!b.keeper) return a.keeper?-1:1;
+    const dt=(Number(a.t)||0)-(Number(b.t)||0);
+    if(dt) return dt;
+    return (ord.get(a)||0)-(ord.get(b)||0);
   });
+  const by={}; teams.forEach(t=>{ by[t]=[]; });
+  sorted.forEach(k=>{ if(by[k.team]) by[k.team].push(k); });
+  const e=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+  let html='<div class="mc-board">';
+  teams.forEach(t=>{
+    html+=`<div class="mc-col"><div class="mc-th" title="${e(t)}">${e(ownerAbbr(t))}</div>`;
+    by[t].forEach(k=>{
+      const lock=k.keeper?'<span class="lock">🔒</span> ':'';
+      html+=`<div class="mc-cell" data-pid="${e(k.pid)}" title="${e(k.name)} — click to fix" onclick="logClick(this.dataset.pid)">${lock}${e(k.name)} <b>$${k.price}</b></div>`;
+    });
+    html+='</div>';
+  });
+  html+='</div>';
+  box.innerHTML=html;
   const c=$('logCount');
-  if(c) c.textContent = all.length ? `— ${all.length} pick${all.length===1?'':'s'}${all.length>MAX?`, showing latest ${MAX}`:''}` : '— no picks yet';
-
+  if(c) c.textContent=all.length?`— ${all.length} pick${all.length===1?'':'s'}`:'— no picks yet';
 }
 /* ---- Keeper Board: the compiled Keeper List as a board, one tab per owner.
    2026-10-31 (Steven): the Hitters/Pitchers, MLB club and ALL OWNERS buttons
@@ -2905,6 +3057,127 @@ function populateMoveSlots(team){
   if(!mvHasSlot) note += ' — NO ELIGIBLE SLOT for this player on this team';
   $('mvBudget').textContent = note;
 }
+function tsFine(){
+  return !!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches);
+}
+let tsDrag=null, tsSel=null, tsDidDrag=false;
+function tsEligibleIdx(team, pid){
+  const p=S.players.find(x=>x.id===pid); if(!p) return [];
+  const {slots}=assignRoster(team);
+  const from=slots.findIndex(s=>s.pid===pid);
+  const out=[];
+  slots.forEach((s,i)=>{ if(i!==from && slotEligible(p,s.n)) out.push(i); });
+  return out;
+}
+function tsClearMarks(){
+  document.querySelectorAll('#tsSections .tsrow').forEach(r=>r.classList.remove('ts-ok','ts-sel'));
+  document.querySelectorAll('#tsSections .tsmove').forEach(b=>{ b.hidden=true; });
+}
+function tsMark(team, pid){
+  tsClearMarks();
+  const ok=new Set(tsEligibleIdx(team, pid));
+  document.querySelectorAll('#tsSections .tsrow[data-slot]').forEach(row=>{
+    if(row.dataset.pid===pid){
+      row.classList.add('ts-sel');
+      const b=row.querySelector('.tsmove'); if(b) b.hidden=false;
+    } else if(ok.has(+row.dataset.slot)) row.classList.add('ts-ok');
+  });
+}
+/* Same-team slot write shared by the Move dialog, drag, and tap.
+   Displaced occupant takes the mover's old slot when eligible; otherwise
+   slotIdx is cleared and assignRoster auto-places him. Does not save. */
+function tsPlace(team, pid, targetSlotIdx){
+  const pick=(S.picks||[]).find(x=>x.pid===pid && x.team===team && !x.taxi);
+  if(!pick) return false;
+  const p=S.players.find(x=>x.id===pid); if(!p) return false;
+  const {slots}=assignRoster(team);
+  const idx=+targetSlotIdx;
+  if(!Number.isInteger(idx) || idx<0 || idx>=slots.length) return false;
+  const target=slots[idx];
+  if(!target || !slotEligible(p, target.n)) return false;
+  const from=slots.findIndex(s=>s.pid===pid);
+  if(from===idx) return false;
+  if(target.pid && target.pid!==pid){
+    const occ=S.picks.find(x=>x.pid===target.pid && x.team===team && !x.taxi);
+    const op=occ && S.players.find(x=>x.id===occ.pid);
+    if(occ){
+      if(from>=0 && op && slotEligible(op, slots[from].n)) occ.slotIdx=from;
+      else delete occ.slotIdx;
+    }
+  }
+  pick.slotIdx=idx;
+  return true;
+}
+function tsMovePlayer(team, pid, targetSlotIdx){
+  if(!tsPlace(team, pid, targetSlotIdx)) return false;
+  tsDrag=null; tsSel=null;
+  save(); renderAll();
+  return true;
+}
+function tsBind(){
+  const root=$('tsSections');
+  if(!root || root.dataset.bound) return;
+  root.dataset.bound='1';
+  root.addEventListener('dragstart', e=>{
+    const row=e.target.closest('.tsrow[data-pid]');
+    if(!row || row.dataset.taxi || !tsFine()){ e.preventDefault(); return; }
+    tsDidDrag=true;
+    tsDrag={team:$('tsTeam').value, pid:row.dataset.pid};
+    tsSel=null;
+    if(e.dataTransfer){
+      e.dataTransfer.effectAllowed='move';
+      try{ e.dataTransfer.setData('text/plain', row.dataset.pid); }catch(err){}
+    }
+    tsMark(tsDrag.team, tsDrag.pid);
+  });
+  root.addEventListener('dragend', ()=>{ tsDrag=null; if(!tsSel) tsClearMarks(); });
+  root.addEventListener('dragover', e=>{
+    if(!tsDrag) return;
+    const row=e.target.closest('.tsrow[data-slot]');
+    if(!row || row.dataset.taxi || !row.classList.contains('ts-ok')) return;
+    e.preventDefault();
+    if(e.dataTransfer) e.dataTransfer.dropEffect='move';
+  });
+  root.addEventListener('drop', e=>{
+    const row=e.target.closest('.tsrow[data-slot]');
+    if(!tsDrag || !row || row.dataset.taxi || !row.classList.contains('ts-ok')) return;
+    e.preventDefault();
+    const team=tsDrag.team, pid=tsDrag.pid, slot=+row.dataset.slot;
+    tsDrag=null;
+    tsMovePlayer(team, pid, slot);
+  });
+  root.addEventListener('click', e=>{
+    if(tsDidDrag){ tsDidDrag=false; return; }
+    const mv=e.target.closest('.tsmove');
+    if(mv){
+      e.preventDefault(); e.stopPropagation();
+      const row=mv.closest('.tsrow');
+      if(row && row.dataset.pid) openMove($('tsTeam').value, row.dataset.pid);
+      return;
+    }
+    const nm=e.target.closest('.tspl .nm');
+    if(nm && tsFine()){
+      const row=nm.closest('.tsrow');
+      if(row && row.dataset.pid && !row.dataset.taxi) openMove($('tsTeam').value, row.dataset.pid);
+      return;
+    }
+    if(tsFine()) return;
+    const row=e.target.closest('.tsrow');
+    if(!row || row.dataset.taxi) return;
+    const team=$('tsTeam').value;
+    if(tsSel && row.classList.contains('ts-ok')){
+      const pid=tsSel, slot=+row.dataset.slot;
+      tsSel=null;
+      tsMovePlayer(team, pid, slot);
+      return;
+    }
+    if(row.dataset.pid){
+      if(tsSel===row.dataset.pid){ tsSel=null; tsClearMarks(); return; }
+      tsSel=row.dataset.pid;
+      tsMark(team, tsSel);
+    }
+  });
+}
 function confirmMove(){
   const newTeam=$('mvTeamSel').value;
   const newPrice=Math.max(0,Math.round(+$('mvPrice').value||0));
@@ -2921,6 +3194,8 @@ function confirmMove(){
   const raw=$('mvSlot').value;
   if(raw==='auto'){
     delete mvPick.slotIdx;
+  } else if(newTeam===mvOrigTeam){
+    if(!tsPlace(mvOrigTeam, mvPick.pid, +raw)){ alert('Not an eligible slot.'); return; }
   } else {
     const idx=+raw;
     const {slots}=assignRoster(newTeam);
@@ -3086,15 +3361,14 @@ function renderMoney(){
   const totSpent=rows.reduce((s,r)=>s+r.m.spent,0);
   const totLeft=rows.filter(r=>r.m.slotsLeft>0).reduce((s,r)=>s+r.m.left,0);
   const dead=rows.filter(r=>r.m.slotsLeft<=0).reduce((s,r)=>s+r.m.left,0);
-  // 2026-08-07: pushed as large as the room allows — this table is the one
-  // Chuck reads from across the table, and the card had headroom to spare
-  let html=`<table class="money" style="font-size:clamp(22px,3.4vw,42px)">
-    <tr><th class="pl" style="font-size:.5em">Team</th><th class="st" style="font-size:.5em">Spent</th><th class="st" style="font-size:.5em">Left</th><th class="st" style="font-size:.5em">Needs</th><th class="st" style="font-size:.5em">Max Bid</th></tr>`;
   const esc=s=>String(s).replace(/'/g,"\\'");
+  const e=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+  let html=`<table class="money">
+    <tr><th class="pl">Team</th><th class="st">Spent</th><th class="st">Left</th><th class="st">Needs</th><th class="st">Max Bid</th></tr>`;
   rows.forEach(({t,m})=>{
     const done=m.slotsLeft<=0;
     html+=`<tr${done?' style="opacity:.55"':''}>
-      <td class="pl" style="font-weight:700;color:var(--navy)" onclick="goTeam('${esc(t)}')" title="Click for ${t}'s Team Summary">${t}${done?' <span class="pill drafted" style="font-size:.5em;vertical-align:middle">DONE</span>':''}</td>
+      <td class="pl" style="font-weight:700;color:var(--navy)" onclick="goTeam('${esc(t)}')" title="${e(t)}">${e(ownerAbbr(t))}${done?' <span class="pill drafted">DONE</span>':''}</td>
       <td class="st">$${m.spent}</td>
       <td class="st" style="font-weight:800;color:${done?'var(--dim)':'var(--green)'}">${done?'—':'$'+m.left}</td>
       <td class="st">${m.slotsLeft}</td>
@@ -3104,8 +3378,7 @@ function renderMoney(){
   html+='</table>';
   $('moneyBoard').innerHTML=html;
   const nPicks=S.picks.filter(k=>!k.taxi).length;
-  // bottom line reads across the room too — figures big, labels small
-  const big=(v,c)=>`<b style="font-size:1.6em;color:${c};font-weight:800">${v}</b>`;
+  const big=(v,c)=>`<b style="color:${c};font-weight:800">${v}</b>`;
   $('moneyFoot').innerHTML =
       `${big('$'+totSpent,'var(--navy)')} spent &nbsp;·&nbsp; ${big('$'+totLeft,'var(--green)')} in the pot`
     + (dead?` &nbsp;·&nbsp; ${big('$'+dead,'var(--dim)')} dead (finished teams)`:'')
@@ -3128,7 +3401,6 @@ function renderTeamSummary(){
   const r=assignRoster(team);
   const m=maxBid(team);
   const auc=S.picks.filter(k=>k.team===team&&!k.taxi);
-  // same read-across-the-room treatment as Money Check; max bid bold red
   const tsBig=(lab,v,c)=>`<span class="tsstat"><span class="tslab">${lab}</span><b style="color:${c}">${v}</b></span>`;
   $('tsHeader').innerHTML =
       tsBig('HAS', auc.length, 'var(--navy)')
@@ -3136,132 +3408,96 @@ function renderTeamSummary(){
     + tsBig('LEFT', '$'+m.left, 'var(--green)')
     + tsBig('MAX BID', '$'+Math.max(m.max,0), 'var(--red)');
   const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
-  const tq=team.replace(/'/g,"\\'");
 
-  /* Name column width, measured once for the whole view so all three sections
-     line up with each other. Each row is its own grid, so a max-content track
-     would resolve per-row and the columns would stagger — this has to be a
-     real px number. Measures both lines of the cell and takes the wider. */
-  const allP=[...r.slots.map(s=>s.p), ...r.taxi.map(t=>t.p)].filter(Boolean);
-  // outlierRank 0 = size to the widest; a 25-man roster is small enough that
-  // one long name costs nothing, and the 1fr spacer absorbs it anyway.
-  const nameW=plCellWidth(allP, 0, 210, 18);
-
-  /* Column templates, as arrays so the header band can be computed from the
-     same numbers rather than hand-kept in sync. Every template ends in 1fr —
-     that spacer absorbs spare card width so it can never reappear beside a
-     player's name, which was the original complaint.
-
-     Two groups, split at the divider rule: roster | stats. `gi` is the index
-     the stat group starts at.
-
-     The bench sections deliberately reuse these exact same arrays, so a bench
-     hitter's columns line up dead straight under an active hitter's. That
-     vertical continuity is the whole point of splitting the bench by kind. */
-  const N='68px';                                   // standard stat column
-  const hitCols=['64px',nameW+'px','74px','78px',N,N,'74px',N,'82px','1fr'];
-  const pitCols=['64px',nameW+'px','74px','86px','60px',N,N,N,'78px','84px','1fr'];
-  const tplOf=c=>c.join(' ');
-  const bandOf=(c,gi)=>{
-    const sum=(a,b)=>'calc('+c.slice(a,b).join(' + ')+')';
-    return `${sum(0,gi)} 1fr`;
-  };
-
-  /* openMove() only handles auction/keeper picks — it returns early for taxi
-     players — so taxi rows are rendered non-interactive rather than offering a
-     click that silently does nothing. */
-  const plCell=(p,pid,extra,noClick)=>{
+  const plCell=(p,noClick)=>{
     if(!p) return '<div class="tspl">— open</div>';
-    const act=noClick ? '' : ` style="cursor:pointer" title="Click to move or remove" onclick="openMove('${tq}','${pid}')"`;
-    const pre=(p.keeper?'<span class="lock">🔒</span> ':'')+(extra||'');
-    return `<div class="tspl"${act}>${plCellHTML(p,pre)}</div>`;
+    const pre=p.keeper?'<span class="lock">🔒</span> ':'';
+    const btn=noClick?'':'<button type="button" class="tsmove" hidden>Move…</button>';
+    return `<div class="tspl">${plCellHTML(p,pre)}${btn}</div>`;
   };
   const num=(v,cls)=>`<div class="num ${cls||''}">${v}</div>`;
-  const sec=(cols,gi,groups,head,body,tot)=>
-     `<div class="tssec" style="--tpl:${tplOf(cols)};--tplband:${bandOf(cols,gi)}">`
-    + `<div class="tsband">${groups.map(g=>`<span>${g}</span>`).join('')}</div>`
+  const sec=(cls,groups,head,body,tot)=>
+     `<div class="tssec ${cls}">`
+    + `<div class="tsband">${groups.map(g=>`<span>${esc(g)}</span>`).join('')}</div>`
     + `<div class="tsrow tshead">${head}</div>`
     + `<div class="tsbody">${body}</div>`
     + (tot ? `<div class="tsrow tstot">${tot}</div>` : '')
     + '</div>';
-
+  const rowOpen=(label,p,pid,slot,noClick)=>{
+    const taxi=noClick?' data-taxi="1"':'';
+    const slotA=(!noClick && slot!=null)?` data-slot="${slot}"`:'';
+    const pidA=pid?` data-pid="${esc(pid)}"`:'';
+    const drag=(!noClick && pid && tsFine())?' draggable="true"':'';
+    return `<div class="tsrow${p?'':' empty'}"${taxi}${slotA}${pidA}${drag}><div class="slot">${esc(label)}</div>`+plCell(p,noClick);
+  };
   const AVG=(h,ab)=>(ab?h/ab:0).toFixed(3).slice(1);
 
-  /* One builder per kind, used for BOTH the active roster and the bench, so
-     the two always share a column template and a stat line. `rows` is a list
-     of {label, p, pid, noClick}; a null p renders as an open slot. */
   function hitSec(groups, rows, withTot){
     const t={R:0,HR:0,RBI:0,SB:0,AB:0,H:0,$:0};
     const head='<div class="slot">Pos</div><div class="tspl">Player</div>'
-      + num('$','div')+num('AB')+num('R')+num('HR')+num('RBI')+num('SB')+num('AVG')+'<div></div>';
+      + num('$','div')+num('AB')+num('R')+num('HR')+num('RBI')+num('SB')+num('AVG');
     let body='';
-    rows.forEach(({label,p,pid,noClick})=>{
-      if(p){ t.R+=p.R;t.HR+=p.HR;t.RBI+=p.RBI;t.SB+=p.SB;t.AB+=p.AB;t.H+=p.H;t.$+=p.price; }
-      body+=`<div class="tsrow${p?'':' empty'}"><div class="slot">${label}</div>`
-        + plCell(p,pid,null,noClick)
+    rows.forEach(({label,p,pid,slot,noClick})=>{
+      if(p){ t.R+=p.R||0;t.HR+=p.HR||0;t.RBI+=p.RBI||0;t.SB+=p.SB||0;t.AB+=p.AB||0;t.H+=p.H||0;t.$+=p.price||0; }
+      body+=rowOpen(label,p,pid,slot,noClick)
         + (p ? num('$'+p.price,'div')+num(p.AB)+num(p.R)+num(p.HR)+num(p.RBI)+num(p.SB)+num(AVG(p.H,p.AB))
              : num('','div')+num('')+num('')+num('')+num('')+num('')+num(''))
-        + '<div></div></div>';
+        + '</div>';
     });
     const tot = withTot ? '<div class="slot">TOT</div><div class="tspl"></div>'
       + num('$'+t.$,'div')+num(t.AB)+num(t.R)+num(t.HR)+num(t.RBI)+num(t.SB)
-      + num(AVG(t.H,t.AB))+'<div></div>' : '';
-    return sec(hitCols,2,groups,head,body,tot);
+      + num(AVG(t.H,t.AB)) : '';
+    return sec('ts-hit',groups,head,body,tot);
   }
-
   function pitSec(groups, rows, withTot){
     const t={W:0,SV:0,IP:0,ER:0,SO:0,BB:0,$:0};
     const head='<div class="slot">Pos</div><div class="tspl">Player</div>'
-      + num('$','div')+num('IP')+num('W')+num('SV')+num('K')+num('BB')+num('ERA')+num('K/BB')+'<div></div>';
+      + num('$','div')+num('IP')+num('W')+num('SV')+num('K')+num('BB')+num('ERA')+num('K/BB');
     let body='';
-    rows.forEach(({label,p,pid,noClick})=>{
-      if(p){ t.W+=p.W;t.SV+=p.SV;t.IP+=p.IP;t.ER+=p.ERA*p.IP/9;t.SO+=p.SO;t.BB+=p.BB;t.$+=p.price; }
-      body+=`<div class="tsrow${p?'':' empty'}"><div class="slot">${label}</div>`
-        + plCell(p,pid,null,noClick)
+    rows.forEach(({label,p,pid,slot,noClick})=>{
+      if(p){ t.W+=p.W||0;t.SV+=p.SV||0;t.IP+=p.IP||0;t.ER+=(p.ERA||0)*(p.IP||0)/9;t.SO+=p.SO||0;t.BB+=p.BB||0;t.$+=p.price||0; }
+      body+=rowOpen(label,p,pid,slot,noClick)
         + (p ? num('$'+p.price,'div')+num(p.IP)+num(p.W)+num(p.SV)+num(p.SO)+num(p.BB)
                +num(p.ERA)+num(p.BB?(p.SO/p.BB).toFixed(2):'—')
              : num('','div')+num('')+num('')+num('')+num('')+num('')+num('')+num(''))
-        + '<div></div></div>';
+        + '</div>';
     });
     const tot = withTot ? '<div class="slot">TOT</div><div class="tspl"></div>'
       + num('$'+t.$,'div')+num(Math.round(t.IP*10)/10)+num(t.W)+num(t.SV)+num(t.SO)+num(t.BB)
-      + num(t.IP?(t.ER*9/t.IP).toFixed(2):'—')+num(t.BB?(t.SO/t.BB).toFixed(2):'—')
-      + '<div></div>' : '';
-    return sec(pitCols,2,groups,head,body,tot);
+      + num(t.IP?(t.ER*9/t.IP).toFixed(2):'—')+num(t.BB?(t.SO/t.BB).toFixed(2):'—') : '';
+    return sec('ts-pit',groups,head,body,tot);
   }
 
-  let html='';
+  const hitRows=[], pitRows=[], bnFilled=[], bnOpen=[];
+  r.slots.forEach((s,i)=>{
+    if(s.n==='BN'){
+      (s.p?bnFilled:bnOpen).push({label:'BN',p:s.p||null,pid:s.pid||null,slot:i});
+      return;
+    }
+    const row={label:s.n,p:s.p||null,pid:s.pid||null,slot:i};
+    if(s.n==='P') pitRows.push(row); else hitRows.push(row);
+  });
+  let html='<div class="ts-active" id="tsActive">'
+    + '<div class="ts-col">'+hitSec(['Hitters','Hitting'], hitRows, true)+'</div>'
+    + '<div class="ts-col">'+pitSec(['Pitchers','Pitching'], pitRows, true)+'</div>'
+    + '</div><div class="ts-rest">';
 
-  // active roster
-  html+=hitSec(['Hitters','Hitting'],
-    r.slots.filter(s=>!['P','BN'].includes(s.n)).map(s=>({label:s.n,p:s.p,pid:s.pid})), true);
-  html+=pitSec(['Pitchers','Pitching'],
-    r.slots.filter(s=>s.n==='P').map(s=>({label:'P',p:s.p,pid:s.pid})), true);
-
-  /* Bench + taxi, split by kind so each group can carry the stat line that
-     actually applies to it — a bench arm's ERA has nowhere to live in a
-     hitter's columns. Open bench slots are kindless, so they're reported as a
-     count underneath rather than being forced into one group or the other. */
-  {
-    const filled=r.slots.filter(s=>s.n==='BN'&&s.p)
-      .map(s=>({label:'BN',p:s.p,pid:s.pid}));
-    /* Taxi players come straight off S.players and carry no `price` — unlike
-       slot players, which assignRoster() spreads with price/keeper. Stamp $0
-       on explicitly or the cell renders "$undefined" and the section total
-       goes NaN. */
-    const taxi=r.taxi.filter(t=>t.p)
-      .map(t=>({label:'TAXI',p:{...t.p,price:0},pid:t.p.id,noClick:true}));
-    const all=[...filled,...taxi];
-    const open=r.slots.filter(s=>s.n==='BN'&&!s.p).length;
-    const H=all.filter(x=>x.p.kind==='H'), P=all.filter(x=>x.p.kind==='P');
-    if(H.length) html+=hitSec(['Bench / Taxi — Hitters','Hitting'],H,true);
-    if(P.length) html+=pitSec(['Bench / Taxi — Pitchers','Pitching'],P,true);
-    if(!all.length) html+='<p class="muted" style="font-size:16px">No bench or taxi players yet.</p>';
-    if(open) html+=`<p class="muted" style="font-size:16px;margin-top:-12px">`
-      + `${open} open bench slot${open===1?'':'s'}.</p>`;
+  const taxi=r.taxi.filter(t=>t.p).map(t=>({label:'TAXI',p:{...t.p,price:0},pid:t.p.id,noClick:true}));
+  const all=[...bnFilled,...taxi];
+  const H=all.filter(x=>x.p && x.p.kind==='H'), P=all.filter(x=>x.p && x.p.kind==='P');
+  if(H.length) html+=hitSec(['Bench / Taxi — Hitters','Hitting'], H, true);
+  if(P.length) html+=pitSec(['Bench / Taxi — Pitchers','Pitching'], P, true);
+  if(!all.length && !bnOpen.length) html+='<p class="muted" style="font-size:16px">No bench or taxi players yet.</p>';
+  if(bnOpen.length){
+    html+='<div class="tssec ts-bench"><div class="tsband"><span>Bench</span></div><div class="tsbody">';
+    bnOpen.forEach(s=>{
+      html+=`<div class="tsrow empty" data-slot="${s.slot}"><div class="slot">BN</div><div class="tspl">— open</div></div>`;
+    });
+    html+='</div></div>';
   }
-
+  html+='</div>';
   $('tsSections').innerHTML=html;
+  tsBind();
 }
 
 /* ================= STANDINGS ================= */
@@ -3813,25 +4049,74 @@ function renderTaxiBanner(){
     + undo;
 }
 
+let txListMode='H', txListN=60;
+function txPos(p){
+  if(!p) return '';
+  const parts=(p.elig||'').split('/').filter(x=>x && x!=='MI' && x!=='CI' && x!=='Util');
+  return parts[0] || (p.kind==='P'?'P':'');
+}
+function txListSet(v){ txListMode=v; txListN=60; renderTaxiList(); }
+function txListMore(){ txListN+=60; renderTaxiList(); }
+function txBind(){
+  const host=$('taxiPickGrid');
+  if(!host || host.dataset.bound) return;
+  host.dataset.bound='1';
+  host.addEventListener('click', e=>{
+    const b=e.target.closest('[data-txclear]');
+    if(!b) return;
+    e.preventDefault();
+    taxiRoundClear(b.dataset.team, +b.dataset.round);
+  });
+}
+function renderTaxiList(){
+  const host=$('txList'); if(!host) return;
+  const modeHost=$('txListMode');
+  if(modeHost) modeHost.innerHTML=[['H','HITTERS'],['P','PITCHERS']].map(([v,l])=>
+    `<button type="button" class="${txListMode===v?'on':''}" onclick="txListSet('${v}')">${l}</button>`).join('');
+  const q=((($('txListSearch')||{}).value)||'').toLowerCase();
+  let rows=S.players.filter(p=>p.kind===txListMode && !p.pick)
+    .filter(p=>!q || String(p.name).toLowerCase().includes(q));
+  rows.sort((a,b)=>(overallRank(a)||99999)-(overallRank(b)||99999) || lastKey(a.name).localeCompare(lastKey(b.name)));
+  const shown=rows.slice(0, txListN);
+  host.innerHTML=shown.map(p=>{
+    const bio=(typeof BIO!=='undefined') ? BIO[p.id] : null;
+    const age=(bio && bio.age!=null && String(bio.age)!=='') ? String(bio.age) : '';
+    const pos=txPos(p);
+    let chips='';
+    if(pos) chips+=`<span>${cardEsc(pos)}</span>`;
+    if(age) chips+=`<span>Age ${cardEsc(age)}</span>`;
+    return `<article class="tx-entry" data-id="${cardEsc(p.id)}" onclick="openPick(this.dataset.id,true)">`
+      + `<div class="tx-inner"><span class="tm" title="${cardEsc(p.team||'')}" aria-label="${cardEsc(p.team||'')}">${clubLogoHTML(p.team)}</span>`
+      + `<span class="tx-nm">${cardEsc(p.name)}</span><span class="tx-chips">${chips}</span></div></article>`;
+  }).join('');
+  const more=$('txMore');
+  if(more) more.hidden=txListN>=rows.length;
+}
 function renderTaxiPicks(){
   const host = $('taxiPickGrid'); if(!host) return;
+  txBind();
   const order = taxiOrder(), rounds = taxiRoundsN();
   const clock = taxiPhaseOn() ? taxiClock() : null;
-  let html = '<table class="txgrid"><thead><tr><th></th>';
-  order.forEach(t => { html += '<th>' + cardEsc(t) + '</th>'; });
-  html += '</tr></thead><tbody>';
-  for(let r = 1; r <= rounds; r++){
-    html += '<tr><th>R' + r + '</th>';
-    order.forEach((team, i) => {
-      const pick = 250 + (r - 1) * order.length + (i + 1);
-      const pk = (S.taxi||[]).find(x => x.round === r && x.team === team);
-      const on = clock && clock.pick === pick;
-      html += '<td class="' + (on ? 'on' : '') + '" data-pick="' + pick + '"><span class="pn">' + pick + '</span><span class="nm">' + (pk ? cardEsc(pk.name) : '') + '</span></td>';
+  let head='<div class="txcorner"></div>';
+  order.forEach(t=>{ head+=`<div class="txth" title="${cardEsc(t)}">${cardEsc(ownerAbbr(t))}</div>`; });
+  let body='';
+  for(let r=1;r<=rounds;r++){
+    let cells='';
+    order.forEach((team,i)=>{
+      const pick=250+(r-1)*order.length+(i+1);
+      const pk=(S.taxi||[]).find(x=>x.round===r && x.team===team);
+      const on=clock && clock.pick===pick;
+      const p=pk && S.players.find(x=>x.id===pk.pid);
+      const x=pk?`<button type="button" class="x" data-txclear="1" data-team="${cardEsc(team)}" data-round="${r}" title="Remove">✕</button>`:'';
+      const filled=pk
+        ? `<div class="nm">${cardEsc(pk.name)}</div><div class="meta">${p?clubLogoHTML(p.team):''}<span>${cardEsc(txPos(p))}</span></div>`
+        : '';
+      cells+=`<div class="txcell${on?' on':''}" data-pick="${pick}"><div class="txtopline"><span class="pn">${pick}</span><span class="txwho">${cardEsc(ownerAbbr(team))}</span>${x}</div>${filled}</div>`;
     });
-    html += '</tr>';
+    body+=`<div class="txround"><div class="txrl">${r}</div><div class="txcells">${cells}</div></div>`;
   }
-  html += '</tbody></table>';
-  host.innerHTML = html;
+  host.innerHTML=`<div class="txboard" style="--txcols:${order.length}"><div class="txhead">${head}</div>${body}</div>`;
+  renderTaxiList();
 }
 function renderAll(){
   // isolate view renders so one failure can't blank the others
@@ -3849,6 +4134,9 @@ $('dlgPrice').oninput=updateDlgMax;
 $('tsTeam').onchange=renderTeamSummary;
 $('addKind').onchange=renderEligBoxes; renderEligBoxes();
 $('keepBoardSearch').oninput=renderKeepers;
+const txSrch=$('txListSearch'); if(txSrch) txSrch.oninput=()=>{ txListN=60; renderTaxiList(); };
+const txMoreBtn=$('txMore'); if(txMoreBtn) txMoreBtn.onclick=txListMore;
+try{ matchMedia('(hover: hover) and (pointer: fine)').addEventListener('change', ()=>{ if($('view-team').classList.contains('active')) renderTeamSummary(); }); }catch(e){}
 window.addEventListener('resize', ()=>{ const d=$('pickDlg'); if(d&&d.open){ fitCardBanner(); fitCardTable(); } });
 </script>
 <script>

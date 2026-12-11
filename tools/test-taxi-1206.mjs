@@ -20,7 +20,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const APP_VER = (html.match(/const APP_VER = '([^']+)'/) || [])[1];
-ok(APP_VER === '2026.12.11-2', `APP_VER ${APP_VER}`);   // 12/11 build-1211b: build stamp
+ok(APP_VER === '2026.12.11-3', `APP_VER ${APP_VER}`);   // 12/11 build-1211c: build stamp
 ok(html.includes('topps-cardboard-texture-2026-12-03.webp?v=') && html.includes("APP_VER"), 'texture URL is set with ?v=APP_VER');
 ok(!html.includes("['taxi','Taxi Draft']") && html.includes("['futures','Future Stars']") && html.includes("['taxipicks','Taxi Picks']"),
   "NAVS has Future Stars and Taxi Picks, no Taxi Draft");
@@ -170,8 +170,8 @@ const phase = await ev(`(()=>{
     bud: bud.textContent, max: max.style.display,
     assign: assign.textContent, assignHidden: assign.hidden,
     btn: btn.textContent, ban: document.getElementById('taxiBanner').innerText,
-    cells: document.querySelectorAll('#taxiPickGrid td[data-pick]').length,
-    onPick: (document.querySelector('#taxiPickGrid td.on') || { getAttribute(){ return ''; } }).getAttribute('data-pick')
+    cells: document.querySelectorAll('#taxiPickGrid [data-pick]').length,
+    onPick: (document.querySelector('#taxiPickGrid .txcell.on') || { getAttribute(){ return ''; } }).getAttribute('data-pick')
   };
 })()`);
 ok(!phase.err && phase.n === 250 && phase.on && phase.onBoard, 'taxi phase turns on at 250 salaried, Future Stars target is on the page', JSON.stringify(phase.err || { n: phase.n, name: phase.name }));
@@ -187,7 +187,7 @@ const one = await ev(`(()=>{
   const name = dlgPlayer.name, id = dlgPlayer.id;
   confirmTaxiPick();
   const grid = document.querySelector('#fsGrid');
-  const cell = document.querySelector('#taxiPickGrid td[data-pick="251"]');
+  const cell = document.querySelector('#taxiPickGrid [data-pick="251"]');
   const ban = document.getElementById('taxiBanner').innerText.replace(/\\s+/g, ' ');
   const own = grid.querySelector('[data-id="'+id+'"] .fs-own');
   return {
@@ -217,7 +217,7 @@ const undone = await ev(`(()=>{
 const back = await ev(`(()=>{
   const id = ${JSON.stringify(one.id)};
   const grid = document.getElementById('fsGrid');
-  const cell = document.querySelector('#taxiPickGrid td[data-pick="251"]');
+  const cell = document.querySelector('#taxiPickGrid [data-pick="251"]');
   const ban = document.getElementById('taxiBanner').innerText.replace(/\\s+/g, ' ');
   return { back: !!grid.querySelector('[data-id="'+id+'"]'), cell: cell.textContent.trim(), ban };
 })()`);
@@ -240,7 +240,7 @@ const run = await ev(`(()=>{
     round: document.getElementById('taxiBanRound').textContent,
     team: document.getElementById('taxiBanTeam').textContent,
     next: document.getElementById('taxiBanNext').textContent,
-    on: (document.querySelector('#taxiPickGrid td.on') || { getAttribute(){ return ''; } }).getAttribute('data-pick')
+    on: (document.querySelector('#taxiPickGrid .txcell.on') || { getAttribute(){ return ''; } }).getAttribute('data-pick')
   };
   taken.push(take());
   const after = {
@@ -248,17 +248,17 @@ const run = await ev(`(()=>{
     round: document.getElementById('taxiBanRound').textContent,
     team: document.getElementById('taxiBanTeam').textContent,
     next: document.getElementById('taxiBanNext').textContent,
-    c260: document.querySelector('#taxiPickGrid td[data-pick="260"]').textContent,
-    c251: document.querySelector('#taxiPickGrid td[data-pick="251"]').textContent
+    c260: document.querySelector('#taxiPickGrid [data-pick="260"]').textContent,
+    c251: document.querySelector('#taxiPickGrid [data-pick="251"]').textContent
   };
   undoLastTaxi();
   const undone = {
     pick: document.getElementById('taxiBanPick').textContent,
     team: document.getElementById('taxiBanTeam').textContent,
-    c260: document.querySelector('#taxiPickGrid td[data-pick="260"]').textContent,
-    c251: document.querySelector('#taxiPickGrid td[data-pick="251"]').textContent,
-    cells: document.querySelectorAll('#taxiPickGrid td[data-pick]').length,
-    on: (document.querySelector('#taxiPickGrid td.on') || { getAttribute(){ return ''; } }).getAttribute('data-pick')
+    c260: document.querySelector('#taxiPickGrid [data-pick="260"]').textContent,
+    c251: document.querySelector('#taxiPickGrid [data-pick="251"]').textContent,
+    cells: document.querySelectorAll('#taxiPickGrid [data-pick]').length,
+    on: (document.querySelector('#taxiPickGrid .txcell.on') || { getAttribute(){ return ''; } }).getAttribute('data-pick')
   };
   return { taken, mid, after, undone, alerts: window.__alerts || [] };
 })()`);
