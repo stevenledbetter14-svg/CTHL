@@ -356,6 +356,18 @@ table.pool td.aav .kstat{white-space:nowrap;font-size:12px;font-weight:700}
   #view-team .tssec .num{font-size:11px;padding:1px 0}
   #view-team .tspl .nm{font-size:12px}
   #view-team .slot{font-size:10px;padding:1px 2px}
+  /* 2026-12-11 build-1211c follow-up: on phones the player column was ~57px, so
+     names showed as logo + "...". Each row becomes two lines: slot + full name
+     across the top, the stat line underneath (stats start under the name). */
+  #view-team .ts-hit .tsrow{grid-template-columns:22px repeat(7,minmax(0,1fr))}
+  #view-team .ts-pit .tsrow{grid-template-columns:22px repeat(8,minmax(0,1fr))}
+  #view-team .ts-hit .tsrow>.tspl,
+  #view-team .ts-pit .tsrow>.tspl{grid-column:2 / -1;grid-row:1}
+  #view-team .ts-hit .tsrow>.slot,
+  #view-team .ts-pit .tsrow>.slot{grid-column:1;grid-row:1 / span 2;align-self:start;padding-top:3px}
+  #view-team .ts-hit .tsrow>.tspl ~ .num,
+  #view-team .ts-pit .tsrow>.tspl ~ .num{grid-row:2}
+  #view-team .tsbody .tsrow.empty .tspl{font-size:12px}
 }
 /* Team Summary header stats — big figures, small labels, max bid in red */
 #tsHeader{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-end}
@@ -764,7 +776,9 @@ a{color:var(--link)}
   #view-futures .fs-name{flex:1 1 0;font-size:26px}
 }
 @media(max-width:560px){
-  #view-futures{padding:12px 10px 36px}
+  /* 2026-12-11 build-1211c: the <=560px main padding became 8px, so the
+     -16/-18px bleed (sized for main's 16px 18px) stuck out 10px each side. */
+  #view-futures{margin:-8px -8px;padding:12px 10px 36px}
   #view-futures .fs-head{grid-template-columns:minmax(0,1fr);gap:12px;padding:8px 10px 6px}
   #view-futures .fs-id{gap:5px}
   #view-futures .fs-rk{width:60px;height:50px;border-width:2px;padding:3px 4px 4px;border-radius:8px 8px 14px 14px}
@@ -814,7 +828,8 @@ a{color:var(--link)}
 .txlist-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 8px;min-width:0}
 .txlist-bar .filterbar{margin-bottom:0}
 .txlist-bar input{width:min(220px,100%);min-width:0}
-.tx-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;min-width:0}
+/* min 280px (was 220): at 1280 a 220px card left ~85px for the name, so 51 of 60 cut off */
+.tx-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px;min-width:0}
 #view-taxipicks .tx-entry{position:relative;border-radius:10px;padding:6px;cursor:pointer;min-width:0;
   background:linear-gradient(135deg,#f7f9fc 0%,#b9c3d3 18%,#eef2f7 34%,#9aa6ba 52%,#f2f5fa 70%,#aab5c7 86%,#e9edf4 100%);
   box-shadow:0 6px 14px rgba(0,0,0,.28), inset 0 0 0 2px #1a0f05}
@@ -823,7 +838,7 @@ a{color:var(--link)}
 #view-taxipicks .tx-inner{position:relative;border-radius:6px;border:2px solid #1a0f05;background-color:#fbf6e6;background-image:var(--card-tex);background-size:cover;color:#141a3a;display:flex;align-items:center;gap:8px;padding:6px 8px;min-width:0}
 #view-taxipicks .tx-inner .tm{flex:0 0 auto;background:#fffdf4;border:1.5px solid #1a0f05;border-radius:3px;padding:1px 4px;display:inline-flex;align-items:center}
 #view-taxipicks .tx-inner .tm img{height:22px;width:auto;display:block}
-#view-taxipicks .tx-nm{font-weight:800;font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#10163a}
+#view-taxipicks .tx-nm{font-weight:800;font-size:14px;min-width:0;flex:1 1 auto;line-height:1.15;overflow-wrap:anywhere;color:#10163a}
 #view-taxipicks .tx-chips{display:flex;flex-wrap:wrap;gap:4px;margin-left:auto;justify-content:flex-end}
 #view-taxipicks .tx-chips span{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:13px;letter-spacing:.4px;text-transform:uppercase;background:#1c2f62;color:#f6f0d8;padding:1px 6px;border-radius:3px;border:1px solid #1a0f05}
 #txMore{margin-top:10px}
