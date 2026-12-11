@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // No prospect ranks + card write-ups (2026-11-20, spec zuck_2026-11-20_package.md 1.4 / 4.4).
 // Headless Chrome over http, room=local, every Firebase call failed as offline. Checks:
-//   1. app loads, 0 console errors; APP_VER 2026.12.10-1; ten data <script> tags, each
+//   1. app loads, 0 console errors; APP_VER 2026.12.11-1; ten data <script> tags, each
 //      ?v=APP_VER, writeups-2027.js, bio-2027.js, prospects-2027.js and future-stars-2027.js among them and in the data-file guard (elig-2027.js is not loaded);
 //   2. CARDS has no t; the app source never reads CARDS.t;
 //   3. every Future Stars card (CARDS.f[id]==='f'): banner still shown, cfTag empty, and the
@@ -38,7 +38,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const APP_VER = (html.match(/const APP_VER = '([^']+)'/) || [])[1];
-ok(APP_VER === '2026.12.10-1', `APP_VER ${APP_VER}`);   // 12/10 build-1210: build stamp
+ok(APP_VER === '2026.12.11-1', `APP_VER ${APP_VER}`);   // 12/11 build-1211: build stamp
 const tags = [...html.matchAll(/<script src="(data\/[^"]+)"><\/script>/g)].map(m => m[1]);
 ok(tags.length === 10 && tags.every(t => t.endsWith('?v=' + APP_VER)) && tags.includes(`data/writeups-2027.js?v=${APP_VER}`) && tags.includes(`data/bio-2027.js?v=${APP_VER}`) && tags.includes(`data/prospects-2027.js?v=${APP_VER}`) && tags.includes(`data/future-stars-2027.js?v=${APP_VER}`) && !tags.some(t => t.includes('elig-2027.js')),
   `ten data files, each ?v=APP_VER, writeups, bio, prospects and future-stars included, elig-2027.js not loaded`, tags.join(' '));

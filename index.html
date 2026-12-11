@@ -6,12 +6,12 @@
 <title>CTHL 2027</title>
 <style>
 /* Card-back faces only (2026-11-28). The rest of the app stays on --font. */
-@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.10-1') format('woff2')}
-@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.10-1') format('woff2')}
-@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.10-1') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.10-1') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.10-1') format('woff2')}
-@font-face{font-family:'Lobster Two';font-style:italic;font-weight:700;font-display:swap;src:url('data/fonts/LobsterTwo-BoldItalic.woff2?v=2026.12.10-1') format('woff2')}
+@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.11-1') format('woff2')}
+@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.11-1') format('woff2')}
+@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.11-1') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.11-1') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.11-1') format('woff2')}
+@font-face{font-family:'Lobster Two';font-style:italic;font-weight:700;font-display:swap;src:url('data/fonts/LobsterTwo-BoldItalic.woff2?v=2026.12.11-1') format('woff2')}
 :root{
   --bg:#f2f3f5; --panel:#ffffff; --panel2:#f4f6f8; --line:#d9dbde;
   --text:#232323; --dim:#757678; --accent:#004ace; --navy:#00259e; --link:#3787d9;
@@ -608,6 +608,8 @@ a{color:var(--link)}
 #view-futures .fs-logo img{height:32px;width:auto;display:block;pointer-events:none}
 #view-futures .fs-logo .abbr{font-size:13px;font-weight:800;color:#10163a;letter-spacing:.3px;pointer-events:none}
 #view-futures .fs-logo.on{box-shadow:0 0 0 2px #10163a;outline:2px solid #e9b23c}
+#view-futures .fs-fstat{margin-left:6px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:16px;letter-spacing:.8px;text-transform:uppercase;color:#e9edf7;display:inline-flex;align-items:center;gap:8px}
+#view-futures .fs-fclear{background:transparent;border:1.5px solid #e9edf7;color:#e9edf7;border-radius:4px;padding:2px 8px;font:inherit;cursor:pointer}
 #view-futures .fs-mag{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
 #view-futures .fs-col{display:flex;flex-direction:column;gap:26px;min-width:0}
 #view-futures .fs-entry{position:relative;border-radius:14px;padding:10px;cursor:pointer;order:0;
@@ -617,8 +619,8 @@ a{color:var(--link)}
   background:linear-gradient(120deg,#ff5fd2 0%,#5fe3ff 22%,#f7ff6b 45%,#7dff9e 65%,#9d7bff 85%,#ff5fd2 100%)}
 #view-futures .fs-inner{position:relative;border-radius:8px;overflow:hidden;border:2px solid #1a0f05;
   background-color:#fbf6e6;background-image:var(--card-tex);background-size:cover;color:#141a3a}
-#view-futures .fs-head{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:14px 14px 8px;align-items:stretch}
-#view-futures .fs-id{display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0}
+#view-futures .fs-head{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:10px 14px 6px;align-items:stretch}
+#view-futures .fs-id{display:flex;flex-direction:column;justify-content:center;gap:5px;min-width:0}
 #view-futures .fs-rankrow{display:flex;align-items:center;gap:12px}
 #view-futures .fs-rk{flex:0 0 auto;width:74px;height:74px;display:grid;place-items:center;position:relative;
   clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
@@ -661,7 +663,8 @@ a{color:var(--link)}
 }
 @media(max-width:560px){
   #view-futures{padding:12px 10px 36px}
-  #view-futures .fs-head{grid-template-columns:minmax(0,1fr);gap:12px;padding:10px}
+  #view-futures .fs-head{grid-template-columns:minmax(0,1fr);gap:12px;padding:8px 10px 6px}
+  #view-futures .fs-id{gap:5px}
   #view-futures .fs-rk{width:56px;height:56px}
   #view-futures .fs-rk b{font-size:22px}
   #view-futures .fs-name{font-size:24px}
@@ -1073,24 +1076,24 @@ a{color:var(--link)}
      club logos, card write-ups) lives in data/*.js: one plain script each, loaded in order
      before the app. Every ?v= below must equal APP_VER: bump them together on
      each deploy so a browser never runs new code on an old cached data file. -->
-<script src="data/seed-2027.js?v=2026.12.10-1"></script>
-<script src="data/aav-2027.js?v=2026.12.10-1"></script>
-<script src="data/cards-2027.js?v=2026.12.10-1"></script>
-<script src="data/keepers-2027.js?v=2026.12.10-1"></script>
-<script src="data/rotoid.js?v=2026.12.10-1"></script>
-<script src="data/logos.js?v=2026.12.10-1"></script>
-<script src="data/writeups-2027.js?v=2026.12.10-1"></script>
-<script src="data/bio-2027.js?v=2026.12.10-1"></script>
-<script src="data/prospects-2027.js?v=2026.12.10-1"></script>
-<script src="data/future-stars-2027.js?v=2026.12.10-1"></script>
+<script src="data/seed-2027.js?v=2026.12.11-1"></script>
+<script src="data/aav-2027.js?v=2026.12.11-1"></script>
+<script src="data/cards-2027.js?v=2026.12.11-1"></script>
+<script src="data/keepers-2027.js?v=2026.12.11-1"></script>
+<script src="data/rotoid.js?v=2026.12.11-1"></script>
+<script src="data/logos.js?v=2026.12.11-1"></script>
+<script src="data/writeups-2027.js?v=2026.12.11-1"></script>
+<script src="data/bio-2027.js?v=2026.12.11-1"></script>
+<script src="data/prospects-2027.js?v=2026.12.11-1"></script>
+<script src="data/future-stars-2027.js?v=2026.12.11-1"></script>
 <script>
 /* App build stamp (footer). Bump APP_VER on every deployed build: open pages
    fetch index.html now and then, and a different APP_VER shows the "New
    version" banner. Independent of SEED_VER, which is about the player pool.
    The data <script> tags above carry ?v=<APP_VER>: change them with it. */
-const APP_VER = '2026.12.10-1';
+const APP_VER = '2026.12.11-1';
 document.documentElement.style.setProperty('--card-tex', 'url("data/topps-cardboard-texture-2026-12-03.webp?v=' + APP_VER + '")');
-const APP_BUILT = '2026-12-10';
+const APP_BUILT = '2026-12-11';
 /* Data-file guard (2026-11-16). If a data file is missing, failed to load or
    is tagged for a different build, the app does not start: "CTHL" in the
    header turns red and a red box says what failed. Both app scripts below
@@ -2334,6 +2337,7 @@ function show(v){
   document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));
   $('view-'+v).classList.add('active');
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.v===v));
+  if(v === 'futures' && typeof fsLayoutMasonry === 'function') fsLayoutMasonry();
 }
 // Jump to a team's Team Summary from anywhere a team name is clickable
 // (Money Check, Standings).
@@ -3675,10 +3679,15 @@ function fsRankHTML(){
     + '<span class="fs-rsrc">' + cardEsc(src) + '</span>';
 }
 function fsLogosHTML(){
-  let h = '<button type="button" class="fs-logo all' + (fsClub ? '' : ' on') + '" onclick="fsSetClub(\'\')">All</button>';
+  let h = '<button type="button" class="fs-logo all' + (fsClub ? '' : ' on') + '" aria-pressed="' + (fsClub ? 'false' : 'true') + '" onclick="fsSetClub(\'\')">All</button>';
   FS_CLUBS.forEach(c => {
-    h += '<button type="button" class="fs-logo' + (fsClub === c ? ' on' : '') + '" data-club="' + c + '" title="' + c + '" onclick="fsSetClub(\'' + c + '\')">' + clubLogoHTML(c) + '</button>';
+    h += '<button type="button" class="fs-logo' + (fsClub === c ? ' on' : '') + '" data-club="' + c + '" title="' + c + '" aria-label="' + c + '" aria-pressed="' + (fsClub === c ? 'true' : 'false') + '" onclick="fsSetClub(\'' + c + '\')">' + clubLogoHTML(c) + '</button>';
   });
+  if(fsClub){
+    const n = fsEntries().filter(row => fsTeamKey(row.p.team) === fsClub).length;
+    h += '<span class="fs-fstat" id="fsFilterStat">Showing ' + cardEsc(fsClub) + ' · ' + n + (n === 1 ? ' player' : ' players')
+      + ' <button type="button" class="fs-fclear" onclick="fsSetClub(\'\')">Show all</button></span>';
+  }
   return h;
 }
 function renderFutureStars(){
@@ -3692,7 +3701,39 @@ function renderFutureStars(){
   const L = $('fsColL'), R = $('fsColR');
   if(L) L.innerHTML = left.join('');
   if(R) R.innerHTML = right.join('');
+  fsLayoutMasonry();
 }
+
+/* 12/11 text-only: desktop masonry rows. Even entries stay left, odd stay right, so
+   reading across is still 1 | 2, 3 | 4. Each entry starts one gap below the entry
+   above it in its own column. Mobile (<=1000px) clears every inline style and
+   keeps the one-column order layout. */
+const FS_GAP = 26;
+function fsMasonryCol(col){
+  let y = 0;
+  col.style.position = 'relative';   // containing block FIRST, so left/right:0 size each entry to the column before it is measured
+  [...col.children].forEach(el => {
+    el.style.position = 'absolute';
+    el.style.left = '0'; el.style.right = '0';
+    el.style.top = y + 'px';
+    y += el.offsetHeight + FS_GAP;
+  });
+  col.style.height = Math.max(0, y - FS_GAP) + 'px';
+}
+function fsClearMasonry(col){
+  col.style.position = ''; col.style.height = '';
+  [...col.children].forEach(el => { el.style.position = ''; el.style.left = ''; el.style.right = ''; el.style.top = ''; });
+}
+function fsLayoutMasonry(){
+  const L = $('fsColL'), R = $('fsColR'), V = $('view-futures');
+  if(!L || !R) return;
+  const wide = matchMedia('(min-width:1001px)').matches && V && V.classList.contains('active');
+  if(!wide){ fsClearMasonry(L); fsClearMasonry(R); return; }
+  fsMasonryCol(L); fsMasonryCol(R);
+}
+let fsResizeT = 0;
+window.addEventListener('resize', () => { clearTimeout(fsResizeT); fsResizeT = setTimeout(fsLayoutMasonry, 120); });
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => fsLayoutMasonry());
 
 function salariedCount(){ return (S.picks||[]).filter(k => k && !k.taxi).length; }
 function taxiPhaseOn(){ return salariedCount() >= 250; }
