@@ -22,13 +22,11 @@
 body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:17px}
 /* always reserve the scrollbar gutter so tall pages (Draft Room) and short
    pages (Money Check) get the exact same header layout — no reflow on nav */
-html{scrollbar-gutter:stable;overflow-x:clip;max-width:100%}
-body{max-width:100%;overflow-x:clip}
+html{scrollbar-gutter:stable}
 header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;
   grid-template-areas:"title nav meter";
   align-items:center;column-gap:18px;padding:10px 18px;
-  background:linear-gradient(90deg,var(--navy),var(--accent));border-bottom:3px solid var(--navy);position:sticky;top:0;z-index:50;
-  width:100%;max-width:100%;min-width:0}
+  background:linear-gradient(90deg,var(--navy),var(--accent));border-bottom:3px solid var(--navy);position:sticky;top:0;z-index:50}
 header h1{grid-area:title;font-size:20px;color:#fff;white-space:nowrap;text-transform:uppercase;letter-spacing:.5px}
 /* 2026-11-11: the #syncBar is gone for good. Room health shows in the title:
    "CTHL" turns red while connecting, offline or on a pool mismatch (title /
@@ -71,8 +69,8 @@ nav button:hover{color:#fff}
 #meter{grid-area:meter;text-align:right;font-size:15px;color:rgba(255,255,255,.8);line-height:1.5;white-space:nowrap;padding-left:14px;border-left:1px solid rgba(255,255,255,.22)}
 #meter b{font-size:15px;color:#fff}
 #meter b.over{color:#ffb3b3}#meter b.under{color:#9be7b3}
-main{padding:16px 18px;max-width:1900px;margin:0 auto;min-width:0;width:100%;box-sizing:border-box}
-.view{display:none;min-width:0;max-width:100%}.view.active{display:block}
+main{padding:16px 18px;max-width:1900px;margin:0 auto}
+.view{display:none}.view.active{display:block}
 .grid{display:grid;gap:14px}
 .cols-2{grid-template-columns:1fr 1fr}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
@@ -612,7 +610,7 @@ a{color:var(--link)}
 #view-futures .fs-logos{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px}
 #view-futures .fs-fstat{margin-left:6px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:16px;letter-spacing:.8px;text-transform:uppercase;color:#e9edf7;display:inline-flex;align-items:center;gap:8px}
 #view-futures .fs-fclear{background:transparent;border:1.5px solid #e9edf7;color:#e9edf7;border-radius:4px;padding:2px 8px;font:inherit;cursor:pointer}
-#view-futures .fs-mag{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+#view-futures .fs-mag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}
 #view-futures .fs-col{display:flex;flex-direction:column;gap:26px;min-width:0}
 #view-futures .fs-entry{position:relative;border-radius:14px;padding:10px;cursor:pointer;order:0;
   background:linear-gradient(135deg,#f7f9fc 0%,#b9c3d3 18%,#eef2f7 34%,#9aa6ba 52%,#f2f5fa 70%,#aab5c7 86%,#e9edf4 100%);
@@ -663,7 +661,7 @@ a{color:var(--link)}
   border:1.5px solid #8a7f5e;color:#5a4a2a;border-radius:3px;padding:1px 6px;font-style:normal}
 #view-futures .fs-wu-pending{border-style:dashed;border-color:#8a7f5e;color:#4a4330;font-style:italic;background:rgba(255,255,255,.5)}
 @media(max-width:1000px){
-  #view-futures .fs-mag{grid-template-columns:1fr}
+  #view-futures .fs-mag{grid-template-columns:minmax(0,1fr)}
   #view-futures .fs-col{display:contents}
   #view-futures .fs-fcols{column-count:1}
   #view-futures .fs-rsrc{margin-left:0}
@@ -673,7 +671,7 @@ a{color:var(--link)}
   #view-futures .fs-name{flex:1 1 0;font-size:26px}
 }
 @media(max-width:560px){
-  #view-futures{padding:12px 10px 36px;margin-left:0;margin-right:0;width:100%;max-width:100%;overflow-x:clip}
+  #view-futures{padding:12px 10px 36px}
   #view-futures .fs-head{grid-template-columns:minmax(0,1fr);gap:12px;padding:8px 10px 6px}
   #view-futures .fs-id{gap:5px}
   #view-futures .fs-rk{width:60px;height:50px;border-width:2px;padding:3px 4px 4px;border-radius:8px 8px 14px 14px}
