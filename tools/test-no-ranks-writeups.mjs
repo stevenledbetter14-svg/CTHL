@@ -169,6 +169,9 @@ const wu = await ev(`(()=>{
     w:Object.keys(CARDS.w).filter(k=>!ids.includes(k)).length};
 })()`);
 ok(WU_IDS.length === 683 && JSON.stringify(wu.keys) === JSON.stringify([...WU_IDS].sort()) && wu.out.length === 683, 'WRITEUPS2027 holds exactly these 683 ids, all in the pool', wu.keys.join(' '));   // 12/10 build-1210: 683-entry import, every pool player
+// 12/11 build-1211: the 50 thin cards Peter rewrote (Steven approved 12/11 8:05 AM ET).
+const STAMP_1211 = 'Eno Saris (Steven approved 12/11 8:05 AM ET)';
+const WU_1211_IDS = new Set(['p7176bf9','p3f665ed','p7e62aa0','pbfe31ca','pc250f03','p55e38bc','p3ba15b8','pece81c2','pea839c8','p1ece615','p46e4099','p3898d19','p9c1caaf','pe28af60','pd9e76d9','pb793e6e','pd8ea18b','pb394fb3','p00aef9e','p31f5170','p663f07e','p29acf1a','pca02135','p7857297','pa49636a','pb91da9d','p35ea002','pabd0d7f','p5f42353','p82b3359','p850488d','p9b2bd6c','p2711f1a','p2c68e17','p49b64a0','p1550c2d','pc263542','p829542e','p76d6278','pd3ac94a','pe8f6e0b','pf7a4ba0','p3b1287f','pcb5c742','p2e44158','p7b8f2ab','pf4902b4','peab72f2','p92141d7','p172692e']);
 // CTHL $ = a bare auction-sized dollar figure ($N, not $N,NNN / $N.NM / $N million real money)
 const CTHL$ = /\$\d+(?!\d)(?![,.]\d)(?!\s?(?:M\b|million|billion))/;
 for(const r of wu.out){
@@ -181,7 +184,10 @@ for(const r of wu.out){
   const backScan = r.id === 'p8e752fd' ? r.back.split('for a $500 bonus').join('') : r.back;
   const realOnly = !CTHL$.test(backScan) && r.money.every(m => !new RegExp(`\\$${m}(?!\\d)(?![,.]\\d)(?!\\s?(?:M\\b|million|billion))`).test(backScan));
   // 12/10 build-1210: every import entry is stamped Eno Saris (Steven approved 12/10 6:01 PM ET) / 2026-12-10.
-  const apOk = r.ap === 'Eno Saris (Steven approved 12/10 6:01 PM ET)' && r.ad === '2026-12-10';
+  // 12/11 build-1211: exactly the 50 rewritten thin cards (WU_1211_IDS) carry the 12/11 8:05 AM ET stamp; all others keep the 12/10 stamp.
+  const apOk = WU_1211_IDS.has(r.id)
+    ? (r.ap === STAMP_1211 && r.ad === '2026-12-11')
+    : (r.ap === 'Eno Saris (Steven approved 12/10 6:01 PM ET)' && r.ad === '2026-12-10');
   const who = r.ap;
   const pilotOk = r.ad !== '2026-11-19' || !pilot || pilot.has(r.slot);
   ok(r.slot === r.want && apOk && pilotOk && realOnly && !/Provisional Top 100/i.test(r.back),
@@ -191,8 +197,8 @@ for(const r of wu.out){
 {
   const stamps = {};
   for(const r of wu.out){ const k = r.ap + '|' + r.ad; stamps[k] = (stamps[k] || 0) + 1; }
-  ok(stamps['Eno Saris (Steven approved 12/10 6:01 PM ET)|2026-12-10'] === 683 && Object.keys(stamps).length === 1,
-    '12/10 build-1210: write-up stamps are the 683-entry import (Eno Saris (Steven approved 12/10 6:01 PM ET) / 2026-12-10, no null stamps)', JSON.stringify(stamps));
+  ok(stamps['Eno Saris (Steven approved 12/10 6:01 PM ET)|2026-12-10'] === 633 && stamps[STAMP_1211 + '|2026-12-11'] === 50 && Object.keys(stamps).length === 2 && WU_1211_IDS.size === 50,
+    '12/11 build-1211: write-up stamps are 633 x (Eno Saris (Steven approved 12/10 6:01 PM ET) / 2026-12-10) + 50 x (Eno Saris (Steven approved 12/11 8:05 AM ET) / 2026-12-11), no null stamps', JSON.stringify(stamps));
 }
 ok(wu.empty.length === 0, `the other ${wu.others} cards: write-up slot empty`, wu.empty.slice(0, 5).join(', '));
 ok(wu.fallback.length === 0 && wu.w === 31, `no fallback to CARDS.w (${wu.w} old recaps in the file, none shown)`, wu.fallback.slice(0, 5).join(', '));   // 12/10 build-1210: 683 ids overlap CARDS.w, leaving 31 unused recaps (was 301 at 364 ids)

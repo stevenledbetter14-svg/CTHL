@@ -1,10 +1,10 @@
 /* CTHL Auction Manager data file: data/writeups-2027.js
-   Built 2026-12-10 by Eno Saris for the CTHL update (Steven pt125u 'Load them as they are', 6:01 PM ET; 'run the CTHL database update', 5:50 PM ET).
-   683 entries, one per CTHL draft pool player. Card-back text is CTHL_Card_Backs_CURRENT.json v6 (2026-12-10): Steven's approved v5 (476 cards) plus Peter's 207 draft cards, loaded as written; no card text was edited.
-   sources / as_of carry over from the 12/09 app file (364 entries) and, for the rest, from Peter's earlier draft files where they have them; entries with no source file have sources [] and as_of '' (never invented).
-   textLong (Future Stars long form) is kept for the 28 entries that had it.
+   Built 2026-12-11 by Eno Saris for the CTHL update (Steven pt137u 'Good', 8:05 AM ET 12/11/2026: approves the 50 rewritten thin card backs and the 51 Future Stars long-forms).
+   683 entries, one per CTHL draft pool player. Card-back text is CTHL_Card_Backs_CURRENT.json v7 (2026-12-11): v6 with 50 thin card backs replaced by Peter's 12/11 rewrites, loaded as written; no card text was edited.
+   sources / as_of carry over from the 12/09 app file (364 entries) and, for the rest, from Peter's earlier draft files where they have them; entries with no source file have sources [] and as_of '' (never invented). as_of is 2026-12-11 on the 50 rewritten cards.
+   textLong (Future Stars long form): the 28 entries that had it on 12/10, plus 51 new long-forms from Peter's 12/11 batch (79 total).
    team = pool team (POOL_OVERRIDES applied); elig = what the app displays (CBS, MI/CI hidden, DH hidden for hitters unless DH-only). JT Quinn keyed p892fccf.
-   approved_by 'Eno Saris (Steven approved 12/10 6:01 PM ET)' / approved_date 2026-12-10 on every entry (long_approved_* kept on entries with textLong).
+   approved_by 'Eno Saris (Steven approved 12/10 6:01 PM ET)' / approved_date 2026-12-10 on 633 entries; 'Eno Saris (Steven approved 12/11 8:05 AM ET)' / 2026-12-11 on the 50 rewritten cards. long_approved_* kept on the 28 earlier textLong entries; long_approved_by 'Eno Saris (Steven approved 12/11 8:05 AM ET)' / long_approved_date 2026-12-11 on the 51 new ones.
    Values only: no code. */
 const WRITEUPS2027 = {
  "pfc132d0": {
@@ -60,11 +60,11 @@ const WRITEUPS2027 = {
   "elig": "OF"
  },
  "p7176bf9": {
-  "text": "Seattle drafted Reese in the first round in 2026 out of Mississippi State and paid him $3.5 million. His family moved between Dallas and Houston before settling in Canton, where he starred at Canton High School before heading to Starkville. He began his pro career in the Mariners' system at 22. Eligible at third base, Reese should start 2027 in the low minors, and as a polished college bat he has a chance to move quickly, making him one of the most exciting new hitters in the Seattle system.",
+  "text": "Seattle took Reese 24th overall in the 2026 draft out of Mississippi State and signed him for $3.5 million, below the slot value of about $3.82 million. He began at Houston, where he made the 2024 All-Big 12 Freshman Team, then moved to Starkville and was SEC Newcomer of the Year and an All-American in 2025. His junior year was louder still: .336/.432/.721 with 24 home runs and 74 RBI. He opened his pro career with Single-A Inland Empire and is eligible at third base. A 6-foot-4 left-handed hitter with a polished college bat, Reese should start 2027 in the low minors and has a chance to move quickly through Seattle's system.",
   "sources": [],
-  "as_of": "2026-12-10",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "Ace Reese",
   "team": "SEA",
   "elig": "3B"
@@ -273,8 +273,11 @@ const WRITEUPS2027 = {
   "text": "Gamboa had Tommy John surgery in 2016 and transferred to Fresno City College, and the Dodgers drafted him in the ninth round in 2019. He climbed their system for six years without reaching the majors, and in May 2025 they released him so he could sign with the KBO's Lotte Giants. Boston signed him to a minor-league deal last December, and he debuted on May 5, striking out two to close out a win over Detroit. The 29-year-old rookie posted a 1.91 ERA and a 53.6% ground-ball rate over 33 innings, with three starts. He has two options left and swingman flexibility. A lefty with a sub-2.00 ERA is a sneaky ratio play.",
   "sources": [],
   "as_of": "",
+  "textLong": "The Dodgers drafted left-hander Alec Gamboa out of Fresno City College in the ninth round in 2019, after he had Tommy John surgery in 2016. He climbed their system for six years, mostly as a reliever, without reaching the majors. In May 2025 the Dodgers released him so he could sign with the KBO's Lotte Giants and get a chance to start.\n\nThe move paid off. In Korea he made 19 starts with a 3.58 ERA in 108 innings, with a 55.2 percent ground-ball rate. Boston signed him to a minor league deal in December 2025.\n\nHe opened 2026 at Triple-A Worcester. The Red Sox selected him to the 40-man roster on May 4, and he debuted the next night, striking out two to close a win over Detroit. The 29-year-old rookie made 21 appearances, three of them starts, with a 1.91 ERA, a 1.15 WHIP, a save and two holds in 33 innings, and a 53.6 percent ground-ball rate.\n\nHis fastball sits around 96 mph with 6.5 feet of extension from one of the most vertical arm angles in baseball. He ranked second only to Josh Hader in the share of pitches thrown ahead in the count. He has two minor league options left. A strike-throwing lefty with swingman flexibility and a sub-2.00 ERA can help any pitching staff.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Alec Gamboa",
   "team": "BOS",
   "elig": "RP"
@@ -392,11 +395,11 @@ const WRITEUPS2027 = {
   "elig": "OF"
  },
  "p3f665ed": {
-  "text": "Tampa Bay drafted Cook in the 12th round in 2022 out of Colby Community College for $125,000. After splitting 2025 between the Florida Complex League and Double-A Montgomery, he reached the majors on July 31, 2026, and made four appearances, striking out five in 5.2 innings. Activated in November, he remains on the Rays' 40-man roster. Pre-arbitration at 26, Cook is a homegrown right-hander with big-league experience now, and the Rays will give him chances to earn a bullpen role in 2027.",
+  "text": "Tampa Bay drafted Cook in the 12th round in 2022 out of Colby Community College and signed him for $125,000. Injuries cost him time in 2024 and 2025, but he posted big numbers in each season when healthy, and the Rays added him to the 40-man roster in November 2025. At Triple-A Durham in 2026 he made 29 appearances with a 3.78 ERA and 37 strikeouts in 33⅓ innings. He debuted July 31, when Shane McClanahan went on the injured list, and struck out five in 5⅔ innings over four games. A homegrown right-hander who is already pre-arbitration with big-league innings behind him, Cook has a real shot to pitch his way into the Rays' 2027 bullpen.",
   "sources": [],
-  "as_of": "2026-12-10",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "Alex Cook",
   "team": "TBR",
   "elig": "RP"
@@ -704,8 +707,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-09",
+  "textLong": "Kansas City made Angeibel Gomez its marquee international signing in January 2026, giving the Venezuelan center fielder $2.9 million. He was immediately one of the best hitters in the Dominican Summer League. In 47 games he hit .361/.467/.653 with nine homers and 15 steals, drawing 28 walks against 19 strikeouts and playing strong defense in center.\n\nThe Royals then did something unusual. They sent him straight from the DSL to the Arizona Fall League, where at 17 he was the second-youngest player in league history. He made his stateside debut on Oct. 4, nearly five years younger than the average hitter there. He held his own, hitting .311/.415/.444 with four steals and a 47 percent hard-hit rate, and he made the Fall Stars Game. He had already become the second-best prospect in the Royals' system less than a year after signing.\n\nReports on his speed range from solid to well above average, and the scouts who believe he stays in center are the most excited. He has the bat speed and 6-foot-2 frame to add power as he fills out.\n\nThe Royals haven't decided where he opens 2027, and he won't turn 18 until mid-December. He's a potential five-category center fielder.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Angeibel Gomez",
   "team": "KCR",
   "elig": "OF"
@@ -827,8 +833,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-09",
+  "textLong": "Anthony Eyanson transferred from UC San Diego to LSU for 2025 and became a key part of the Tigers' national championship run, ranking third in Division I with 152 strikeouts and winning the final games of the super regionals and the College World Series. He slid to Boston in the third round, and the Red Sox nearly doubled slot to sign him on July 20 for $1.75 million.\n\nHis stuff jumped in his 2026 pro debut. His fastball went from 92-93 mph at LSU to sitting 95-96 and touching 100. His best pitch is a tight mid-80s slider that misses bats against hitters on both sides, and he adds a plus curveball and a developing splitter. He dominated in High-A and moved to Double-A Portland in early May.\n\nOn Aug. 3 he headlined the deal that sent Adley Rutschman and Jake Rogers to Boston. Baltimore got Eyanson, Kyson Witherspoon, Enddy Azocar, Carlos Narváez and a player to be named later. He kept dominating at Double-A Chesapeake and finished with a 1.54 ERA, a 0.96 WHIP and 141 strikeouts in 99 1/3 innings. Control and efficiency are the work in progress.\n\nHe hasn't pitched above Double-A, but Baltimore has a rotation spot open and hasn't ruled out Opening Day. His strikeout stuff gives him the upside of a frontline starter.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Anthony Eyanson",
   "team": "BAL",
   "elig": "SP"
@@ -1044,8 +1053,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-04",
+  "textLong": "Toronto took Arjun Nimmala, Florida's Gatorade Player of the Year, 20th overall in 2023 and signed him on July 17 for $3 million, below slot. He became the first Indian-American drafted that high in any of the four major U.S. sports.\n\nThe Blue Jays pushed him aggressively. In 2024 he hit 16 homers at Single-A Dunedin. He spent all of 2025 at High-A Vancouver as one of the youngest players in the league and hit .224/.313/.381 with 13 homers and 17 steals.\n\nHis 2026 season was a big step forward. Between High-A and Double-A New Hampshire he hit .265/.364/.453 with eight homers in 62 games, despite missing about a month with a hamstring injury. On Aug. 3 Toronto sent him to the Angels with outfielder Eddie Micheletti and right-hander Angel Rivero for José Soriano. At Double-A Rocket City he hit .260/.389/.577 with eight homers in 27 games and helped the Trash Pandas win the Southern League title. He finished in the Arizona Fall League, hitting .304/.455/.519 with six steals in 20 games, showing plus power and a better approach. He's slowing down as he fills out, and his pop and strong arm would fit at third base if he moves.\n\nNimmala plays shortstop in a system where Zach Neto has been the subject of trade rumors. He's 21 and already has upper-level power.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Arjun Nimmala",
   "team": "LAA",
   "elig": "SS"
@@ -1133,11 +1145,11 @@ const WRITEUPS2027 = {
   "elig": "OF"
  },
  "p7e62aa0": {
-  "text": "Cleveland drafted Peterson in the ninth round out of UConn, and he worked his way up from Lynchburg and Lake County. The right-hander reached the majors on September 5, 2026, and was effective in two outings, allowing two earned runs over seven innings with eight strikeouts. Activated in October, he remains on Cleveland's 40-man roster as rotation depth behind the Guardians' starters. Pre-arbitration at 28, Peterson can give Cleveland length as a spot starter or long reliever, and he enters camp with a chance to win a staff role.",
+  "text": "Cleveland drafted Peterson in the ninth round out of UConn, after he started his college career at Purdue, and the 6-foot-6 right-hander worked up through Lynchburg, Lake County and Akron. He went 8-6 with a 3.21 ERA and 127 strikeouts in 145⅔ innings across Double-A and Triple-A in 2025, and the Guardians added him to the 40-man roster that November. A triceps strain in 2026 camp delayed his season, but he posted a 24.9% strikeout rate and 8.3% walk rate at Triple-A. He debuted September 5 and allowed two earned runs over seven innings with eight strikeouts in two appearances. Peterson is in the mix for Cleveland's fifth-starter spot, and he can give the club length either way.",
   "sources": [],
-  "as_of": "2026-12-10",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "Austin Peterson",
   "team": "CLE",
   "elig": "RP"
@@ -1248,11 +1260,11 @@ const WRITEUPS2027 = {
   "elig": "RP"
  },
  "pbfe31ca": {
-  "text": "Kansas City drafted Kudrna in the second round in 2021 out of Blue Valley Southwest High School and paid him $3 million. He has climbed to Triple-A as a starter. In April 2026 he had surgery to repair an olecranon stress fracture in his elbow, which stalled his progress, but he still has the traits of a durable innings-eater. At 24 and eligible as a reliever, Kudrna is expected to reach the majors in 2027, and he gives the Royals a homegrown rotation option once he is fully healthy.",
+  "text": "Kansas City drafted Kudrna in the second round in 2021 out of Blue Valley Southwest High School and signed him for $3 million. He climbed to Triple-A, and the Royals added him to the 40-man roster in November 2025. He came to 2026 camp throwing harder, averaging 94.5 mph and touching 97, but he fractured the tip of his elbow in his season debut and needed surgery to repair an olecranon stress fracture. He missed the year, though his UCL is reportedly intact. His best secondary pitches are a slider and a changeup, and his control has improved with reps. At 24 and eligible as a reliever, Kudrna is a homegrown arm with a bigger fastball and a chance to reach Kansas City in 2027.",
   "sources": [],
-  "as_of": "2026-12-10",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "Ben Kudrna",
   "team": "KCR",
   "elig": "RP"
@@ -1437,8 +1449,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-04",
+  "textLong": "Several evaluators called shortstop Billy Carlson the best defensive prep shortstop they had ever seen, and the White Sox took him 10th overall in 2025 out of Corona High School in California. He signed for $6,235,900, a franchise record for a high schooler. He could have been drafted as a pitcher, too. He touched 97 mph and had the best infield arm in the 2025 draft.\n\nHis 2026 pro debut at Single-A Kannapolis was mixed, and injuries interrupted it. He broke his thumb in late May, and a skin infection ended his season in early August, limiting him to 60 games. He hit .252/.380/.335 with no homers and 14 steals, walking 15 percent of the time. The defense was as advertised: clean actions, real range to both sides and an explosive arm.\n\nThe bat is still developing. His exit velocities are well below average and he hits too many grounders, so he needs to get stronger. Chicago is simplifying a swing he tends to tinker with. Evaluators split on him. Prospect361's Rich Wilson thinks he'll hit and sees 10-15 homer pop, while Razzball's The Itch is wary of rostering a glove-first prospect.\n\nHe should play every day in the low minors in 2027. His Gold Glove-caliber defense will keep him in the lineup while his bat speed and strength develop.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Billy Carlson",
   "team": "CHW",
   "elig": "SS"
@@ -1637,11 +1652,11 @@ const WRITEUPS2027 = {
   "elig": "OF"
  },
  "pc250f03": {
-  "text": "Nett spent 2026 in the Athletics' organization, where an injury cost him time in late April. Baltimore claimed the right-hander off waivers from the A's on November 19, 2026, but designated him for assignment on November 28 to make room for a free-agent signing, his second DFA of the offseason. At 25 and eligible as a reliever, Nett has not made his big-league debut yet, but teams keep putting in claims on him, and he will look to land a spot where he can break through in 2027.",
+  "text": "San Diego signed Nett as an undrafted free agent in 2022, and he came to the Athletics at the 2025 deadline as one of four prospects, with Henry Baez, Eduarniel Núñez and Leo De Vries, for Mason Miller and JP Sears. Intriguing Double-A results got him onto the Athletics' 40-man roster that November. Injuries sidelined him for most of the first two months of 2026, but across three levels he still struck out 51 in 41⅔ innings. Baltimore claimed him off waivers November 19 and designated him again on November 28 when it signed Luis Robert Jr. A 6-foot-3 right-hander who has mostly started, Nett owns the strikeout stuff teams keep putting in claims on.",
   "sources": [],
-  "as_of": "2026-12-10",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "Braden Nett",
   "team": "BAL",
   "elig": "RP"
@@ -1762,11 +1777,11 @@ const WRITEUPS2027 = {
   "elig": "RP"
  },
  "p55e38bc": {
-  "text": "Baltimore drafted Bragg in the eighth round in 2023 out of Dallas Baptist and signed him for $100,000. Tommy John surgery kept him out for the 2026 regular season. He returned to the mound for a brief stint in the Arizona Fall League, pitching in the Fall Stars Game, and the Orioles selected his contract onto the 40-man roster on November 17. Pre-arbitration at 27 and eligible as a starter, Bragg is healthy again and has a chance to pitch in Baltimore in 2027.",
+  "text": "Baltimore drafted Bragg in the eighth round in 2023 as a senior out of Dallas Baptist and signed him for an under-slot $100,000. He was rolling in 2025: after three scoreless High-A outings he moved up to Double-A Chesapeake and posted a 2.32 ERA with 59 strikeouts and 12 walks in 42⅔ innings before Tommy John surgery ended his year. He missed all of 2026, then returned in the Arizona Fall League with Peoria, sitting 93-94 mph, touching 95.6 and leaning on a kick change, and he was named the league's Pitcher of the Week. The Orioles added him to the 40-man roster on November 17. A healthy, pre-arbitration starter who pounds the zone, Bragg is ready to chase a Baltimore job in 2027.",
   "sources": [],
-  "as_of": "2026-12-10",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "Braxton Bragg",
   "team": "BAL",
   "elig": "SP"
@@ -1864,8 +1879,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-09",
+  "textLong": "Braylon Doughty began his high school career at Chaparral High School in Southern California as a catcher before moving to the mound and becoming one of the top prep arms in the 2024 draft. Cleveland took him 36th overall and signed him on July 27, 2024 for $2,569,200.\n\nHis 2025 pro debut went well. In 22 starts at Single-A Lynchburg he posted a 3.48 ERA with 99 strikeouts and 23 walks, while the Guardians managed his innings carefully. He has grown into his frame, going from 198 pounds on draft day to 215, and his fastball improved to 92-95 mph, reaching 97 early in outings.\n\nIn 2026 he made 14 starts at High-A Lake County with a 3.02 ERA, 74 strikeouts and 11 walks. Promoted to Double-A Akron on June 30 as one of the youngest pitchers in the Eastern League, he posted a 5.40 ERA in 11 starts but kept a 49-to-14 strikeout-to-walk ratio. Arm fatigue ended his season after Aug. 15.\n\nDoughty is a prototype Cleveland pitcher. His downer curveball is one of the best breaking balls in the minors, and he adds a slider, a four-seamer, a sinker and a developing changeup, all with plus command.\n\nHe should return to Double-A in 2027, and a late-season debut is possible. A strike-thrower with that spin and rising velocity has a high floor and growing upside.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Braylon Doughty",
   "team": "CLE",
   "elig": "SP"
@@ -2148,7 +2166,7 @@ const WRITEUPS2027 = {
   "elig": "OF"
  },
  "p3ba15b8": {
-  "text": "Callahan, a former St. Joseph's star, had never played more than 71 games or above High-A in his first three minor league seasons, but Detroit believed in his speed, defense and power potential. The breakout came at 24 in 2026: he hit .269/.365/.443 over 96 games at Double-A and Triple-A, with career bests of 13 homers and 29 steals. He debuted on Aug. 16, playing mostly left field, and hit .211 with one homer, eight RBI and one steal in 33 games.",
+  "text": "Detroit drafted Callahan in the 13th round in 2023 out of Saint Joseph's. He had never played more than 71 games or reached a level above High-A in his first three minor league seasons, but the Tigers believed in his speed, defense and power potential, and the breakout came at 24. He hit .269/.365/.443 over 96 games at Double-A Erie and Triple-A Toledo, with career bests of 13 homers and 29 steals. He debuted August 16, tripling on the first pitch he saw and driving in two runs, then hit .211 with a homer, eight RBI and a steal in 33 games, mostly in left field. With a breakout year and big-league experience behind him, the left-handed hitter arrives in camp with a chance at Tigers outfield time.",
   "sources": [
    {
     "note_id": "neb716eafd3",
@@ -2158,9 +2176,9 @@ const WRITEUPS2027 = {
     "url": "https://www.mlb.com/news/one-breakout-prospect-from-each-mlb-club-2026"
    }
   ],
-  "as_of": "2026-12-04",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "Brett Callahan",
   "team": "DET",
   "elig": "OF"
@@ -2499,8 +2517,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-04",
+  "textLong": "Bryce Rainer was a two-way star at Harvard-Westlake High School and for Team USA, and he could have been drafted as a pitcher after throwing in the mid-90s. He wanted to hit, and his bat pushed him up draft boards. Detroit took him 11th overall in 2024 and signed him for $5.8 million.\n\nHe opened his first full season, in 2025, strong at Single-A Lakeland, hitting .288/.383/.448 with five homers and nine steals. On June 3 he dislocated his right shoulder diving back to first base on a pickoff attempt and had season-ending surgery. Before the injury he was hitting the ball as hard as anyone in the Florida State League. He used the time off to add strength.\n\nHe returned in 2026 and spent most of the year at High-A West Michigan, hitting .271/.380/.483 with 18 homers and 13 steals in 95 games. He finished with 19 homers and 17 steals overall, nearly a 20-20 season. The concern is swing-and-miss. He struck out 151 times at West Michigan and chased sliders even in the zone. He went 4-for-27 in a brief Arizona Fall League stint.\n\nHis plus-plus arm makes up for slower actions at shortstop. He's 21, with left-handed power and speed that few teenagers had at his age.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Bryce Rainer",
   "team": "DET",
   "elig": "SS"
@@ -2741,8 +2762,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-04",
+  "textLong": "Caden Hunter spent two years at Sierra College before moving to USC, where he was the Trojans' Friday night starter. His numbers were fairly ordinary, but Baltimore took him in the sixth round in 2025 and signed him for about slot value.\n\nHe wasn't even among the Orioles' top 30 prospects entering 2026, then his stuff jumped in his pro debut. The left-hander opened at Single-A Delmarva with a 1.17 ERA, moved to High-A Frederick by late May and posted a 1.60 ERA, then reached Double-A Chesapeake at the end of July and posted a 3.09 ERA. In all he had a 2.01 ERA, a 1.06 WHIP and 151 strikeouts in 103 innings. Among minor leaguers with 100 innings, he led in strikeouts per nine (13.19).\n\nThe fastball carries his arsenal. He's throwing harder than in college, averaging close to 95 mph and touching 98, with carry up in the zone. His mid-80s slider and changeup are both above average. Command is the work in progress, as he walked 47 batters.\n\nHunter is part of a deep group of near-ready Orioles pitching prospects. A lefty with upper-90s velocity, a strong frame and two bat-missing secondaries has the stuff to start, with strikeout totals to match.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Caden Hunter",
   "team": "BAL",
   "elig": "SP"
@@ -2787,8 +2811,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-09",
+  "textLong": "Caden Scarborough split his time between baseball and basketball at Harmony High School in Florida, so he lasted until the sixth round of the 2023 draft. Texas took him 171st overall and signed him for $515,000, over slot, to keep him from Dallas Baptist. A strained lat limited him to 10 1/3 innings over his first two pro years.\n\nHe broke out in 2025. Between Single-A Hickory and High-A Hub City he posted a 2.45 ERA in 88 innings with 114 strikeouts and 21 walks. Only three minor leaguers with that many innings topped his strikeout-minus-walk rate. His fastball now sits 93-95 mph and touches 97, and he throws a sweeping low-80s slider. At 6-foot-5 he gets elite extension, and he has added strength that makes his funky delivery more repeatable.\n\nHis 2026 was about health. He reported to camp late after having a malignant melanoma removed from his neck in February, then began monthly immunotherapy. He opened the season on the injured list until late May, still made the Futures Game, and then a right elbow strain shut him down in September. He posted a 5.03 ERA and 48 strikeouts in 48 1/3 innings at High-A.\n\nHe'll aim to show he's healthy and get back to his 2025 form in 2027. A healthy Scarborough has the stuff to pitch at the front of a rotation.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Caden Scarborough",
   "team": "TEX",
   "elig": "SP"
@@ -2865,8 +2892,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-09",
+  "textLong": "Caleb Bonemer was Michigan's Gatorade Player of the Year as a high school junior and senior. The White Sox took him in the second round in 2024 and paid him $2,997,500, well over slot, to skip his commitment to Virginia, because they liked his feel for pulling and lifting the ball. He won Carolina League MVP in his 2025 pro debut, hitting .281/.400/.458 with 10 homers and 27 steals at Single-A Kannapolis.\n\nIn 2026 the power exploded. He hit 18 homers in 61 games at High-A Winston-Salem, though he struck out 29.1 percent of the time. A midseason visit from White Sox hitting director Ryan Fuller showed him he had the earliest average contact point in pro baseball and was overdoing his pull-and-lift approach. After a promotion to Double-A Birmingham in mid-June, he hit 19 more homers in 71 games and cut his strikeout rate to 25.2 percent. His combined line was .251/.380/.550 with 37 homers, the most by a White Sox minor leaguer in nearly 40 years, and 17 steals. He led the minors with 69 extra-base hits and was the club's minor league player of the year for the second straight year.\n\nHe kept it going in the Arizona Fall League, hitting .286/.364/.633 and playing center and left. The White Sox plan to start him at Triple-A in 2027, and he's a 21-year-old shortstop with real 30-homer power.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Caleb Bonemer",
   "team": "CHW",
   "elig": "SS"
@@ -3635,11 +3665,11 @@ const WRITEUPS2027 = {
   "elig": "RP"
  },
  "pece81c2": {
-  "text": "Cleveland drafted Cairo in the fourth round in 2019 out of Calvary Christian Academy and paid him $955,000. He spent seven minor league seasons, all but one in the Guardians' system, and has shown a patient approach, hitting .233/.361/.314. Toronto claimed him off waivers from the Dodgers on November 19, 2026, then designated him for assignment on November 29 to make room for Morejon. At 26 and eligible at shortstop, Cairo is still looking for his big-league debut, and his on-base skills should land him another chance in 2027.",
+  "text": "Cleveland drafted Cairo in the fourth round in 2019 and signed him away from an LSU commitment for a bonus close to $1 million. He spent seven seasons in the minors, all but 2026 in the Guardians' system, and played in the 2023 Arizona Fall League. The shortstop is a patient hitter, with a .233/.361/.314 line, eight homers and 70 steals in 93 attempts over 1,198 Triple-A plate appearances. In 2026 he hit .230/.381/.300 at Triple-A for the Mets and Phillies, and he was later claimed by the Mets, Dodgers and Toronto, which designated him November 29 to make room for Morejon's signing. Cairo still seeks his big-league debut, but his on-base skills and speed make him the utility depth other clubs keep claiming.",
   "sources": [],
-  "as_of": "2026-12-10",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "Christian Cairo",
   "team": "TOR",
   "elig": "SS"
@@ -4050,11 +4080,11 @@ const WRITEUPS2027 = {
   "elig": "SP"
  },
  "pea839c8": {
-  "text": "The Athletics drafted Conn in the 12th round in 2023 out of the University of Illinois at Chicago and paid him $150,000. The switch-hitting catcher has worked his way up through the A's system to Triple-A Las Vegas. On November 17, 2026, the A's selected his contract onto the 40-man roster, protecting him from the Rule 5 draft. Pre-arbitration at 26 and eligible at catcher, Conn has not debuted yet, but his spot on the 40-man roster puts him in line for his first big-league call-up in 2027.",
+  "text": "The Athletics drafted Conn in the 12th round in 2023 out of the University of Illinois Chicago and signed him for $150,000. He flew under the radar with modest production at each level until 2026, when his catching and throwing improved and the bat stepped forward. He hit .286/.389/.463 with 13 homers and 28 steals across Double-A Midland and Triple-A Las Vegas, and the A's added him to the 40-man roster on November 17. A switch-hitter who generates most of his power from the left side, Conn is an undersized, athletic catcher who has also played some outfield. Switch-hitting catchers are rare, and Conn has a chance to compete for the backup catcher role in 2027.",
   "sources": [],
-  "as_of": "2026-12-10",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "Cole Conn",
   "team": "ATH",
   "elig": "C"
@@ -4088,11 +4118,11 @@ const WRITEUPS2027 = {
   "elig": "RP"
  },
  "p1ece615": {
-  "text": "Wilcox turned down Washington as a 37th-round pick out of high school in 2018 and went to Georgia instead. He debuted with Tampa Bay on September 19, 2025, and Seattle acquired him from the Rays for cash on November 5, 2025. In 2026 he struck out 28 batters in 27 innings over 23 appearances with a 4.00 ERA before a left oblique strain in August. Pre-arbitration at 28, Wilcox is a strikeout arm the Mariners targeted, and a healthy spring gives him a chance to claim a bullpen spot.",
+  "text": "Wilcox turned down Washington as a 37th-round pick out of Heritage High School in 2018 and went to Georgia, where he made the All-SEC Freshman Team. San Diego took him in the third round in 2020 and signed him for a then-record $3.3 million for that round, and Tampa Bay got him in the December 2020 Blake Snell trade. He had Tommy John surgery in 2021, climbed to Triple-A and debuted September 19, 2025. Seattle acquired him from the Rays for cash on November 5. In 2026 he struck out 28 in 27 innings over 23 relief appearances with a 4.00 ERA before an oblique strain in August. A healthy spring gives the 6-foot-5 right-hander a chance to claim a Mariners bullpen spot.",
   "sources": [],
-  "as_of": "2026-12-10",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "Cole Wilcox",
   "team": "SEA",
   "elig": "RP"
@@ -4108,7 +4138,7 @@ const WRITEUPS2027 = {
   "elig": "RP"
  },
  "p46e4099": {
-  "text": "Seattle took Young 21st overall in 2022 out of high school. In 2026, his age-23 season, he won his first Gold Glove at second base, leading AL second basemen with 16 defensive runs saved, and played 160 games, hitting .246/.312/.381 with 17 homers, 66 RBI and 76 runs. That was a step up from a 2025 rookie year in which he hit .211 with four homers in 77 games. The Gold Glove has cemented his spot, and the infield looks set after the Maikel Garcia trade.",
+  "text": "Seattle took Young 21st overall in 2022 out of North Allegheny High School, drawing him away from a Duke commitment, and signed him for $3.3 million. He added 10 pounds of muscle before 2024 and played in that year's Futures Game. His 2025 debut on May 31 came with a game-winning RBI in the 11th inning, and he hit .211/.302/.305 in 77 games. In 2026 he played 160 games, hit .246/.312/.381 with 17 homers and 66 RBI, and won the AL Gold Glove at second base, leading AL second basemen with 16 defensive runs saved. With the Maikel Garcia trade settling the infield, the 23-year-old has cemented his spot as Seattle's everyday second baseman.",
   "sources": [
    {
     "note_id": "ndc72c85aae",
@@ -4139,9 +4169,9 @@ const WRITEUPS2027 = {
     "url": "https://www.seattletimes.com/sports/mariners/the-mariners-made-a-big-splash-in-trade-for-maikel-garcia-they-arent-done-yet/"
    }
   ],
-  "as_of": "2026-12-09",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "Cole Young",
   "team": "SEA",
   "elig": "2B"
@@ -4388,8 +4418,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-04",
+  "textLong": "Cooper Flemming made a late push up draft boards with a strong senior spring at Aliso Niguel High School in California. Tampa Bay took him in the second round in 2025, 53rd overall, and signed him for $2,297,500, above slot, which kept him from going to Vanderbilt. He was 6-foot-3 and just 190 pounds on draft day, and he reportedly put on 25 pounds before his first spring training.\n\nThe Rays skipped him past the complex league and sent him straight to Single-A Charleston for his 2026 pro debut. He played all 116 games and hit .298/.379/.450 with 11 homers, 16 steals and 51 walks, with a solid strikeout rate. He was named Carolina League MVP and hit a grand slam in the playoffs.\n\nHis game is more polish than loud tools. He has a simple, clean left-handed swing that sprays line drives to every field, and he rarely expands the zone. His exit velocities climbed through the year, so his power is still developing, and as he adds strength the base case is above-average power. He's an average runner with reliable hands at short, and his arm would play at third base if his size moves him off shortstop. A move to second base is also a possibility.\n\nFlemming is a bat-first prep infielder who hit his way up prospect lists, with 15-15 upside and the likelihood of more power as his body matures.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Cooper Flemming",
   "team": "TBR",
   "elig": "SS"
@@ -4796,8 +4829,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-09",
+  "textLong": "Dax Kilby was one of the best hitters in the 2025 high school class out of Georgia, and the Yankees took him 39th overall and signed him on July 19, 2025 for $2,797,500. He went straight to Single-A Tampa and hit .353/.457/.441 with 16 steals in 18 games.\n\nA stubborn hamstring strain in spring training cost him the first three months of 2026, and after two at-bats in his return on May 28 he was out another six weeks. When he played, he hit .261/.448/.435 with four homers and 12 steals in 32 games at Tampa, drawing 39 walks against 31 strikeouts and reaching base nearly half the time. He ran less and didn't hit the ball as hard as in 2025, likely because he wasn't fully healthy.\n\nThe Yankees sent him to the Arizona Fall League to make up at-bats and to overhaul an already potent left-handed swing. At 19 he showed one of the league's most polished swings and approaches, hitting .275/.350/.565 with eight steals in 18 games. All his defensive reps came at shortstop. He's athletic, with plus speed and the bat speed and physicality to show at least average to above-average power, and evaluators see a future 20-20 player.\n\nKilby plays shortstop, though his average arm could eventually push him to second base or center field. With a normal spring training and uninterrupted health, 2027 gives the ceiling a chance to show.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Dax Kilby",
   "team": "NYY",
   "elig": "SS"
@@ -4950,8 +4986,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-09",
+  "textLong": "Drew Burress told teams he would go to Georgia Tech unless he was taken in the first round of the 2023 draft. No one took him, and he hit nine homers in his first eight college games. Over three seasons he set the Yellow Jackets' record with 60 homers.\n\nHe was the top-rated college outfielder in the draft, and the Athletics took him eighth overall in July 2026. They signed him on July 23 for $7.5 million, over slot. He homered on the second pitch of his first pro at-bat for Single-A Stockton. In 28 games he hit .291/.431/.591 with seven homers, 14 steals and 23 walks.\n\nBurress stands shorter than his listed 5-foot-9, but he has solid or better tools across the board. He has a compact, quick right-handed swing, plenty of strength, a disciplined approach and plus power to all fields. Some wonder how much of that power will carry over with wood bats once advanced pitchers attack him down and away. He has the speed to stay in center field and the plus arm for right.\n\nThe A's have rushed their last two first-round bats, Nick Kurtz and Jacob Wilson, to the majors, and a debut by the end of 2027 isn't out of the question for this outfielder.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Drew Burress",
   "team": "ATH",
   "elig": "OF"
@@ -5047,7 +5086,7 @@ const WRITEUPS2027 = {
   "elig": "SP"
  },
  "p3898d19": {
-  "text": "Beavers was the 33rd overall pick in 2022 out of Cal and broke in strong in 2025, with a .375 OBP over 35 games. His failure to build on that was one of the mysteries of 2026. He hit .228/.307/.373 with nine homers and five steals in 104 games, with 99 strikeouts against 35 walks, and a right oblique strain cost him six weeks. All nine of his homers came off right-handers, and his defense rates below average..",
+  "text": "The Orioles took Beavers 33rd overall in 2022 out of Cal, where he was a two-time first-team All-Pac-12 pick, and signed him for $2.2 million. He debuted August 16, 2025 and posted a .375 on-base percentage over 35 games. His 2026 was more uneven: .228/.307/.373 with nine homers and five steals in 104 games, with a right oblique strain costing him six weeks. He closed by homering in both games of the September 25 doubleheader, including a grand slam. With Luis Robert Jr. playing center and Colton Cowser pushed to a corner, likely opposite Beavers, the 6-foot-5 lefty fits best in left field, where he can be an above-average defender, and he could unlock more power as he enters his mid-20s.",
   "sources": [
    {
     "note_id": "n092f3ee012",
@@ -5099,10 +5138,10 @@ const WRITEUPS2027 = {
     "url": "https://www.baltimorebaseball.com/sports/orioles-mlb/2026/10/04/orioles-beavers-knows-must-better-2027-richdubroff/"
    }
   ],
-  "as_of": "2026-12-07",
+  "as_of": "2026-12-11",
   "textLong": "Beavers was the 33rd overall pick in 2022 out of Cal, where he was a two-time All-Pac-12 first-team selection. He broke in strong in 2025, with 26 walks, 36 strikeouts and a .375 OBP over 35 games. BaltimoreBaseball.com's Rich Dubroff calls his failure to build on that one of the mysteries of 2026. He hit .228/.307/.373 with nine homers, 44 RBIs and five steals in 104 games, with 99 strikeouts against 35 walks, and a right oblique strain cost him six weeks. All nine of his homers came off right-handers (.715 OPS against them, .537 against lefties). MLB Trade Rumors also rates his defense below average (-8 DRS, -9 OAA). He did finish with homers in both games of a Sept. 25 doubleheader, including a grand slam, and told Dubroff that consistency is what he needs to improve. He enters 2027 as a projected starter. MLB.com's Jake Rill lists an outfield of Beavers, Colton Cowser and Tyler O'Neill, and MLB Trade Rumors has him in a corner opposite Cowser if Robert plays center. RotoWire thinks he could unlock more power in his mid-20s and fits best in left field, where he could be an above-average defender.",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "long_approved_by": "Eno Saris",
   "long_approved_date": "2026-12-09",
   "name": "Dylan Beavers",
@@ -5261,7 +5300,7 @@ const WRITEUPS2027 = {
   "elig": "RP"
  },
  "p9c1caaf": {
-  "text": "Valencia, a 26-year-old catcher who signed with Detroit on a minor league deal, debuted July 9 and hit .341/.380/.636 with eight homers in 42 games, a 182 wRC+. The approach is the concern: a 4.3 percent walk rate, a 35.3 percent chase rate and likely luck on balls in play, which raises the question of whether he can be more than a bench bat. He projects as Dillon Dingler's backup in 2027, roughly 40 to 50 games behind the plate with some DH time, not an announced regular.",
+  "text": "Valencia signed with Detroit as an international free agent from Venezuela in April 2018, and in 2025 he hit .311/.382/.559 with 24 homers between Double-A Erie and Triple-A Toledo. The Tigers added him to the 40-man roster that November. He debuted July 9, 2026 while Dillon Dingler recovered from a badly bruised thumb, homering as a pinch hitter in his first at-bat, and on September 26 he hit a walk-off two-run homer in Justin Verlander's final MLB game. In 42 games he hit .341/.380/.636 with eight homers, though he walked just 4.3 percent of the time. Valencia looks like Dingler's backup, roughly 40 to 50 games behind the plate plus DH time, and his power gives that role upside.",
   "sources": [
    {
     "note_id": "n0c70382525",
@@ -5292,9 +5331,9 @@ const WRITEUPS2027 = {
     "url": "https://www.blessyouboys.com/detroit-tigers-opinions-analysis/100434/detroit-tigers-analysis-eduardo-valencia-hao-yu-lee-roster"
    }
   ],
-  "as_of": "2026-12-09",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "Eduardo Valencia",
   "team": "DET",
   "elig": "C"
@@ -5394,11 +5433,11 @@ const WRITEUPS2027 = {
   "elig": "SP"
  },
  "pe28af60": {
-  "text": "Texas signed Teodo as an international free agent on January 28, 2020, for just $10,000, and he made his pro debut in the Arizona Complex League in 2021. The hard-throwing right-hander climbed into the Rangers' top prospects and debuted on July 17, 2026, making one appearance. Pre-arbitration at 26 with one minor league option remaining, Teodo is part of the Rangers' bullpen mix heading into spring. A $10,000 signing who reached the majors, he has the arm to claim a bigger role in 2027.",
+  "text": "Texas signed Teodo out of the Dominican Republic as an international free agent in January 2020 for just $10,000. He was the 2023 Arizona Fall League Reliever of the Year, then posted a 1.98 ERA with 110 strikeouts in 86⅓ innings at Double-A Frisco in 2024, working mostly as a starter, and pitched in the Futures Game. Converted to relief in 2025, he struggled, but he impressed in 2026 spring training and earned praise from manager Bruce Bochy. At Triple-A Round Rock he had a 3.76 ERA, 52 strikeouts and five saves in 40⅔ innings before debuting July 17. Teodo is in the Rangers' bullpen mix, and a $10,000 signee who reached the majors has the arm to claim a bigger role in 2027.",
   "sources": [],
-  "as_of": "2026-12-10",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "Emiliano Teodo",
   "team": "TEX",
   "elig": "RP"
@@ -5433,8 +5472,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-04",
+  "textLong": "Minnesota signed outfielder Emmanuel Rodriguez, one of the top international prospects in the 2019 class, out of the Dominican Republic on July 2, 2019 for $2.5 million. After the pandemic wiped out 2020, he debuted in the Florida Complex League in 2021, the only season of his career without an injured-list stint. Since then he has been hurt every year, averaging about 57 games a season. A torn meniscus ended his 2022 season, and in 2023 he hit .240/.400/.463 with 16 homers at High-A Cedar Rapids. In 2024 he hit .298/.479/.621 with eight homers in 37 games at Double-A Wichita.\n\nIn 2025 he hit .258/.429/.423 with six homers and 45 walks in 52 games at Triple-A St. Paul. In 2026 a thumb injury required UCL surgery. After brief stops at Single-A and High-A, he hit .262/.414/.500 with 11 homers and 42 walks in 49 games at St. Paul.\n\nThe Twins called him up on Sept. 12, and he homered in his first big-league at-bat. He hit .178 with two homers in 13 games, striking out 33.3 percent of the time, but he posted a 20.7 percent barrel rate. He has 70-grade raw power, but his patient approach leads to deep counts.\n\nHe's out of minor league options, which puts him in the mix for an Opening Day spot in a crowded Twins outfield. If he stays healthy, his power and walks could make him a Kyle Schwarber-type hitter.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Emmanuel Rodriguez",
   "team": "MIN",
   "elig": "OF"
@@ -5482,11 +5524,11 @@ const WRITEUPS2027 = {
   "elig": "RP"
  },
  "pd9e76d9": {
-  "text": "Baltimore made Bradfield a first-round pick in 2023 out of Vanderbilt and paid him $4.17 million. He has climbed to Triple-A with a profile built on strong speed and defense in the outfield, with modest power. The Orioles added him to the 40-man roster on November 17, 2026, protecting him from the Rule 5 draft. Pre-arbitration at 26, Bradfield is expected to reach the majors in 2027, and his game-changing speed makes him a potential source of steals as soon as he arrives.",
+  "text": "Baltimore made Bradfield the 17th overall pick in 2023 out of Vanderbilt and signed him for $4.17 million, the slot value. As a Commodore freshman he stole an NCAA-best 47 bases, was SEC Freshman of the Year and won an ABCA/Rawlings Gold Glove. In 2026 a hand injury cost him a month starting in late April, but he still hit .262/.352/.363 with 44 stolen bases and five homers at Triple-A, showing strong swing decisions and a better-than-average chase rate. His power is modest, but the speed and plus defense in center field stand out. The Orioles added him to the 40-man roster November 17, and among the new additions he has the best chance of breaking camp with the club.",
   "sources": [],
-  "as_of": "2026-12-10",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "Enrique Bradfield Jr.",
   "team": "BAL",
   "elig": "OF"
@@ -5510,8 +5552,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-04",
+  "textLong": "Eric Booth Jr. hit .441/.612/.803 across four varsity seasons at Oak Grove High School in Hattiesburg, Mississippi, including .467 with six homers and 27 steals as a junior, and many considered him the second-best high school player in the 2026 class, behind Grady Emerson.\n\nBaltimore took him seventh overall in July 2026 and signed him on July 18 for $7,324,700, which pulled him away from a Vanderbilt commitment. He's only the second high schooler the Orioles have taken with their top pick under Mike Elias, after Jackson Holliday.\n\nHis speed is a true 80-grade tool. He gets from home to first in just over four seconds and ran the fastest 60-yard dash at the East Coast Pro showcase. The Orioles sent him straight to Single-A Delmarva, where he hit .284/.390/.328 with three steals and 12 walks in 18 games. He didn't homer, but his contact rates show how well he puts the bat on the ball.\n\nThe question is his unconventional setup, a hand pump that can leave his left-handed stroke choppy. His bat speed and strength already produce strong exit velocities. Booth should spend 2027 in the low minors. If Baltimore gets him lifting the ball, he could become a 20-homer center fielder with elite speed.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Eric Booth Jr.",
   "team": "BAL",
   "elig": "OF"
@@ -5651,11 +5696,11 @@ const WRITEUPS2027 = {
   "elig": "OF"
  },
  "pb793e6e": {
-  "text": "Texas drafted Reifert in the 30th round in 2018 out of North Iowa Area Community College. He later joined Tampa Bay's organization, where an injury cut his 2025 season short in September. On November 2, 2026, the Rays traded him to Houston for cash. At 28 and eligible as a reliever, Reifert has not debuted yet, but the Astros went out of their way to acquire him, and he enters 2027 as a bullpen depth option with a chance at his first big-league call-up.",
+  "text": "Reifert signed with Milwaukee as an undrafted free agent in 2020, and the Brewers sent him to Tampa Bay after one season in a deal for infielder Mike Brosseau. He has routinely put up massive strikeout numbers in the minors, including a 40.4% strikeout rate at Double-A in 2024. In 2026 he made 46 appearances at Triple-A Durham with a 2.48 ERA, 81 strikeouts in 58 innings and a .180 opponents' average. He leans on a low-80s slider, with a sinker and a 93.5 mph four-seamer, and the control is the one question. Houston acquired him from the Rays for cash on November 2 and put him on the 40-man roster. Reifert can compete for a bullpen spot in spring, and the bat-missing stuff gives him upside.",
   "sources": [],
-  "as_of": "2026-12-10",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "Evan Reifert",
   "team": "HOU",
   "elig": "RP"
@@ -5764,8 +5809,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-09",
+  "textLong": "Seattle signed Felnin Celesten out of the Dominican Republic in January 2023 for $4.7 million, still the largest international bonus in club history. Injuries slowed his start. A hamstring strain delayed his pro debut until 2024, and that year a left hamate injury required season-ending surgery.\n\nThe switch-hitter played his first full season without limits in 2025. He hit .285 with 20 steals in 93 games at Single-A Modesto and finished with a brief stint at High-A Everett. He also dropped his ground-ball rate from 64.9 percent to 45 percent.\n\nThat adjustment paid off in 2026. He was the Northwest League MVP at Everett, hitting .314/.409/.534 with 13 homers, 18 steals and 45 walks in 80 games. The jump to Double-A Arkansas was harder. In 31 games he hit .171 with three homers and a 33.6 percent strikeout rate, and a minor groin issue ended his season in early September.\n\nDefensively he checks every box at shortstop: quick lateral movement, soft hands and a strong, accurate arm.\n\nCelesten should return to Arkansas for a long look at shortstop in 2027, with a major-league chance more likely in 2028. He's 21, a switch-hitting shortstop with power and speed, and a healthy season could speed up his climb.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Felnin Celesten",
   "team": "SEA",
   "elig": "SS"
@@ -5835,7 +5883,7 @@ const WRITEUPS2027 = {
   "elig": "SP"
  },
  "pd8ea18b": {
-  "text": "Minnesota got Espinoza, a 19-year-old catcher, from the Dodgers with Bobby Miller in the Royce Lewis trade. Signed out of Venezuela in January 2024, he split 2026 between the Arizona Complex League and Single-A and hit a combined .317 with three homers, 24 walks, a .411 on-base percentage and an .833 OPS in 46 games. Runners had success against him, as he threw out 12 of 100 attempted basestealers. He is a long-term development piece and is not expected to have a major role in the Twins system yet.",
+  "text": "Minnesota acquired Espinoza on November 20, 2026, when the Dodgers sent him and right-hander Bobby Miller to the Twins for Royce Lewis. The Dodgers had signed him out of Venezuela in January 2024 as part of their international class. A 19-year-old catcher with a thick frame, he split 2026 between the Arizona Complex League and Single-A Ontario and hit .317/.411/.422 with three homers and 24 walks in 46 games, showing a decent approach and pitch recognition. His 90th-percentile exit velocity was 103.9 mph. He adds depth at a position the Twins have prioritized heavily over the past year-plus. A long-term development piece, Espinoza has plenty of time to grow into that power.",
   "sources": [
    {
     "note_id": "ncda40ffe62",
@@ -5859,19 +5907,19 @@ const WRITEUPS2027 = {
     "url": "https://www.mlb.com/news/royce-lewis-dodgers-twins-trade"
    }
   ],
-  "as_of": "2026-12-09",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "Francisco Espinoza",
   "team": "MIN",
   "elig": "C"
  },
  "pb394fb3": {
-  "text": "Alemán turned down Atlanta as a 38th-round pick in 2018, spent a year at Florida, and then signed with Cleveland as a draft pick for $175,000. The right-hander debuted on May 10, 2026, and struck out 28 batters in 22.1 innings over 21 relief appearances, with three holds and a 4.43 ERA. Activated in October, he remains on Cleveland's 40-man roster as part of its bullpen depth. Pre-arbitration at 27, Alemán's strikeout rate gives him a real chance to claim a spot in the Guardians' bullpen in 2027.",
+  "text": "Alemán turned down Atlanta as a 38th-round pick in 2018 and spent a year at Florida, and Cleveland took him in the 10th round in 2021 and signed him for $175,000. He had a 1.99 ERA in 24 Triple-A appearances in 2024, and the Guardians added him to the 40-man roster that November. Hernia surgery and a rough 2025 followed, but healthy in 2026 he opened with 13 scoreless appearances at Columbus and debuted May 10. He struck out 28 in 22⅓ innings over 21 relief appearances with three holds and a 4.43 ERA. A 6-foot-6 right-hander who leans on a fastball and slider, Alemán adds velocity to Cleveland's bullpen and has a real chance to claim a spot in 2027.",
   "sources": [],
-  "as_of": "2026-12-10",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "Franco Aleman",
   "team": "CLE",
   "elig": "RP"
@@ -5902,8 +5950,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-09",
+  "textLong": "The Red Sox signed Franklin Arias out of Venezuela in January 2023 for a $525,000 bonus, and he debuted that June in the Dominican Summer League. He stood out as a contact hitter with a sure glove, and Boston moved him a level or more each year. In 2025 he played at three stops, Salem, Greenville and Portland, and spent most of the year at High-A Greenville, where he hit .265 with six homers in 87 games while striking out only 35 times.\n\nThe power arrived in 2026. Arias opened at Double-A Portland, hit .318/.407/.587 with 19 homers in 75 games, and won Eastern League MVP. Promoted to Triple-A Worcester in July, he kept hitting at .331. His combined line was .323/.400/.557 with 25 homers, 28 doubles and nine steals in 117 games. He struck out just 14.2 percent of the time and walked 10 percent, and the Red Sox named him their minor league offensive player of the year. The one trade-off is speed, which has dipped to average as he fills out.\n\nArias is not yet on the 40-man roster, and Trevor Story is owed $25 million in 2027, so a start at Worcester is possible. A shortstop with his bat-to-ball skills and new power, at 21, is the kind of hitter Boston has refused to trade.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Franklin Arias",
   "team": "BOS",
   "elig": "SS"
@@ -6304,8 +6355,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-03",
+  "textLong": "Left-hander Gio Rojas pitched at Stoneman Douglas High School in Parkland, Florida, a program that has sent Roman Anthony and Jesús Luzardo to the majors. He was the consensus best left-hander in the 2026 draft, college or high school. He won a gold medal with the U.S. 18-and-under national team in the fall of 2025, and as a senior he posted a 0.58 ERA with 124 strikeouts in 72 innings while helping Stoneman Douglas win a Florida 7-A state title.\n\nSome teams in the top 10 were interested, but he lasted until the 16th pick, where Texas took him in July 2026. The Rangers signed the Miami recruit for $4.6 million, below the $5,051,900 slot value. He hasn't made his professional debut yet; a full offseason with the Rangers' player development group primes him for his debut next year.\n\nHis stuff is already advanced for a teenager. His fastball sits 93-95 mph and reaches 98 with quality carry, and he can locate it to either side of the plate. His low-80s slider has plenty of sweep and is a wipeout pitch at its best, and his changeup could become a solid third pitch. At 6-foot-4, he is extremely athletic and gets down the mound well.\n\nRojas should begin his pro career in the low minors in 2027. If his stuff and location keep improving with experience, he could become an ace.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Gio Rojas",
   "team": "TEX",
   "elig": "P"
@@ -6322,8 +6376,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-04",
+  "textLong": "Grady Emerson is a rangy left-handed-hitting shortstop from the Dallas-Fort Worth area. He played for USA Baseball's under-18 team in 2024 and 2025, and hit .351 as a junior at Argyle High School. For his senior year he transferred to Fort Worth Christian to play for former big leaguer Rusty Greer, who also mentored Bobby Witt Jr. Emerson hit .532/.648/1.013 with seven homers, 50 RBI and 31 steals as a senior and won the Gatorade national player of the year award.\n\nTampa Bay took him second overall in July 2026 and signed him on July 22 for $9.75 million, the largest bonus ever for a high school player.\n\nThe Rays sent him to Single-A Charleston for the final two weeks of the season, and his 13-game debut was rough: .176/.283/.216, going 9-for-51 with one extra-base hit. The skills are what stand out. He strings together quality at-bats, makes good swing decisions and barrels balls to all fields. He's a hit-first shortstop whose bat speed and 6-foot-3 frame point to more power as he gets stronger. He's a below-average runner, so steals won't be a big part of his game. He's a fluid shortstop with a strong arm and quick hands, and he should stay at the position long-term.\n\nEmerson should open 2027 in the low minors. His high floor and advanced bat make him one of the safest prep hitters in the Rays' system.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Grady Emerson",
   "team": "TBR",
   "elig": "SS"
@@ -6676,18 +6733,21 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-04",
+  "textLong": "The Angels signed outfielder Hayden Alvarez out of the Dominican Republic for $685,000 at the start of the 2024 international signing period, and he has won at every stop. He stole 32 bases in his Dominican Summer League debut. In 2025 he came stateside and finished among the Arizona Complex League leaders in average (.335) and steals (24) while helping the ACL Angels win the title. Then he hit .355 in 20 games at Single-A Inland Empire.\n\nHe took another step in 2026. At Single-A Rancho Cucamonga, where he was two years younger than his competition, he hit .296/.396/.479 with 26 doubles, 11 homers and 46 steals in 96 games and was named a California League postseason All-Star. The Angels moved him to High-A Tri-City as a teenager in August, and he hit .258 there. His combined line was .289/.391/.456 with 49 extra-base hits, 12 homers and 53 steals.\n\nThe athletic 6-foot-3 right-handed hitter makes a ton of contact, with outstanding plate discipline. His profile favors hit over power, but more strength should help him drive the ball in the air. He's a plus runner with a chance to stick in center field.\n\nA 20-year-old with 50-steal speed, an advanced eye and growing power can climb quickly.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Hayden Alvarez",
   "team": "LAA",
   "elig": "OF"
  },
  "p00aef9e": {
-  "text": "Harris signed with Atlanta as an undrafted free agent on July 30, 2022, and was invited to big-league camp in 2024. The left-hander debuted on September 2, 2025, and has pitched in three big-league games. Colorado designated him for assignment on November 27, 2026, and Texas claimed him off waivers three days later. Pre-arbitration at 28 and eligible as a reliever, Harris went from undrafted free agent to the majors, and he joins the Rangers with a chance to compete for a lefty bullpen role in 2027.",
+  "text": "Harris pitched at Georgia Southern and then for the Savannah Bananas before Atlanta signed him as an undrafted free agent on July 30, 2022. In 2025 he posted a 0.52 ERA with a 40.3% strikeout rate in 52 innings between Double-A and Triple-A, and he debuted September 2, working 2⅔ innings over three games. A down 2026 at Triple-A followed. Atlanta designated him September 2, Colorado claimed him, and after the Rockies designated him November 27, Texas claimed him off waivers November 30. A low-90s lefty with a deceptive fastball and slider, Harris misses bats in droves when he's on. He joins the Rangers with a chance to compete for a lefty bullpen role in 2027.",
   "sources": [],
-  "as_of": "2026-12-10",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "Hayden Harris",
   "team": "TEX",
   "elig": "RP"
@@ -7014,8 +7074,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-09",
+  "textLong": "Ike Irish caught for much of his amateur career, including at Auburn, and Baltimore announced him as a catcher when it took him 19th overall in 2025. He signed for $4.418 million and hit .230 in 20 games at Single-A Delmarva after the draft.\n\nAfter a few games in 2026, the Orioles moved him out from behind the plate, and he reportedly asked to stop catching. He split time among right field, left field and first base at High-A Frederick, and the bat took off. In 76 games he hit .286/.388/.528 with 16 homers, 20 doubles, 20 steals and 43 walks. He crushed right-handers, hitting .303/.412/.563, but hit .220 against lefties. A torn meniscus ended his regular season in late July.\n\nHe came back healthy for the Arizona Fall League and hit .328/.439/.507 in 18 games. The left-handed hitter controls the strike zone and hits the ball hard to all fields, though he still hits too many grounders. His defense is behind his bat, but he should be a capable right fielder.\n\nIrish is listed at catcher, though he played the outfield and first base in 2026. He could move quickly enough to debut in 2027 if things break his way. A hitter who posts strong on-base percentages and could hit 20-25 homers a year makes for an everyday bat.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Ike Irish",
   "team": "BAL",
   "elig": "C"
@@ -7245,11 +7308,11 @@ const WRITEUPS2027 = {
   "elig": "SS"
  },
  "p31f5170": {
-  "text": "Jack Kochanowicz is a homegrown Angel, a third-round pick out of Harriton High School in 2019. He made 13 starts in 2026 before announcing in June that he needed Tommy John surgery, ending his season with a 6.19 ERA over 64 innings. He will be out until the second half of 2027. He is pre-arbitration with one option left, so the Angels control him cheaply for years. A 26-year-old with a starter's build is a dynasty stash for late 2027 and beyond.",
+  "text": "The Angels took Kochanowicz in the third round in 2019 out of Harriton High School and signed him, and the 6-foot-7 right-hander reached the majors on July 11, 2024. He posted a 3.99 ERA over 11 starts that year. In 2026 he made 13 starts, getting grounders on 54.6% of the balls in play against him, before elbow inflammation sent him to the injured list and he announced in June that he needed Tommy John surgery. He is expected to be out until the second half of 2027. A homegrown starter with a big frame and a ground-ball profile, Kochanowicz could return in time to help late in 2027.",
   "sources": [],
-  "as_of": "",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "Jack Kochanowicz",
   "team": "LAA",
   "elig": "SP"
@@ -7430,11 +7493,11 @@ const WRITEUPS2027 = {
   "elig": "SP"
  },
  "p663f07e": {
-  "text": "Houston drafted Nezuh in the 14th round in 2023 out of the University of Louisiana at Lafayette and signed him for $150,000. He has been working his way up the Astros' ladder since then, reaching Triple-A Sugar Land. On November 17, 2026, Houston selected his contract onto the 40-man roster, protecting him from the Rule 5 draft. Pre-arbitration and turning 25 in February, Nezuh is eligible as a reliever and has not debuted yet, but his 40-man spot puts him in line for his first big-league chance in 2027.",
+  "text": "Houston drafted Nezuh in the 14th round in 2023 out of Louisiana-Lafayette and signed him for $150,000. He had thrown just 18 innings in two seasons at Florida State, but the Astros put more stock in his pitch metrics than his college ERA. In 2026 he struck out 124 in 103⅓ innings across Double-A Corpus Christi and Triple-A Sugar Land with a 3.83 ERA. His fastball sits 93-94 mph and touches 96 with above-average ride, and his upper-70s changeup with splitter action is his best swing-and-miss pitch. He also throws a slider, sweeper, cutter and curveball. The Astros added him to the 40-man roster on November 17. With above-average fastball control and a chase pitch that fools both lefties and righties, he has a path as a multi-inning reliever.",
   "sources": [],
-  "as_of": "2026-12-10",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "Jackson Nezuh",
   "team": "HOU",
   "elig": "RP"
@@ -7458,7 +7521,7 @@ const WRITEUPS2027 = {
   "elig": "SP"
  },
  "p29acf1a": {
-  "text": "Latz moved to the ninth inning for Texas in 2026 and dominated in an unconventional way, averaging less than 95 mph on his fastball. He posted a 2.13 ERA, 0.81 WHIP and 10.4 K/9 with 30 saves in 72 innings. Those 30 saves gave him 31 for his career; in 2024 and 2025 he appeared in 79 games with a 3.13 ERA and that one save. The only real knock is how unexpected the breakout was at age 30. He is arbitration-eligible for 2027 at an estimated $3 million.",
+  "text": "Latz turned down a $1 million bonus from Toronto as an 11th-round pick in 2014 and went to LSU, and Texas took him in the fifth round in 2017 out of Kent State. He debuted in 2021 and worked as a swingman, posting a 2.84 ERA in 85⅔ innings in 2025. Moved to the ninth inning in 2026, he became an All-Star, saving 30 of 34 with a 2.13 ERA, 0.81 WHIP and 83 strikeouts in 72 innings, and he dominated without a big fastball, averaging less than 95 mph. He cut his walk rate to 8.5%, and his 2.65 xERA backed the results. The Rangers' closer heading into the winter, Latz has the track record and the numbers to keep the job.",
   "sources": [
    {
     "note_id": "nc6250f03cb",
@@ -7468,9 +7531,9 @@ const WRITEUPS2027 = {
     "url": "https://razzball.com/top-50-dynasty-relievers-for-2027-fantasy-baseball/"
    }
   ],
-  "as_of": "2026-12-03",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "Jacob Latz",
   "team": "TEX",
   "elig": "RP"
@@ -7810,8 +7873,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-09",
+  "textLong": "Jamie Arnold was one of the best college pitchers in the country at Florida State. As a sophomore in 2024 he ranked third in Division I in strikeouts, and in his 2025 draft year he posted a 2.98 ERA. Some were surprised he lasted past the top 10, and the Athletics happily took him 11th overall and signed him on July 23, 2025 for $5,985,100, full slot.\n\nThe left-hander skipped the low minors and opened his 2026 pro debut at Double-A Midland. Apart from a rough May, he had a solid first full season. In 23 starts he posted a 3.57 ERA with 125 strikeouts and 49 walks in 113 1/3 innings. He moved up to Triple-A Las Vegas, but on Sept. 8 a line drive struck him in the face and caused orbital and sinus fractures. He didn't need surgery, and he's expected to be ready for spring training.\n\nHis fastball sat around 92 mph and topped out at 95 in 2026, down from 97-98 in college. His plus slider still misses bats, and his mid-80s changeup is a viable third pitch. It all plays up from a low three-quarters slot that draws comparisons to Chris Sale. He fills the strike zone and holds his stuff deep into starts.\n\nArnold is one step from the majors, and the A's expect him to help improve their pitching. With a few Triple-A starts or a strong spring, he could be in Sacramento early in 2027.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Jamie Arnold",
   "team": "ATH",
   "elig": "SP"
@@ -7876,11 +7942,11 @@ const WRITEUPS2027 = {
   "elig": "2B"
  },
  "pca02135": {
-  "text": "Boston signed Páez as an international free agent on January 15, 2021. The White Sox took him in the Rule 5 draft in December 2025, and he made his big-league debut on March 26, 2026, before being returned to the Red Sox after three appearances. He finished with five big-league games and spent the rest of the year back in Boston's system. Still only 23 and pre-arbitration, the right-hander remains on Boston's 40-man roster, and his Rule 5 selection shows that other clubs value his arm.",
+  "text": "Boston signed Páez out of Venezuela for $450,000 in January 2021, and he earned praise for plus command. He had never pitched above High-A when he debuted with the White Sox on March 26, 2026, and he went back to Boston after three appearances. He rebuilt his stock in the minors, posting a 4.11 ERA, 30.8% strikeout rate and 2.9% walk rate in 61⅓ innings between Double-A and Triple-A. Boston selected his contract on September 1 and he started that night, finishing with eight strikeouts in 8⅔ innings over two Red Sox outings. His four-seamer sits around 92-93 mph, his changeup is his best pitch, and he mixes in a cutter, slider and sinker. A 22-year-old who throws strikes, Páez has a chance to stick on Boston's staff in 2027.",
   "sources": [],
-  "as_of": "2026-12-10",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "Jedixson Paez",
   "team": "BOS",
   "elig": "RP"
@@ -8159,11 +8225,11 @@ const WRITEUPS2027 = {
   "elig": "OF"
  },
  "p7857297": {
-  "text": "Klein signed with Minnesota as an undrafted free agent in 2022 and made his big-league debut with the Twins on May 2, 2026. On August 3, Toronto acquired him with Dasan Hill and Dameury Pena in the trade that sent Jeff Hoffman to Minnesota, with Klein described as a big-league-ready depth arm. He finished the year with a 2.16 ERA over 8.1 innings in four appearances. Pre-arbitration at 25, the right-hander is part of Toronto's bullpen depth and has a chance to earn a bigger role in 2027.",
+  "text": "Klein did not start pitching full time until college at Iowa Central Community College, and he signed with Minnesota as an undrafted free agent in 2022. The Twins added him to the 40-man roster in November 2025, and he debuted May 2, 2026. On August 3, Toronto acquired him with Dasan Hill and Dameury Pena in the trade that sent Jeff Hoffman to Minnesota, with Klein described as a big-league-ready depth arm. He finished with a 2.16 ERA and seven strikeouts over 8⅓ innings in four appearances, including four scoreless innings for the Blue Jays. The 6-foot-5 right-hander sits 94.5 mph with his four-seamer, touches 97, and mixes in a cutter, changeup and curveball. Klein has a chance to earn a bigger bullpen role in 2027.",
   "sources": [],
-  "as_of": "2026-12-10",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "John Klein",
   "team": "TOR",
   "elig": "RP"
@@ -8179,7 +8245,7 @@ const WRITEUPS2027 = {
   "elig": "SS"
  },
  "pa49636a": {
-  "text": "Rave, a 2019 fifth-round Royals pick out of Illinois State, debuted in May 2025 and had a mini-breakout in 2026, hitting .232/.314/.430 with six homers and eight steals in 52 games, a 105 wRC+. He has 87th-percentile sprint speed and went eight-for-nine on steals, and he doesn't chase much and walks a decent amount. With impact outfield bats a major need for Kansas City, he projects as the ideal fourth outfielder in 2027, though he and Isaac Collins will battle for left field if no regular is added.",
+  "text": "Rave was a fifth-round pick by Kansas City in 2019 out of Illinois State and spent years in the upper minors, hitting a career-high 21 homers at Triple-A Omaha in 2024. He debuted May 26, 2025, then had a mini-breakout in 2026, hitting .232/.314/.430 with six homers and eight steals in 52 games, a 105 wRC+ and 1.0 fWAR, the eighth most among Royals. A 10.5% barrel rate and 87th-percentile sprint speed drove it, and he was caught stealing just once. His profile shows solid walk rates, power, speed and fielding. With impact outfield bats a major need in Kansas City, the left-handed hitter could slot in as the fourth outfielder on the 2027 roster.",
   "sources": [
    {
     "note_id": "nb2f63f100c",
@@ -8203,9 +8269,9 @@ const WRITEUPS2027 = {
     "url": "https://statsapi.mlb.com/api/v1/people/670231?hydrate=transactions#health-2026"
    }
   ],
-  "as_of": "2026-12-09",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "John Rave",
   "team": "KCR",
   "elig": "OF"
@@ -8240,8 +8306,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-04",
+  "textLong": "JoJo Parker and his twin brother, Jacob, made Purvis High School one of Mississippi's big draft stories in 2025. JoJo, the state's Gatorade Player of the Year, took a step ahead of Jacob with his hitting ability and athleticism. Toronto took him eighth overall and signed him on July 18 for $6,197,500, slightly under slot, which kept him from going to Mississippi State.\n\nParker didn't play in an official game after signing, so 2026 was his pro debut, at 19. He opened at Single-A Dunedin and hit .258/.388/.471 with 13 homers and 22 steals in 87 games. He got better as the year went on and finished at High-A Vancouver, where he hit .316. His combined line was .270/.399/.460 with 13 homers and 28 steals in 108 games.\n\nHe has a powerful left-handed swing with plus bat speed and power to all fields, yet he keeps his swings under control and manages the strike zone well. Some evaluators compare him to Corey Seager. Toronto sees adding muscle through its strength program as a big chance to unlock plus power. While the Blue Jays plan to give him plenty of time at shortstop, a move to third base could come later.\n\nParker could open 2027 in Double-A New Hampshire, which has a hole in its infield. He's a 20-year-old left-handed bat already producing like a future middle-of-the-order hitter.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "JoJo Parker",
   "team": "TOR",
   "elig": "SS"
@@ -8433,8 +8502,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-09",
+  "textLong": "Outfielder Jonny Farmelo came to Seattle through Julio Rodríguez. The Mariners earned an extra draft pick when Rodríguez won 2022 Rookie of the Year, and they used it on Farmelo, a Virginia high schooler, 29th overall in 2023. He signed for $3.2 million.\n\nHis first two pro seasons were derailed by injuries. He stole 18 bases in 46 games at Single-A Modesto in 2024 before tearing his right ACL in June. He came back in late April 2025 with High-A Everett, but a rib-cage stress reaction limited him to 29 games. He made up at-bats in the Arizona Fall League, easing worries about his plus-plus speed.\n\nHe finally stayed healthy in 2026. At Everett he hit .267/.386/.477 with 13 homers and 26 steals in 83 games. Promoted to Double-A Arkansas, he hit .222/.355/.358 with four homers and 15 steals, walking 16.4 percent of the time but striking out 28 percent. He finished strong in September. Overall he had 17 homers and 41 steals.\n\nThe left-handed hitter has size, strength and tremendous raw power. He sees pitches well, but breaking balls give him trouble, and the lost time has hurt his timing. His speed plays in center field.\n\nHe should return to Double-A in 2027. After a full healthy season, his power-speed combination gives him five-category upside.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Jonny Farmelo",
   "team": "SEA",
   "elig": "OF"
@@ -8710,8 +8782,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-09",
+  "textLong": "Baltimore took Joseph Dzierwa out of Michigan State in the second round in 2025, 58th overall, and signed him for $1,497,500. He's the highest-drafted pitcher of the Mike Elias era. The 6-foot-8 left-hander has surprisingly sharp command for his size, and his low three-quarters release makes him miserable for left-handed hitters to face.\n\nHis first pro season, in 2026, went better than the Orioles could have asked. He opened at High-A Frederick with a 2.21 ERA, then moved to Double-A Chesapeake and kept rolling with a 2.29 ERA. In all he threw 131 innings with a 2.27 ERA, a 0.90 WHIP, 149 strikeouts and 30 walks, and he never walked more than 7.5 percent of hitters in any month.\n\nHis fastball sat 90-93 mph in college and jumped to 93-95, touching 96, early in 2026, though it varied from start to start. Hitters don't pick it up well out of his hand. His best secondary is a changeup that graded 60 or better, and he's throwing his breaking balls with more confidence.\n\nDzierwa is the most advanced of Baltimore's Double-A arms and among the internal candidates for the rotation. A tall lefty with plus control and a fastball that misses bats is rare, and a 2027 debut is firmly in play.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Joseph Dzierwa",
   "team": "BAL",
   "elig": "SP"
@@ -8795,18 +8870,21 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-09",
+  "textLong": "Third baseman and shortstop Josh Hammond spent most of his time at Wesleyan Christian Academy in North Carolina as a pitcher, touching 99 mph. He wanted to play every day, though, and hit his way into the first round. Kansas City took him 28th overall in 2025 with the Prospect Promotion Incentive pick it earned when Bobby Witt Jr. finished second in the 2024 AL MVP vote. He signed on July 21 for $3,197,500, which kept him from going to Wake Forest.\n\nThe Royals pushed him to Single-A Columbia for his 2026 pro debut, and he played 110 games without an injured-list stint. He hit .286/.354/.389 with five homers, 25 steals and 46 walks. His power faded in the second half, but he showed a solid understanding of the strike zone and good instincts on the bases.\n\nHe's athletic, with bat speed and plus raw power that he can drive to all fields once he fills out his 6-foot-1 frame. Breaking balls can still give him trouble. In the field he has a plus arm and the actions to be an above-average third baseman, likely his best long-term fit.\n\nHe is likely to open 2027 at High-A Quad Cities. A competitive athlete with plus raw power, he has 20-20 upside once the strength arrives.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Josh Hammond",
   "team": "KCR",
   "elig": "3B"
  },
  "pb91da9d": {
-  "text": "Hendrickson spent years working his way up before finally reaching the majors with Houston on September 23, 2026, at age 29. The left-hander made two appearances down the stretch, allowing one run over 2.2 innings with three strikeouts and no walks. He remains pre-arbitration. At 30, Hendrickson is a feel-good story of persistence, and as a strike-throwing lefty with big-league experience now on his resume, he heads to camp with a chance to earn a spot in the Astros' bullpen.",
+  "text": "Hendrickson is an Australian left-hander who took the long way to the majors. The Phillies took him in the 38th round in 2019 out of the University of San Diego, but an elbow injury in 2022 spring training and a November 2023 release sent him to independent ball. He then pitched for the Adelaide Giants in the Australian Baseball League and for Australia in the 2026 World Baseball Classic. Houston signed him to a minor league deal in April 2026 and promoted him September 23, when he debuted at 29. He allowed one run in 2⅔ innings with three strikeouts and no walks over two appearances. A strike-throwing lefty with big-league experience now, Hendrickson heads to camp with a chance to earn an Astros bullpen spot.",
   "sources": [],
-  "as_of": "2026-12-10",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "Josh Hendrickson",
   "team": "HOU",
   "elig": "RP"
@@ -9002,11 +9080,11 @@ const WRITEUPS2027 = {
   "elig": "RP"
  },
  "p35ea002": {
-  "text": "Miami drafted White in the fifth round in 2022 out of California and paid him $406,500. He reached the majors on May 31, 2026, and made one appearance for the Marlins. Baltimore claimed him off waivers on November 2, and Texas claimed him from the Orioles on November 17. The 27-year-old right-hander is pre-arbitration and has been in demand on the waiver wire this winter, a sign that clubs like his arm. He heads to camp looking to earn a longer big-league look in 2027.",
+  "text": "Miami drafted White in the fifth round in 2022 out of Cal, where he struck out 91 batters in his final college season, and signed him for $406,500. His 2025 was a breakout: 10-1 with a 1.86 ERA and 107 strikeouts in 67⅔ innings between Double-A Pensacola and Triple-A Jacksonville, and the Marlins added him to the 40-man roster that November. He kept getting outs in 2026, posting a 2.41 ERA across 56 innings at Jacksonville, and debuted May 31 against the Mets. Baltimore claimed him off waivers November 2, and Texas claimed him from the Orioles November 17. The 27-year-old right-hander has been in demand on the waiver wire this winter and heads to Rangers camp looking for a longer big-league look.",
   "sources": [],
-  "as_of": "2026-12-10",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "Josh White",
   "team": "TEX",
   "elig": "RP"
@@ -9041,8 +9119,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-06",
+  "textLong": "Detroit signed Josue Briceño out of Venezuela in January 2022 for $800,000. A PCL sprain in his right knee limited his 2024 regular season, but the Tigers sent him to the Arizona Fall League, where he had one of the best performances in league history, winning the Triple Crown and MVP with a .433 average, 10 homers and 27 RBI in 25 games.\n\nHe kept it going in 2025 at High-A West Michigan, hitting .296/.422/.602 with 15 homers in 55 games. He was closer to average after a promotion to Double-A Erie, batting .232, but his 20 homers tied for the most by a catcher 20 or younger.\n\nWrist surgery cost him the first half of 2026, and he didn't make his season debut until June 27. His power took time to return, then showed up in a big way at Erie, where he hit .297/.382/.672 with eight homers in 17 games. He finished at Triple-A Toledo, where he hit .196 with more swing-and-miss. In all he hit .250 with nine homers in 144 at-bats across four levels.\n\nThe 6-foot-4 left-handed slugger punishes the ball to all fields with natural loft, though low curveballs and changeups give him trouble. He catches and also plays first base. With Dillon Dingler established behind the plate in Detroit, his bat is his ticket, with 25-homer power and a 2027 debut in reach.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Josue Briceño",
   "team": "DET",
   "elig": "C"
@@ -9248,14 +9329,17 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-04",
+  "textLong": "Cleveland signed outfielder Juneiker Caceres out of Venezuela in 2024 for $300,000, only the eighth-highest bonus in its international class that year, and he has done nothing but hit since. He debuted in the Dominican Summer League, hitting .340/.425/.504 with more walks than strikeouts.\n\nIn 2025 he was the second-youngest hitter in both the Arizona Complex League and the Single-A Carolina League. He hit .289/.419/.469 in the complex league, then moved up to Lynchburg in late July and helped the Hillcats win the Carolina League title at 17.\n\nCleveland sent him back to Single-A Hill City to open 2026, and he broke out. In 52 games he hit .320/.418/.538 with 10 homers, walked more than he struck out and led the league in batting. In mid-July he moved up to High-A Lake County and hit .256 with a .390 on-base percentage, with a little more swing-and-miss. His combined line was .301/.409/.484 with 11 homers in 74 games, even with an oblique injury.\n\nThe left-handed hitter swings often and rarely misses thanks to great hand-eye coordination. He hits too many grounders, so lifting the ball is the key to his power. He has played all three outfield spots.\n\nA 19-year-old who walks more than he strikes out and is growing into his power has a high floor and a rising ceiling.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Juneiker Caceres",
   "team": "CLE",
   "elig": "OF"
  },
  "pabd0d7f": {
-  "text": "Caminero signed with Cleveland for $87,500 and was traded to Tampa Bay in November 2021 for Tobias Myers, a deal Guardians president Chris Antonetti later called a bad trade. Now 23, he is the Rays' lineup centerpiece. He played all 162 games in 2026, hitting .276/.360/.524 with 42 homers and 101 RBI to finish second to unanimous winner Yordan Alvarez in the AL MVP vote. He has the fastest bat speed in the game, and a 50-homer, MVP season looks quite possible.",
+  "text": "Caminero signed with Cleveland for $87,500 out of the Dominican Republic in 2019 and hit .295 with nine homers in his 2021 debut season. Tampa Bay, whose staff had followed him as an amateur, got him in a November 2021 trade for Tobias Myers. He won the 2023 Southern League MVP, played in the Futures Game and debuted that September. After 45 homers in 2025, he played all 162 games in 2026, hitting .276/.360/.524 with 42 homers, 101 RBI and 79 walks, and finished second to unanimous winner Yordan Alvarez in the AL MVP vote. At 23, the Rays' lineup centerpiece has the fastest bat speed in the game, and a 50-homer season looks quite possible.",
   "sources": [
    {
     "note_id": "n9f6b16d221",
@@ -9300,10 +9384,10 @@ const WRITEUPS2027 = {
     "url": "https://www.mlb.com/news/junior-caminero-facing-team-that-traded-him-to-rays-in-2026-alcs"
    }
   ],
-  "as_of": "2026-12-08",
+  "as_of": "2026-12-11",
   "textLong": "Caminero signed with Cleveland out of Santo Domingo for $87,500, played one DSL season, and was traded to Tampa Bay in November 2021 for Triple-A right-hander Tobias Myers. At 18 he wondered if he had done something wrong. Guardians president Chris Antonetti later called it a bad trade, while Rays staff said the ball sounded different off his bat and that they had followed him as an amateur. He hit 45 homers in 2025 and finished ninth in the MVP vote, then took another step in 2026. He played all 162 games, hit .276/.360/.524 with 42 homers and 101 RBI, and finished second to unanimous winner Yordan Alvarez. The leap was plate discipline: CBS's Scott White says he nearly doubled his walk rate in a second straight 40-homer year, and CBS's Dayn Perry notes his OPS+ rose from 105 to 130 to 144 and that he has the fastest bat speed in the game. Perry asks whether a 50-homer, MVP season is in the offing: \"That seems quite possible.\" Razzball's Jakkers calls him a future MVP and a difference maker you build around. He hobbled with a sore left foot in World Series Game 4, then started Game 5 in the Rays' season-ending loss. White says that at 23 he is poised for a lengthy reign atop third base.",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "long_approved_by": "Eno Saris",
   "long_approved_date": "2026-12-09",
   "name": "Junior Caminero",
@@ -9371,8 +9455,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-04",
+  "textLong": "Outfielder and first baseman Justin Gonzales was already 6-foot-4 and 210 pounds when Boston signed him out of the Dominican Republic in January 2024 for $250,000, two weeks after he turned 17. He has only gotten bigger. He hit .327 in his Dominican Summer League debut and was named the Red Sox Latin program player of the year.\n\nIn 2025 he won the Carolina League batting title with a .298 average at Single-A Salem, the second-youngest qualifier in the league. He homered only four times, though, because his 57 percent ground-ball rate was among the worst in the minors.\n\nHe started to tap into his power in 2026. At High-A Greenville he hit .271/.391/.463 with 17 homers, 11 steals and 56 walks in 89 games. He earned a promotion to Double-A Portland on Aug. 18, the day after his first career two-homer game, and finished with 18 games there. He struck out just 19.9 percent of the time, rare contact for a hitter his size.\n\nGonzales has some of the best bat-to-ball skills and perhaps the most raw power in the Red Sox system, with a plus arm, but he fits best on an outfield corner.\n\nIf he keeps lifting the ball, the big right-handed slugger has 30-homer potential to go with a solid batting average.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Justin Gonzales",
   "team": "BOS",
   "elig": "OF"
@@ -9469,8 +9556,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-09",
+  "textLong": "Kade Anderson was the 2025 College World Series Most Outstanding Player, finishing LSU's title run with a shutout of Coastal Carolina in the finals. Hours after the draft opened, Seattle took the left-hander third overall and signed him for $8.8 million. The Mariners held him out the rest of 2025 after a heavy college workload.\n\nHe made his pro debut at Double-A Arkansas in 2026 and dominated. He went 10-1 with a 1.06 ERA in 18 starts, with 135 strikeouts and 13 walks in 93 1/3 innings. That was the lowest ERA by a minor leaguer with at least 90 innings since 1974. He started the Futures Game for the AL. He has four above-average or better pitches, two of them plus, and plus control.\n\nSeattle skipped him past Triple-A and called him up on Aug. 22, making him the first player from his draft class to reach the majors. In seven starts he went 2-2 with a 3.79 ERA and 32 strikeouts in 35 2/3 innings. His strikeout rate dropped from 13 per nine in the minors to 8.1, but he finished with 10 1/3 scoreless innings over his last two starts. He won MLB Pipeline's Pitching Prospect of the Year and kept his rookie eligibility.\n\nSeattle plans to open 2027 with Anderson in a rotation with Logan Gilbert, George Kirby, Bryan Woo and Emerson Hancock. He's 21, and he already looks like a frontline starter.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Kade Anderson",
   "team": "SEA",
   "elig": "SP"
@@ -9511,8 +9601,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-09",
+  "textLong": "Kaelen Culpepper started at third base for his first two seasons at Kansas State, led the U.S. collegiate national team in hitting, then moved to shortstop as a junior and hit .328/.419/.574 with 11 homers. Minnesota took him 21st overall in 2024, the first Wildcats position player ever drafted in the first round, and signed him to a full-slot deal of $3,934,400.\n\nHis first full season, in 2025, went as well as the Twins could have hoped. He hit .293 at High-A Cedar Rapids and .285 at Double-A Wichita, reaching 20 homers and 20 steals, playing in the Futures Game and striking out just 17.4 percent of the time.\n\nHe missed a month with a glute strain in 2026. At Triple-A St. Paul he hit .271/.367/.478 with 14 homers and 17 steals in 74 games. The Twins called him up on Aug. 7, and his first big-league hit was a homer off Shane Drohan. He started all 33 of his games at shortstop and hit .274/.328/.393 with three homers. A left hamstring strain cost him 10 days in September, and he chases too often. Brooks Lee moved to third base once he arrived.\n\nCulpepper is in line to compete for the starting shortstop job in Minnesota. He's 23, with the power and speed to go 20-20.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Kaelen Culpepper",
   "team": "MIN",
   "elig": "SS"
@@ -9570,8 +9663,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-09",
+  "textLong": "Kaima Taira is a 5-foot-8 Japanese right-hander. Seibu drafted him in the 2017 NPB draft out of high school, and he debuted in 2019 as a reliever. He moved into the rotation in 2023 and posted a 2.40 ERA over 150 innings, then returned to the bullpen after some arm issues. In 2025 he closed for Seibu, saving 31 games with a 1.71 ERA. On April 18, 2025, he finished a combined no-hitter against SoftBank.\n\nHe went back to starting in 2026 and had a career year. In 23 games he went 12-5 with a 1.36 ERA, the best mark in Nippon Professional Baseball, with 141 strikeouts in 146 innings.\n\nHis fastball averaged just under 96 mph and often topped 99, and he held that velocity deep into games. He threw eight pitches for Seibu: a four-seamer, sinker, cutter, slider, sweeper, changeup, splitter and curveball. His explosive lower half and low release point give hitters an unusual look.\n\nSeibu posted him to MLB on Nov. 1, and Toronto signed him to a five-year, $80 million contract on Nov. 27, 2026, with an opt-out after the 2029 season. The Blue Jays will use him as a starter. He has only two seasons of starting experience, and NPB starters usually pitch once a week, so Toronto will manage his workload. He's 27, with upper-90s heat and a deep arsenal that few major league hitters have seen.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Kaima Taira",
   "team": "TOR",
   "elig": "SP"
@@ -9676,8 +9772,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-09",
+  "textLong": "Kansas City signed Kendry Chourio out of Venezuela on Jan. 17, 2025, for $247,500, and he's already been the most exciting player in that Royals international class. The 6-foot right-hander pitched all of 2025 at 17, starting in the Dominican Summer League, moving to the Arizona Complex League and finishing at Single-A Columbia. Between the DSL and ACL he allowed seven earned runs in 28 2/3 innings and walked one batter.\n\nHe went back to Columbia to open 2026 and dominated, with a 1.88 ERA in 11 starts. Promoted to High-A Quad Cities, he was the youngest pitcher in the Midwest League by more than a year and posted a 3.16 ERA and a 0.87 WHIP in 10 starts. Overall he made 21 starts with a 2.48 ERA, 91 strikeouts and 17 walks in 90 2/3 innings, and he was Baseball America's Royals minor league player of the year.\n\nChourio throws a 94-97 mph fastball with some cut that has reached 98, a downer upper-70s curveball that misses bats, and a kick-changeup with good fade. His delivery is simple and repeatable, his command could reach plus, and he has added strength since signing. His size raises durability questions.\n\nChourio turns 19 before Opening Day and could reach Double-A in 2027. He has a rare mix of stuff and command for his age.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Kendry Chourio",
   "team": "KCR",
   "elig": "SP"
@@ -9780,8 +9879,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-09",
+  "textLong": "Outfielder Kevin Alvarez left Cuba with his father in December 2021 and moved to the Dominican Republic, where he blossomed into one of the best all-around talents in the 2025 international class. Houston signed him in January 2025 for $2 million, the top bonus in the Astros' class.\n\nHe stood out for his tools, baseball IQ and maturity in his 2025 debut in the Dominican Summer League, hitting .301/.419/.455 with 11 steals and more walks than strikeouts. That winter he won both the hitting and outfield defense competitions at the Astros' preseason camp for minor leaguers.\n\nHouston sent him to Single-A Fayetteville for 2026, his age-18 season. In 99 games he hit .261/.343/.429 with 11 homers, 17 steals and 44 walks, striking out 18.5 percent of the time. He was caught stealing 11 times, so the speed numbers flatter him a little.\n\nHis left-handed swing has natural loft, and one scout compared his setup and path to Kyle Tucker's. He makes advanced swing decisions for his age and barrels balls to all fields. At 6-foot-4 he has plenty of room to add power. He could move from center to a corner as he fills out.\n\nHouston may test him at High-A to open 2027. His contact skill and growing power give him one of the highest offensive ceilings in the system.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Kevin Alvarez",
   "team": "HOU",
   "elig": "OF"
@@ -10112,11 +10214,11 @@ const WRITEUPS2027 = {
   "elig": "SP"
  },
  "p5f42353": {
-  "text": "The Yankees drafted Carr in the third round in 2023 out of Palomar College and paid him $692,000. In 2026 the left-hander posted a 4.58 ERA over 21 appearances, reaching Triple-A Scranton/Wilkes-Barre. On November 17, New York selected his contract onto the 40-man roster, protecting him from the Rule 5 draft. Pre-arbitration at 25 and eligible as a reliever, Carr has not debuted yet, but as a lefty on the 40-man roster he is in line for his first big-league chance in 2027.",
+  "text": "The Yankees drafted Carr in the third round in 2023 out of Palomar College and signed him for $692,000. Over three minor league seasons he has gone 15-23 with a 3.85 ERA and 317 strikeouts in 327⅓ innings. In 2026 the 24-year-old lefty made 20 starts between Double-A Somerset and Triple-A Scranton/Wilkes-Barre, striking out 105 in 90⅓ innings, and New York added him to the 40-man roster on November 17. His low-90s fastball is better at generating weak contact than missing bats, and he showed signs of gaining velocity after joining the organization, with a sweeper and changeup to go with it. As a lefty on the 40-man roster, Carr is in line for his first big-league chance in 2027.",
   "sources": [],
-  "as_of": "2026-12-10",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "Kyle Carr",
   "team": "NYY",
   "elig": "RP"
@@ -10309,8 +10411,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-09",
+  "textLong": "Seattle signed Lazaro Montes out of Cuba in January 2022 for $2.5 million. He was a 6-foot-5 left-handed slugger whose compact swing and plus-plus power drew comparisons to Yordan Alvarez.\n\nIn 2025 he hit .268/.387/.572 with 18 homers in 67 games at High-A Everett. He struggled after a move to Double-A Arkansas, hitting .213, but his 32 total homers tied for third in the minors. He played in the Futures Game.\n\nHe went back to Arkansas in 2026 and hit 25 homers in 79 games with 54 walks. Then he hit .274/.369/.571 with 13 homers in 44 games at Triple-A Tacoma. His 38 minor league homers came with eight steals and a 30.6 percent strikeout rate at 21. Seattle called him up late in the season, and in 21 games he hit .212/.305/.481 with four homers. The power was real, with a 17.9 percent barrel rate and a 474-foot blast. But he struck out 40.7 percent of the time. He walks enough to offset some of the swing-and-miss.\n\nSeattle's plans to let Randy Arozarena walk give him a path to at-bats in the outfield or at DH in 2027. He's 22, and if he makes enough contact, he could hit 35 or more homers.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Lazaro Montes",
   "team": "SEA",
   "elig": "OF"
@@ -10344,8 +10449,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-09",
+  "textLong": "Leo De Vries was the top international prospect in the 2024 class, and the Padres signed him on January 15, 2024 for $4.2 million. The switch-hitter debuted at Single-A Lake Elsinore that April at 17 and hit 11 homers before a right shoulder strain ended his season in August. That fall he became the youngest player to homer in the Arizona Fall League since Bryce Harper in 2010.\n\nIn 2025 he hit for the cycle and drove in eight runs in one game for High-A Fort Wayne. On July 31 the Padres sent him to the Athletics with Braden Nett, Henry Baez and Eduarniel Núñez for closer Mason Miller and JP Sears. He finished the year at Double-A Midland.\n\nDe Vries hit .426 with three homers in big-league camp in 2026, then spent the whole season at Midland as a 19-year-old. He was a Texas League All-Star and a Futures Game pick and hit .290/.378/.458 with 13 homers and 34 steals in 93 games. In September he had surgery to repair the labrum in his right throwing shoulder, his second shoulder injury, with a recovery of up to eight months. Most position players come back from that repair without losing anything.\n\nThe A's hope to have him in games within the first two months of 2027, and with Jacob Wilson locked in at shortstop, he may arrive at second base. He is a switch-hitting shortstop with power and speed who will play 2027 at 20.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Leo De Vries",
   "team": "ATH",
   "elig": "SS"
@@ -10481,7 +10589,7 @@ const WRITEUPS2027 = {
   "elig": "RP"
  },
  "p82b3359": {
-  "text": "Seattle took Gilbert 14th overall in 2018, the highest pick ever out of Stetson, after a junior year with 157 strikeouts and 23 walks in 107 innings. Scouts liked an easy 94-97 mph fastball, four pitches and a ton of strikes. His ERA has drifted the wrong way, from 3.23 in 2024 to 3.44 in 2025 to 3.73 in 2026. After the Maikel Garcia trade, Jerry Dipoto says Seattle is done dealing from the rotation and will open 2027 with Gilbert, Kirby, Woo, Hancock and Anderson.",
+  "text": "Seattle took Gilbert 14th overall in 2018, the highest pick ever out of Stetson, after a junior year with 157 strikeouts and 23 walks in 107 innings, and signed him for $3.88 million. Scouts liked an easy 94-97 mph fastball, four pitches and a ton of strikes. The 6-foot-6 right-hander reached the majors in 2021 and became an All-Star in 2024, when he posted a 3.23 ERA, 0.89 WHIP and 220 strikeouts in 208⅔ innings. In 2026 he made 32 starts with a 3.73 ERA, 1.09 WHIP and 205 strikeouts in 186 innings, pairing a high whiff rate with plus control and a big workload. With Seattle done dealing from its rotation, Gilbert opens 2027 alongside Kirby, Woo, Hancock and Anderson.",
   "sources": [
    {
     "note_id": "n67b513bcb1",
@@ -10505,9 +10613,9 @@ const WRITEUPS2027 = {
     "url": "https://www.mlb.com/mariners/news/mariners-plan-for-2026-27-offseason-after-maikel-garcia-trade"
    }
   ],
-  "as_of": "2026-12-09",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "Logan Gilbert",
   "team": "SEA",
   "elig": "SP"
@@ -11094,17 +11202,17 @@ const WRITEUPS2027 = {
   "elig": "2B/OF"
  },
  "p850488d": {
-  "text": "The Angels drafted Murphy in the fourth round in 2021 out of Vanderbilt and paid him $750,000. He worked his way up and was selected to the big-league roster on July 31, 2026. He struck out a batter per inning, 20 in 20 innings over 22 appearances, and collected five holds, though his ERA was 6.75. Pre-arbitration at 28, the right-hander has the strikeout stuff the Angels like, and he heads to camp with a chance to win a bullpen job.",
+  "text": "The Angels drafted Murphy in the fourth round in 2021 out of Vanderbilt, where he saved nine games and struck out 61 in 41⅓ innings in his final college season, and signed him for $750,000. He moved through Double-A, pitched in the 2023 Arizona Fall League and in 2026 dominated Double-A with a 0.71 ERA and a 32% strikeout rate over 34 appearances. The Angels selected his contract July 30, and he debuted the next day against Milwaukee. In the majors he struck out 20 in 20 innings over 22 appearances and collected five holds, though his ERA was 6.75. The 6-foot-5 right-hander has the strikeout stuff the Angels like and heads to camp with a chance to win a bullpen job.",
   "sources": [],
-  "as_of": "2026-12-10",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "Luke Murphy",
   "team": "LAA",
   "elig": "RP"
  },
  "p9b2bd6c": {
-  "text": "The Rangers signed Raley on Nov. 30 to a one-year, $3.25 million deal after Seattle non-tendered him. In 2026 he hit .225/.284/.439 with 15 homers in 95 games, including 13 homers and a .929 OPS from Opening Day through May 30, then missed the last two months after a torn flexor tendon in his left (non-throwing) forearm required surgery. He is in the mix for DH and corner-outfield at-bats with Brandon Nimmo and Alejandro Osuna, and he can also play first base.",
+  "text": "Raley went undrafted out of high school, hit .424 with 12 homers at Lake Erie College and was a seventh-round pick of the Dodgers in 2016. He broke out with Tampa Bay in 2023 with 19 homers, then was traded to Seattle in January 2024 for José Caballero and posted a career-high 128 OPS+. In 2026 he led the Mariners with 13 homers and a .929 OPS from Opening Day through May 30, then missed the last two months after surgery to repair a torn flexor tendon in his left forearm. Seattle non-tendered him and Texas signed him November 30 for $3.25 million. With above-average power, he is in the Rangers' mix for DH and corner outfield at-bats.",
   "sources": [
    {
     "note_id": "n8314965556",
@@ -11142,9 +11250,9 @@ const WRITEUPS2027 = {
     "url": "https://statsapi.mlb.com/api/v1/people/670042?hydrate=transactions#health-2026"
    }
   ],
-  "as_of": "2026-12-09",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "Luke Raley",
   "team": "TEX",
   "elig": "OF"
@@ -11283,8 +11391,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-09",
+  "textLong": "Marek Houston won Wake Forest's starting shortstop job as a freshman because of his glove, and he held it for three years. A swing overhaul gave him more impact as a junior in 2025, when he hit 15 homers with a 1.055 OPS. Many viewed him as the best defensive shortstop in the college class. Minnesota took him 16th overall and signed him on July 23, 2025 for $4,497,500, slightly below slot.\n\nHe added strength and muscle that offseason, and his first full season, in 2026, went better than expected. At High-A Cedar Rapids he hit .325/.406/.461 with 24 steals. Promoted to Double-A Wichita in June, he hit .301/.379/.450 with seven homers and 26 steals while playing exceptional defense at short. His combined line was .312/.392/.455 with 12 homers, 28 doubles and 50 steals in 116 games, and he was caught only nine times.\n\nThe 6-foot-3 right-handed hitter has always controlled the zone and favored contact over damage. He has worked with the Twins on line-drive angles and barreling the ball more. On defense he's at least a plus shortstop with range to both sides.\n\nHe's on track to open 2027 at Triple-A with a debut planned later in the season. His elite glove, contact skills and 50-steal legs give him a high floor and a rising ceiling.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Marek Houston",
   "team": "MIN",
   "elig": "SS"
@@ -11540,8 +11651,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-09",
+  "textLong": "Seattle signed Michael Arroyo out of Colombia in the 2022 international period for $1.375 million. Signed as a shortstop, the compact right-handed hitter reached full-season ball in 2023 and narrowly missed a 20-20 season in 2024.\n\nIn 2025 he hit .269/.422/.512 with 15 homers at High-A Everett, then batted just .255 with two homers in 56 games after a promotion to Double-A Arkansas at 20. He played only second base that year.\n\nHe repeated Arkansas in 2026 and hit .287 with 10 homers and 13 steals, then hit .277/.353/.490 with eight homers at Triple-A Tacoma. His combined line was .283/.359/.471 with 18 homers, 81 RBI and 17 steals. Seattle called him up in September, and in 15 games he hit .371/.439/.514 with six strikeouts, helped by a high BABIP. He showed one of the best approaches among late-season call-ups. Seattle has started giving him outfield reps.\n\nIn late October he had elbow surgery to clean up cartilage and brace a chronic right UCL injury. He's expected back in game action in April, so 2027 will likely start on the injured list. With Cole Young set at second base, the Mariners see left field as his path. He's 22 and controls the strike zone with gap power, a bat that should play.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Michael Arroyo",
   "team": "SEA",
   "elig": "2B"
@@ -11847,11 +11961,11 @@ const WRITEUPS2027 = {
   "elig": "RP"
  },
  "p2711f1a": {
-  "text": "Cleveland drafted Tolentino in the fourth round in 2020 out of Santa Margarita Catholic High School and paid him $800,000. He climbed steadily through the Guardians' system to Triple-A Columbus. On October 30, 2026, Cleveland selected his contract rather than let him reach minor league free agency, and he is now part of an infield depth group with Daniel Schneemann, Kyle Manzardo and CJ Kayfus. At 26 and eligible at shortstop, Tolentino is on the 40-man roster and in line for his first big-league chance in 2027.",
+  "text": "Cleveland drafted Tolentino in the fourth round in 2020 out of Santa Margarita Catholic High School and signed him for $800,000. He climbed steadily through the Guardians' system and spent all of 2026 at Triple-A Columbus, slashing .225/.328/.453 with 21 homers, 74 RBI and 20 steals over 497 plate appearances. Cleveland selected his contract October 30 rather than let him reach minor league free agency, and he is playing winter ball for Hermosillo. The left-handed-hitting shortstop is versatile and joins an infield depth group with Daniel Schneemann, Kyle Manzardo and CJ Kayfus. With power and speed on the 40-man roster, it wouldn't be surprising to see him debut with the Guardians at some point in 2027.",
   "sources": [],
-  "as_of": "2026-12-10",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "Milan Tolentino",
   "team": "CLE",
   "elig": "SS"
@@ -12062,8 +12176,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-04",
+  "textLong": "Nathan Flewelling is a Canadian left-handed-hitting catcher from St. Joseph's High School in Red Deer, Alberta. Tampa Bay took him in the third round in 2024, 94th overall, and signed the Gonzaga commit for $774,000, just under the $776,500 slot value.\n\nThe Rays sent him to Single-A Charleston for his first full season in 2025, and his eye showed up right away. He hit only .229 in 102 games, but he drew 89 walks for a .393 on-base percentage, with six homers, and he finished the year at High-A Bowling Green.\n\nIn 2026 he was one of the breakout players in the system. He spent the season at Bowling Green and hit .243/.364/.452 with 21 homers and 71 walks in 106 games. His slugging jumped from .331 to .452 as he lifted the ball more, made better contact and got more aggressive in the zone, trimming his walk rate from 22 percent to 15 percent. The cost was a 27.2 percent strikeout rate, and some evaluators remain cautious about his whiffs against lower-level pitching, while others see them as minor this early. He hit .309/.423/.346 in the Arizona Fall League.\n\nBehind the plate, he's already an above-average catcher with the athleticism to become a plus defender, though a corner outfield spot is a possibility. A young left-handed catcher with 21-homer power and a strong eye has rare upside at the position.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Nathan Flewelling",
   "team": "TBR",
   "elig": "C"
@@ -12257,11 +12374,11 @@ const WRITEUPS2027 = {
   "elig": "1B/2B"
  },
  "p2c68e17": {
-  "text": "Cincinnati signed Pinazzi as an undrafted free agent on August 31, 2020. The left-hander later joined the Angels on a minor league deal in December 2025, and he pitched well enough at Double-A Rocket City that the Angels selected his contract onto the 40-man roster on October 30, 2026, rather than let him reach minor league free agency. At 28 and eligible as a reliever, Pinazzi has not debuted yet, but as a lefty on the 40-man roster he is in line for his first big-league chance in 2027.",
+  "text": "Pinazzi grew up in Milan, and a family gift trip to a baseball showcase in Arizona after high school launched his career. He pitched at Northwest Florida State, signed with the Reds in August 2020 and was released in 2023, then bounced through independent ball while reworking his delivery and adding a few ticks of velocity. The Angels signed him in December 2025, and in 2026 he had a 0.84 ERA with 103 strikeouts in 64 innings across four levels, including no earned run from May 21 through September 4, the longest minor league streak since 2016. His slider, which he calls a cutter, anchors a 93-96 mph fastball. Added to the 40-man roster October 30, the lefty is in line for his first big-league chance in 2027.",
   "sources": [],
-  "as_of": "2026-12-10",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "Nicolo Pinazzi",
   "team": "LAA",
   "elig": "RP"
@@ -12285,7 +12402,7 @@ const WRITEUPS2027 = {
   "elig": "SP"
  },
  "p49b64a0": {
-  "text": "Noah Schultz was the White Sox's first-round pick in 2022, 26th overall, signing for $2.8 million. The tall lefty reached Chicago in 2026 and took his lumps, posting a 5.57 ERA with 67 strikeouts in 74.1 innings over 19 games (14 starts). He is projected in the 2027 rotation with Sean Burke, Davis Martin, Luis Castillo and Anthony Kay. He is pre-arbitration with two options left, so Chicago controls him cheaply for years. A former top prospect with a rotation spot is a dynasty buy-low.",
+  "text": "The White Sox drafted Schultz 26th overall in 2022 out of Oswego East High School and signed him for $2.8 million. At 6-foot-10, the left-hander posted a 2.24 ERA with 115 strikeouts in 88⅓ innings across High-A and Double-A in 2024, and he pitched in the 2025 Futures Game. He opened 2026 at Triple-A Charlotte with a 1.29 ERA, and Chicago selected his contract April 14. His rookie season brought a 5.57 ERA with 67 strikeouts in 74⅓ innings over 19 games, 14 of them starts, and he missed June with patellar tendinitis in his right knee. Schultz is in the rotation mix with Sean Burke, Davis Martin, Luis Castillo and Anthony Kay, and he heads into 2027 as a first-round arm with a year of big-league experience behind him.",
   "sources": [
    {
     "note_id": "nc44e515159",
@@ -12295,9 +12412,9 @@ const WRITEUPS2027 = {
     "url": "https://www.mlb.com/news/ranking-2026-rookies-based-on-long-term-value"
    }
   ],
-  "as_of": "2026-12-03",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "Noah Schultz",
   "team": "CHW",
   "elig": "SP"
@@ -12321,8 +12438,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-04",
+  "textLong": "Toronto drafted right-hander Nolan Perry in the 12th round in 2022 out of Carlsbad High School in New Mexico and signed him for $200,000. He was hit in the head by a 104 mph line drive and came back from a scary concussion. In 2024 he posted a 2.93 ERA with 57 strikeouts in 46 innings at Single-A Dunedin, though he walked 39. Then Tommy John surgery cost him all of 2025.\n\nHe came back revitalized in 2026, with more velocity, and climbed three levels. He opened with a 1.71 ERA at Dunedin, then posted a 3.23 ERA at High-A Vancouver. He finished at Double-A New Hampshire, where he had a 2.32 ERA in nine starts. His combined line was a 2.50 ERA, a 1.02 WHIP and 117 strikeouts in 82 2/3 innings, striking out 36 percent of hitters.\n\nHis fastball now sits comfortably in the mid-90s, he throws a slider and a curveball that both get whiffs, and his splitter has improved. He keeps hitters off balance with solid command. The Blue Jays added him to the 40-man roster on Nov. 17.\n\nPerry has made only nine starts above A ball. If he doesn't open 2027 in Triple-A Buffalo, he should be there quickly, and he could vault into the mix for Toronto's rotation.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Nolan Perry",
   "team": "TOR",
   "elig": "SP"
@@ -12692,11 +12812,11 @@ const WRITEUPS2027 = {
   "elig": "OF"
  },
  "p1550c2d": {
-  "text": "Detroit drafted Graham in the second round in 2022 out of Oklahoma and paid him $1.8 million. The infielder entered his age-26 season without having reached Triple-A, but Detroit still added him to the 40-man roster on November 17, 2026, protecting him from the Rule 5 draft. He and John Peck give the Tigers internal infield options behind Ha-Seong Kim, which made Tsung-Che Cheng expendable. Pre-arbitration and eligible at second base, Graham could climb quickly in 2027 now that he is on the 40-man roster.",
+  "text": "Detroit drafted Graham in the second round in 2022 out of Oklahoma and signed him for $1.8 million. He had a rough introduction to pro ball and looked like a potential bust until 2025, when he figured out his game at High-A West Michigan. That momentum carried him to Double-A Erie in 2026, where he slashed .290/.397/.429 with nine homers, 59 RBI and 98 runs in 115 games, and he stole 66 bases in 73 tries, a SeaWolves record. He played mostly shortstop, his natural position, and also started games in center field and left field, a wrinkle that shows super-utility upside. Detroit added him to the 40-man roster on November 17. A fast, versatile infielder eligible at second base, Graham has a chance to climb quickly.",
   "sources": [],
-  "as_of": "2026-12-10",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "Peyton Graham",
   "team": "DET",
   "elig": "2B"
@@ -12750,8 +12870,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-09",
+  "textLong": "Cleveland drafted Ralphy Velazquez, a left-handed-hitting catcher and first baseman out of Huntington Beach High School in California, 23rd overall in 2023. He signed on July 22 for $2.5 million, below slot, passing up a commitment to Arizona State. He represented the Guardians in the 2024 Futures Game.\n\nHe spent most of 2025 at High-A Lake County, hitting .245 with 17 homers, then finished the season by hitting .330/.405/.589 in 28 games at Double-A Akron. In 2026 he made the leap. He hit .317 in 36 games back at Akron, moved up to Triple-A Columbus, and played in his second Futures Game. With the Clippers he hit 22 homers with a .904 OPS in 85 games, including 15 homers in 23 games in August. Lower-body soreness limited him to 10 games in September as a precaution.\n\nHis combined line was .290/.379/.548 with 29 homers, 93 RBI and 61 walks against 107 strikeouts in 121 games, and he only turned 21 on May 28. His strikeout rate was 19.9 percent, though he whiffed often at Triple-A. He made 25 starts in left field, but his value is all in the bat.\n\nHe is not yet on the 40-man roster, but first base in Cleveland had several rounds of turnover in 2026 and is still unsettled. He's a 21-year-old first baseman with a 30-homer ceiling, close to ready.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Ralphy Velazquez",
   "team": "CLE",
   "elig": "1B"
@@ -12860,11 +12983,11 @@ const WRITEUPS2027 = {
   "elig": "2B"
  },
  "pc263542": {
-  "text": "Baltimore drafted Trimble in the competitive balance round in 2021 out of Southern Mississippi and paid him $800,000. The switch-hitting outfielder has worked his way through the Orioles' system and was added to the 40-man roster entering 2026. He has not made his big-league debut yet. Pre-arbitration at 27 and eligible in the outfield, Trimble remains on Baltimore's 40-man roster, and that puts him in line for a first big-league call-up when the Orioles need an outfielder in 2027.",
+  "text": "Baltimore drafted Trimble in the competitive balance round in 2021 out of Southern Mississippi and signed him for $800,000. In 2025 he hit .259/.342/.486 with 17 homers and 21 steals across four levels, and the Orioles added him to the 40-man roster that November. He is a switch-hitter with some power and speed who can handle all three outfield slots. Injuries limited his 2026 to 110 at-bats at Triple-A Norfolk, but he made them count with 11 homers and a 1.026 OPS, and Baltimore recalled him September 28. He has not made his big-league debut yet. With a 40-man spot, power from both sides of the plate and outfield versatility, Trimble is in line for a first call-up when the Orioles need an outfielder in 2027.",
   "sources": [],
-  "as_of": "2026-12-10",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "Reed Trimble",
   "team": "BAL",
   "elig": "OF"
@@ -12919,7 +13042,7 @@ const WRITEUPS2027 = {
   "elig": "SP"
  },
  "p829542e": {
-  "text": "Palacios, a 2018 third-round pick by Cleveland, came to Tampa Bay from St. Louis in a trade for reliever Andrew Kittredge. In 2026 he hit .235/.330/.374 with 10 homers, 57 RBI and 17 steals in 124 games, a 101 wRC+, and got better offensively as the season went on. He is expected to platoon at second base with Ben Williamson again, though Tampa Bay could look for an upgrade, maybe a reunion with Brandon Lowe in free agency. He is arbitration-eligible at a projected $2 million.",
+  "text": "Cleveland drafted Palacios in the third round in 2018 out of Towson, and a torn labrum cost him the 2019 season. He debuted April 25, 2022, and after the Guardians designated him in June 2023 he was traded to St. Louis for cash. Tampa Bay got him in January 2024 in a trade for reliever Andrew Kittredge. In 2026 he hit .235/.330/.374 with 10 homers, 57 RBI and 17 steals in 124 games, a 101 wRC+, and he got better offensively as the season went on. The left-handed hitter walked 46 times and runs well. He is set to platoon at second base with Ben Williamson, a contact-first hitter and solid defender, and his second-half improvement gives him momentum into 2027.",
   "sources": [
    {
     "note_id": "nb97407a6da",
@@ -12929,9 +13052,9 @@ const WRITEUPS2027 = {
     "url": "https://razzball.com/top-50-dynasty-second-basemen-for-2027-fantasy-baseball/"
    }
   ],
-  "as_of": "2026-12-03",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "Richie Palacios",
   "team": "TBR",
   "elig": "2B"
@@ -13028,8 +13151,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-09",
+  "textLong": "The Padres drafted right-hander River Ryan in the 11th round in 2021 and traded him to the Dodgers for Matt Beaty on March 28, 2022. He broke out in 2023 and reached Triple-A that year. In 2024 he made four starts for Los Angeles with a 1.33 ERA before an elbow problem led to Tommy John surgery, which cost him all of 2025.\n\nHe returned in 2026 at Triple-A Oklahoma City, but hamstring injuries put him on the injured list twice, and he posted a 4.46 ERA with 43 strikeouts in 36 1/3 innings. On Aug. 2, Detroit traded Tarik Skubal to the Dodgers for Ryan, outfielder Zyhir Hope and right-hander Brady Smith. Ryan was on the injured list when the deal was made. After two short starts at Triple-A Toledo, he made his Tigers debut on Sept. 21, threw three scoreless innings and touched 98.1 mph. He finished with six strikeouts in 4 1/3 big-league innings.\n\nHis arsenal runs deep: a high-spin 97 mph fastball, a 94 mph cutter, a tight 91 mph slider, a sinker, a buckling curveball and a developing changeup. He walked about two batters per nine in 2026. Injuries have limited him over three years, which is why he's still a prospect at 28.\n\nRyan finished September healthy and will compete for a spot in Detroit's rotation in spring training. If he stays on the mound, his stuff is good enough for the top of a rotation.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "River Ryan",
   "team": "DET",
   "elig": "SP"
@@ -13075,11 +13201,11 @@ const WRITEUPS2027 = {
   "elig": "RP"
  },
  "p76d6278": {
-  "text": "The Dodgers signed Ortiz as an international free agent on June 2, 2017, and the left-hander spent years developing in their system. On November 16, 2025, Los Angeles traded him to Seattle for Tyler Gough, and he spent 2026 in the Mariners' organization. He has not made his big-league debut yet. Pre-arbitration at 27 and eligible as a reliever, Ortiz is a lefty the Mariners targeted in a trade, and he heads into 2027 as bullpen depth with a chance at his first big-league call-up.",
+  "text": "The Dodgers signed Ortiz as an international free agent out of the Dominican Republic on June 2, 2017, and he spent six minor league seasons in their system. In 2025 he went 5-2 with a 2.73 ERA, 33 walks and 72 strikeouts in 59⅓ innings over 48 appearances, finishing at Triple-A Oklahoma City, and the Dodgers added him to the 40-man roster that November. Seattle acquired the left-hander on November 16, 2025, for minor league right-hander Tyler Gough as a bullpen option. In 2026 he struck out 61 in 49 innings over 43 relief appearances at Triple-A Tacoma and was recalled to Seattle twice. He has not debuted yet, but he is a strikeout lefty on the 40-man roster with a chance at his first call-up in 2027.",
   "sources": [],
-  "as_of": "2026-12-10",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "Robinson Ortiz",
   "team": "SEA",
   "elig": "RP"
@@ -13096,8 +13222,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-04",
+  "textLong": "Roch Cholowsky starred at Hamilton High School in Chandler, Arizona, where he hit .466 with 11 homers as a senior in 2023 and was the Gatorade Arizona Player of the Year. He went undrafted that year only because he was strongly committed to UCLA.\n\nAt UCLA he was a three-year starter and hit 20 or more homers in back-to-back seasons. In 2025, as a sophomore, he was the consensus national college player of the year. As a junior in 2026 he hit .320/.452/.636 with 21 homers in 60 games and walked as often as he struck out, winning Big Ten Player of the Year for the second straight year. The White Sox took him first overall in July and signed him on July 13 for $10,347,500, the largest bonus in draft history.\n\nHe debuted at High-A Winston-Salem in August and hit .195 with a homer in nine games before wrist tendinitis shut him down for the year.\n\nScouts considered him the best defensive player in the 2026 draft. He has a quick first step, smooth actions and an arm that can make any throw. At the plate he rarely chases and posts above-average hard-hit rates, and more loft could unlock 20-homer power.\n\nHe has one of the safest floors of any college shortstop in years, and Colson Montgomery may move to third base to clear shortstop for him in Chicago.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Roch Cholowsky",
   "team": "CHW",
   "elig": "SS"
@@ -13417,8 +13546,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-09",
+  "textLong": "Seattle drafted Ryan Sloan out of a high school in the Chicago suburbs in the second round in 2024, 55th overall, and paid him an over-slot $3 million bonus. The 6-foot-5 right-hander arrived with a mix of stuff and polish that made him one of the most advanced prep arms in his class.\n\nThe Mariners kept a close watch on his workload in 2025, and he threw five full innings only three times in 21 starts. Combined between Single-A Modesto and High-A Everett, he went 3-4 with a 3.73 ERA, 90 strikeouts and 15 walks in 82 innings. An eye procedure cost him the final month. He was clear of restrictions by February 2026.\n\nThe reins came off in 2026. Sloan spent the full year at Double-A Arkansas at 20, one of the youngest pitchers in the Texas League, and represented the AL at the Futures Game. In 22 starts he posted a 3.73 ERA and a 1.13 WHIP with 128 strikeouts and 16 walks in 101 1/3 innings. His fastball sits 95-96 deep into outings, and he can ride it up, cut it in on lefties or sink it for grounders. A kick-changeup and a sweepy slider both flash plus, and his extension and flat approach angle make him hard to pick up.\n\nSeattle's rotation is full, so his 2027 innings will depend on an opening, but the Mariners have said he could arrive at any point. Some evaluators think he may be even better than Kade Anderson.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Ryan Sloan",
   "team": "SEA",
   "elig": "SP"
@@ -13686,7 +13818,7 @@ const WRITEUPS2027 = {
   "elig": "RP"
  },
  "pd3ac94a": {
-  "text": "Basallo's 18 homers were the second-most ever by a rookie catcher 21 or younger, and he didn't turn 22 until August. The line was modest at .222/.291/.406 with 54 RBIs, a 26.6 percent strikeout rate and a 12.1 percent barrel rate, and lefties gave him real trouble, with a 30 wRC+ against them versus 116 against righties, so he may sit some against southpaws. He also played 12 games at first base, and with Adley Rutschman gone, he is the Orioles' catcher of the present and the future.",
+  "text": "Basallo signed with Baltimore out of the Dominican Republic as an international free agent on January 15, 2021, and won the 2023 Carolina League MVP. In 2025 he hit .270/.377/.589 with 23 homers in 76 Triple-A games, debuted August 17 and days later signed an eight-year, $67 million extension. His 18 homers in 2026 were the second-most ever by a rookie catcher 21 or younger, and he hit .248 with 16 homers in the first half before a shoulder injury and a late concussion. He caught 62 games and also served at DH and first base, and the Orioles don't view him as a heavy-workload everyday catcher. At 22, with power and a team-friendly contract, he is the Orioles' catcher of the present and future.",
   "sources": [
    {
     "note_id": "ndc571416dc",
@@ -13717,9 +13849,9 @@ const WRITEUPS2027 = {
     "url": "https://fantasy.fangraphs.com/early-adp-observations-catchers/"
    }
   ],
-  "as_of": "2026-12-09",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "Samuel Basallo",
   "team": "BAL",
   "elig": "C"
@@ -13838,8 +13970,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-09",
+  "textLong": "Texas signed Sebastian Walcott out of the Bahamas in January 2023 for $3.2 million, and scouts already saw him as a future best player ever from the islands. His loudest tools are double-plus raw power and a cannon arm. He reached Double-A Frisco at 18, played in the 2024 Futures Game, and spent all of 2025 there as one of the youngest regulars in the Texas League. He hit .255/.355/.386 with 13 homers, 32 steals and 70 walks in 124 games.\n\nThe plan was a 2026 big-league debut at 20. Instead, arm fatigue shut him down after one game in the 2025 Arizona Fall League, and in February he had internal brace surgery on his throwing elbow. He missed the first three and a half months of the season, then came back as a DH and raked, hitting .322/.398/.586 with nine homers in 37 games at Frisco. He returned to shortstop on the final weekend and finished with a week at Triple-A Round Rock. Back in the Fall League, he hit .303 and had its best infield arm, and he began cross-training in the outfield. The knocks are some swing-and-miss and not enough lift on his hardest contact, but his pull-heavy approach, his eye and underrated speed help.\n\nWalcott should get a look in spring training for at-bats in Texas. He is a 21-year-old shortstop with 70-grade power and the speed to steal 30 bases, and every hard grounder that turns into a fly ball raises his ceiling.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Sebastian Walcott",
   "team": "TEX",
   "elig": "SS"
@@ -14399,8 +14534,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-04",
+  "textLong": "Taitn Gray is only the second player ever drafted out of Dallas Center-Grimes High School in Iowa. Tampa Bay took him in the third round in 2025, and he signed for $918,300. He was Iowa's Gatorade Player of the Year and was drafted as a catcher, and he had some of the best high school power in his class, posting the top bat speeds at the Super 60 Showcase.\n\nThe switch-hitter has massive power from both sides, with a smoother swing from the left. In 2026 he hit a ball 113 mph at 18, something only 54 major leaguers did that year.\n\nHe tore up Single-A Charleston early in 2026, then underwent elbow surgery to remove bone chips midseason and missed six weeks. Even so, he hit .296/.389/.462 with eight homers, 13 steals and 40 walks in 76 games at Charleston, and he finished the year mostly as a designated hitter. He doesn't show the contact or platoon problems that hold back so many young power hitters.\n\nGray is listed at catcher, but he has moved to first base, where he's likely to stay, and he could also see time in left field. He's a surprisingly good athlete for 6-foot-4, and though he's a plus runner now, his speed will likely fade. His present power is modest, but with his frame and bat speed he's expected to grow into plus power as he learns to elevate. He's a teenage switch-hitter with elite raw power.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Taitn Gray",
   "team": "TBR",
   "elig": "C"
@@ -14587,8 +14725,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-04",
+  "textLong": "Theo Gillen's high school career at Westlake High School in Austin was interrupted by a torn labrum and a knee injury. Tampa Bay still took him 18th overall in 2024 and signed him on July 26 for $4,372,900, full slot value. The shoulder took something off his arm, so he moved from the infield to center field as a pro.\n\nHis first full season, in 2025, was split by injuries. A calf problem delayed his start, and an injury on a slide ended his year in mid-August. In between, he was one of Single-A's most productive hitters, batting .267/.433/.387 with 36 steals at Charleston.\n\nHealthy in 2026, he broke out at 20. He hit .342/.449/.589 with 12 homers in 57 games at High-A Bowling Green, then was promoted to Double-A Montgomery in June and finished at .288/.390/.504 with 10 homers. His combined line was .315/.419/.546 with 22 homers and 44 steals, against pitchers who averaged nearly four years older. He played in the Futures Game and graded as a plus defender in center. His 20 percent walk rate from 2025 settled at a more sustainable 14 percent, and his strikeout rate dropped to 22 percent as he kept refusing pitches outside the zone.\n\nGillen plays center field. His debut date depends on how aggressive the Rays want to be, and few players stand in his way. He has plus hit, power and speed tools and turns 21 before 2027, a true five-category talent.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Theo Gillen",
   "team": "TBR",
   "elig": "OF"
@@ -14667,11 +14808,11 @@ const WRITEUPS2027 = {
   "elig": "RP"
  },
  "pe8f6e0b": {
-  "text": "\"Tommy Tanks\" finished his LSU career with 75 home runs, eighth in Division I history, and helped the Tigers win the 2023 national title. The Athletics made him the first pick of the second round in 2024 and paid him a $3 million bonus. White reached the majors when the second half of 2026 began and hit .254 with three homers in 56 games while getting time at both corner infield spots. The power that made him a college legend hasn't shown up yet in the majors, but he is still only 24, pre-arbitration, and eligible at first and third base. A full spring could earn him regular at-bats in the A's lineup.",
+  "text": "\"Tommy Tanks\" set the NCAA freshman record with 27 homers at NC State, then transferred to LSU, where he led the nation with 105 RBIs and helped the Tigers win the 2023 national title. He finished college with 75 home runs, eighth in Division I history. The Athletics made him the first pick of the second round in 2024 and paid him a $3 million bonus. He debuted July 17, 2026, and hit .254 with three homers in 56 games, playing first base and third base. The college power hasn't shown up in the majors yet, but he is only 24 and eligible at first and third, and a full spring could earn him regular at-bats in the A's lineup.",
   "sources": [],
-  "as_of": "2026-12-10",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "Tommy White",
   "team": "ATH",
   "elig": "1B/3B"
@@ -14722,11 +14863,11 @@ const WRITEUPS2027 = {
   "elig": "2B"
  },
  "pf7a4ba0": {
-  "text": "Tampa Bay drafted Martin in the third round in 2022 out of Oklahoma State, 104th overall, and paid him $586,200. He split 2025 between Tampa Bay's upper levels and debuted with the Rays on April 20, 2026. The Angels claimed him off waivers on August 15, and he finished the year with a 4.11 ERA over 15.1 innings in eight appearances. Pre-arbitration at 27, Martin is listed among the Angels' bullpen options, and the right-hander heads to camp with a chance to secure a spot.",
+  "text": "Tampa Bay drafted Martin in the third round in 2022 out of Oklahoma State and signed him for $586,200. He struck out 131 in 110 innings at Single-A in 2023 and moved to the bullpen in 2025, posting a 3.21 ERA with 55 strikeouts and three saves in 53⅓ innings between Double-A and Triple-A. He debuted with the Rays on April 20, 2026, taking the roster spot of Mason Englert, who went on the injured list. The Angels claimed him off waivers August 15, and he finished with a 4.11 ERA over 15⅓ innings in eight appearances. The 6-foot-5 right-hander is listed among the Angels' bullpen options, and he heads to camp with a chance to secure a spot.",
   "sources": [],
-  "as_of": "2026-12-10",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "Trevor Martin",
   "team": "LAA",
   "elig": "RP"
@@ -14861,7 +15002,7 @@ const WRITEUPS2027 = {
   "elig": "1B"
  },
  "p3b1287f": {
-  "text": "Melton got a taste of the majors in 2025, going 3-2 with a 2.76 ERA in 20 games, four of them starts. In 2026 he became a mainstay in Detroit's rotation, again posting a 2.76 ERA, with a 1.128 WHIP over 20 starts and 114.1 innings. He does not rack up strikeouts, but he limits walks and hits. Detroit has locked him up with a six-year, $46.5 million contract covering 2027-32, with a 2033 club option.",
+  "text": "Detroit drafted Melton in the fourth round in 2022 out of San Diego State. He debuted in 2025 and went 3-2 with a 2.76 ERA in 20 games, four of them starts. In 2026 he became a mainstay in the rotation, going 8-5 with a 2.76 ERA over 20 starts and 114⅓ innings, with 94 strikeouts and 37 walks. He opened 7-1 with a 1.49 ERA over his first 14 starts, including a 20-inning stretch without an earned run from July 28 to August 9, and he has been given a clean bill of health. Detroit locked him up in November with a six-year, $46.5 million contract covering 2027-32 and a 2033 club option. Melton joins Jackson Jobe, River Ryan and Framber Valdez in the 2027 rotation plans.",
   "sources": [
    {
     "note_id": "n0c9779d425",
@@ -14871,9 +15012,9 @@ const WRITEUPS2027 = {
     "url": "https://razzball.com/top-100-dynasty-starting-pitchers-for-2027-fantasy-baseball/"
    }
   ],
-  "as_of": "2026-12-03",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "Troy Melton",
   "team": "DET",
   "elig": "SP"
@@ -14889,11 +15030,11 @@ const WRITEUPS2027 = {
   "elig": "RP"
  },
  "pcb5c742": {
-  "text": "The Pirates signed Cheng out of Pu-Men High School in Taiwan in 2019 for $380,000. He debuted on April 9, 2025, the 18th Taiwanese player in MLB history. That offseason the Rays, Mets and Nationals each claimed him on waivers before Boston did in February 2026. He hit for the cycle at Triple-A and batted .256 in 14 big-league games, drawing notice for his defense, speed and bunting. Boston traded him to Detroit for cash on October 29, and the Tigers designated him on November 27. The lockout has frozen his status while he plays winter ball in Puerto Rico. A 25-year-old plus defender, Cheng could be claimed or signed as middle-infield depth for 2027.",
+  "text": "The Pirates signed Cheng out of Pu-Men High School in Taiwan in 2019 for $380,000, and he won gold with Chinese Taipei at the U-18 World Cup. He debuted April 9, 2025, the 18th Taiwanese player in MLB history. Early in 2026 the Rays, Mets, Nationals and Red Sox each claimed him on waivers within about a month, and he hit for the cycle at Triple-A Worcester on April 10. He batted .256 in 14 big-league games with Boston, drawing notice for his defense, speed and bunting. Boston traded him to Detroit for cash October 29, and the Tigers designated him November 27; the lockout has frozen his status while he plays winter ball for Santurce. A 25-year-old plus defender eligible at shortstop, Cheng is a glove teams value.",
   "sources": [],
-  "as_of": "2026-12-10",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "Tsung-Che Cheng",
   "team": "DET",
   "elig": "SS"
@@ -14930,8 +15071,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-04",
+  "textLong": "Tyler Bremner went undrafted out of high school in 2022 and went to UC Santa Barbara, where he grew into a top prospect. Over three seasons with the Gauchos he went 21-9 with a 3.58 ERA and 295 strikeouts. As a junior in 2025 he posted a 3.49 ERA, struck out 35.6 percent of hitters and walked just 6.1 percent, leaning on a mid-90s sinking fastball and a plus changeup.\n\nThe Angels took him second overall in July 2025 and signed him on July 18 for $7,689,525.\n\nHis first full season, in 2026, was uneven but promising, as illness and fatigue slowed him. He made 14 starts at High-A Tri-City with a 4.28 ERA, then moved up to Double-A Rocket City and posted a 4.44 ERA in five starts. In all he had a 4.33 ERA with 100 strikeouts and 27 walks in 72 2/3 innings, 12.4 strikeouts per nine. His 3.46 FIP led all Angels minor leaguers, which suggests the ERA undersold him.\n\nThe next step is pitching deeper into games and building on that innings total, with a full offseason of strength work behind him. The Angels have openings in their rotation, and he has a clear path to Anaheim in 2027. He's 22, with a strikeout rate that plays at any level.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Tyler Bremner",
   "team": "LAA",
   "elig": "SP"
@@ -15016,11 +15160,11 @@ const WRITEUPS2027 = {
   "elig": "RP"
  },
  "p2e44158": {
-  "text": "Pittsburgh drafted Samaniego in the 15th round in 2021 out of South Alabama, and he pitched in the Arizona Fall League. Boston acquired him on December 4, 2025, with Johan Oviedo and Adonys Guzman for Jhostynxon Garcia and Jesus Travieso. The left-hander debuted on April 8, 2026, and posted a 2.66 ERA in 20 appearances. Pre-arbitration at 28, Samaniego showed he can get big-league hitters out, and a lefty with a solid rookie year has a real chance to stick in Boston's bullpen in 2027.",
+  "text": "Pittsburgh drafted Samaniego in the 15th round in 2021 out of South Alabama, and he worked in relief through Double-A, pitching in the 2023 Arizona Fall League. An internal brace procedure cost him the second half of 2024. The Pirates added him to the 40-man roster in November 2025, and Boston acquired him on December 4, 2025, with Johan Oviedo and Adonys Guzman for Jhostynxon García and Jesús Travieso. The 6-foot-4 left-hander debuted April 8, 2026, and posted a 2.66 ERA with 17 strikeouts in 20⅓ innings over 20 appearances. Samaniego showed he can get big-league hitters out, and a lefty with a solid rookie year has a real chance to stick in Boston's bullpen in 2027.",
   "sources": [],
-  "as_of": "2026-12-10",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "Tyler Samaniego",
   "team": "BOS",
   "elig": "RP"
@@ -15178,8 +15322,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-06",
+  "textLong": "Vahn Lackey was a late bloomer. As a Georgia high schooler he didn't get a Division I offer until his senior year in 2023. He got better every season at Georgia Tech. As a sophomore in 2025 he hit .347 with 18 steals. As the starting catcher in 2026 he hit .397/.519/.772 with 20 homers and 15 steals, and he became the best catching prospect in the draft.\n\nMinnesota took him third overall in July 2026, its highest pick since Royce Lewis in 2017, and signed him for $9,497,500, a Twins record.\n\nHe debuted at Single-A Fort Myers and struggled, hitting .204 in 15 games. After a promotion to High-A Cedar Rapids, he hit .316/.500/.500 in 10 games. His combined line was .250/.435/.424 with three homers, 13 steals in 15 tries, 28 walks and 24 strikeouts.\n\nLackey is unusually athletic for a catcher. He's a plus runner once he gets going, and his arm has reportedly touched 97 mph off the mound. He rarely misses a fastball, sprays contact to all fields and has the plus raw power for 25-30 homers. The question is whether his busy right-handed setup holds up against upper-level pitching.\n\nA catcher who can hit for power, steal bases and get on base like this is rare.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Vahn Lackey",
   "team": "MIN",
   "elig": "C"
@@ -15287,7 +15434,7 @@ const WRITEUPS2027 = {
   "elig": "OF"
  },
  "p7b8f2ab": {
-  "text": "Caratini knows his role and does it about as well as expected. He hit .220 with seven homers and 44 RBI in 106 games for Minnesota in 2026. He can play first base as well as catch, which has kept him at 114 and 106 games the last two seasons, and he is a very good depth player in deep leagues. He is in the final year of a two-year, $14 million contract, earning $6.5 million in 2027, with a 2028 mutual option.",
+  "text": "Atlanta drafted Caratini in the second round in 2013 out of Miami Dade College, and he went to the Cubs in 2014 for Emilio Bonifacio and James Russell. A switch-hitter, he caught two no-hitters in succession for different clubs, with the Cubs and then the Padres, and later played for Milwaukee and Houston, hitting .259 with a career-high 12 homers for the Astros in 2025. Minnesota signed him in January to a two-year, $14 million contract with a 2028 mutual option, to split catcher duties with Ryan Jeffers. He hit .220 with seven homers and 44 RBI in 106 games in 2026. He can also play first base, and as a backup catcher with a higher offensive floor than most, he is a very good depth player in deep leagues.",
   "sources": [
    {
     "note_id": "nb8024cd4a4",
@@ -15297,9 +15444,9 @@ const WRITEUPS2027 = {
     "url": "https://razzball.com/top-50-dynasty-catchers-for-2027-fantasy-baseball/"
    }
   ],
-  "as_of": "2026-12-03",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "Victor Caratini",
   "team": "MIN",
   "elig": "C/1B"
@@ -15528,8 +15675,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-09",
+  "textLong": "Minnesota took outfielder Walker Jenkins fifth overall in 2023 and signed him for $7,144,200. He has hit at every level since, with an advanced feel for the strike zone and tools that point to 30-homer power and speed, but staying on the field has been his challenge.\n\nInjuries limited him again in 2025. When he played, he hit .309/.426/.487 with seven homers and 11 steals in 52 games at Double-A Wichita, then batted .242 in 23 games at Triple-A St. Paul. He opened 2026 on the injured list and spent another stretch on it from early May to late June. Once healthy, he put together the best run of his career. At St. Paul he hit .308/.407/.532 with 12 homers and 17 steals in 69 games, with a 13.4 percent walk rate and a 15.4 percent strikeout rate at 21.\n\nMinnesota called him up on Aug. 28. He went 4-for-45 in his first 16 games, then finished with 15 hits in his last 39 at-bats, three of them homers. He ended at .226 with four homers in 26 games, holding his strikeout rate at 20.4 percent. Around Oct. 1 he had arthroscopic surgery on his right elbow to remove a bone chip and a spur, and he is expected to be a full go for spring training.\n\nMinnesota has several outfield options, but already promoted and healthy, Jenkins could be a .300 hitter with power and speed.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Walker Jenkins",
   "team": "MIN",
   "elig": "OF"
@@ -15674,11 +15824,11 @@ const WRITEUPS2027 = {
   "elig": "SS"
  },
  "pf4902b4": {
-  "text": "MacIver was a Cape Cod League all-star in 2017 with Wareham, and Colorado drafted him in the ninth round in 2018 out of Washington. He debuted on May 25, 2025, and has three homers and three steals in 33 big-league games. In 2026 he moved from Texas to Toronto in April, was designated for assignment in August, and was claimed by Seattle on August 12. Pre-arbitration at 31 and eligible at catcher, MacIver gives the Mariners catching depth with a chance to win a backup role in 2027.",
+  "text": "MacIver was a 2017 Cape Cod League all-star with Wareham, and Colorado drafted him in the ninth round in 2018 out of Washington. He was voted the best catcher in the South Atlantic League in 2019 and played in the 2021 Futures Game. He signed a minor league deal with the Athletics in December 2024 and debuted May 25, 2025, with three homers and three steals in 33 games. In 2026 he moved from Texas to Toronto in an April cash trade and hit .270/.344/.459 at Triple-A for the Jays, who designated him August 10, and Seattle claimed him August 12. A pre-arbitration right-handed bat who can catch, MacIver gives the Mariners depth and has a chance to win a backup role in 2027.",
   "sources": [],
-  "as_of": "2026-12-10",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "Willie MacIver",
   "team": "SEA",
   "elig": "C"
@@ -15797,11 +15947,11 @@ const WRITEUPS2027 = {
   "elig": "OF"
  },
  "peab72f2": {
-  "text": "Boston drafted Olds in the seventh round in 2021 out of Oklahoma, 196th overall. He spent five years climbing the system before debuting in August 2026, and he made the most of it: a 1.15 ERA with 20 strikeouts and a 29.4% strikeout rate in 15.2 innings over 14 appearances. Pre-arbitration at 28, the right-hander gave the Red Sox a late-season bullpen boost, and that kind of strikeout stuff gives him a real chance to win a bullpen job in 2027.",
+  "text": "Olds was the top-rated high school player in Oklahoma in 2018 and committed to the University of Oklahoma, and Boston drafted him in the seventh round in 2021, 196th overall. He spent five years climbing the system, moved to the bullpen by 2024 and struck out 109 that year. At Triple-A Worcester in 2026 he struck out 74 with five saves in 39 appearances before Boston selected his contract and he debuted August 17. He made the most of it: a 1.15 ERA with 20 strikeouts and a 29.4% strikeout rate in 15⅔ innings over 14 appearances. The right-hander gave the Red Sox a late-season bullpen boost, and that kind of strikeout stuff gives him a real chance to win a bullpen job in 2027.",
   "sources": [],
-  "as_of": "2026-12-10",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "Wyatt Olds",
   "team": "BOS",
   "elig": "RP"
@@ -15857,8 +16007,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-09",
+  "textLong": "Xavier Neyens stood out in the 2025 high school class with a physical 6-foot-4 frame, left-handed power rivaled only by Ethan Holiday's, and an extremely patient approach. He posted a .689 on-base percentage as a senior at Mount Vernon High School in Washington. In the Washington state title game he drew four intentional walks and pitched the final four innings for the win. Concerns about his hit tool let him slide to Houston at 21st overall, and the Astros signed him for $4.12 million, the club's largest bonus since Alex Bregman in 2015.\n\nHe made his pro debut at Single-A Fayetteville in 2026. His calling card was patience. He drew 79 walks in 68 games and hit .240/.449/.462 with 14 homers and 16 steals. After a midseason promotion to High-A Asheville, he hit .216/.391/.416 with six homers. The passive approach also brought strikeouts: 33.3 percent at Single-A and 39.1 percent at High-A. Houston has already adjusted his bat path.\n\nHe has at least plus-plus raw power from strength, leverage and bat speed. He began moving to third base in 2026, and his arm fits there.\n\nHe will likely open 2027 back at Asheville. He has the upside of a left-handed-hitting Austin Riley, a potential 30-homer third baseman.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "long_approved_date": "2026-12-11",
   "name": "Xavier Neyens",
   "team": "HOU",
   "elig": "SS"
@@ -15928,11 +16081,11 @@ const WRITEUPS2027 = {
   "elig": "DH"
  },
  "p92141d7": {
-  "text": "Miami signed Rivera as an international free agent on January 28, 2021, and the right-hander later landed in Baltimore's system. On November 17, 2026, the Athletics acquired him from the Orioles in exchange for minor league right-hander Josiah Romeo and assigned him to Triple-A Las Vegas. He has not made his big-league debut yet. Pre-arbitration at 24 and eligible as a reliever, Rivera is a young arm the A's targeted in a trade, and he heads into 2027 with a chance to earn his first big-league call-up.",
+  "text": "Miami signed Rivera out of the Dominican Republic on January 28, 2021, and he landed in Baltimore's system when the Marlins' Dominican Summer League club traded him to the Orioles in June 2022. He has mostly worked in long relief since, racking up big strikeout totals. At Triple-A in 2026 he used a four-pitch mix, sitting 93-95 mph. On November 17, the Athletics acquired the 6-foot-2 right-hander from the Orioles for minor league right-hander Josiah Romeo, added him to the 40-man roster and assigned him to Triple-A Las Vegas, where he adds multi-inning relief depth. Rivera has not made his big-league debut yet, but at 23 he is a young arm the A's targeted in a trade, with a chance at his first call-up in 2027.",
   "sources": [],
-  "as_of": "2026-12-10",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "Yaqui Rivera",
   "team": "ATH",
   "elig": "RP"
@@ -16014,11 +16167,11 @@ const WRITEUPS2027 = {
   "elig": "OF"
  },
  "p172692e": {
-  "text": "Cleveland signed Gómez as an international free agent in July 2019. The right-hander broke through in 2025, making 27 appearances, 15 of them starts, between High-A Lake County and Double-A Akron, and the Guardians added him to the 40-man roster that November to protect him from the Rule 5 draft. He spent time on the injured list in 2026 before being activated in October. At 25 and eligible as a reliever, Gómez remains on Cleveland's 40-man roster and has a chance to make his big-league debut in 2027.",
+  "text": "Cleveland signed Gómez out of Venezuela as an international free agent in July 2019, and he lost the 2020 season to the pandemic. He broke through in 2025, going 12-2 with a 2.96 ERA, 139 strikeouts and three saves in 121⅔ innings over 27 appearances, 15 of them starts, between High-A Lake County and Double-A Akron. The Guardians added him to the 40-man roster on November 18, 2025. He started 2026 optioned to Triple-A Columbus, spent time on the injured list and was activated in October. At 24 and eligible as a reliever, Gómez remains on Cleveland's 40-man roster, and a strikeout rate like his 2025 gives him a chance to make his big-league debut in 2027.",
   "sources": [],
-  "as_of": "2026-12-10",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris (Steven approved 12/11 8:05 AM ET)",
+  "approved_date": "2026-12-11",
   "name": "Yorman Gómez",
   "team": "CLE",
   "elig": "RP"
