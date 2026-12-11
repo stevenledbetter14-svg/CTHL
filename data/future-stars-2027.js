@@ -1192,6 +1192,27 @@ const FUTURE_STARS_2027 = {
     },
     "source": "NPB.jp player page https://npb.jp/bis/eng/players/31035136.html, note n6453f6639e"
    }
+  },
+  "pf977fae": {
+   "mlbam": 701689,
+   "ranks": {
+    "pipeline": null,
+    "wilson": null,
+    "law": null,
+    "br": null
+   },
+   "avg": null,
+   "displayRank": null,
+   "rookie2027": "Y",
+   "rookieBasis": {
+    "mlbAB": 0,
+    "mlbIP": 0.0,
+    "serviceDays": null,
+    "source": "MLB Stats API people/701689: no MLB debut; CARDS.s has minor league rows only",
+    "checked": "2026-12-11"
+   },
+   "intlLeague": null,
+   "intl2026": null
   }
  },
  "feature": {
@@ -1218,10 +1239,10 @@ const FUTURE_STARS_2027 = {
    }
   ],
   "narrative": [
-   "The headliners start in Seattle. Kade Anderson (Mariners), the third overall pick in 2025 out of LSU, won MLB Pipeline's Pitching Prospect of the Year and jumped from Double-A to seven big league starts, finishing with 10.1 scoreless innings over his last two.  A Rookie of the Year front-runner, MLB.com's Daniel Kramer reports the Mariners plan to open with him in the rotation. Franklin Arias (Red Sox) is the bat with the most buzz: Eastern League MVP, in Triple-A at 20, and a .323/.400/.557 line with 25 homers in 117 games. His arrival in 2027 is highly anticipated, Pipeline calls him a better option than Trevor Story right now. ",
+   "The headliners start in Seattle. Kade Anderson (Mariners), the third overall pick in 2025 out of LSU, won MLB Pipeline's Pitching Prospect of the Year and jumped from Double-A to seven big league starts, finishing with 10.1 scoreless innings over his last two. A Rookie of the Year front-runner, MLB.com's Daniel Kramer reports the Mariners plan to open with him in the rotation. Franklin Arias (Red Sox) is the bat with the most buzz: Eastern League MVP, in Triple-A at 20, and a .323/.400/.557 line with 25 homers in 117 games. His arrival in 2027 is highly anticipated.",
    "Seattle may not be done. Ryan Sloan (Mariners) could arrive \"at any point\" next year, according to Jerry Dipoto. Two more headliners come with medical asterisks. Leo De Vries (A's) played all of 2026 at Double-A as a 19-year-old (.836 OPS, 13 homers, 34 steals in 93 games) but had surgery on a torn right shoulder labrum, and The Athletic's Jim Bowden notes he will still be recovering at the start of the season. Sebastian Walcott (Rangers) lost a likely starting job to internal brace surgery on his throwing elbow, then hit .325/.401/.590 once he could DH and topped Jim Callis' Arizona Fall League Top 30. ",
-   "The depth is where this class could earn its place. Walker Jenkins (Twins) hit .323/.417/.559 in 73 minor league games before a 26-game debut, and Pipeline expects him in the lineup from Opening Day, though he has never topped 100 games. Kaelen Culpepper (Twins) also stayed under the rookie limits after his stretch-run call-up. Ralphy Velazquez (Guardians), whom Pipeline calls baseball's best first base prospect, hit 29 homers across Double-A and Triple-A at 21. Caleb Bonemer (White Sox) led the minors with 69 extra-base hits, and Lazaro Montes (Mariners), Grey's \"Big Blaster,\" got a 21-game look in Seattle. The arms run deep too: River Ryan (Tigers), acquired in the Skubal deal, has a rotation chance out of the gate. Joseph Dzierwa (Orioles) posted a 149-to-30 strikeout-to-walk ratio in 131 Double-A innings. Theo Gillen (Rays), the 18th overall pick in 2024, broke out at 20 with a .315/.419/.546 line, 22 homers and 44 steals between High-A and Double-A and climbed to No. 16 on MLB Pipeline's final 2026 Top 100, and Razzball's The Itch thinks he is \"on track to become a star, and maybe as soon as this season.\" Pipeline and Razzball list a 2027 ETA, while Pitcher List's Jacob Milham says his ETA \"feels safely 2028.\" Ike Irish (Orioles), the 19th overall pick in 2025 out of Auburn, hit .286/.388/.528 with 16 homers and 20 steals in 76 High-A games before a torn meniscus in late July, then hit .328/.439/.507 in 18 Arizona Fall League games. Razzball's The Itch says the left-handed hitter \"could move quickly and debut in 2027 if things break his way,\" while Prospect361's Rich Wilson lists a 2028 ETA.",
-   "The international wave is smaller than last year's, but it has the most unusual pitcher in the class. Kaima Taira (Blue Jays) signed for five years and $80 million out of Seibu after posting a 1.36 ERA over 146 innings, the best mark in NPB. He is listed at 5-foot-8 and about 220 pounds, averaged just under 96 mph on his fastball while touching 99-plus, and threw eight different pitches. The caution, from MLBTR's Darragh McDonald: he \"only has two seasons of experience as a starter, which weren't even consecutive.\" Boston has a quieter arrival. Alec Gamboa left the Dodgers' system for the KBO's Lotte Giants in 2025 and made 19 starts with a 3.58 ERA, then posted a 1.91 ERA over 33 big league innings in 2026 while staying rookie-eligible. Over the Monster's Jacob Roy notes his 62-degree arm angle is among the most vertical in the league.  ",
+   "The depth is where this class could earn its place. Walker Jenkins (Twins) hit .323/.417/.559 in 73 minor league games before a 26-game debut, and Pipeline expects him in the lineup from Opening Day, though he has never topped 100 games. Kaelen Culpepper (Twins) also stayed under the rookie limits after his stretch-run call-up. Ralphy Velazquez (Guardians), whom Pipeline calls baseball's best first base prospect, hit 29 homers across Double-A and Triple-A at 21. Caleb Bonemer (White Sox) led the minors with 69 extra-base hits, and Lazaro Montes (Mariners), Grey's \"Big Blaster,\" got a 21-game look in Seattle. Theo Gillen (Rays), the 18th overall pick in 2024, broke out at 20 with a .315/.419/.546 line, 22 homers and 44 steals between High-A and Double-A. Razzball's The Itch thinks he is \"on track to become a star, and maybe as soon as this season,\" while Pitcher List's Jacob Milham says his ETA \"feels safely 2028.\" Ike Irish (Orioles), the 19th overall pick in 2025 out of Auburn, hit .286/.388/.528 with 16 homers and 20 steals in 76 High-A games before a torn meniscus in late July, then hit .328/.439/.507 in 18 Arizona Fall League games. The arms run deep too: River Ryan (Tigers), acquired in the Skubal deal, has a rotation chance out of the gate, and Joseph Dzierwa (Orioles) posted a 149-to-30 strikeout-to-walk ratio in 131 Double-A innings.",
+   "The international wave is smaller than last year's, but it has the most unusual pitcher in the class. Kaima Taira (Blue Jays) signed for five years and $80 million out of Seibu after posting a 1.36 ERA over 146 innings, the best mark in NPB. He is listed at 5-foot-8 and about 220 pounds, averaged just under 96 mph on his fastball while touching 99-plus, and threw eight different pitches. The caution, from MLBTR's Darragh McDonald: he \"only has two seasons of experience as a starter, which weren't even consecutive.\" Boston has a quieter arrival. Alec Gamboa left the Dodgers' system for the KBO's Lotte Giants in 2025 and made 19 starts with a 3.58 ERA, then posted a 1.91 ERA over 33 big league innings in 2026 while staying rookie-eligible.",
    "No one is calling this class an all-time great yet. It does have something 2026 lacked: a front-line pitcher the writers agree is ready on Opening Day, and a shortstop most of them think can't be kept down much longer."
   ],
   "sources": [

@@ -5925,7 +5925,7 @@ const WRITEUPS2027 = {
   "elig": "RP"
  },
  "pdc823df": {
-  "text": "Arias, the Eastern League MVP, reached Triple-A at 20 and hit .323/.400/.557 with 25 homers and nine steals in 117 games across Double-A and Triple-A, striking out just 14.2 percent of the time. MLB Pipeline calls him a better option than Trevor Story entering 2027 on both sides of the ball. Not everyone is sold: a Red Sox scout told Razzball's Grey, \"He won't translate one to one and he's very slow,\" and wasn't sure he would break camp. Grey's comp is Zach Neto with more average, and he wonders whether Boston rolls Story out until July before turning short over to Arias.",
+  "text": "Arias, the Eastern League MVP, reached Triple-A at 20 and hit .323/.400/.557 with 25 homers and nine steals in 117 games across Double-A and Triple-A, striking out just 14.2 percent of the time. Not everyone is sold: a Red Sox scout told Razzball's Grey, \"He won't translate one to one and he's very slow,\" and wasn't sure he would break camp. Grey's comp is Zach Neto with more average, and he wonders whether Boston rolls Trevor Story out until July before turning short over to Arias.",
   "sources": [
    {
     "note_id": "n79c732d321",
@@ -13857,8 +13857,15 @@ const WRITEUPS2027 = {
   "elig": "C"
  },
  "pa062728": {
-  "text": "Samy Natera Jr. was a 17th-round find for the Angels in 2022 out of New Mexico State, signing for $125,000. He posted a team-low ERA in the 2024 Arizona Fall League, and the Angels called him up in June 2026. He struck out 48 batters in 31.2 innings with a 3.13 ERA, a 1.11 WHIP and three saves over 28 games. He is pre-arbitration with all three options left. He is one of the key holdovers in a bullpen the Angels are overhauling, alongside Ben Joyce, Ryan Watson and Tayler Saucedo. A lefty whiffing 13 per nine innings has the stuff to pitch late innings in 2027.",
+  "text": "Samy Natera Jr. was a 17th-round find for the Angels in 2022 out of New Mexico State, signing for $125,000. The Angels called him up in June 2026, and he struck out 48 batters in 31.2 innings with a 3.13 ERA, a 1.11 WHIP and three saves over 28 games, working into the late-inning mix with Ben Joyce. Forearm inflammation ended his season two weeks early, and on December 10 he had Tommy John surgery with an internal brace, which likely costs him most or all of 2027. He is pre-arbitration with all three options left. His 2027 playing time is a real worry, but a lefty missing bats at 13 per nine is a name to circle for 2028 and 2029.",
   "sources": [
+   {
+    "note_id": "",
+    "article_date": "2026-12-10",
+    "source": "MLB Trade Rumors",
+    "author": "Charlie Wright",
+    "url": "https://www.mlbtraderumors.com/2026/12/angels-samy-natera-undergoes-tommy-john-surgery.html"
+   },
    {
     "note_id": "n7d35fc30f6",
     "article_date": "2026-10-08",
@@ -13867,9 +13874,9 @@ const WRITEUPS2027 = {
     "url": "https://razzball.com/top-50-dynasty-relievers-for-2027-fantasy-baseball/"
    }
   ],
-  "as_of": "2026-12-03",
-  "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
-  "approved_date": "2026-12-10",
+  "as_of": "2026-12-11",
+  "approved_by": "Eno Saris",
+  "approved_date": "2026-12-11",
   "name": "Samy Natera Jr.",
   "team": "LAA",
   "elig": "RP"
@@ -15371,8 +15378,11 @@ const WRITEUPS2027 = {
    }
   ],
   "as_of": "2026-12-09",
+  "textLong": "Vance Honeycutt is a right-handed-hitting center fielder out of the University of North Carolina who pairs power and speed with standout defense. Baltimore drafted him 22nd overall in 2024 and signed him for an over-slot $4 million, though questions about his swing-and-miss followed him.\n\nHis first full season, in 2025, was rough: .171/.284/.275 in 101 games at High-A Aberdeen, with five homers, 32 steals and a 41 percent strikeout rate.\n\nHe was back at High-A Frederick in 2026, hitting .182 with 10 homers before a left oblique strain in July. Promoted to Double-A Chesapeake in mid-August, he looked like a different hitter: .288/.381/.616 with five homers and 10 steals in 20 games, his strikeout rate down to 25 percent. He carried it into the Arizona Fall League, hitting .261/.507/.522 with 23 walks and nine steals in 15 games, and was named its Defensive Player of the Year. Some evaluators consider him the best defensive outfielder in the minors.\n\nHe has yet to reach the majors and is not on Baltimore's 40-man roster, so he has no service time and is still on the deal he signed for that bonus. Big-league playing time in 2027 is the worry: his path runs through the upper minors, and 2027 is a make-or-break year for his bat. If the contact gains hold, 2028 and 2029 are when his 30-30 upside and Gold Glove-caliber defense could reach Baltimore.",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
   "approved_date": "2026-12-10",
+  "long_approved_by": "Eno Saris",
+  "long_approved_date": "2026-12-11",
   "name": "Vance Honeycutt",
   "team": "BAL",
   "elig": "OF"

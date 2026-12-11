@@ -1512,6 +1512,8 @@ function migrate(){
 
 /* ROTOID: moved to data/rotoid.js (loaded before this script). */
 function rotoUrl(p){
+  // 12/11/2026: full-URL overrides (NBC pages served without /mlb/) win over the slug/id paths.
+  if(typeof ROTOURL!=='undefined'){ const o=ROTOURL[knorm(p.name)]; if(o) return {url:o, direct:true}; }
   const r = (p.rwId&&p.rwSlug) ? [p.rwSlug,p.rwId] : ROTOID[knorm(p.name)];
   // fallback used to be an nbcsports search URL, but that lands on a dead
   // Rotoworld search page — 2026-08-07, Steven confirmed the site's own
