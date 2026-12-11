@@ -3702,6 +3702,7 @@ function renderFutureStars(){
   if(L) L.innerHTML = left.join('');
   if(R) R.innerHTML = right.join('');
   fsLayoutMasonry();
+  fsObserveMasonry();
 }
 
 /* 12/11 text-only: desktop masonry rows. Even entries stay left, odd stay right, so
@@ -3730,6 +3731,18 @@ function fsLayoutMasonry(){
   const wide = matchMedia('(min-width:1001px)').matches && V && V.classList.contains('active');
   if(!wide){ fsClearMasonry(L); fsClearMasonry(R); return; }
   fsMasonryCol(L); fsMasonryCol(R);
+}
+/* Re-run the layout whenever an entry changes size (web fonts finishing late, text reflow),
+   so the first-paint measurements can never leave uneven gaps behind. */
+let fsMasonryRO = null, fsMasonryROT = 0;
+function fsObserveMasonry(){
+  if(typeof ResizeObserver === 'undefined') return;
+  if(!fsMasonryRO) fsMasonryRO = new ResizeObserver(() => {
+    cancelAnimationFrame(fsMasonryROT);
+    fsMasonryROT = requestAnimationFrame(fsLayoutMasonry);
+  });
+  fsMasonryRO.disconnect();
+  document.querySelectorAll('#fsGrid .fs-entry').forEach(el => fsMasonryRO.observe(el));
 }
 let fsResizeT = 0;
 window.addEventListener('resize', () => { clearTimeout(fsResizeT); fsResizeT = setTimeout(fsLayoutMasonry, 120); });
