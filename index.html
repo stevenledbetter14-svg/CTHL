@@ -154,6 +154,11 @@ label{font-size:14.5px;color:var(--dim)}
 .mc-th{font-size:12px;font-weight:800;text-align:center;color:var(--navy);padding:3px 2px;background:#eef2f7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mc-cell{font-size:12px;line-height:1.25;padding:2px 4px;border-top:1px solid #eee;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mc-cell:hover{background:#f0f6ff}
+/* 2026-12-11 (Eno review): long names pushed the price out of the cell. The name
+   ellipsizes on its own; the price never shrinks and is always fully shown. */
+.mc-cell{display:flex;align-items:baseline;gap:4px;overflow:hidden}
+.mc-cell .mc-nm{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mc-cell .mc-pr{flex:0 0 auto;white-space:nowrap}
 .mc-cell .lock{font-size:11px}
 @media(min-width:901px){
   body:has(#view-money.active){height:100vh;display:flex;flex-direction:column}
@@ -2796,7 +2801,7 @@ function renderLog(){
     html+=`<div class="mc-col"><div class="mc-th" title="${e(t)}">${e(ownerAbbr(t))}</div>`;
     by[t].forEach(k=>{
       const lock=k.keeper?'<span class="lock">🔒</span> ':'';
-      html+=`<div class="mc-cell" data-pid="${e(k.pid)}" title="${e(k.name)} — click to fix" onclick="logClick(this.dataset.pid)">${lock}${e(k.name)} <b>$${k.price}</b></div>`;
+      html+=`<div class="mc-cell" data-pid="${e(k.pid)}" title="${e(k.name)} — click to fix" onclick="logClick(this.dataset.pid)"><span class="mc-nm">${lock}${e(k.name)}</span><b class="mc-pr">$${k.price}</b></div>`;
     });
     html+='</div>';
   });

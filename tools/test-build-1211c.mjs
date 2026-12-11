@@ -59,6 +59,8 @@ const CORS = [
   { name: 'Content-Type', value: 'application/json' }
 ];
 ws.on('message', m => { const d = JSON.parse(m);
+  /* an alert() (e.g. the offline-entries notice) blocks the page and hangs evaluate; dismiss it */
+  if(d.method === 'Page.javascriptDialogOpening'){ console.log('dialog dismissed: ' + String(d.params.message).split('\n')[0]); send('Page.handleJavaScriptDialog', { accept: true }); }
   if(d.id && pend[d.id]){ pend[d.id](d); delete pend[d.id]; }
   if(d.method === 'Fetch.requestPaused'){
     const url = d.params.request.url, requestId = d.params.requestId, method = d.params.request.method || 'GET';
@@ -285,6 +287,54 @@ ok(!tap.err && tap.after === tap.slot && tap.after !== tap.before && tap.saves >
   'tap player then tap slot moves him and calls save()', JSON.stringify(tap));
 ok(!tap.err && tap.wrote.some(w => /^PATCH |^PUT /.test(w)),
   'tap move calls the stubbed write (PATCH or PUT)', JSON.stringify(tap.wrote));
+
+/* Money Check pick log (Eno review 12/11): add auction sales with long names
+   in page memory only, then every auction cell must show its full price. */
+const logCheck = async (W, H, mob) => {
+  await send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: 1, mobile: mob });
+  await ev(`(()=>{
+    const und = S.players.filter(p=>!p.pick).sort((a,b)=>b.name.length-a.name.length).slice(0, 20);
+    und.forEach((p,i)=>{ const team=S.settings.teams[i % S.settings.teams.length]; const price=10+i;
+      p.pick={team,price,keeper:false,taxi:false};
+      S.picks.push({pid:p.id,name:p.name,team,price,keeper:false,taxi:false,t:Date.now()+i}); });
+    if(!Array.isArray(S.picks)) S.picks = Object.values(S.picks).filter(k=>k && k.pid!=null);
+    renderAll(); show('money'); return 1; })()`);
+  await sleep(500);
+  /* the offline-entries alert can coincide with the room state being re-applied,
+     which drops the in-memory sales; add them again if they are gone */
+  const left = await ev(`S.picks.filter(k=>k&&k.pid!=null&&!k.keeper&&!k.taxi).length`);
+  if(left < 20){
+    await ev(`(()=>{
+      const und = S.players.filter(p=>!p.pick).sort((a,b)=>b.name.length-a.name.length).slice(0, 20);
+      und.forEach((p,i)=>{ const team=S.settings.teams[i % S.settings.teams.length]; const price=10+i;
+        p.pick={team,price,keeper:false,taxi:false};
+        S.picks.push({pid:p.id,name:p.name,team,price,keeper:false,taxi:false,t:Date.now()+i}); });
+      renderAll(); show('money'); return 1; })()`);
+    await sleep(400);
+  }
+  return ev(`(()=>{
+    const cells=[...document.querySelectorAll('#log .mc-cell')];
+    const auc=cells.filter(c=>{ const k=S.picks.find(x=>x&&x.pid!=null&&String(x.pid)===String(c.dataset.pid)); return k && !k.keeper && !k.taxi; });
+    const bad=[];
+    auc.forEach(c=>{
+      const k=S.picks.find(x=>String(x.pid)===String(c.dataset.pid));
+      const pr=c.querySelector('.mc-pr'); const cr=c.getBoundingClientRect();
+      if(!pr){ bad.push(k.name+': no price element'); return; }
+      const r=pr.getBoundingClientRect();
+      const full = pr.textContent.trim()==='$'+k.price && pr.scrollWidth<=pr.clientWidth+1 && r.width>0
+        && r.right<=cr.right+0.5 && r.left>=cr.left-0.5 && r.right<=innerWidth+0.5;
+      if(!full) bad.push(k.name+': '+pr.textContent+' w'+Math.round(r.width)+' right'+Math.round(r.right)+'/'+Math.round(cr.right));
+    });
+    const nmCut=[...document.querySelectorAll('#log .mc-nm')].filter(n=>n.scrollWidth>n.clientWidth+1).length;
+    return { cells: cells.length, auction: auc.length, bad, namesEllipsized: nmCut, sw: document.documentElement.scrollWidth, iw: innerWidth };
+  })()`);
+};
+for (const [W,H,mob] of [[1280,800,false],[390,844,true],[360,780,true]]) {
+  const r = await logCheck(W,H,mob);
+  ok(r && r.auction >= 20 && r.bad.length === 0,
+    `at ${W}px every auction cell in the Money Check pick log shows its price fully visible`, JSON.stringify(r));
+  ok(r && r.sw <= r.iw, `at ${W}px Money Check with auction sales: no horizontal page overflow`, r && `${r.sw} <= ${r.iw}`);
+}
 
 ws.close(); chrome.kill(); srv.close();
 console.log(fails ? `\n${fails} FAIL` : '\nALL PASS');
