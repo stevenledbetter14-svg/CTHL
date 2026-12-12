@@ -36,9 +36,9 @@ ok(Object.keys(FS.players).length === 54 && ranked.length === 51 && nr.length ==
 ok(ranked.map(([, m]) => m.displayRank).every((n, i) => n === i + 1), 'displayRank is 1..51 with no gaps');
 ok(FS.meta && FS.meta.status === 'provisional' && FS.meta.showFeaturePlaceholder === false, 'meta is provisional and the placeholder flag is off');
 
-const tagAt = html.indexOf('data/future-stars-2027.js?v=2026.12.11-3');
+const tagAt = html.indexOf('data/future-stars-2027.js?v=2026.12.11-4');
 const appAt = html.indexOf('if(DATA_FAIL) throw');
-ok(tagAt > 0 && appAt > tagAt, 'future-stars script tag is before the app script, ?v=2026.12.11-3');
+ok(tagAt > 0 && appAt > tagAt, 'future-stars script tag is before the app script, ?v=2026.12.11-4');
 ok(html.includes(`'future-stars-2027.js': typeof FUTURE_STARS_2027 !== 'undefined'`), 'data-file guard checks FUTURE_STARS_2027');
 ok(!html.includes('mlbstatic.com/team-logos'), 'index.html does not hotlink mlbstatic.com/team-logos');
 ok(!/img\.mlbstatic\.com\/mlb-photos|\/headshot\/silo/.test(html), 'index.html does not request MLB people headshots');
@@ -53,7 +53,7 @@ ok((html.split('function writeupDraft(id)').length === 2) && html.includes('retu
 ok(/function renderAll\(\)\{[\s\S]*?renderFutureStars/.test(html), 'renderAll calls renderFutureStars');
 ok(fs.existsSync(path.join(ROOT, 'data/no-photo.svg')), 'data/no-photo.svg remains on disk (unused; nothing else referenced it)');
 ok(fs.existsSync(path.join(ROOT, 'data/fonts/LobsterTwo-BoldItalic.woff2')), 'banner wordmark font is the woff2');
-ok(html.includes("font-family:'Lobster Two'") && html.includes('LobsterTwo-BoldItalic.woff2?v=2026.12.11-3'), 'banner loads Lobster Two from data/fonts');
+ok(html.includes("font-family:'Lobster Two'") && html.includes('LobsterTwo-BoldItalic.woff2?v=2026.12.11-4'), 'banner loads Lobster Two from data/fonts');
 ok(!/#view-futures \.fs-srch/.test(html) && !/#view-futures \.fs-srcs/.test(html) && !html.includes('class="fs-srch"') && !html.includes('class="fs-srcs"'),
   'Sources heading/list CSS and markup are gone');
 ok(!html.includes(String(FS.feature.note || '___no_note___').slice(0, 40)), 'feature.note is not copied into index.html');

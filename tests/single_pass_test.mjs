@@ -141,7 +141,7 @@ try {
       blockIds: Object.keys(AAV_2027).length,
       keeperCount: kept.length,
     };`);
-  ok(app.seedVer === '2027-actuals.18', 'SEED_VER 2027-actuals.18', app.seedVer);   // 12/11 build-1211c
+  ok(app.seedVer === '2027-actuals.19', 'SEED_VER 2027-actuals.19', app.seedVer);   // 12/11 build-1211d
 
   const byName = new Map();
   for (const p of app.players) { if (!byName.has(p.name)) byName.set(p.name, []); byName.get(p.name).push(p); }

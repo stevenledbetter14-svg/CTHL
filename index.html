@@ -6,12 +6,12 @@
 <title>CTHL 2027</title>
 <style>
 /* Card-back faces only (2026-11-28). The rest of the app stays on --font. */
-@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.11-3') format('woff2')}
-@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.11-3') format('woff2')}
-@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.11-3') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.11-3') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.11-3') format('woff2')}
-@font-face{font-family:'Lobster Two';font-style:italic;font-weight:700;font-display:swap;src:url('data/fonts/LobsterTwo-BoldItalic.woff2?v=2026.12.11-3') format('woff2')}
+@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.11-4') format('woff2')}
+@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.11-4') format('woff2')}
+@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.11-4') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.11-4') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.11-4') format('woff2')}
+@font-face{font-family:'Lobster Two';font-style:italic;font-weight:700;font-display:swap;src:url('data/fonts/LobsterTwo-BoldItalic.woff2?v=2026.12.11-4') format('woff2')}
 :root{
   --bg:#f2f3f5; --panel:#ffffff; --panel2:#f4f6f8; --line:#d9dbde;
   --text:#232323; --dim:#757678; --accent:#004ace; --navy:#00259e; --link:#3787d9;
@@ -1250,22 +1250,22 @@ a{color:var(--link)}
      club logos, card write-ups) lives in data/*.js: one plain script each, loaded in order
      before the app. Every ?v= below must equal APP_VER: bump them together on
      each deploy so a browser never runs new code on an old cached data file. -->
-<script src="data/seed-2027.js?v=2026.12.11-3"></script>
-<script src="data/aav-2027.js?v=2026.12.11-3"></script>
-<script src="data/cards-2027.js?v=2026.12.11-3"></script>
-<script src="data/keepers-2027.js?v=2026.12.11-3"></script>
-<script src="data/rotoid.js?v=2026.12.11-3"></script>
-<script src="data/logos.js?v=2026.12.11-3"></script>
-<script src="data/writeups-2027.js?v=2026.12.11-3"></script>
-<script src="data/bio-2027.js?v=2026.12.11-3"></script>
-<script src="data/prospects-2027.js?v=2026.12.11-3"></script>
-<script src="data/future-stars-2027.js?v=2026.12.11-3"></script>
+<script src="data/seed-2027.js?v=2026.12.11-4"></script>
+<script src="data/aav-2027.js?v=2026.12.11-4"></script>
+<script src="data/cards-2027.js?v=2026.12.11-4"></script>
+<script src="data/keepers-2027.js?v=2026.12.11-4"></script>
+<script src="data/rotoid.js?v=2026.12.11-4"></script>
+<script src="data/logos.js?v=2026.12.11-4"></script>
+<script src="data/writeups-2027.js?v=2026.12.11-4"></script>
+<script src="data/bio-2027.js?v=2026.12.11-4"></script>
+<script src="data/prospects-2027.js?v=2026.12.11-4"></script>
+<script src="data/future-stars-2027.js?v=2026.12.11-4"></script>
 <script>
 /* App build stamp (footer). Bump APP_VER on every deployed build: open pages
    fetch index.html now and then, and a different APP_VER shows the "New
    version" banner. Independent of SEED_VER, which is about the player pool.
    The data <script> tags above carry ?v=<APP_VER>: change them with it. */
-const APP_VER = '2026.12.11-3';
+const APP_VER = '2026.12.11-4';
 document.documentElement.style.setProperty('--card-tex', 'url("data/topps-cardboard-texture-2026-12-03.webp?v=' + APP_VER + '")');
 const APP_BUILT = '2026-12-11';
 /* Data-file guard (2026-11-16). If a data file is missing, failed to load or
@@ -1582,7 +1582,7 @@ function fillMissingBakedKeepers(){
     if(!taken && n < max) S.picks.push(JSON.parse(JSON.stringify(b)));
   });
 }
-const SEED_VER = '2027-actuals.18';
+const SEED_VER = '2027-actuals.19';
 /* APP_VER / APP_BUILT: defined in the data-file guard script above. */
 function seedState(){
   const s = SEED2026 ? JSON.parse(JSON.stringify(SEED2026)) : blankState();
@@ -4432,6 +4432,25 @@ async function pushDelta(){
 }
 
 /* --------------------------------------------------------- inbound merge -- */
+function mergePoolAdds(d){
+  const adds = (d && d.poolAdds && typeof d.poolAdds === 'object') ? d.poolAdds : {};
+  const have = new Set((S.players||[]).map(p => String(p.id)));
+  Object.keys(adds).forEach(k => {
+    const e = adds[k];
+    if(!e || typeof e !== 'object') return;
+    const id = e.id != null ? e.id : k;
+    if(have.has(String(id))) return;
+    S.players.push(Object.assign({}, e, {id:id, pick:null}));
+    have.add(String(id));
+  });
+  const live = new Set();
+  Object.keys(adds).forEach(k => {
+    live.add(String(k));
+    const e = adds[k];
+    if(e && e.id != null) live.add(String(e.id));
+  });
+  S.players = (S.players||[]).filter(p => !p.draftDayAdd || live.has(String(p.id)));
+}
 function applyRemote(d){
   if(!d) return;
 
@@ -4460,6 +4479,10 @@ function applyRemote(d){
     }
     S.taxi  = toArr(d.taxi);
     if(d.hat) S.hat = d.hat;
+    /* /poolAdds is the room's draft-day pool (sale-entry writes it; this app
+       never does). Copy in ids the pool lacks, and drop a local draftDayAdd
+       the room no longer has. addPlayer() rows have no draftDayAdd and stay. */
+    mergePoolAdds(d);
     rebuildPickRefs();
     try{ localStorage.setItem('cthl-auction', JSON.stringify(S)); }catch(e){}
     mirror = snapshot();
@@ -4476,6 +4499,7 @@ function applyRemote(d){
   }
   paint();
 }
+window.applyRemote = applyRemote;
 
 
 /* ----------------------------------------------------- reconnect replay -- */
