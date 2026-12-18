@@ -6,12 +6,12 @@
 <title>CTHL 2027</title>
 <style>
 /* Card-back faces only (2026-11-28). The rest of the app stays on --font. */
-@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.18-3') format('woff2')}
-@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.18-3') format('woff2')}
-@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.18-3') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.18-3') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.18-3') format('woff2')}
-@font-face{font-family:'Lobster Two';font-style:italic;font-weight:700;font-display:swap;src:url('data/fonts/LobsterTwo-BoldItalic.woff2?v=2026.12.18-3') format('woff2')}
+@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.18-4') format('woff2')}
+@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.18-4') format('woff2')}
+@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.18-4') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.18-4') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.18-4') format('woff2')}
+@font-face{font-family:'Lobster Two';font-style:italic;font-weight:700;font-display:swap;src:url('data/fonts/LobsterTwo-BoldItalic.woff2?v=2026.12.18-4') format('woff2')}
 :root{
   --bg:#f2f3f5; --panel:#ffffff; --panel2:#f4f6f8; --line:#d9dbde;
   --text:#232323; --dim:#757678; --accent:#004ace; --navy:#00259e; --link:#3787d9;
@@ -884,11 +884,6 @@ a{color:var(--link)}
 .prac-ban .btn:hover{background:#e0bc3c}
 .prac-notes{background:#fff8e1;color:#3d3208;padding:6px 16px;font-size:12.5px;line-height:1.35;
   border-bottom:1px solid #e2d36a;min-width:0;max-width:100%}
-.op-unlock{display:inline-block;margin:4px 0 0;background:transparent;border:1px solid rgba(255,255,255,.5);
-  color:#f3eed4;font:700 10px/1 var(--font);letter-spacing:.5px;text-transform:uppercase;
-  padding:3px 7px;border-radius:4px;cursor:pointer;vertical-align:middle}
-.op-unlock.on{border-color:#e9b23c;color:#e9b23c}
-#btnOpUnlock[hidden]{display:none}
 .app-toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:300;
   background:var(--navy);color:#fff;border:2px solid #e9b23c;border-radius:8px;padding:9px 16px;
   font-weight:700;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.3);max-width:min(520px,calc(100% - 24px));
@@ -1003,7 +998,6 @@ a{color:var(--link)}
 <body>
 <header>
   <h1 id="hdrTitle">⚾ <span id="hdrMark">CTHL</span> 2027<span id="hdrRoom" hidden>DIAMOND</span>
-    <button type="button" id="btnOpUnlock" class="op-unlock" hidden onclick="askPin()">Operator unlock</button>
   </h1>
   <nav id="nav"></nav>
   <div id="meter"></div>
@@ -1280,11 +1274,6 @@ a{color:var(--link)}
       <p class="muted" style="margin-bottom:10px">CSV of every pick — for entering results into CBS and your records.</p>
       <button class="btn" onclick="exportCSV()">⬇ Download results CSV</button>
     </div>
-    <div class="card" id="opSettingsCard" hidden>
-      <h2>Live room</h2>
-      <p class="muted" id="opState" style="margin-bottom:10px">Read-only</p>
-      <button type="button" class="btn ghost" id="btnOpUnlockSettings" onclick="askPin()">Operator unlock</button>
-    </div>
   </div>
 </div>
 
@@ -1396,22 +1385,22 @@ a{color:var(--link)}
      club logos, card write-ups) lives in data/*.js: one plain script each, loaded in order
      before the app. Every ?v= below must equal APP_VER: bump them together on
      each deploy so a browser never runs new code on an old cached data file. -->
-<script src="data/seed-2027.js?v=2026.12.18-3"></script>
-<script src="data/aav-2027.js?v=2026.12.18-3"></script>
-<script src="data/cards-2027.js?v=2026.12.18-3"></script>
-<script src="data/keepers-2027.js?v=2026.12.18-3"></script>
-<script src="data/rotoid.js?v=2026.12.18-3"></script>
-<script src="data/logos.js?v=2026.12.18-3"></script>
-<script src="data/writeups-2027.js?v=2026.12.18-3"></script>
-<script src="data/bio-2027.js?v=2026.12.18-3"></script>
-<script src="data/prospects-2027.js?v=2026.12.18-3"></script>
-<script src="data/future-stars-2027.js?v=2026.12.18-3"></script>
+<script src="data/seed-2027.js?v=2026.12.18-4"></script>
+<script src="data/aav-2027.js?v=2026.12.18-4"></script>
+<script src="data/cards-2027.js?v=2026.12.18-4"></script>
+<script src="data/keepers-2027.js?v=2026.12.18-4"></script>
+<script src="data/rotoid.js?v=2026.12.18-4"></script>
+<script src="data/logos.js?v=2026.12.18-4"></script>
+<script src="data/writeups-2027.js?v=2026.12.18-4"></script>
+<script src="data/bio-2027.js?v=2026.12.18-4"></script>
+<script src="data/prospects-2027.js?v=2026.12.18-4"></script>
+<script src="data/future-stars-2027.js?v=2026.12.18-4"></script>
 <script>
 /* App build stamp (footer). Bump APP_VER on every deployed build: open pages
    fetch index.html now and then, and a different APP_VER shows the "New
    version" banner. Independent of SEED_VER, which is about the player pool.
    The data <script> tags above carry ?v=<APP_VER>: change them with it. */
-const APP_VER = '2026.12.18-3';
+const APP_VER = '2026.12.18-4';
 document.documentElement.style.setProperty('--card-tex', 'url("data/topps-cardboard-texture-2026-12-03.webp?v=' + APP_VER + '")');
 const APP_BUILT = '2026-12-18';
 /* Data-file guard (2026-11-16). If a data file is missing, failed to load or
@@ -1469,7 +1458,7 @@ const $ = id => document.getElementById(id);
 
 /* 2026-12-18: Offseason practice mode removed (Steven: "The read only draft
    room will suffice."). Every open of app.html goes to the official room,
-   read-only until operator PIN unlock. ?mode=preview / ?room=practice /
+   which is open: anyone with the link can edit, no PIN (2026-12-18). ?mode=preview / ?room=practice /
    ?room=local now also land on OFFICIAL_ROOM. Retired rooms redirect there too. */
 const OFFICIAL_ROOM = 'cthl-2027-draft-7dc86b95ad994b0e2663b4d963bd8551';
 const RETIRED_ROOMS = ['steven-keepers-b442410a'];
@@ -1485,9 +1474,9 @@ function resolveRoomFromUrl(){
 const ROOM_INFO = {practice:false, room: resolveRoomFromUrl()};
 window.IS_PRACTICE_MODE = false;
 window.SY = window.SY || {
-  room: ROOM_INFO.room, on:false, canWrite:false,
+  room: ROOM_INFO.room, on:false, canWrite:true,
   mode: 'live',
-  unlocked:false, seedMismatch:false, ready:false
+  seedMismatch:false, ready:false
 };
 function storageKey(){ return LS_LIVE; }
 function showAppToast(msg, ms){
@@ -1498,28 +1487,21 @@ function showAppToast(msg, ms){
   clearTimeout(showAppToast._t);
   showAppToast._t = setTimeout(()=>{ el.hidden = true; }, ms||2400);
 }
-function liveRoomLocked(){ return !!(window.SY && SY.room && !SY.canWrite); }
+/* 2026-12-18: open room (Steven: no PIN). Edits are blocked only when this
+   device's player pool differs from the room's (seedMismatch), or while the
+   first room snapshot is still loading (so an early sale can't be wiped). */
+function liveRoomLocked(){ return !!(window.SY && SY.seedMismatch); }
 function requireWrite(){
-  if(liveRoomLocked()){
-    showAppToast('Read-only mode: tap Operator unlock and enter the PIN to make live room changes.');
+  if(!window.SY) return true;
+  if(SY.seedMismatch){
+    showAppToast('This device has a different player pool than the room. Reload the page before entering picks.', 4000);
+    return false;
+  }
+  if(SY.room && !SY.ready && !SY.err){
+    showAppToast('Still connecting to the room. Try again in a moment.');
     return false;
   }
   return true;
-}
-function paintOperatorUi(){
-  const notes = $('previewNotes'); if(notes) notes.hidden = false;
-  const live = !!(window.SY && SY.room);
-  const op = $('btnOpUnlock');
-  if(op){
-    op.hidden = !live;
-    op.textContent = (SY.canWrite ? 'Operator unlocked' : 'Operator unlock');
-    op.classList.toggle('on', !!SY.canWrite);
-  }
-  const opS = $('opSettingsCard'); if(opS) opS.hidden = !live;
-  const opState = $('opState');
-  if(opState) opState.textContent = (SY && SY.canWrite) ? 'Operator unlocked' : 'Read-only';
-  const opBtn2 = $('btnOpUnlockSettings');
-  if(opBtn2) opBtn2.textContent = (SY && SY.canWrite) ? 'Operator unlocked' : 'Operator unlock';
 }
 
 /* SEED2026: moved to data/seed-2027.js (loaded before this script). */
@@ -2144,7 +2126,7 @@ function openPick(id, mode){
     }
     updateDlgMax();
     if(liveRoomLocked()){
-      confirmBtn.textContent='Read-only';
+      confirmBtn.textContent='Reload page';
       confirmBtn.onclick=()=>{ requireWrite(); };
     } else if(dlgTaxiMode){ confirmBtn.textContent='Add to Taxi ✔'; confirmBtn.onclick=confirmTaxiPick; }
     else if(dlgKeepMode){ confirmBtn.textContent='Keep 🔒'; confirmBtn.onclick=confirmKeeperPick; }
@@ -2188,7 +2170,7 @@ function openPick(id, mode){
     taxiBtn.onclick=liveSale ? ()=>{ openPick(p.id, true); } : null;
   }
   if(liveRoomLocked()){
-    confirmBtn.textContent='Read-only';
+    confirmBtn.textContent='Reload page';
     confirmBtn.onclick=()=>{ requireWrite(); };
     if(taxiBtn) taxiBtn.hidden=true;
   }
@@ -4388,14 +4370,13 @@ function renderAll(){
   // isolate view renders so one failure can't blank the others
   const safe=f=>{ try{ f(); }catch(e){ console.error(f.name, e); } };
   safe(poolRestorePicked);
-  [renderMeter,renderPool,renderTeams,renderLog,renderKeepers,renderFutureStars,renderTaxiBanner,renderTaxiPicks,renderTeamSummary,renderStandings,renderMoney,renderClubs,renderDraftList,paintOperatorUi].forEach(safe);
+  [renderMeter,renderPool,renderTeams,renderLog,renderKeepers,renderFutureStars,renderTaxiBanner,renderTaxiPicks,renderTeamSummary,renderStandings,renderMoney,renderClubs,renderDraftList].forEach(safe);
 }
 
 /* ================= INIT ================= */
 load(); renderNav(); renderAll(); show('list');
 /* 2026-12-18: ?view=<tab> opens that tab directly (landing page quick jumps). */
 (function(){ const v=(new URLSearchParams(location.search).get('view')||'').trim().toLowerCase(); if(v && NAVS.some(([k])=>k===v)) show(v); })();
-paintOperatorUi();
 $('search').oninput=renderPool;
 $('hideDrafted').onchange=renderPool;
 $('dlgTeam').onchange=updateDlgMax;
@@ -4429,14 +4410,13 @@ if(DATA_FAIL) throw new Error(DATA_FAIL);   /* data-file guard */
    at all if the page URL has a ?room= query param, so plain local/offline
    use is unaffected except for the small status bar this always paints.
    2026-12-18: practice mode removed. The plain URL opens OFFICIAL_ROOM,
-   read-only until operator PIN unlock. Retired rooms redirect to OFFICIAL_ROOM.
+   open to anyone with the link (no PIN). Retired rooms redirect to OFFICIAL_ROOM.
    ========================================================================== */
 (function(){
 'use strict';
 
 /* ---------------------------------------------------------------- config -- */
 const DB   = 'https://cthl-draft-room-default-rtdb.firebaseio.com';
-const PIN  = '2570';            // CTHL value basis. Change here + tell operators.
 const MINROOM = 16;             // must match the Firebase rule
 const POLL_MS = 4000;           // fallback poll if EventSource dies
 const DEAD_MS = 30000;          // stream silent this long => consider it dead
@@ -4450,9 +4430,9 @@ const ROOM = (!qRoom || qRoom === 'practice' || qRoom === 'local' || qRoom.lengt
 window.IS_PRACTICE_MODE = false;
 
 const SY = {
-  room: ROOM, on:false, canWrite:false, mode: 'live',
+  room: ROOM, on:false, canWrite:true, mode: 'live',
   es:null, pollTimer:null, lastMsg:0, lastPick:'—', applying:false,
-  err:null, seedMismatch:false, ready:false, unlocked:false,
+  err:null, seedMismatch:false, ready:false,
   wentOffline:false, heldWrite:false, reconciling:false
 };
 window.SY = SY;
@@ -4700,6 +4680,9 @@ function applyRemote(d){
      (picks always win; a stale local board must never stay on screen). */
   SY.seedMismatch = !!(d.meta && d.meta.seedVer && d.meta.seedVer !== SEED_VER);
   if(SY.seedMismatch) SY.canWrite = false;
+  /* 2026-12-18: open room. A matching pool on a connected device is writable
+     (e.g. after a mismatch clears); offline stays non-writable until reconnect. */
+  else if(SY.on) SY.canWrite = true;
 
   SY.applying = true;
   try{
@@ -4774,7 +4757,7 @@ function restorePending(){
     const p = JSON.parse(raw);
     if(p && p.room === SY.room && p.mirror){
       SY.wentOffline = true;
-      SY.heldWrite = !!p.heldWrite;
+      SY.heldWrite = true;   // open room (older saved entries may say false)
       SY.offlineMirror = p.mirror;
       mirror = JSON.parse(JSON.stringify(p.mirror));
     }
@@ -4838,7 +4821,7 @@ async function reconcile(d){
     }
 
     SY.on = true;
-    if(SY.unlocked && !SY.seedMismatch) SY.canWrite = true;
+    SY.canWrite = !SY.seedMismatch;
     SY.applying = true;
 
     S.picks = toArr(m.picks);
@@ -4945,10 +4928,10 @@ function setOnline(v){
   if(!v){
     /* Drop: freeze last room-aligned mirror + current local S so reconnect
        can replay this device's offline additions. Replay only if this
-       session had operator unlock. */
+       session could edit (always, in the open room). */
     if(!SY.wentOffline){
       SY.wentOffline = true;
-      SY.heldWrite = !!SY.unlocked;
+      SY.heldWrite = true;   // open room: offline entries replay on reconnect
       SY.offlineSnap = snapshot();
       SY.offlineLocal = SY.offlineSnap;
       SY.offlineMirror = JSON.parse(JSON.stringify(mirror));
@@ -4956,7 +4939,9 @@ function setOnline(v){
     }
     SY.canWrite = false;
   }
-  /* Coming online does not grant write access. PIN via askPin() does. */
+  /* 2026-12-18: open room. Coming online restores write access unless this
+     device's player pool differs from the room's. */
+  if(v) SY.canWrite = !SY.seedMismatch;
   SY.on = v;
   paint();
 }
@@ -5044,24 +5029,8 @@ function paint(){
     if(issue){ h1.title = issue; h1.setAttribute('aria-label','CTHL 2027 — '+issue); }
     else { h1.removeAttribute('title'); h1.removeAttribute('aria-label'); }
   }
-  if(typeof paintOperatorUi === 'function') paintOperatorUi();
 }
 
-function askPin(){
-  if(!SY.room) return;
-  if(!SY.ready){ alert('Still connecting to the room. Try again in a moment.'); return; }
-  const v = prompt('Operator PIN — this lets you enter sales for the whole room.');
-  if(v === null) return;
-  if(String(v).trim() === PIN){
-    if(SY.seedMismatch){ alert('Wrong player pool — writes stay locked.'); paint(); return; }
-    SY.unlocked = true;
-    SY.canWrite = true;
-    refresh();
-  }
-  else alert('Wrong PIN. You are still in view-only mode.');
-  paint();
-}
-window.askPin = askPin;
 
 /* ------------------------------------------------------- patch save/init -- */
 const _save = window.save;
@@ -5077,10 +5046,7 @@ window.save = function(){
   const orig = window[fn];
   if(typeof orig !== 'function') return;
   window[fn] = function(){
-    if(SY.room && !SY.canWrite){
-      if(typeof requireWrite === 'function') requireWrite();
-      return;
-    }
+    if(SY.room && !requireWrite()) return;
     if(SY.seedMismatch){
       alert('This device has a different player pool than the room, so picks cannot be entered here. Reload the page.');
       return;
