@@ -6,12 +6,12 @@
 <title>CTHL 2027</title>
 <style>
 /* Card-back faces only (2026-11-28). The rest of the app stays on --font. */
-@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.18-2') format('woff2')}
-@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.18-2') format('woff2')}
-@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.18-2') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.18-2') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.18-2') format('woff2')}
-@font-face{font-family:'Lobster Two';font-style:italic;font-weight:700;font-display:swap;src:url('data/fonts/LobsterTwo-BoldItalic.woff2?v=2026.12.18-2') format('woff2')}
+@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.18-3') format('woff2')}
+@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.18-3') format('woff2')}
+@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.18-3') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.18-3') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.18-3') format('woff2')}
+@font-face{font-family:'Lobster Two';font-style:italic;font-weight:700;font-display:swap;src:url('data/fonts/LobsterTwo-BoldItalic.woff2?v=2026.12.18-3') format('woff2')}
 :root{
   --bg:#f2f3f5; --panel:#ffffff; --panel2:#f4f6f8; --line:#d9dbde;
   --text:#232323; --dim:#757678; --accent:#004ace; --navy:#00259e; --link:#3787d9;
@@ -128,7 +128,7 @@ label{font-size:14.5px;color:var(--dim)}
   #keepBoardTable col:nth-child(4){width:64px !important}
   #keepBoardTable col:nth-child(5){width:0 !important}
   #view-keepers table.pool td.pl .nm{font-size:14px}
-  #view-list,#view-keepers,#view-team,#view-money,#view-taxipicks,#view-cards,#view-futures,#view-standings,#view-draft,#view-settings{min-width:0;max-width:100%}
+  #view-list,#view-keepers,#view-team,#view-money,#view-taxipicks,#view-futures,#view-standings,#view-draft,#view-settings{min-width:0;max-width:100%}
 }
 /* Draft Room: pool takes only the width it needs, Teams fills the rest */
 .draftgrid{display:grid;grid-template-columns:auto auto;justify-content:start;gap:14px;align-items:start}
@@ -586,25 +586,21 @@ a{color:var(--link)}
 .cb-top{display:block}
 .cb-ban{position:relative;height:54px}
 .cb-ban .o,.cb-ban .i{position:absolute;inset:0}
-.cb-ban .o{background:#1c2f62;clip-path:polygon(0 27px,27px 0,calc(100% - 27px) 0,100% 27px,calc(100% - 27px) 100%,27px 100%)}
-.cb-ban .i{background:#3356a8;clip-path:polygon(2.83px 27px,27.83px 2px,calc(100% - 27.83px) 2px,calc(100% - 2.83px) 27px,calc(100% - 27.83px) 52px,27.83px 52px)}
+.cb-ban .o{background:#1c2f62;}
+.cb-ban .i{background:#3356a8;}
 .cb-ban .nm{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;gap:0;padding:0 36px;color:#f3eed4;white-space:nowrap;font-size:30px;line-height:1}
 .cb-ban .n1,.cb-ban .n2{white-space:nowrap;flex:0 0 auto}
 .cb-ban .n1{font:800 1em/1 Archivo,sans-serif;font-stretch:125%;letter-spacing:.5px;text-transform:uppercase;text-shadow:1px 1px 0 #1c2f62}
 .cb-ban .n2{font:800 .7em/1 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;margin-left:.35em}
 .cb-gap{position:relative;height:16px}
-/* 2026-12-18 (Steven): small compact triangles that fit inside the 16px gap
-   between banner and body, so they stay in the outer chamfer pockets and
-   never reach the stat table or its caption. Was 30x32, which spilled over. */
-.cb-tri{position:absolute;top:50%;transform:translateY(-50%);width:13px;height:13px;display:block;pointer-events:none}
-.cb-tri.l{left:0}
-.cb-tri.r{right:0}
-.cb-body{position:relative;clip-path:polygon(0 12px,12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px))}
+
+
+.cb-body{position:relative;}
 .cb-body .o,.cb-body .i{position:absolute;inset:0;pointer-events:none}
-.cb-body .o{background:#1c2f62;clip-path:polygon(0 12px,12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px))}
-.cb-body .i{background:#d5d4c8;clip-path:polygon(2px 12.83px,12.83px 2px,calc(100% - 12.83px) 2px,calc(100% - 2px) 12.83px,calc(100% - 2px) calc(100% - 12.83px),calc(100% - 12.83px) calc(100% - 2px),12.83px calc(100% - 2px),2px calc(100% - 12.83px))}
+.cb-body .o{background:#1c2f62;}
+.cb-body .i{background:#d5d4c8;}
 .cb-body .c{position:relative;padding:2px}
-.cb-grid{overflow-x:auto;background-color:#e2d36a;background-image:var(--card-tex);background-size:cover;background-blend-mode:soft-light;color:#1c2f62;padding:8px 14px 6px;clip-path:polygon(0 10.5px,10.5px 0,calc(100% - 10.5px) 0,100% 10.5px,100% 100%,0 100%);border-bottom:2px solid #1c2f62}
+.cb-grid{overflow-x:auto;background-color:#e2d36a;background-image:var(--card-tex);background-size:cover;background-blend-mode:soft-light;color:#1c2f62;padding:8px 14px 6px;border-bottom:2px solid #1c2f62}
 .cb-grid table{border-collapse:collapse;width:100%;font:700 19px/1.25 'Barlow Condensed',sans-serif;font-variant-numeric:tabular-nums;color:#1c2f62}
 .cb-grid caption{caption-side:top;text-align:left;font:700 14px/1.1 'Barlow Condensed',sans-serif;letter-spacing:.8px;text-transform:uppercase;color:#1c2f62;padding:0 0 4px}
 .cb-grid th{background:transparent;color:#1c2f62;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;text-transform:uppercase;text-align:right;border-bottom:2px solid #1c2f62;padding:0 4px 1px;white-space:nowrap}
@@ -621,12 +617,12 @@ a{color:var(--link)}
 .cb-wu:empty{padding:5px 14px;min-height:0}
 .cb-info{position:relative;min-height:64px;display:flex;align-items:stretch}
 .cb-info .o,.cb-info .i{position:absolute;inset:0;pointer-events:none}
-.cb-info .o{background:#1c2f62;clip-path:polygon(0 50%,22px 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,22px 100%)}
-.cb-info .i{background-color:#e2d36a;background-image:var(--card-tex);background-size:cover;background-blend-mode:soft-light;clip-path:polygon(2.83px 50%,23px 2px,calc(100% - 23px) 2px,calc(100% - 2.83px) 50%,calc(100% - 23px) calc(100% - 2px),23px calc(100% - 2px))}
+.cb-info .o{background:#1c2f62;}
+.cb-info .i{background-color:#e2d36a;background-image:var(--card-tex);background-size:cover;background-blend-mode:soft-light;}
 .cb-info .bio{position:relative;z-index:1;flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:6px 8px 6px 32px;font:700 17px/1.15 'Barlow Condensed',sans-serif;letter-spacing:.3px;text-transform:uppercase;color:#1c2f62;white-space:nowrap}
 .cb-info .bio span{margin-right:14px}
 .cb-info .bio b{font-weight:800}
-.cb-info .bdg{position:relative;z-index:1;flex:0 0 122px;width:122px;background:#3356a8;color:#f3eed4;clip-path:polygon(0 2px,calc(100% - 23px) 2px,calc(100% - 2.83px) 50%,calc(100% - 23px) calc(100% - 2px),0 calc(100% - 2px));display:flex;align-items:center;justify-content:center;padding-right:16px}
+.cb-info .bdg{position:relative;z-index:1;flex:0 0 122px;width:122px;background:#3356a8;color:#f3eed4;display:flex;align-items:center;justify-content:center;padding-right:16px}
 .cb-info .bdg span{font:900 24px/1 Archivo,sans-serif;font-stretch:112%;font-style:italic;color:#f3eed4;letter-spacing:1px;transform:skewX(-6deg)}
 .pc-body{background:#fff;padding:16px 22px 18px}
 @media(max-width:900px){
@@ -636,8 +632,6 @@ a{color:var(--link)}
   .cf{padding:6px 6px 0}
   .cf-back{padding:10px 12px}
   .cb-ban{height:44px}
-  .cb-ban .o{clip-path:polygon(0 22px,22px 0,calc(100% - 22px) 0,100% 22px,calc(100% - 22px) 100%,22px 100%)}
-  .cb-ban .i{clip-path:polygon(2.83px 22px,22.83px 2px,calc(100% - 22.83px) 2px,calc(100% - 2.83px) 22px,calc(100% - 22.83px) 42px,22.83px 42px)}
   .cb-ban .nm{font-size:20px;padding:0 26px}
   .cb-grid{overflow-x:hidden;padding:4px 3px 3px}
   .cb-grid table{width:100%;max-width:100%;font-size:13px;line-height:1.08;font-variant-numeric:tabular-nums}
@@ -882,7 +876,7 @@ a{color:var(--link)}
   display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;min-width:0;max-width:100%;
   border-bottom:2px solid #c9a227;font-weight:800;letter-spacing:.2px}
 .prac-ban[hidden],.prac-notes[hidden],.prac-hint[hidden]{display:none}
-.prac-hint{background:#f7f4ea;color:#1c2f62;padding:6px 16px;font-size:13.5px;line-height:1.4;border-bottom:1px solid #e2d36a;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.prac-hint{background:#f7f4ea;color:#1c2f62;padding:6px 16px;font-size:13.5px;line-height:1.4;border-bottom:1px solid #e2d36a;min-width:0;max-width:100%;overflow-wrap:break-word}
 .prac-hint b{font-weight:800}
 @media(max-width:560px){.prac-hint{padding:6px 10px;font-size:13px}}
 .prac-ban .prac-txt{flex:1 1 180px;min-width:0;font-size:14.5px;line-height:1.3}
@@ -920,34 +914,90 @@ a{color:var(--link)}
   background:#fff;color:var(--navy);border-radius:4px;cursor:pointer}
 .kkeep:hover{background:var(--navy);color:#fff}
 
-/* ---- Player Cards deck ---- */
-#view-cards{min-width:0;max-width:100%}
-.cd-toolbar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-bottom:12px;min-width:0}
-.cd-toolbar input,.cd-toolbar select{min-width:0;max-width:100%}
-#cdSearch{width:min(240px,100%)}
-#cdCount{font-size:13.5px;font-weight:700;color:var(--dim)}
-.cd-deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;min-width:0}
-.cd-card{min-width:0;max-width:100%;cursor:pointer}
-.cd-card .cf-back{transition:box-shadow .15s ease}
-@media(hover:hover){.cd-card:hover .cf-back{box-shadow:0 0 0 3px #c9a227,0 8px 18px rgba(0,0,0,.25)}}
-.cd-card:focus-visible{outline:3px solid #c9a227;outline-offset:2px;border-radius:8px}
-.cd-card .cf-back{padding:10px 12px;min-width:0;max-width:100%}
-.cd-card .cb-grid{overflow-x:auto;max-width:100%;min-width:0}
-.cd-card .cb-grid table{min-width:0}
-.cd-card .cb-wu{overflow-wrap:anywhere}
-.cd-wu-tog{border:0;background:transparent;color:var(--navy);font:800 12px/1 'Barlow Condensed',sans-serif;
-  letter-spacing:.6px;text-transform:uppercase;cursor:pointer;padding:0 0 0 4px}
-#cdMore{margin-top:12px}
-@media(max-width:820px){
-  .cd-deck{grid-template-columns:minmax(0,1fr)}
-}
-@media(max-width:520px){
-  .cd-card .cb-grid{overflow-x:auto}
-  .cd-card .cf-back{padding:8px 8px}
-}
-
 /* Future Stars: no player headshots / no-photo placeholders (team logos only). */
 #view-futures .fs-photo,#view-futures .fs-headshot,#view-futures img.fs-face{display:none}
+/* 2026-12-18 (Steven): Topps corner triangles and chamfered/pointed corners removed
+   from the player detail card back. All card-back panels are plain rectangles now. */
+.cb-ban .o,.cb-body .o,.cb-info .o{border-radius:3px}
+.cb-gap{height:8px}
+.cb-info .bdg{margin:2px 2px 2px 0}
+.cb-info .bio{padding-left:14px}
+/* 2026-12-18 (Steven): Team Summary tables fill the full card width, larger type,
+   roomier rows. Sections stack vertically so every table spans the whole card. */
+#view-team .card{padding:14px 18px 18px}
+#view-team #tsSections{margin-top:12px !important}
+#view-team .tsstat b{font-size:26px}
+#view-team .ts-active{grid-template-columns:minmax(0,1fr);gap:18px}
+#view-team .ts-col,#view-team .ts-rest{width:100%}
+#view-team .ts-rest{display:flex;flex-direction:column;gap:18px;margin-top:18px}
+#view-team .ts-col-p .tssec{margin-bottom:0}
+#view-team .tssec{width:100%;max-width:100%;margin-bottom:0}
+#view-team .ts-hit{--tpl:56px minmax(260px,3fr) repeat(7,minmax(0,1fr))}
+#view-team .ts-pit{--tpl:56px minmax(260px,3fr) minmax(0,1.3fr) repeat(6,minmax(0,1fr))}
+#view-team .ts-bench{--tpl:56px minmax(0,1fr)}
+#view-team .tsband span{font-size:15px;padding:7px 12px}
+#view-team .tshead>div{font-size:14px;padding:6px 10px}
+#view-team .tsbody .tsrow{min-height:42px}
+#view-team .tssec .num{font-size:18px;padding:6px 10px}
+#view-team .tstot .num{font-size:18px}
+#view-team .slot{font-size:15px;padding:4px 8px}
+#view-team .tspl{gap:10px;padding:5px 12px}
+#view-team .tspl img,#view-team .tspl .abbr{width:26px;height:26px;flex-basis:26px}
+#view-team .tspl .nm{font-size:19px;line-height:1.2}
+#view-team .tspl .sub{font-size:12.5px;line-height:1.2}
+#view-team .tsbody .tsrow.empty .tspl{font-size:17px;padding:6px 12px}
+@media(max-width:900px){
+  #view-team .ts-active{grid-template-columns:minmax(0,1fr)}
+  #view-team .ts-hit{--tpl:40px minmax(0,2.2fr) repeat(7,minmax(0,1fr))}
+  #view-team .ts-pit{--tpl:40px minmax(0,2fr) minmax(0,1.3fr) repeat(6,minmax(0,1fr))}
+}
+@media(max-width:560px){
+  #view-team .card{padding:10px 8px 12px}
+  #view-team .ts-hit .tsrow,#view-team .ts-pit .tsrow{grid-template-columns:26px repeat(7,minmax(0,1fr))}
+  #view-team .ts-bench .tsrow{grid-template-columns:30px minmax(0,1fr)}
+  #view-team .tssec .num{font-size:13px;padding:3px 1px}
+  #view-team .tshead>div{font-size:11px;padding:3px 1px}
+  #view-team .tsband span{font-size:12px;padding:5px 8px}
+  #view-team .tspl .nm{font-size:15px}
+  #view-team .tspl{padding:4px 4px;gap:6px}
+  #view-team .tspl img,#view-team .tspl .abbr{width:20px;height:20px;flex-basis:20px}
+  #view-team .slot{font-size:11px;padding:2px 2px}
+  #view-team .tsbody .tsrow.empty .tspl{font-size:14px}
+}
+/* 2026-12-18 v35 (Steven): desktop Team Summary puts HITTERS left and PITCHERS right
+   side by side, each half of the card; BENCH / TAXI and BENCH span full width below. */
+@media(min-width:1100px){
+  #view-team .ts-active{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px;row-gap:18px;align-items:start}
+  #view-team .ts-rest{grid-column:1 / -1;margin-top:0}
+  #view-team .ts-active .ts-hit{--tpl:40px minmax(272px,3.2fr) repeat(7,minmax(0,1fr))}
+  #view-team .ts-active .ts-pit{--tpl:40px minmax(272px,3.2fr) minmax(84px,1.5fr) repeat(6,minmax(0,1fr))}
+  #view-team .ts-active .tspl .nm{font-size:15px}
+  #view-team .ts-active .tspl .sub{font-size:11.5px}
+  #view-team .ts-active .tssec .num{font-size:15px;padding:6px 4px}
+  #view-team .ts-active .tstot .num{font-size:15px}
+  #view-team .ts-active .tshead>div{font-size:13px;padding:6px 1px}
+  #view-team .ts-active .tshead>div{letter-spacing:0}
+  #view-team .ts-active .slot{font-size:13.5px;padding:4px 6px}
+  #view-team .ts-active .tspl{gap:8px;padding:5px 8px}
+  #view-team .ts-active .tspl img,#view-team .ts-active .tspl .abbr{width:22px;height:22px;flex-basis:22px}
+  /* names wrap onto a second line instead of being cut off with an ellipsis */
+  #view-team .ts-active .tspl .nm{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
+}
+/* 1320-1439px: keep 15px type; name column gives room back to the stats, long names wrap */
+@media(min-width:1320px) and (max-width:1439px){
+  #view-team .ts-active .ts-hit{--tpl:40px minmax(170px,2.4fr) repeat(7,minmax(0,1fr))}
+  #view-team .ts-active .ts-pit{--tpl:40px minmax(170px,2.4fr) minmax(84px,1.5fr) repeat(6,minmax(0,1fr))}
+}
+/* 1100-1319px: half-width columns are narrow, so tighten type/padding to keep every stat readable */
+@media(min-width:1100px) and (max-width:1319px){
+  #view-team .ts-active .ts-hit{--tpl:32px minmax(130px,3fr) repeat(7,minmax(0,1fr))}
+  #view-team .ts-active .ts-pit{--tpl:32px minmax(130px,3fr) minmax(76px,1.5fr) repeat(6,minmax(0,1fr))}
+  #view-team .ts-active .tspl .nm{font-size:14px}
+  #view-team .ts-active .tssec .num,#view-team .ts-active .tstot .num{font-size:14px;padding:5px 2px}
+  #view-team .ts-active .tshead>div{font-size:12px;padding:5px 2px;letter-spacing:.2px}
+  #view-team .ts-active .slot{font-size:12.5px;padding:4px 3px}
+  #view-team .ts-active .tspl{gap:6px;padding:5px 6px}
+}
 </style>
 </head>
 <body>
@@ -1086,22 +1136,6 @@ a{color:var(--link)}
         <table id="keepBoardTable" class="pool fixw"></table>
       </div>
     </div>
-  </div>
-</div>
-
-<!-- ============ PLAYER CARDS ============ -->
-<div class="view" id="view-cards">
-  <div class="card">
-    <h2>Player Cards</h2>
-    <div class="cd-toolbar">
-      <input id="cdSearch" placeholder="Search player…" autocomplete="off">
-      <select id="cdClub" aria-label="MLB club"><option value="">All Clubs</option></select>
-      <div class="filterbar" id="cdPos"></div>
-      <div class="filterbar" id="cdStatus"></div>
-      <span id="cdCount"></span>
-    </div>
-    <div id="cdDeck" class="cd-deck"></div>
-    <button type="button" class="btn ghost" id="cdMore" hidden>Load more</button>
   </div>
 </div>
 
@@ -1336,8 +1370,6 @@ a{color:var(--link)}
       <div class="cb-stack">
         <div class="cb-top"><div class="cb-ban"><div class="o"></div><div class="i"></div><div class="nm" id="cbName"></div></div></div>
         <div class="cb-gap">
-          <svg class="cb-tri l" viewBox="0 0 30 32" aria-hidden="true"><polygon points="1.4,1.5 28.2,16 1.4,30.5" fill="#e2d36a" stroke="#1c2f62" stroke-width="1.7" stroke-linejoin="round"/></svg>
-          <svg class="cb-tri r" viewBox="0 0 30 32" aria-hidden="true"><polygon points="28.6,1.5 1.8,16 28.6,30.5" fill="#e2d36a" stroke="#1c2f62" stroke-width="1.7" stroke-linejoin="round"/></svg>
         </div>
         <div class="cb-body"><div class="o"></div><div class="i"></div><div class="c">
           <div id="cbStats"></div>
@@ -1345,8 +1377,6 @@ a{color:var(--link)}
           <div class="cb-wu" id="cbWriteup"></div>
         </div></div>
         <div class="cb-gap">
-          <svg class="cb-tri l" viewBox="0 0 30 32" aria-hidden="true"><polygon points="1.4,1.5 28.2,16 1.4,30.5" fill="#e2d36a" stroke="#1c2f62" stroke-width="1.7" stroke-linejoin="round"/></svg>
-          <svg class="cb-tri r" viewBox="0 0 30 32" aria-hidden="true"><polygon points="28.6,1.5 1.8,16 28.6,30.5" fill="#e2d36a" stroke="#1c2f62" stroke-width="1.7" stroke-linejoin="round"/></svg>
         </div>
         <div class="cb-info"><div class="o"></div><div class="i"></div><div class="bio" id="cbBio"></div><div class="bdg"><span>CTHL</span></div></div>
       </div>
@@ -1366,22 +1396,22 @@ a{color:var(--link)}
      club logos, card write-ups) lives in data/*.js: one plain script each, loaded in order
      before the app. Every ?v= below must equal APP_VER: bump them together on
      each deploy so a browser never runs new code on an old cached data file. -->
-<script src="data/seed-2027.js?v=2026.12.18-2"></script>
-<script src="data/aav-2027.js?v=2026.12.18-2"></script>
-<script src="data/cards-2027.js?v=2026.12.18-2"></script>
-<script src="data/keepers-2027.js?v=2026.12.18-2"></script>
-<script src="data/rotoid.js?v=2026.12.18-2"></script>
-<script src="data/logos.js?v=2026.12.18-2"></script>
-<script src="data/writeups-2027.js?v=2026.12.18-2"></script>
-<script src="data/bio-2027.js?v=2026.12.18-2"></script>
-<script src="data/prospects-2027.js?v=2026.12.18-2"></script>
-<script src="data/future-stars-2027.js?v=2026.12.18-2"></script>
+<script src="data/seed-2027.js?v=2026.12.18-3"></script>
+<script src="data/aav-2027.js?v=2026.12.18-3"></script>
+<script src="data/cards-2027.js?v=2026.12.18-3"></script>
+<script src="data/keepers-2027.js?v=2026.12.18-3"></script>
+<script src="data/rotoid.js?v=2026.12.18-3"></script>
+<script src="data/logos.js?v=2026.12.18-3"></script>
+<script src="data/writeups-2027.js?v=2026.12.18-3"></script>
+<script src="data/bio-2027.js?v=2026.12.18-3"></script>
+<script src="data/prospects-2027.js?v=2026.12.18-3"></script>
+<script src="data/future-stars-2027.js?v=2026.12.18-3"></script>
 <script>
 /* App build stamp (footer). Bump APP_VER on every deployed build: open pages
    fetch index.html now and then, and a different APP_VER shows the "New
    version" banner. Independent of SEED_VER, which is about the player pool.
    The data <script> tags above carry ?v=<APP_VER>: change them with it. */
-const APP_VER = '2026.12.18-2';
+const APP_VER = '2026.12.18-3';
 document.documentElement.style.setProperty('--card-tex', 'url("data/topps-cardboard-texture-2026-12-03.webp?v=' + APP_VER + '")');
 const APP_BUILT = '2026-12-18';
 /* Data-file guard (2026-11-16). If a data file is missing, failed to load or
@@ -2702,7 +2732,7 @@ function dl(content,name,type){
 /* ================= RENDER ================= */
 // 'best' and 'rosters' removed 2026-08-16 — superseded by the Player Pool and
 // the Team Summary respectively.
-const NAVS=[['list','Draft List'],['draft','Projections'],['money','Money Check'],['team','Team Summary'],['standings','Standings'],['keepers','Keepers'],['cards','Player Cards'],['futures','Future Stars'],['taxipicks','Taxi Picks'],['settings','Settings']];
+const NAVS=[['list','Draft List'],['draft','Projections'],['money','Money Check'],['team','Team Summary'],['standings','Standings'],['keepers','Keepers'],['futures','Future Stars'],['taxipicks','Taxi Picks'],['settings','Settings']];
 let activeView='list', mlbSel='';
 
 function show(v){
@@ -2715,7 +2745,6 @@ function show(v){
   $('view-'+v).classList.add('active');
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.v===v));
   if(v === 'futures' && typeof fsLayoutMasonry === 'function') fsLayoutMasonry();
-  if(v === 'cards' && typeof renderCardDeck === 'function') renderCardDeck();
 }
 // Jump to a team's Team Summary from anywhere a team name is clickable
 // (Money Check, Standings).
@@ -3715,7 +3744,8 @@ function renderTeamSummary(){
   });
   let html='<div class="ts-active" id="tsActive">'
     + '<div class="ts-col">'+hitSec(['Hitters','Hitting'], hitRows, true)+'</div>'
-    + '<div class="ts-col ts-col-p">'+pitSec(['Pitchers','Pitching'], pitRows, true)+'<div class="ts-rest">';
+    + '<div class="ts-col ts-col-p">'+pitSec(['Pitchers','Pitching'], pitRows, true)+'</div>'
+    + '<div class="ts-rest">';
 
   const taxi=r.taxi.filter(t=>t.p).map(t=>({label:'TAXI',p:{...t.p,price:0},pid:t.p.id,noClick:true}));
   const all=[...bnFilled,...taxi];
@@ -3730,7 +3760,7 @@ function renderTeamSummary(){
     });
     html+='</div></div>';
   }
-  html+='</div></div></div>';
+  html+='</div></div>';
   $('tsSections').innerHTML=html;
   tsBind();
 }
@@ -4354,110 +4384,11 @@ function renderTaxiPicks(){
   host.innerHTML=`<div class="txboard" style="--txcols:${order.length}"><div class="txhead">${head}</div>${body}</div>`;
   renderTaxiList();
 }
-let cdPos='all', cdStatus='all', cdShown=24;
-const cdWuOpen=new Set();
-function cdSetPos(v){ cdPos=v; cdShown=24; renderCardDeck(); }
-function cdSetStatus(v){ cdStatus=v; cdShown=24; renderCardDeck(); }
-function cdMore(){ cdShown+=24; renderCardDeck(); }
-function cdToggleWu(id){
-  if(cdWuOpen.has(id)) cdWuOpen.delete(id); else cdWuOpen.add(id);
-  renderCardDeck();
-}
-function isFutureStar(p){
-  if(!p) return false;
-  if(typeof FUTURE_STARS_2027!=='undefined' && FUTURE_STARS_2027.players && FUTURE_STARS_2027.players[p.id]) return true;
-  return typeof CARDS!=='undefined' && CARDS.f && CARDS.f[p.id]==='f';
-}
-function cdPosMatch(p, pos){
-  if(!pos || pos==='all') return true;
-  if(pos==='H') return p.kind==='H';
-  if(pos==='P') return p.kind==='P';
-  const elig=(p.elig||'').split('/').map(x=>x.trim());
-  if(pos==='DH') return elig.includes('DH') || (p.kind==='H' && !elig.filter(x=>x && x!=='DH' && x!=='Util' && x!=='MI' && x!=='CI').length);
-  return elig.includes(pos);
-}
-function deckWuHTML(p){
-  const wu=(typeof WRITEUPS2027!=='undefined') && WRITEUPS2027[p.id];
-  const text=(wu && wu.text) || '';
-  if(!text) return '';
-  if(text.length<=260) return '<div class="cb-wu">'+cardEsc(text)+'</div>';
-  if(cdWuOpen.has(p.id)){
-    return '<div class="cb-wu">'+cardEsc(text)+' <button type="button" class="cd-wu-tog" onclick="event.stopPropagation();cdToggleWu(\''+p.id+'\')">Show less</button></div>';
-  }
-  let cut=text.slice(0,260);
-  const sp=cut.lastIndexOf(' ');
-  if(sp>180) cut=cut.slice(0,sp);
-  return '<div class="cb-wu">'+cardEsc(cut)+'… <button type="button" class="cd-wu-tog" onclick="event.stopPropagation();cdToggleWu(\''+p.id+'\')">Read full</button></div>';
-}
-function deckCardHTML(p){
-  const bio=(typeof BIO==='undefined') ? '' : cardBioHTML(BIO[p.id]);
-  return '<article class="cd-card" data-id="'+cardEsc(p.id)+'" role="button" tabindex="0" title="Tap to draft" onclick="openPick(this.dataset.id)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openPick(this.dataset.id);}">'
-    + '<section class="cf-back">'
-    + '<div class="cb-stack">'
-    + '<div class="cb-top"><div class="cb-ban"><div class="o"></div><div class="i"></div><div class="nm">'+cardNameHTML(p)+'</div></div></div>'
-    + '<div class="cb-gap">'
-    + '<svg class="cb-tri l" viewBox="0 0 30 32" aria-hidden="true"><polygon points="1.4,1.5 28.2,16 1.4,30.5" fill="#e2d36a" stroke="#1c2f62" stroke-width="1.7" stroke-linejoin="round"/></svg>'
-    + '<svg class="cb-tri r" viewBox="0 0 30 32" aria-hidden="true"><polygon points="28.6,1.5 1.8,16 28.6,30.5" fill="#e2d36a" stroke="#1c2f62" stroke-width="1.7" stroke-linejoin="round"/></svg>'
-    + '</div>'
-    + '<div class="cb-body"><div class="o"></div><div class="i"></div><div class="c">'
-    + cardStatsHTML(p)
-    + deckWuHTML(p)
-    + '</div></div>'
-    + '<div class="cb-gap">'
-    + '<svg class="cb-tri l" viewBox="0 0 30 32" aria-hidden="true"><polygon points="1.4,1.5 28.2,16 1.4,30.5" fill="#e2d36a" stroke="#1c2f62" stroke-width="1.7" stroke-linejoin="round"/></svg>'
-    + '<svg class="cb-tri r" viewBox="0 0 30 32" aria-hidden="true"><polygon points="28.6,1.5 1.8,16 28.6,30.5" fill="#e2d36a" stroke="#1c2f62" stroke-width="1.7" stroke-linejoin="round"/></svg>'
-    + '</div>'
-    + '<div class="cb-info"><div class="o"></div><div class="i"></div><div class="bio">'+bio+'</div><div class="bdg"><span>CTHL</span></div></div>'
-    + '</div></section></article>';
-}
-function renderCardDeck(){
-  const host=$('cdDeck'); if(!host) return;
-  const q=(($('cdSearch')||{}).value||'').toLowerCase().trim();
-  const club=(($('cdClub')||{}).value||'');
-  const clubs=[...new Set((S.players||[]).map(p=>p.team).filter(Boolean))].sort();
-  const clubSel=$('cdClub');
-  if(clubSel && clubSel.options.length!==clubs.length+1){
-    const cur=clubSel.value;
-    clubSel.innerHTML='<option value="">All Clubs</option>'+clubs.map(c=>`<option value="${cardEsc(c)}">${cardEsc(c)}</option>`).join('');
-    if(cur && clubs.includes(cur)) clubSel.value=cur;
-  }
-  const posHost=$('cdPos');
-  if(posHost){
-    const opts=[['all','All'],['H','Hitters'],['P','Pitchers'],['C','C'],['1B','1B'],['2B','2B'],['3B','3B'],['SS','SS'],['OF','OF'],['DH','DH'],['SP','SP'],['RP','RP']];
-    posHost.innerHTML=opts.map(([v,l])=>`<button type="button" class="${cdPos===v?'on':''}" onclick="cdSetPos('${v}')">${l}</button>`).join('');
-  }
-  const stHost=$('cdStatus');
-  if(stHost){
-    const opts=[['all','All'],['keepers','Keepers'],['available','Available'],['futures','Future Stars']];
-    stHost.innerHTML=opts.map(([v,l])=>`<button type="button" class="${cdStatus===v?'on':''}" onclick="cdSetStatus('${v}')">${l}</button>`).join('');
-  }
-  let rows=(S.players||[]).filter(p=>{
-    if(q && !String(p.name).toLowerCase().includes(q)) return false;
-    if(club && p.team!==club) return false;
-    if(!cdPosMatch(p, cdPos)) return false;
-    if(cdStatus==='keepers' && !(p.pick && p.pick.keeper)) return false;
-    if(cdStatus==='available' && p.pick) return false;
-    if(cdStatus==='futures' && !isFutureStar(p)) return false;
-    return true;
-  });
-  /* 2026-12-18 (Steven): default order is relevance, highest projected AAV
-   (p.val) first; ties by overall rank, then name. */
-  rows.sort((a,b)=>((Number(b.val)||0)-(Number(a.val)||0))
-    || ((overallRank(a)||99999)-(overallRank(b)||99999))
-    || lastKey(a.name).localeCompare(lastKey(b.name))||String(a.name).localeCompare(String(b.name)));
-  const total=rows.length;
-  const shown=rows.slice(0, cdShown);
-  const count=$('cdCount');
-  if(count) count.textContent='Showing '+shown.length+' of '+total+' players';
-  host.innerHTML=shown.map(deckCardHTML).join('');
-  const more=$('cdMore');
-  if(more) more.hidden=cdShown>=total;
-}
 function renderAll(){
   // isolate view renders so one failure can't blank the others
   const safe=f=>{ try{ f(); }catch(e){ console.error(f.name, e); } };
   safe(poolRestorePicked);
-  [renderMeter,renderPool,renderTeams,renderLog,renderKeepers,renderCardDeck,renderFutureStars,renderTaxiBanner,renderTaxiPicks,renderTeamSummary,renderStandings,renderMoney,renderClubs,renderDraftList,paintOperatorUi].forEach(safe);
+  [renderMeter,renderPool,renderTeams,renderLog,renderKeepers,renderFutureStars,renderTaxiBanner,renderTaxiPicks,renderTeamSummary,renderStandings,renderMoney,renderClubs,renderDraftList,paintOperatorUi].forEach(safe);
 }
 
 /* ================= INIT ================= */
@@ -4474,9 +4405,6 @@ $('addKind').onchange=renderEligBoxes; renderEligBoxes();
 $('keepBoardSearch').oninput=renderKeepers;
 const txSrch=$('txListSearch'); if(txSrch) txSrch.oninput=()=>{ txListN=60; renderTaxiList(); };
 const txMoreBtn=$('txMore'); if(txMoreBtn) txMoreBtn.onclick=txListMore;
-const cdS=$('cdSearch'); if(cdS) cdS.oninput=()=>{ cdShown=24; renderCardDeck(); };
-const cdC=$('cdClub'); if(cdC) cdC.onchange=()=>{ cdShown=24; renderCardDeck(); };
-const cdM=$('cdMore'); if(cdM) cdM.onclick=cdMore;
 try{ matchMedia('(hover: hover) and (pointer: fine)').addEventListener('change', ()=>{ if($('view-team').classList.contains('active')) renderTeamSummary(); }); }catch(e){}
 window.addEventListener('resize', ()=>{ const d=$('pickDlg'); if(d&&d.open){ fitCardBanner(); fitCardTable(); } });
 </script>
