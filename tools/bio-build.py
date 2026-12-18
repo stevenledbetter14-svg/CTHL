@@ -73,7 +73,11 @@ def load_seed():
 
 
 def team_overrides():
-    html = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    # 2026-12-18: the app moved from index.html to app.html (index.html is the landing page).
+    app_file = os.path.join(ROOT, 'app.html')
+    if not os.path.exists(app_file):
+        app_file = os.path.join(ROOT, 'index.html')
+    html = open(app_file, encoding='utf-8').read()
     block = html[html.index('const POOL_OVERRIDES = {'):html.index('END POOL OVERRIDES')]
     team = block[block.index('"team": {'):block.index('"status": {')]
     status = block[block.index('"status": {'):]
