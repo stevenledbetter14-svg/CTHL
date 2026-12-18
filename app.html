@@ -6,12 +6,12 @@
 <title>CTHL 2027</title>
 <style>
 /* Card-back faces only (2026-11-28). The rest of the app stays on --font. */
-@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.18-4') format('woff2')}
-@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.18-4') format('woff2')}
-@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.18-4') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.18-4') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.18-4') format('woff2')}
-@font-face{font-family:'Lobster Two';font-style:italic;font-weight:700;font-display:swap;src:url('data/fonts/LobsterTwo-BoldItalic.woff2?v=2026.12.18-4') format('woff2')}
+@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.18-5') format('woff2')}
+@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.18-5') format('woff2')}
+@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.18-5') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.18-5') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.18-5') format('woff2')}
+@font-face{font-family:'Lobster Two';font-style:italic;font-weight:700;font-display:swap;src:url('data/fonts/LobsterTwo-BoldItalic.woff2?v=2026.12.18-5') format('woff2')}
 :root{
   --bg:#f2f3f5; --panel:#ffffff; --panel2:#f4f6f8; --line:#d9dbde;
   --text:#232323; --dim:#757678; --accent:#004ace; --navy:#00259e; --link:#3787d9;
@@ -174,6 +174,52 @@ label{font-size:14.5px;color:var(--dim)}
   #view-money table.money{font-size:13px}
   #view-money table.money th,#view-money table.money td{padding:2px 4px}
   #view-money table.money th.pl,#view-money table.money td.pl{padding-right:6px}
+}
+/* 2026-12-18 (Steven, Money Check): bigger type, tight columns, no dead space.
+   Heading + pot summary share one strip; the table splits into two 5-team
+   tables on desktop; the Pick Log goes 5 columns x 2 rows and fills the rest. */
+.mc-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px 18px;flex-wrap:wrap;border-bottom:2px solid #e5e7eb;margin-bottom:6px;position:relative}
+.mc-head::after{content:'';position:absolute;left:0;bottom:-2px;width:56px;height:2px;background:var(--link)}
+.mc-page>.mc-head>h2{border-bottom:0;margin-bottom:0;padding-bottom:3px}
+.mc-page>.mc-head>h2::after{display:none}
+#view-money .mc-head #moneyFoot{margin:0;font-size:15px;padding-bottom:3px}
+#view-money .mc-head #moneyFoot{white-space:normal}
+#view-money .mc-head #moneyFoot{min-width:0;max-width:100%}
+.mc-two{display:none}
+#view-money table.money{font-size:16px}
+#view-money table.money th{font-size:12.5px}
+#view-money table.money th,#view-money table.money td{padding:7px 10px}
+#view-money .mc-logh{font-size:15px}
+@media(min-width:1100px){
+  .mc-one{display:none}
+  .mc-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 36px}
+  .mc-two .mc-half+.mc-half{border-left:1px solid var(--line);padding-left:36px;margin-left:-18px}
+  .mc-two .mc-half{min-width:0}
+  #view-money table.money{width:100%;table-layout:fixed}
+  #view-money table.money th.pl,#view-money table.money td.pl{width:36%}
+  #view-money table.money th.st,#view-money table.money td.st{width:16%;padding:9px 14px}
+  #view-money table.money th.pl,#view-money table.money td.pl{padding:9px 14px}
+  #view-money table.money th{font-size:13px}
+  #view-money .mc-log{display:flex;flex-direction:column}
+  #view-money .mc-board{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:1fr;gap:10px 12px;flex:1 1 auto;min-height:0;align-content:stretch}
+  #view-money .mc-col{display:flex;flex-direction:column}
+  #view-money .mc-th{font-size:15px;padding:6px 4px}
+  #view-money .mc-cell{font-size:14.5px;line-height:1.3;padding:5px 10px;gap:8px}
+  #view-money .mc-cell .lock{font-size:12px}
+}
+@media(min-width:561px) and (max-width:1099px){
+  #view-money table.money{width:100%}
+  .mc-board{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #view-money .mc-th{font-size:13.5px}
+  #view-money .mc-cell{font-size:13.5px;padding:4px 8px}
+}
+@media(max-width:560px){
+  #view-money table.money{font-size:15px}
+  #view-money table.money th{font-size:12px}
+  #view-money table.money th,#view-money table.money td{padding:6px 5px}
+  #view-money .mc-head #moneyFoot{font-size:14px}
+  #view-money .mc-th{font-size:13.5px;padding:4px 2px}
+  #view-money .mc-cell{font-size:13.5px;padding:4px 6px}
 }
 /* roomier Player Pool now that it owns the full width */
 /* Player Pool: name column absorbs all slack, stat columns shrink to content
@@ -1051,9 +1097,8 @@ a{color:var(--link)}
 <!-- ============ MONEY CHECK ============ -->
 <div class="view" id="view-money">
   <div class="card mc-page">
-    <h2>Money Check</h2>
+    <div class="mc-head"><h2>Money Check</h2><div id="moneyFoot"></div></div>
     <div id="moneyBoard"></div>
-    <div id="moneyFoot"></div>
     <h2 class="mc-logh">Pick Log <span class="muted" id="logCount"></span></h2>
     <div id="log" class="mc-log"></div>
   </div>
@@ -1385,22 +1430,22 @@ a{color:var(--link)}
      club logos, card write-ups) lives in data/*.js: one plain script each, loaded in order
      before the app. Every ?v= below must equal APP_VER: bump them together on
      each deploy so a browser never runs new code on an old cached data file. -->
-<script src="data/seed-2027.js?v=2026.12.18-4"></script>
-<script src="data/aav-2027.js?v=2026.12.18-4"></script>
-<script src="data/cards-2027.js?v=2026.12.18-4"></script>
-<script src="data/keepers-2027.js?v=2026.12.18-4"></script>
-<script src="data/rotoid.js?v=2026.12.18-4"></script>
-<script src="data/logos.js?v=2026.12.18-4"></script>
-<script src="data/writeups-2027.js?v=2026.12.18-4"></script>
-<script src="data/bio-2027.js?v=2026.12.18-4"></script>
-<script src="data/prospects-2027.js?v=2026.12.18-4"></script>
-<script src="data/future-stars-2027.js?v=2026.12.18-4"></script>
+<script src="data/seed-2027.js?v=2026.12.18-5"></script>
+<script src="data/aav-2027.js?v=2026.12.18-5"></script>
+<script src="data/cards-2027.js?v=2026.12.18-5"></script>
+<script src="data/keepers-2027.js?v=2026.12.18-5"></script>
+<script src="data/rotoid.js?v=2026.12.18-5"></script>
+<script src="data/logos.js?v=2026.12.18-5"></script>
+<script src="data/writeups-2027.js?v=2026.12.18-5"></script>
+<script src="data/bio-2027.js?v=2026.12.18-5"></script>
+<script src="data/prospects-2027.js?v=2026.12.18-5"></script>
+<script src="data/future-stars-2027.js?v=2026.12.18-5"></script>
 <script>
 /* App build stamp (footer). Bump APP_VER on every deployed build: open pages
    fetch index.html now and then, and a different APP_VER shows the "New
    version" banner. Independent of SEED_VER, which is about the player pool.
    The data <script> tags above carry ?v=<APP_VER>: change them with it. */
-const APP_VER = '2026.12.18-4';
+const APP_VER = '2026.12.18-5';
 document.documentElement.style.setProperty('--card-tex', 'url("data/topps-cardboard-texture-2026-12-03.webp?v=' + APP_VER + '")');
 const APP_BUILT = '2026-12-18';
 /* Data-file guard (2026-11-16). If a data file is missing, failed to load or
@@ -1767,7 +1812,7 @@ function fillMissingBakedKeepers(){
     if(!taken && n < max) S.picks.push(JSON.parse(JSON.stringify(b)));
   });
 }
-const SEED_VER = '2027-actuals.19';
+const SEED_VER = '2027-actuals.20';
 /* APP_VER / APP_BUILT: defined in the data-file guard script above. */
 function seedState(){
   const s = SEED2026 ? JSON.parse(JSON.stringify(SEED2026)) : blankState();
@@ -3610,20 +3655,23 @@ function renderMoney(){
   const dead=rows.filter(r=>r.m.slotsLeft<=0).reduce((s,r)=>s+r.m.left,0);
   const esc=s=>String(s).replace(/'/g,"\\'");
   const e=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
-  let html=`<table class="money">
-    <tr><th class="pl">Team</th><th class="st">Spent</th><th class="st">Left</th><th class="st">Needs</th><th class="st">Max Bid</th></tr>`;
-  rows.forEach(({t,m})=>{
+  const head=`<tr><th class="pl">Team</th><th class="st">Spent</th><th class="st">Left</th><th class="st">Needs</th><th class="st">Max Bid</th></tr>`;
+  const rowHtml=({t,m})=>{
     const done=m.slotsLeft<=0;
-    html+=`<tr${done?' style="opacity:.55"':''}>
+    return `<tr${done?' style="opacity:.55"':''}>
       <td class="pl" style="font-weight:700;color:var(--navy)" onclick="goTeam('${esc(t)}')" title="${e(t)}">${e(ownerAbbr(t))}${done?' <span class="pill drafted">DONE</span>':''}</td>
       <td class="st">$${m.spent}</td>
       <td class="st" style="font-weight:800;color:${done?'var(--dim)':'var(--green)'}">${done?'—':'$'+m.left}</td>
       <td class="st">${m.slotsLeft}</td>
       <td class="st" style="font-weight:800;color:${done?'var(--dim)':'var(--red)'}">${done?'—':'$'+Math.max(m.max,0)}</td>
     </tr>`;
-  });
-  html+='</table>';
-  $('moneyBoard').innerHTML=html;
+  };
+  const tbl=list=>`<table class="money">${head}${list.map(rowHtml).join('')}</table>`;
+  /* 2026-12-18 (Steven): tighter columns + bigger type. Desktop (>=1100px) shows
+     two side-by-side 5-team tables; narrower screens keep the single 10-row table. */
+  const half=Math.ceil(rows.length/2);
+  $('moneyBoard').innerHTML=`<div class="mc-one">${tbl(rows)}</div>`
+    +`<div class="mc-two"><div class="mc-half">${tbl(rows.slice(0,half))}</div><div class="mc-half">${tbl(rows.slice(half))}</div></div>`;
   const nPicks=S.picks.filter(k=>!k.taxi).length;
   const big=(v,c)=>`<b style="color:${c};font-weight:800">${v}</b>`;
   $('moneyFoot').innerHTML =
