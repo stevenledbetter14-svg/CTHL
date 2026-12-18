@@ -6,12 +6,12 @@
 <title>CTHL 2027</title>
 <style>
 /* Card-back faces only (2026-11-28). The rest of the app stays on --font. */
-@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.18-1') format('woff2')}
-@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.18-1') format('woff2')}
-@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.18-1') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.18-1') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.18-1') format('woff2')}
-@font-face{font-family:'Lobster Two';font-style:italic;font-weight:700;font-display:swap;src:url('data/fonts/LobsterTwo-BoldItalic.woff2?v=2026.12.18-1') format('woff2')}
+@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.18-2') format('woff2')}
+@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.18-2') format('woff2')}
+@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.18-2') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.18-2') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.18-2') format('woff2')}
+@font-face{font-family:'Lobster Two';font-style:italic;font-weight:700;font-display:swap;src:url('data/fonts/LobsterTwo-BoldItalic.woff2?v=2026.12.18-2') format('woff2')}
 :root{
   --bg:#f2f3f5; --panel:#ffffff; --panel2:#f4f6f8; --line:#d9dbde;
   --text:#232323; --dim:#757678; --accent:#004ace; --navy:#00259e; --link:#3787d9;
@@ -156,7 +156,7 @@ label{font-size:14.5px;color:var(--dim)}
 .mc-th{font-size:12px;font-weight:800;text-align:center;color:var(--navy);padding:3px 2px;background:#eef2f7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mc-cell{font-size:12px;line-height:1.25;padding:2px 4px;border-top:1px solid #eee;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mc-cell:hover{background:#f0f6ff}
-/* 2026-12-11 (Eno review): long names pushed the price out of the cell. The name
+/* 2026-12-11 (review): long names pushed the price out of the cell. The name
    ellipsizes on its own; the price never shrinks and is always fully shown. */
 .mc-cell{display:flex;align-items:baseline;gap:4px;overflow:hidden}
 .mc-cell .mc-nm{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -662,7 +662,7 @@ a{color:var(--link)}
 .pc-link:hover{border-color:var(--link);background:#f0f6ff}
 /* Best Available — roomier now that hitters and pitchers are split */
 /* #bestTable rules removed 2026-08-16 with the Best Available view. */
-/* Draft List — mirrors Eno's 2027 Rosters PDF (11/5/2026): 3 cols, shrunk Owner */
+/* Draft List — mirrors the 2027 Rosters PDF (11/5/2026): 3 cols, shrunk Owner */
 .dlteams{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;min-width:0;max-width:100%}
 .dlteam{background:#fff;border:1px solid #bbb;border-radius:5px;padding:4px 6px;min-width:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;font-family:var(--font);font-size:13px;font-weight:700;color:#111}
 .dlteam img{height:30px;width:auto;display:block}
@@ -877,7 +877,7 @@ a{color:var(--link)}
   .tx-list{grid-template-columns:minmax(0,1fr)}
 }
 
-/* ---- Practice / Offseason Preview banners ---- */
+/* ---- Preview data notes strip ---- */
 .prac-ban{background:linear-gradient(90deg,var(--navy),#0033b8);color:#f6e7b2;padding:8px 16px;
   display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;min-width:0;max-width:100%;
   border-bottom:2px solid #c9a227;font-weight:800;letter-spacing:.2px}
@@ -901,7 +901,7 @@ a{color:var(--link)}
   text-align:center}
 .app-toast[hidden]{display:none}
 
-/* ---- Keepers what-if (Practice Mode) ---- */
+/* ---- Keepers projected note ---- */
 .keep-proj-note{font-size:13.5px;font-weight:700;color:#5a4a12;background:#fbf5dc;border:1px solid #e2d36a;border-radius:6px;padding:6px 10px;margin:0 0 10px;min-width:0}
 .keep-sum{font-size:14px;font-weight:700;color:var(--navy);margin:0 0 8px}
 .keep-mod{font-weight:600;color:var(--gold);font-size:12.5px}
@@ -962,12 +962,7 @@ a{color:var(--link)}
     <span id="clubChips" style="display:contents"></span>
   </div>
 </header>
-<div id="practiceBanner" class="prac-ban" hidden>
-  <span class="prac-txt">Offseason Preview / Practice Mode — local only</span>
-  <button type="button" class="btn" id="btnResetBoard" onclick="resetPracticeBoard()">Reset board</button>
-</div>
-<div id="practiceHint" class="prac-hint" hidden><b>How to practice:</b> Tap any player on Draft List, Projections, or Player Cards to draft them to a team, or test keepers on the Keepers tab. Works on your phone too — no computer needed on Draft Day.</div>
-<div id="previewNotes" class="prac-notes" hidden>
+<div id="previewNotes" class="prac-notes">
   Preview data notes: 2027 Steamer projections are temporary until 2027 ATC drops · Future Stars are provisional pending Top-100 lists · NRIs come later · March 20, 2027 is placeholder Draft Day.
 </div>
 <div id="appToast" class="app-toast" hidden role="status" aria-live="polite"></div>
@@ -1076,18 +1071,9 @@ a{color:var(--link)}
   <div class="draftgrid">
     <div class="card">
       <h2>Keeper Tracker <span class="muted" id="keepFillCount"></span> <span class="muted" style="font-weight:600">· max <span id="maxKeepShow"></span> per team</span>
-        <button type="button" class="btn" id="btnResetOfficialKeepers" hidden onclick="restoreOfficialKeepers()">Reset to Projected</button>
       </h2>
       <div class="keep-sum" id="keepSummary"></div>
       <p class="keep-proj-note" id="keepProjNote">Projected keepers only — keepers become official March 20, 2027 at 11:50 AM ET.</p>
-      <div id="keepAddBar" class="keep-addbar" hidden>
-        <span class="lab">+ Add any pool player as keeper</span>
-        <input id="keepAddSearch" list="keepAddList" placeholder="Player" autocomplete="off">
-        <datalist id="keepAddList"></datalist>
-        <select id="keepAddTeam"></select>
-        <input type="number" id="keepAddPrice" min="1" placeholder="$" title="Keeper price">
-        <button type="button" class="btn" onclick="addAnyKeeper()">Add</button>
-      </div>
       <div class="teamgrid tx3" id="keeperBoard"></div>
     </div>
     <div class="card">
@@ -1380,22 +1366,22 @@ a{color:var(--link)}
      club logos, card write-ups) lives in data/*.js: one plain script each, loaded in order
      before the app. Every ?v= below must equal APP_VER: bump them together on
      each deploy so a browser never runs new code on an old cached data file. -->
-<script src="data/seed-2027.js?v=2026.12.18-1"></script>
-<script src="data/aav-2027.js?v=2026.12.18-1"></script>
-<script src="data/cards-2027.js?v=2026.12.18-1"></script>
-<script src="data/keepers-2027.js?v=2026.12.18-1"></script>
-<script src="data/rotoid.js?v=2026.12.18-1"></script>
-<script src="data/logos.js?v=2026.12.18-1"></script>
-<script src="data/writeups-2027.js?v=2026.12.18-1"></script>
-<script src="data/bio-2027.js?v=2026.12.18-1"></script>
-<script src="data/prospects-2027.js?v=2026.12.18-1"></script>
-<script src="data/future-stars-2027.js?v=2026.12.18-1"></script>
+<script src="data/seed-2027.js?v=2026.12.18-2"></script>
+<script src="data/aav-2027.js?v=2026.12.18-2"></script>
+<script src="data/cards-2027.js?v=2026.12.18-2"></script>
+<script src="data/keepers-2027.js?v=2026.12.18-2"></script>
+<script src="data/rotoid.js?v=2026.12.18-2"></script>
+<script src="data/logos.js?v=2026.12.18-2"></script>
+<script src="data/writeups-2027.js?v=2026.12.18-2"></script>
+<script src="data/bio-2027.js?v=2026.12.18-2"></script>
+<script src="data/prospects-2027.js?v=2026.12.18-2"></script>
+<script src="data/future-stars-2027.js?v=2026.12.18-2"></script>
 <script>
 /* App build stamp (footer). Bump APP_VER on every deployed build: open pages
    fetch index.html now and then, and a different APP_VER shows the "New
    version" banner. Independent of SEED_VER, which is about the player pool.
    The data <script> tags above carry ?v=<APP_VER>: change them with it. */
-const APP_VER = '2026.12.18-1';
+const APP_VER = '2026.12.18-2';
 document.documentElement.style.setProperty('--card-tex', 'url("data/topps-cardboard-texture-2026-12-03.webp?v=' + APP_VER + '")');
 const APP_BUILT = '2026-12-18';
 /* Data-file guard (2026-11-16). If a data file is missing, failed to load or
@@ -1451,35 +1437,29 @@ const DEFAULTS = {
 let S = null; // {settings, players[], picks[], taxi[][]}
 const $ = id => document.getElementById(id);
 
-/* Practice / Offseason Preview is the default. A live Firebase room is used
-   only when ?room=<16+ chars> is explicit (and not practice/local). */
+/* 2026-12-18: Offseason practice mode removed (Steven: "The read only draft
+   room will suffice."). Every open of app.html goes to the official room,
+   read-only until operator PIN unlock. ?mode=preview / ?room=practice /
+   ?room=local now also land on OFFICIAL_ROOM. Retired rooms redirect there too. */
 const OFFICIAL_ROOM = 'cthl-2027-draft-7dc86b95ad994b0e2663b4d963bd8551';
 const RETIRED_ROOMS = ['steven-keepers-b442410a'];
 const MINROOM = 16;
 const LS_LIVE = 'cthl-auction';
-const LS_PRACTICE = 'cthl-practice-2027';
 const LS_PENDING = 'cthl-sync-pending';
 function resolveRoomFromUrl(){
-  const params = new URLSearchParams(location.search);
-  const mode = (params.get('mode')||'').trim().toLowerCase();
-  let qRoom = (params.get('room')||'').trim();
-  if(mode === 'preview' || !qRoom || qRoom === 'practice' || qRoom === 'local'){
-    return {practice:true, room:''};
-  }
+  let qRoom = (new URLSearchParams(location.search).get('room')||'').trim();
   if(RETIRED_ROOMS.includes(qRoom)) qRoom = OFFICIAL_ROOM;
-  if(qRoom.length >= MINROOM && qRoom !== 'practice' && qRoom !== 'local'){
-    return {practice:false, room:qRoom};
-  }
-  return {practice:true, room:''};
+  if(!qRoom || qRoom === 'practice' || qRoom === 'local' || qRoom.length < MINROOM) return OFFICIAL_ROOM;
+  return qRoom;
 }
-const ROOM_INFO = resolveRoomFromUrl();
-window.IS_PRACTICE_MODE = ROOM_INFO.practice;
+const ROOM_INFO = {practice:false, room: resolveRoomFromUrl()};
+window.IS_PRACTICE_MODE = false;
 window.SY = window.SY || {
   room: ROOM_INFO.room, on:false, canWrite:false,
-  mode: ROOM_INFO.practice ? 'practice' : 'live',
+  mode: 'live',
   unlocked:false, seedMismatch:false, ready:false
 };
-function storageKey(){ return window.IS_PRACTICE_MODE ? LS_PRACTICE : LS_LIVE; }
+function storageKey(){ return LS_LIVE; }
 function showAppToast(msg, ms){
   const el = $('appToast');
   if(!el){ try{ alert(msg); }catch(e){} return; }
@@ -1496,13 +1476,8 @@ function requireWrite(){
   }
   return true;
 }
-function paintPracticeUi(){
-  const show = !!window.IS_PRACTICE_MODE;
-  const ban = $('practiceBanner'); if(ban) ban.hidden = !show;
-  const notes = $('previewNotes'); if(notes) notes.hidden = !show;
-  const hint = $('practiceHint'); if(hint) hint.hidden = !show;
-  const resetK = $('btnResetOfficialKeepers'); if(resetK) resetK.hidden = !show;
-  const addBar = $('keepAddBar'); if(addBar) addBar.hidden = !show;
+function paintOperatorUi(){
+  const notes = $('previewNotes'); if(notes) notes.hidden = false;
   const live = !!(window.SY && SY.room);
   const op = $('btnOpUnlock');
   if(op){
@@ -1519,7 +1494,7 @@ function paintPracticeUi(){
 
 /* SEED2026: moved to data/seed-2027.js (loaded before this script). */
 /* AAV_2027: moved to data/aav-2027.js (loaded before this script). */
-function aavOf(p){ const a=(p && AAV_2027[p.id]) || null; return (a && a.k!=null && a.k<1) ? Object.assign({},a,{k:1}) : a; } /* kept rows display at least $1 (Eno 11/6); auction totals untouched */
+function aavOf(p){ const a=(p && AAV_2027[p.id]) || null; return (a && a.k!=null && a.k<1) ? Object.assign({},a,{k:1}) : a; } /* kept rows display at least $1; auction totals untouched */
 /* ================= POOL OVERRIDES — DATA BLOCK =================
    Plain data, keyed by player id (the "id" in SEED2026.players). Edit or
    regenerate this block at each pool refresh; no code changes needed.
@@ -1697,10 +1672,6 @@ function blankState(){
   return { settings: JSON.parse(JSON.stringify(DEFAULTS)), players: [], picks: [], taxi: [], hat:{club:null,idx:0,done:[]} };
 }
 function save(){
-  if(window.IS_PRACTICE_MODE){
-    try{ localStorage.setItem(LS_PRACTICE, JSON.stringify(S)); }catch(e){}
-    return;
-  }
   try{ localStorage.setItem(LS_LIVE, JSON.stringify(S)); }catch(e){}
 }
 /* Bump SEED_VER whenever SEED2026 is rebuilt (new projections, new keepers).
@@ -1749,7 +1720,6 @@ function dropClearedBaked(arr){
    Bags $32, -Walker Jenkins). */
 const BAKED_KEEPER_SET = '2027-keeperval.4';
 function upgradeBakedKeepers(){
-  if(window.IS_PRACTICE_MODE) return;
   if(S.bakedSet === BAKED_KEEPER_SET) return;
   const baked = (SEED2026 && SEED2026.picks || []).filter(k=>k.keeper);
   const isNew = k => baked.some(b=>b.pid===String(k.pid) && b.team===k.team);
@@ -1775,7 +1745,6 @@ function upgradeBakedKeepers(){
    canWrite. Teams that are genuinely at 4 (Never Catch Up, Dealers) stay
    open: the seed has no fifth keeper for them. */
 function fillMissingBakedKeepers(){
-  if(window.IS_PRACTICE_MODE) return;
   const baked = (SEED2026 && SEED2026.picks || []).filter(k=>k.keeper);
   const max = (S.settings && S.settings.maxKeep) || 5;
   if(!Array.isArray(S.picks)) S.picks = [];
@@ -1824,44 +1793,6 @@ function load(){
   // link for the first time) already has the full pool and the 2027 keeper list.
   S = seedState();
   migrate(); save();
-}
-function resetPracticeBoard(){
-  if(!window.IS_PRACTICE_MODE) return;
-  try{ localStorage.removeItem(LS_PRACTICE); }catch(e){}
-  S = seedState();
-  migrate();
-  save();
-  renderAll();
-  showAppToast('Board reset to projected keepers (48 / $512)');
-}
-function officialKeeperSig(){
-  return ((SEED2026 && SEED2026.picks) || []).filter(k=>k && k.keeper)
-    .map(k=>String(k.pid)+'|'+k.team+'|'+Number(k.price)).sort().join(';');
-}
-function currentKeeperSig(){
-  return (S.picks||[]).filter(k=>k && k.keeper)
-    .map(k=>String(k.pid)+'|'+k.team+'|'+Number(k.price)).sort().join(';');
-}
-function syncPickRefsLocal(){
-  if(typeof rebuildPickRefs==='function'){ rebuildPickRefs(); return; }
-  const byPid={}; (S.picks||[]).forEach(k=>{ byPid[String(k.pid)]=k; });
-  (S.players||[]).forEach(p=>{
-    const k=byPid[String(p.id)];
-    p.pick = k ? {team:k.team, price:k.price, keeper:!!k.keeper, taxi:!!k.taxi} : null;
-  });
-}
-function restoreOfficialKeepers(){
-  if(!window.IS_PRACTICE_MODE) return;
-  const baked = ((SEED2026 && SEED2026.picks) || []).filter(k=>k && k.keeper)
-    .map(k=>JSON.parse(JSON.stringify(k)));
-  const bakedPids = new Set(baked.map(k=>String(k.pid)));
-  S.picks = (S.picks||[]).filter(k=>!k.keeper && !bakedPids.has(String(k.pid)));
-  S.taxi = (S.taxi||[]).filter(t=>!bakedPids.has(String(t.pid)));
-  S.picks = baked.concat(S.picks);
-  S.bakedSet = BAKED_KEEPER_SET;
-  syncPickRefsLocal();
-  save(); renderAll();
-  showAppToast('Restored projected keepers (48 / $512)');
 }
 /* 2026-11-16: picks always win over a seed change. S is a fresh seedState();
    `saved` is the browser's stale-seed save. Declared keepers (t > 0), taxi
@@ -1960,10 +1891,10 @@ function cardFront(p){
    the same columns as the 2025-26 rows. Hitters G AB R H HR RBI SB AVG (no
    PA); pitchers G W L SV IP H ER BB K ERA WHIP K/BB (no GS). p27 G/AB/H and
    G/L/H/ER/WHIP/KBB come from the raw Steamer files (tools/p27-card-fields.py).
-   2026-11-16-7 (Eno): the 2025-26 pitching rows carry L, H, ER and WHIP
+   2026-11-16-7: the 2025-26 pitching rows carry L, H, ER and WHIP
    (CARDS.s P [14..17], statsapi MLB + MiLB, tools/pitch-hist-backfill.py);
    WHIP = (BB+H)/IP from the pull, blank at 0 IP.
-   2026-11-16-6 (Eno/Steven): one table per side; the 2027 projection is its
+   2026-11-16-6: one table per side; the 2027 projection is its
    italic last row, under 2025 and 2026 (no separate projection box). 2027
    K/BB = unrounded Steamer SO/BB (p27.KBB), "—" when the BB shown rounds to 0.
    History K/BB = that row's SO/BB, "—" when SO or BB is missing or BB is 0.
@@ -2093,7 +2024,7 @@ function cardBack(p){
   $('cbName').innerHTML = cardNameHTML(p);
   $('cbStats').innerHTML = cardStatsHTML(p);
   /* 2026-11-20 (spec 4.3): the write-up slot reads only WRITEUPS2027
-     (data/writeups-2027.js, Eno-approved text keyed by pool id). No entry =
+     (data/writeups-2027.js, approved text keyed by pool id). No entry =
      blank slot (the lavender panel stays as a slim strip). Never falls back
      to the old CARDS.w auto recap. Card back only. Over 900 characters steps
      the type down one pixel. */
@@ -2433,7 +2364,7 @@ function taxiTotal(){ return taxiOrder().length * S.settings.taxiRounds; }
 function taxiRoundClear(team, round){
   if(!requireWrite()) return;
   const existing=S.taxi.find(t=>t.round===round&&t.team===team); if(!existing) return;
-  if(!window.IS_PRACTICE_MODE && !confirm('Remove '+existing.name+' from taxi?')) return;
+  if(!confirm('Remove '+existing.name+' from taxi?')) return;
   const p=S.players.find(x=>x.id===existing.pid); if(p) p.pick=null;
   S.taxi=S.taxi.filter(t=>t!==existing);
   S.picks=S.picks.filter(k=>k.pid!==existing.pid);
@@ -2628,7 +2559,7 @@ function overallRank(p){ return RANK_OF[p.id]||null; }
    11/18 pool (spec 1.3: same 10 names, no rank shown or read for the flag).
    Franklin Arias, Ryan Sloan, Grady Emerson, Roch Cholowsky, Theo Gillen,
    Vahn Lackey, JoJo Parker, Zyhir Hope, Caleb Bonemer, Arjun Nimmala.
-   A name that gets a price drops the flag; the set only changes on Eno's say. */
+   A name that gets a price drops the flag; the set only changes on review. */
 const PROSPECT_FLOOR_IDS = ['pdc823df','p6587b4a','p6ccee2a','p96f7374','p8985064',
                             'p5b997e0','p9c8df46','p4da2d2a','p5d22ea3','pec92b6a'];
 let PFLOOR = {};
@@ -2848,7 +2779,7 @@ let poolMode='H', poolPos='', poolSortKey='val', poolSortDir=-1;
 /* 2026-11-05: Projections tab shows 2027 Steamer (p27) by default. No year
    toggle existed; 2026 lines stay on the player card. Columns match the
    Steamer fields (PA for hitters, GS for pitchers; no H / no KBB column).
-   2026-11-16-7 (Eno): K/BB = p27.KBB, the unrounded Steamer SO/BB (same as
+   2026-11-16-7: K/BB = p27.KBB, the unrounded Steamer SO/BB (same as
    the card back: Crochet 4.29, not 209/49 = 4.27); blank when BB is 0. */
 const POOL_COLS={
   H:[['PA','PA'],['R','R'],['HR','HR'],['RBI','RBI'],['SB','SB'],['AVG','AVG']],
@@ -3118,80 +3049,14 @@ function keeperCandidates(){
   });
   return out;
 }
-let keepEditPid='';
-function startKeepEdit(pid, ev){
-  if(ev){ ev.preventDefault(); ev.stopPropagation(); }
-  if(!requireWrite()) return;
-  if(!window.IS_PRACTICE_MODE) return;
-  keepEditPid = (keepEditPid===pid) ? '' : pid;
-  renderKeepers();
-}
-function cancelKeepEdit(){ keepEditPid=''; renderKeepers(); }
-function saveKeepEdit(pid){
-  if(!requireWrite()) return;
-  const k=(S.picks||[]).find(x=>x.pid===pid && x.keeper); if(!k) return;
-  const priceEl=$('kePrice_'+pid), teamEl=$('keTeam_'+pid);
-  const price=Math.max(1, parseInt(priceEl && priceEl.value, 10)||1);
-  const team=teamEl ? teamEl.value : k.team;
-  if(team!==k.team){
-    const n=(S.picks||[]).filter(x=>x.team===team&&x.keeper&&x.pid!==pid).length;
-    if(n>=S.settings.maxKeep){ showAppToast(team+' already has '+n+' keepers.'); return; }
-  }
-  k.price=price; k.team=team;
-  const p=S.players.find(x=>x.id===pid);
-  if(p && p.pick){ p.pick.price=price; p.pick.team=team; }
-  keepEditPid='';
-  save(); renderAll();
-}
-function addKeeperDirect(p, team, price){
-  if(!requireWrite()) return false;
-  if(!p) return false;
-  if(p.pick){ showAppToast(p.name+' is already owned.'); return false; }
-  price=Math.max(1, parseInt(price,10)||1);
-  if(!S.settings.teams.includes(team)){ showAppToast('Pick a team.'); return false; }
-  const stNote=typeof poolStatusNote==='function' ? poolStatusNote(p.id) : null;
-  if(stNote){ showAppToast(p.name+' — '+stNote+' — ineligible to keep.'); return false; }
-  const kl=keeperLookup(p.name);
-  if(kl && kl.traded){ showAppToast(p.name+' was traded — ineligible to keep.'); return false; }
-  const kept=S.picks.filter(k=>k.team===team&&k.keeper).length;
-  if(kept>=S.settings.maxKeep){ showAppToast(team+' already has '+kept+' keepers.'); return false; }
-  p.pick={team,price,keeper:true,taxi:false};
-  S.picks.push({pid:p.id,name:p.name,team,price,keeper:true,taxi:false,t:Date.now()});
-  save(); renderAll();
-  return true;
-}
-function keepNow(pid, ev){
-  if(ev){ ev.preventDefault(); ev.stopPropagation(); }
-  if(!requireWrite()) return;
-  const p=S.players.find(x=>x.id===pid); if(!p) return;
-  const kl=keeperLookup(p.name);
-  const team=(kl && S.settings.teams.includes(kl.team)) ? kl.team : (S.settings.teams[0]||'');
-  const price=kl ? kl.v : Math.max(1, Math.round(p.val||1));
-  addKeeperDirect(p, team, price);
-}
-function addAnyKeeper(){
-  if(!requireWrite()) return;
-  const q=(($('keepAddSearch')||{}).value||'').trim().toLowerCase();
-  if(!q){ showAppToast('Search a player first.'); return; }
-  const p=S.players.find(x=>String(x.name).toLowerCase()===q)
-    || S.players.find(x=>String(x.name).toLowerCase().includes(q));
-  if(!p){ showAppToast('No pool player matches that name.'); return; }
-  const team=($('keepAddTeam')||{}).value || S.settings.teams[0];
-  const price=($('keepAddPrice')||{}).value;
-  const kl=keeperLookup(p.name);
-  addKeeperDirect(p, team, price || (kl ? kl.v : 1));
-  const s=$('keepAddSearch'); if(s) s.value='';
-}
 function renderKeepers(){
   $('maxKeepShow').textContent=S.settings.maxKeep;
-  paintPracticeUi();
 
   /* ---- tracker: one card per team, same shape as the Taxi Tracker ---- */
   const maxK=S.settings.maxKeep;
   const budget=S.settings.budget||260;
   const g=$('keeperBoard'); g.innerHTML='';
   let filled=0, keepDollars=0;
-  const prac=!!window.IS_PRACTICE_MODE;
   S.settings.teams.forEach(t=>{
     /* 2026-11-06: one combined list per owner, $ high→low (keeper price on
        the board), ties broken by 2027 Steamer val. No H/P split. */
@@ -3208,15 +3073,9 @@ function renderKeepers(){
     let rows='';
     for(let i=0;i<maxK;i++){
       const k=ks[i];
-      if(k && prac && keepEditPid===k.pid){
-        rows += `<div class="txpick ke-edit"><input type="number" min="1" id="kePrice_${k.pid}" value="${k.price}">`
-          + `<select id="keTeam_${k.pid}">${S.settings.teams.map(tm=>`<option${tm===k.team?' selected':''}>${tm}</option>`).join('')}</select>`
-          + `<button type="button" class="btn" onclick="saveKeepEdit('${k.pid}')">Save</button>`
-          + `<button type="button" class="btn ghost" onclick="cancelKeepEdit()">✕</button></div>`;
-      } else if(k){
-        rows += `<div class="txpick"><span class="lbl"${prac?` role="button" tabindex="0" title="Edit price or team" onclick="startKeepEdit('${k.pid}',event)"`:''}>$${k.price}</span>`
+      if(k){
+        rows += `<div class="txpick"><span class="lbl">$${k.price}</span>`
           + `<span class="nm">${k.name}</span>`
-          + (prac?`<button type="button" class="ke-pen" title="Edit" onclick="startKeepEdit('${k.pid}',event)">✎</button>`:'')
           + `<a href="#" class="x" title="Remove" onclick="dropKeeper('${k.pid}');return false">✕</a></div>`;
       } else {
         rows += `<div class="txpick empty"><span class="lbl">—</span><span class="nm">open</span></div>`;
@@ -3229,21 +3088,8 @@ function renderKeepers(){
   $('keepFillCount').textContent=`— ${filled} of ${S.settings.teams.length*maxK} projected`;
   const sum=$('keepSummary');
   if(sum){
-    const mod=currentKeeperSig()!==officialKeeperSig();
-    sum.innerHTML=`${filled} keepers · $${keepDollars} total`
-      + (mod?' <span class="keep-mod">(modified from projected 48 / $512)</span>':'');
+    sum.innerHTML=`${filled} keepers · $${keepDollars} total`;
   }
-  const addTeam=$('keepAddTeam');
-  if(addTeam && prac){
-    const cur=addTeam.value;
-    addTeam.innerHTML=S.settings.teams.map(t=>`<option${t===cur?' selected':''}>${t}</option>`).join('');
-  }
-  const dl=$('keepAddList');
-  if(dl && prac){
-    dl.innerHTML=S.players.filter(p=>!p.pick).slice().sort((a,b)=>lastKey(a.name).localeCompare(lastKey(b.name)))
-      .slice(0,400).map(p=>`<option value="${String(p.name).replace(/"/g,'&quot;')}"></option>`).join('');
-  }
-
   /* ---- board ---- */
   const all=keeperCandidates();
   const owners=[...new Set(all.map(x=>x.owner))].filter(Boolean).sort();
@@ -3285,15 +3131,12 @@ function renderKeepers(){
     // opens the same player card the Draft Room uses, in keeper mode — team
     // and salary prefilled from the Keeper List, both editable
     const dead = x.traded || !!x.status;
-    const pracKeep = prac && !dead && !p.pick;
-    const click = dead ? '' : pracKeep
-      ? ` style="cursor:pointer" onclick="keepNow('${p.id}',event)"`
-      : ` style="cursor:pointer" onclick="openPick('${p.id}','keeper')"`;
+    const click = dead ? '' : ` style="cursor:pointer" onclick="openPick('${p.id}','keeper')"`;
     const val = x.status ? `<s class="muted">${fmt$(x.price)}</s> <span class="over kstat">${x.status}</span>`
                 + (x.traded ? ' <span class="muted kstat" title="Also traded within CTHL">· TRADED</span>' : '')
               : x.traded ? '<span class="over">TRADED</span>'
               : kept ? `<b>${fmt$(x.kv)}</b> 🔒`
-              : `<b>${fmt$(x.kv)}</b>` + (pracKeep?` <button type="button" class="kkeep" onclick="keepNow('${p.id}',event)">+ Keep</button>`:'');
+              : `<b>${fmt$(x.kv)}</b>`;
     body+=`<tr${click} class="${dead?'kdead':''}">`
       + `<td class="st rank muted">${rk?'#'+rk:'—'}</td>`
       + `<td class="pl"><div class="tspl">${plCellHTML(p)}</div></td>`
@@ -4614,14 +4457,14 @@ function renderAll(){
   // isolate view renders so one failure can't blank the others
   const safe=f=>{ try{ f(); }catch(e){ console.error(f.name, e); } };
   safe(poolRestorePicked);
-  [renderMeter,renderPool,renderTeams,renderLog,renderKeepers,renderCardDeck,renderFutureStars,renderTaxiBanner,renderTaxiPicks,renderTeamSummary,renderStandings,renderMoney,renderClubs,renderDraftList,paintPracticeUi].forEach(safe);
+  [renderMeter,renderPool,renderTeams,renderLog,renderKeepers,renderCardDeck,renderFutureStars,renderTaxiBanner,renderTaxiPicks,renderTeamSummary,renderStandings,renderMoney,renderClubs,renderDraftList,paintOperatorUi].forEach(safe);
 }
 
 /* ================= INIT ================= */
 load(); renderNav(); renderAll(); show('list');
 /* 2026-12-18: ?view=<tab> opens that tab directly (landing page quick jumps). */
 (function(){ const v=(new URLSearchParams(location.search).get('view')||'').trim().toLowerCase(); if(v && NAVS.some(([k])=>k===v)) show(v); })();
-paintPracticeUi();
+paintOperatorUi();
 $('search').oninput=renderPool;
 $('hideDrafted').onchange=renderPool;
 $('dlgTeam').onchange=updateDlgMax;
@@ -4657,9 +4500,8 @@ if(DATA_FAIL) throw new Error(DATA_FAIL);   /* data-file guard */
    checking a stale second copy). One file now; this block only "goes live"
    at all if the page URL has a ?room= query param, so plain local/offline
    use is unaffected except for the small status bar this always paints.
-   Practice / Offseason Preview is the default: no Firebase unless an explicit
-   ?room=<16+ chars> is present. ?mode=preview, ?room=practice, and ?room=local
-   stay local-only. Retired rooms still redirect to OFFICIAL_ROOM when passed.
+   2026-12-18: practice mode removed. The plain URL opens OFFICIAL_ROOM,
+   read-only until operator PIN unlock. Retired rooms redirect to OFFICIAL_ROOM.
    ========================================================================== */
 (function(){
 'use strict';
@@ -4671,22 +4513,16 @@ const MINROOM = 16;             // must match the Firebase rule
 const POLL_MS = 4000;           // fallback poll if EventSource dies
 const DEAD_MS = 30000;          // stream silent this long => consider it dead
 
-/* Room comes from ?room= — a QUERY parameter, never a #fragment.
-   Practice / Offseason Preview is the default. Firebase is used only when
-   an explicit ?room= of length >= 16 (not practice/local) is present.
-   Retired rooms still redirect to OFFICIAL_ROOM when that room was passed. */
-const params = new URLSearchParams(location.search);
-let qRoom  = (params.get('room')||'').trim();
-const qMode = (params.get('mode')||'').trim().toLowerCase();
+/* Room: OFFICIAL_ROOM unless ?room= names another room of length >= 16.
+   2026-12-18: practice mode removed; plain URL, ?mode=preview, ?room=practice
+   and ?room=local all open OFFICIAL_ROOM. Retired rooms redirect there too. */
+let qRoom  = (new URLSearchParams(location.search).get('room')||'').trim();
 if(RETIRED_ROOMS.includes(qRoom)) qRoom = OFFICIAL_ROOM;
-const practice = window.IS_PRACTICE_MODE
-  || qMode === 'preview' || !qRoom || qRoom === 'practice' || qRoom === 'local'
-  || qRoom.length < MINROOM;
-const ROOM = practice ? '' : qRoom;
-window.IS_PRACTICE_MODE = !ROOM;
+const ROOM = (!qRoom || qRoom === 'practice' || qRoom === 'local' || qRoom.length < MINROOM) ? OFFICIAL_ROOM : qRoom;
+window.IS_PRACTICE_MODE = false;
 
 const SY = {
-  room: ROOM, on:false, canWrite:false, mode: ROOM ? 'live' : 'practice',
+  room: ROOM, on:false, canWrite:false, mode: 'live',
   es:null, pollTimer:null, lastMsg:0, lastPick:'—', applying:false,
   err:null, seedMismatch:false, ready:false, unlocked:false,
   wentOffline:false, heldWrite:false, reconciling:false
@@ -4697,9 +4533,9 @@ window.SY = SY;
 const url = (path, qs) =>
   `${DB}/drafts/${encodeURIComponent(SY.room)}${path}.json` + (qs ? '?'+qs : '');
 
-function noFirebase(){ return window.IS_PRACTICE_MODE || !SY.room; }
+function noFirebase(){ return !SY.room; }
 async function rGet(path){
-  if(noFirebase()) throw new Error('practice: no firebase');
+  if(noFirebase()) throw new Error('no firebase room');
   const r = await fetch(url(path));
   if(!r.ok) throw new Error('GET '+r.status);
   return r.json();
@@ -4959,7 +4795,7 @@ function applyRemote(d){
        the room no longer has. addPlayer() rows have no draftDayAdd and stay. */
     mergePoolAdds(d);
     rebuildPickRefs();
-    if(!window.IS_PRACTICE_MODE){ try{ localStorage.setItem(LS_LIVE, JSON.stringify(S)); }catch(e){} }
+    { try{ localStorage.setItem(LS_LIVE, JSON.stringify(S)); }catch(e){} }
     mirror = snapshot();
     /* 2026-11-16: an empty room holds none of the picks shown here, so the
        mirror must not claim it does. Otherwise a reconnect merge reads the
@@ -4985,7 +4821,7 @@ window.applyRemote = applyRemote;
 const PENDING_KEY = LS_PENDING;
 
 function persistPending(){
-  if(window.IS_PRACTICE_MODE || !SY.room) return;
+  if(!SY.room) return;
   try{
     localStorage.setItem(PENDING_KEY, JSON.stringify({
       room: SY.room,
@@ -5003,7 +4839,7 @@ function clearPending(){
   try{ localStorage.removeItem(PENDING_KEY); }catch(e){}
 }
 function restorePending(){
-  if(window.IS_PRACTICE_MODE || !SY.room) return;
+  if(!SY.room) return;
   try{
     const raw = localStorage.getItem(PENDING_KEY);
     if(!raw) return;
@@ -5141,7 +4977,7 @@ async function reconcile(d){
     try{ await rPatch('/meta', {seedVer:SEED_VER, lastWriter:deviceName(), t:Date.now()}); }catch(e){}
 
     rebuildPickRefs();
-    if(!window.IS_PRACTICE_MODE){ try{ localStorage.setItem(LS_LIVE, JSON.stringify(S)); }catch(e){} }
+    { try{ localStorage.setItem(LS_LIVE, JSON.stringify(S)); }catch(e){} }
     mirror = snapshot();
     const last = (S.picks||[]).filter(k=>!k.keeper).sort((a,b)=>(b.t||0)-(a.t||0))[0];
     SY.lastPick = last ? (last.name+' → '+last.team+' $'+last.price) : '—';
@@ -5153,7 +4989,7 @@ async function reconcile(d){
     }
   }catch(e){
     SY.err = e.message;
-    if(!window.IS_PRACTICE_MODE){ try{ localStorage.setItem(LS_LIVE, JSON.stringify(S)); }catch(e2){} }
+    { try{ localStorage.setItem(LS_LIVE, JSON.stringify(S)); }catch(e2){} }
     setOnline(false);
   } finally {
     SY.applying = false;
@@ -5280,11 +5116,11 @@ function paint(){
     if(issue){ h1.title = issue; h1.setAttribute('aria-label','CTHL 2027 — '+issue); }
     else { h1.removeAttribute('title'); h1.removeAttribute('aria-label'); }
   }
-  if(typeof paintPracticeUi === 'function') paintPracticeUi();
+  if(typeof paintOperatorUi === 'function') paintOperatorUi();
 }
 
 function askPin(){
-  if(window.IS_PRACTICE_MODE || !SY.room) return;
+  if(!SY.room) return;
   if(!SY.ready){ alert('Still connecting to the room. Try again in a moment.'); return; }
   const v = prompt('Operator PIN — this lets you enter sales for the whole room.');
   if(v === null) return;
@@ -5339,15 +5175,6 @@ window.save = function(){
 
 /* ------------------------------------------------------------------ boot -- */
 function boot(){
-  if(window.IS_PRACTICE_MODE || !SY.room){
-    SY.mode = 'practice';
-    SY.room = '';
-    SY.on = false;
-    SY.canWrite = false;
-    paint();
-    if(typeof paintPracticeUi === 'function') paintPracticeUi();
-    return;
-  }
   restorePending();
   paint();
   if(SY.room.length < MINROOM){

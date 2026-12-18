@@ -335,6 +335,12 @@ if (/[?&](room|mode|view)=/.test(location.search)) location.replace("app.html" +
   }
 
   #cba, #room { border-top: 1px solid var(--taste-accent); }
+  /* 2026-12-18: Ebbets Field locked gates, CBA section. Natural 16:9, no crop. */
+  .cba-gates { margin: 28px 0 32px; max-width: 1100px; min-width: 0; }
+  .cba-gates picture { display: block; }
+  .cba-gates img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; border: 1px solid var(--taste-line); border-radius: var(--taste-tile); }
+  .cba-gates figcaption { margin-top: 10px; font: 400 12px/1.4 var(--taste-mono); letter-spacing: .04em; color: var(--taste-ink-soft); text-transform: uppercase; }
+  @media (max-width: 560px) { .cba-gates { margin: 20px 0 24px; } }
   #trends { background: var(--taste-panel); border-top: 1px solid var(--taste-accent); }
   .dates {
     display: grid;
@@ -629,15 +635,14 @@ if (/[?&](room|mode|view)=/.test(location.search)) location.replace("app.html" +
         <p class="when rise">Draft Day · March 20, 2027</p>
         <p class="note rise">Placeholder — MLB is in a lockout; the date holds until the league says otherwise.</p>
         <div class="pills rise">
-          <a class="pri" href="app.html?mode=preview">Open Offseason Preview App (Practice Mode)</a>
-          <a class="sec" href="app.html?room=cthl-2027-draft-7dc86b95ad994b0e2663b4d963bd8551">Draft Room (Read-Only Until Draft Day)</a>
+          <a class="pri" href="app.html?room=cthl-2027-draft-7dc86b95ad994b0e2663b4d963bd8551">Read-Only Draft Room</a>
         </div>
         <p class="phone-line rise">Works on your phone too — draft right from your phone, no computer needed on Draft Day.</p>
         <nav class="jumps rise" aria-label="Quick jump">
-          <a href="app.html?mode=preview&amp;view=list">Draft List</a>
-          <a href="app.html?mode=preview&amp;view=keepers">Keepers</a>
-          <a href="app.html?mode=preview&amp;view=cards">Player Cards</a>
-          <a href="app.html?mode=preview&amp;view=futures">Future Stars</a>
+          <a href="app.html?room=cthl-2027-draft-7dc86b95ad994b0e2663b4d963bd8551&amp;view=list">Draft List</a>
+          <a href="app.html?room=cthl-2027-draft-7dc86b95ad994b0e2663b4d963bd8551&amp;view=keepers">Keepers</a>
+          <a href="app.html?room=cthl-2027-draft-7dc86b95ad994b0e2663b4d963bd8551&amp;view=cards">Player Cards</a>
+          <a href="app.html?room=cthl-2027-draft-7dc86b95ad994b0e2663b4d963bd8551&amp;view=futures">Future Stars</a>
         </nav>
         <div class="stats rise" aria-label="Countdown to Draft Day, noon ET, March 20, 2027">
           <div class="stat">
@@ -680,11 +685,11 @@ if (/[?&](room|mode|view)=/.test(location.search)) location.replace("app.html" +
           </article>
           <article class="read rise">
             <p class="eye">PDF</p>
-            <p class="mono">DRAFT Dec 11, 2026</p>
-            <h3>2027 Eligible Keeper List</h3>
+            <p class="mono">Recompiled Aug 10, 2026</p>
+            <h3>2027 Keeper List</h3>
             <p class="k-stat"><span class="k-num">250</span> keeper-eligible players across 10 teams</p>
-            <p class="k-stat"><span class="k-num">48</span> projected keepers across 10 teams</p>
-            <a class="pdf" href="docs/CTHL-2027-Eligible-Keeper-List.pdf" target="_blank" rel="noopener">Open PDF</a>
+            <p class="k-stat"><span class="k-num">30</span> traded during 2026 — ineligible to keep</p>
+            <a class="pdf" href="docs/CTHL-2027-Keeper-List.pdf" target="_blank" rel="noopener">Open PDF</a>
           </article>
           <article class="read read-soon rise" aria-disabled="true">
             <p class="eye">Coming soon — not yet published</p>
@@ -711,9 +716,13 @@ if (/[?&](room|mode|view)=/.test(location.search)) location.replace("app.html" +
 
     <section id="cba" aria-labelledby="cba-title">
       <div class="inner">
-        <p class="eye rise">Neutral status brief · as of Dec 18, 2026</p>
+        <p class="eye rise">CBA status · as of Dec 18, 2026</p>
         <h2 id="cba-title" class="rise">MLB CBA lockout analysis</h2>
-        <p class="lede rise">No new CBA. The central issue is a salary cap and floor. Prepared by Eno Saris. Educational and neutral.</p>
+        <p class="lede rise">No new CBA. The central issue is a salary cap and floor.</p>
+        <figure class="cba-gates rise">
+          <picture><source srcset="assets/cba-ebbets-gates.webp" type="image/webp"><img src="assets/cba-ebbets-gates.jpg" alt="Nostalgic golden-hour view of Ebbets Field's wrought-iron gates, closed with a chain and padlock, with the "Ebbets Field — Home of the Brooklyn Baseball Club" sign on the right brick pillar" width="1400" height="788" loading="lazy" decoding="async"></picture>
+          <figcaption>Locked gates · MLB lockout, offseason 2026–27</figcaption>
+        </figure>
         <div class="dates rise">
           <article class="date-tile">
             <p class="eye">CBA expired</p>
