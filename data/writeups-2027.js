@@ -737,7 +737,7 @@ const WRITEUPS2027 = {
   "elig": "RP"
  },
  "p14a0f9e": {
-  "text": "Genao missed a large portion of 2025 with a shoulder strain, then debuted for Cleveland on Aug. 5 and hit .213 with two homers in 43 games. He has always hit, walking as much as he strikes out, and he is an easy 60 runner with 15-steal potential, though he has never been a high-volume base stealer. His hard contact stays on the ground (a minus-2.2 degree launch angle), so the power is modest unless he adds loft. Writers split on 2027: Rich Wilson expects him to step into a full-time role near the top of the lineup, while Pitcher List's Jacob Milham calls him batting-average dependent and a hold in deep leagues.",
+  "text": "Genao missed a large portion of 2025 with a shoulder strain, then debuted for Cleveland on Aug. 5 and hit .213 with two homers in 43 games. He has always hit, walking as much as he strikes out, and he is an easy 60 runner with 15-steal potential, though he has never been a high-volume base stealer. His hard contact stays on the ground (a minus-2.2 degree launch angle), so the power is modest unless he adds loft. He is the prospect most likely to push Brayan Rocchio at shortstop in 2027. With Travis Bazzana locked in at second, that doesn't simply move Rocchio over to second base.",
   "sources": [
    {
     "note_id": "nf667809aff",
@@ -1438,7 +1438,7 @@ const WRITEUPS2027 = {
   "elig": "RP"
  },
  "p148428a": {
-  "text": "Several evaluators called Carlson the best defensive prep shortstop they had ever seen, and the White Sox took him 10th overall in 2025 out of Corona HS, signing him for a franchise-record $6,235,900 for a high schooler. He touched 97 mph as a pitcher and has the best infield arm in his draft. In his 2026 debut he hit .252/.380/.335 with no homers and 14 steals in 60 games, walking 15% of the time, and missed time with a thumb fracture and a skin infection. Rich Wilson thinks he will hit around .260 with 10-15 homers, while The Itch is wary of rostering a glove-first prospect. MLB Pipeline lists a 2029 ETA.",
+  "text": "Several evaluators called Carlson the best defensive prep shortstop they had ever seen, and the White Sox took him 10th overall in 2025 out of Corona HS, signing him for a franchise-record $6,235,900 for a high schooler. He touched 97 mph as a pitcher and has the best infield arm in his draft. In his 2026 debut he hit .252/.380/.335 with no homers and 14 steals in 60 games, walking 15% of the time, and missed time with a thumb fracture and a skin infection. Rich Wilson thinks he will hit around .260 with 10-15 homers, while The Itch is wary of rostering a glove-first prospect.",
   "sources": [
    {
     "note_id": "n0f197be79a",
@@ -1805,7 +1805,7 @@ const WRITEUPS2027 = {
   "elig": "SP/RP"
  },
  "p2a96fb1": {
-  "text": "Cleveland signed Rocchio as an international amateur in 2017, and his glove carried him: in 2026 he was in the 96th percentile in defensive range with 13 outs above average. He broke out at 26, hitting .253/.313/.391 with 15 homers, 73 RBIs and 20 steals, but it was a tale of two halves, .276/.343/.408 before the break and .219/.268/.367 after it, and it added up to only a 99 OPS+. He played 143 games at short and started 10 at second. He should still be the Opening Day shortstop, but his time in Cleveland could end in 2027 if he doesn't turn it around, with the club high on Genao.",
+  "text": "Cleveland signed Rocchio as an international amateur in 2017, and his glove carried him: in 2026 he was in the 96th percentile in defensive range with 13 outs above average. He broke out at 26, hitting .253/.313/.391 with 15 homers, 73 RBIs and 20 steals, but it was a tale of two halves, .276/.343/.408 before the break and .219/.268/.367 after it, and it added up to only a 99 OPS+. He played 143 games at short and started 10 at second. He should still be the Opening Day shortstop, but with the club high on Genao and Travis Bazzana locked in at second, he could become a trade chip in 2027 if he doesn't turn it around.",
   "sources": [
    {
     "note_id": "nd573acbe31",
@@ -2506,7 +2506,7 @@ const WRITEUPS2027 = {
   "elig": "SP"
  },
  "p9e1a8ef": {
-  "text": "Rainer, a two-way star at Harvard-Westlake HS, went 11th overall to Detroit in 2024 and signed for $5.8 million. A dislocated right shoulder ended his 2025 in June, and he used the downtime to add strength. In 2026 he hit .260 with 19 homers and nearly went 20-20 at High-A, walking 14% of the time and hitting the ball extremely hard for his age. The red flag is swing-and-miss: he struck out more than a third of the time, struggled with sliders, and a .396 BABIP propped up the average. He hit .148 with a 36% strikeout rate in eight Arizona Fall League games. MLB Pipeline lists a 2028 ETA.",
+  "text": "Rainer, a two-way star at Harvard-Westlake HS, went 11th overall to Detroit in 2024 and signed for $5.8 million. A dislocated right shoulder ended his 2025 in June, and he used the downtime to add strength. In 2026 he hit .260 with 19 homers and nearly went 20-20 at High-A, walking 14% of the time and hitting the ball extremely hard for his age. The red flag is swing-and-miss: he struck out more than a third of the time, struggled with sliders, and a .396 BABIP propped up the average. He hit .148 with a 36% strikeout rate in eight Arizona Fall League games.",
   "sources": [
    {
     "note_id": "nfbd70cf771",
@@ -2744,7 +2744,7 @@ const WRITEUPS2027 = {
   "elig": "RP"
  },
  "p928a216": {
-  "text": "Hunter was a pedestrian Friday night starter at USC, and Baltimore took him in the sixth round in 2025 for about slot. He was not even on the team's Top 30 to start 2026, then climbed three levels to Double-A with an uptick in stuff, finishing with a 2.01 ERA and 151 strikeouts in 103 innings. Among minor leaguers with 100 innings, he led in strikeouts per nine. The lefty's fastball averages close to 95 mph and touches 98, with an above-average slider and changeup. Command is the issue: he walked 47. MLB Pipeline lists a 2027 ETA, while Rich Wilson says 2028. Other clubs have asked Baltimore about its upper-level pitching.",
+  "text": "Hunter was a pedestrian Friday night starter at USC, and Baltimore took him in the sixth round in 2025 for about slot. He was not even on the team's Top 30 to start 2026, then climbed three levels to Double-A with an uptick in stuff, finishing with a 2.01 ERA and 151 strikeouts in 103 innings. Among minor leaguers with 100 innings, he led in strikeouts per nine. The lefty's fastball averages close to 95 mph and touches 98, with an above-average slider and changeup. Command is the issue: he walked 47. MLB Pipeline lists a 2027 ETA. Other clubs have asked Baltimore about its upper-level pitching.",
   "sources": [
    {
     "note_id": "n07a0581dc5",
@@ -4400,7 +4400,7 @@ const WRITEUPS2027 = {
   "elig": "RP"
  },
  "p6322366": {
-  "text": "Flemming made a late push up draft boards as a senior at Aliso Niguel HS, and Tampa Bay took him in the second round in 2025, signing him for an above-slot $2,297,500. He added about 25 pounds before his first spring, then went straight to Low-A Charleston and hit .298/.379/.450 with 11 homers and 16 steals in 116 games, a 126 wRC+, to win Carolina League MVP. The profile is more polish than loud tools, with a simple left-handed swing, a zone-contact rate above 85% and power that is still mostly projection. He may end up at third base. There is some 25/15 upside if the approach carries. MLB Pipeline lists a 2029 ETA.",
+  "text": "Flemming made a late push up draft boards as a senior at Aliso Niguel HS, and Tampa Bay took him in the second round in 2025, signing him for an above-slot $2,297,500. He added about 25 pounds before his first spring, then went straight to Low-A Charleston and hit .298/.379/.450 with 11 homers and 16 steals in 116 games, a 126 wRC+, to win Carolina League MVP. The profile is more polish than loud tools, with a simple left-handed swing, a zone-contact rate above 85% and power that is still mostly projection. He may end up at third base. There is some 25/15 upside if the approach carries.",
   "sources": [
    {
     "note_id": "ndab33b719c",
@@ -5777,7 +5777,7 @@ const WRITEUPS2027 = {
   "elig": "RP"
  },
  "p98c595e": {
-  "text": "Seattle signed Celesten for $4.7 million in 2023, the largest international bonus in club history, and injuries slowed his first two pro seasons. In 2026 he was Northwest League MVP at High-A Everett, hitting .314/.409/.534 with 13 homers and 18 steals in 80 games, then struggled to .171 with a 33.6 percent strikeout rate in 31 games at Double-A before a mid-September groin issue ended his season. Defensively he checks every box to stick at shortstop. He is not a 2027 lineup solution and should return to Double-A for a long look at short, with a major-league chance more likely in 2028, and Colt Emerson already holds the position in Seattle.",
+  "text": "Seattle signed Celesten for $4.7 million in 2023, the largest international bonus in club history, and injuries slowed his first two pro seasons. In 2026 he was Northwest League MVP at High-A Everett, hitting .314/.409/.534 with 13 homers and 18 steals in 80 games, then struggled to .171 with a 33.6 percent strikeout rate in 31 games at Double-A before a mid-September groin issue ended his season. Defensively he checks every box to stick at shortstop. He is not a 2027 lineup solution and should return to Double-A for a long look at short, and Colt Emerson already holds the position in Seattle.",
   "sources": [
    {
     "note_id": "nd6e5883863",
@@ -6344,7 +6344,7 @@ const WRITEUPS2027 = {
   "elig": "DH"
  },
  "pebe4773": {
-  "text": "Rojas was the consensus best left-hander in the 2026 draft, winning a gold medal with the U.S. 18-and-under team and a Florida state title at Stoneman Douglas HS. He went 16th overall and signed with Texas for $4.6 million. He has a 93-95 mph fastball that reaches 98 with quality carry, a wipeout low-80s slider and a changeup that could become a solid third pitch. At 6-foot-4, he is extremely athletic and projectable, and if his stuff and location improve as expected, he could become an ace. Pipeline lists a 2029 ETA.",
+  "text": "Rojas was the consensus best left-hander in the 2026 draft, winning a gold medal with the U.S. 18-and-under team and a Florida state title at Stoneman Douglas HS. He went 16th overall and signed with Texas for $4.6 million. He has a 93-95 mph fastball that reaches 98 with quality carry, a wipeout low-80s slider and a changeup that could become a solid third pitch. At 6-foot-4, he is extremely athletic and projectable, and if his stuff and location improve as expected, he could become an ace.",
   "sources": [
    {
     "note_id": "n652b9746c4",
@@ -6365,7 +6365,7 @@ const WRITEUPS2027 = {
   "elig": "P"
  },
  "p6ccee2a": {
-  "text": "Emerson won Gatorade's national high school player of the year award at Fort Worth Christian HS, and Tampa Bay took him second overall in July, signing him for $9.75 million, the highest bonus ever given to a high-school player. He hit .176/.283/.216 in a 13-game pro debut, no reason to knock a teenager. A rangy 6-foot-3 shortstop with a smooth left-handed swing, he makes good swing decisions, barrels balls to all fields and has bat speed that points to future 25-homer pop. He is a lock to stay at shortstop. MLB Pipeline lists a 2029 ETA.",
+  "text": "Emerson won Gatorade's national high school player of the year award at Fort Worth Christian HS, and Tampa Bay took him second overall in July, signing him for $9.75 million, the highest bonus ever given to a high-school player. He hit .176/.283/.216 in a 13-game pro debut, no reason to knock a teenager. A rangy 6-foot-3 shortstop with a smooth left-handed swing, he makes good swing decisions, barrels balls to all fields and has bat speed that points to future 25-homer pop. He is a lock to stay at shortstop.",
   "sources": [
    {
     "note_id": "n28c4baeb6c",
@@ -6722,7 +6722,7 @@ const WRITEUPS2027 = {
   "elig": "2B/3B"
  },
  "p11c3db1": {
-  "text": "Alvarez signed with the Angels for $685,000 at the start of the 2024 international signing period and has won at every stop. Moved from Single-A to High-A as a teenager in 2026 after an .875 OPS, he finished at .289/.391/.456 with 12 homers, 49 extra-base hits and 53 steals. He makes a ton of contact with outstanding plate discipline, and it is a hit-over-power profile, though added strength could bring more pop. A plus runner, he has a chance to stick in center field. MLB Pipeline lists a 2029 ETA.",
+  "text": "Alvarez signed with the Angels for $685,000 at the start of the 2024 international signing period and has won at every stop. Moved from Single-A to High-A as a teenager in 2026 after an .875 OPS, he finished at .289/.391/.456 with 12 homers, 49 extra-base hits and 53 steals. He makes a ton of contact with outstanding plate discipline, and it is a hit-over-power profile, though added strength could bring more pop. A plus runner, he has a chance to stick in center field.",
   "sources": [
    {
     "note_id": "n81ecf5e491",
@@ -7883,7 +7883,7 @@ const WRITEUPS2027 = {
   "elig": "SP"
  },
  "p8c5c715": {
-  "text": "Jasson Dominguez signed with the Yankees for a franchise-record $5.1 million bonus in July 2019 and homered on the second pitch he saw in the majors in 2023, into the Crawford Boxes in Houston. Three years ago he was one of the most promising position-player prospects in baseball, but 2026 was a struggle: .225/.267/.368 with six homers in 57 games and a trip back to the minors. He has found his swing again in the Dominican winter league, hitting .350/.443/.563 with 15 walks against nine strikeouts in 22 games. He is pre-arbitration with one option left, and Brian Cashman says rival clubs are calling about him. At 24, he is a buy-low bat with the most upside in this group.",
+  "text": "Jasson Dominguez signed with the Yankees for a franchise-record $5.1 million bonus in July 2019 and homered on the second pitch he saw in the majors in 2023, into the Crawford Boxes in Houston. Three years ago he was one of the most promising position-player prospects in baseball, but 2026 was a struggle: .225/.267/.368 with six homers in 57 games and a trip back to the minors. He has found his swing again in the Dominican winter league, hitting .350/.443/.563 with 15 walks against nine strikeouts in 22 games. He is pre-arbitration with one option left, and Brian Cashman says rival clubs are calling about him. At 24, he is a post-hype prospect and a buy-low bat.",
   "sources": [],
   "as_of": "",
   "approved_by": "Eno Saris (Steven approved 12/10 6:01 PM ET)",
@@ -8295,7 +8295,7 @@ const WRITEUPS2027 = {
   "elig": "SP"
  },
  "p9c8df46": {
-  "text": "Parker, Mississippi's Gatorade player of the year, went eighth overall to Toronto in 2025 and signed for $6,197,500, slightly under slot. In his 2026 pro debut he hit .270/.399/.460 with 13 homers and 28 steals in 108 games across two levels, improving all year and batting .316 in 21 High-A games to finish. He has a powerful left-handed swing with plus bat speed and power to all fields, manages the strike zone well and draws comps to Corey Seager. Toronto sees adding muscle as a major opportunity. He may eventually move to third base. MLB Pipeline lists a 2029 ETA.",
+  "text": "Parker, Mississippi's Gatorade player of the year, went eighth overall to Toronto in 2025 and signed for $6,197,500, slightly under slot. In his 2026 pro debut he hit .270/.399/.460 with 13 homers and 28 steals in 108 games across two levels, improving all year and batting .316 in 21 High-A games to finish. He has a powerful left-handed swing with plus bat speed and power to all fields, manages the strike zone well and draws comps to Corey Seager. Toronto sees adding muscle as a major opportunity. He may eventually move to third base.",
   "sources": [
    {
     "note_id": "nf1ebc2cd35",
@@ -8470,7 +8470,7 @@ const WRITEUPS2027 = {
   "elig": "OF"
  },
  "p1f82226": {
-  "text": "Seattle took Farmelo 29th overall in 2023 and signed him for $3.2 million, but a torn right ACL in 2024 and a rib-cage stress reaction in 2025 limited him to 75 games over his first two seasons. He stayed healthy in 2026, hitting .267/.386/.477 with 13 homers and 26 steals in 83 games at High-A Everett, then .222/.355/.358 with four homers and 15 steals in 46 games at Double-A, where he walked 16.4 percent of the time but struck out 28 percent. He projects to return to Double-A to start 2027, with a late-2027 debut possible but a 2028 ETA more realistic.",
+  "text": "Seattle took Farmelo 29th overall in 2023 and signed him for $3.2 million, but a torn right ACL in 2024 and a rib-cage stress reaction in 2025 limited him to 75 games over his first two seasons. He stayed healthy in 2026, hitting .267/.386/.477 with 13 homers and 26 steals in 83 games at High-A Everett, then .222/.355/.358 with four homers and 15 steals in 46 games at Double-A, where he walked 16.4 percent of the time but struck out 28 percent. He projects to return to Double-A to start 2027, with a late-2027 debut possible.",
   "sources": [
    {
     "note_id": "n4c0c712b8c",
@@ -9318,7 +9318,7 @@ const WRITEUPS2027 = {
   "elig": "OF"
  },
  "paa66b20": {
-  "text": "Caceres signed with Cleveland for $300,000 out of Venezuela in 2024, only the eighth-highest bonus in that class, and has done nothing but hit since. In his first extended taste of full-season ball at 18, he batted .301/.409/.484 with 11 homers in 74 games between two Class A levels despite an oblique injury, walking more than he struck out at Low-A. The lefty swings often but rarely misses, with great hand-eye coordination, and the ceiling depends on how much power he grows into, since he still hits too many grounders. He has played all three outfield spots. MLB Pipeline lists a 2029 ETA.",
+  "text": "Caceres signed with Cleveland for $300,000 out of Venezuela in 2024, only the eighth-highest bonus in that class, and has done nothing but hit since. In his first extended taste of full-season ball at 18, he batted .301/.409/.484 with 11 homers in 74 games between two Class A levels despite an oblique injury, walking more than he struck out at Low-A. The lefty swings often but rarely misses, with great hand-eye coordination, and the ceiling depends on how much power he grows into, since he still hits too many grounders. He has played all three outfield spots.",
   "sources": [
    {
     "note_id": "ne5814cbb3f",
@@ -9444,7 +9444,7 @@ const WRITEUPS2027 = {
   "elig": "2B"
  },
  "paee17af": {
-  "text": "Gonzales signed with Boston for $250,000 out of the Dominican Republic in January 2024 and won the Carolina League batting title at 18. In 2026 he hit 17 homers and stole 10 bases in 89 High-A games, with a 19.9% strikeout rate in 507 plate appearances, then closed the year at Double-A. He hits the ball very hard and controls the zone unusually well for his size, and if he cuts his ground-ball rate, there is 30-plus-homer potential. He fits best on an outfield corner, and the bat should be good enough to hold down a DH job. MLB Pipeline lists a 2028 ETA.",
+  "text": "Gonzales signed with Boston for $250,000 out of the Dominican Republic in January 2024 and won the Carolina League batting title at 18. In 2026 he hit 17 homers and stole 10 bases in 89 High-A games, with a 19.9% strikeout rate in 507 plate appearances, then closed the year at Double-A. He hits the ball very hard and controls the zone unusually well for his size, and if he cuts his ground-ball rate, there is 30-plus-homer potential. He fits best on an outfield corner, and the bat should be good enough to hold down a DH job.",
   "sources": [
    {
     "note_id": "n5e023c0ea4",
@@ -9740,7 +9740,7 @@ const WRITEUPS2027 = {
   "elig": "SP"
  },
  "pf692abd": {
-  "text": "Kansas City signed Chourio out of Venezuela in January 2025 for $247,500, and he has been the most exciting player of that international class. He was Baseball America's 2026 Royals minor-league player of the year after 21 starts with a 2.48 ERA, 91 strikeouts and 17 walks in 90 2/3 innings, with a 1.88 ERA in 11 Single-A starts and a 3.16 ERA in 10 at High-A, where he struck out 28.3 percent of hitters and walked 4.8 percent. A strong finish could have him opening 2027 at Double-A and on the radar for a debut later in the summer, while Prospect361's Rich Wilson lists a 2028 ETA, so a 2027 role is not a consensus.",
+  "text": "Kansas City signed Chourio out of Venezuela in January 2025 for $247,500, and he has been the most exciting player of that international class. He was Baseball America's 2026 Royals minor-league player of the year after 21 starts with a 2.48 ERA, 91 strikeouts and 17 walks in 90 2/3 innings, with a 1.88 ERA in 11 Single-A starts and a 3.16 ERA in 10 at High-A, where he struck out 28.3 percent of hitters and walked 4.8 percent. A strong finish could have him opening 2027 at Double-A and on the radar for a debut later in the summer.",
   "sources": [
    {
     "note_id": "n737d7ff300",
@@ -13211,7 +13211,7 @@ const WRITEUPS2027 = {
   "elig": "RP"
  },
  "p96f7374": {
-  "text": "Cholowsky was the consensus national college player of the year at UCLA in 2025 and hit 44 homers over his last two college seasons, walking as often as he struck out in 2026. The White Sox took him first overall in July and signed him for a record $10,347,500. He hit just .195 in nine High-A games before wrist tendinitis shut him down. Scouts considered him the best defensive player in the draft. His approach is excellent, and more loft could give him 20-homer power, though he has never been a base-stealing threat. Pipeline and Rich Wilson see a 2027 ETA, while The Itch lists 2028.",
+  "text": "Cholowsky was the consensus national college player of the year at UCLA in 2025 and hit 44 homers over his last two college seasons, walking as often as he struck out in 2026. The White Sox took him first overall in July and signed him for a record $10,347,500. He hit just .195 in nine High-A games before wrist tendinitis shut him down. Scouts considered him the best defensive player in the draft. His approach is excellent, and more loft could give him 20-homer power, though he has never been a base-stealing threat. MLB Pipeline sees a 2027 ETA.",
   "sources": [
    {
     "note_id": "n1a28944121",
@@ -14530,7 +14530,7 @@ const WRITEUPS2027 = {
   "elig": "SP"
  },
  "p1b4580e": {
-  "text": "Gray, Iowa's Gatorade player of the year, went to Tampa Bay in the third round in 2025 as a catcher, but he has moved out from behind the plate. The switch-hitter has massive power, hitting a ball 113 mph at 18, and enough feel to hit to be more than a home run launcher. In 76 Low-A games in 2026 he hit .296/.389/.462 with eight homers and 13 steals, mostly at designated hitter, while needing midseason elbow surgery for bone chips. He is a good athlete for his size, and left field is a possible home. MLB Pipeline lists a 2029 ETA.",
+  "text": "Gray, Iowa's Gatorade player of the year, went to Tampa Bay in the third round in 2025 as a catcher, but he has moved out from behind the plate. The switch-hitter has massive power, hitting a ball 113 mph at 18, and enough feel to hit to be more than a home run launcher. In 76 Low-A games in 2026 he hit .296/.389/.462 with eight homers and 13 steals, mostly at designated hitter, while needing midseason elbow surgery for bone chips. He is a good athlete for his size, and left field is a possible home.",
   "sources": [
    {
     "note_id": "n91b1c3a75a",
@@ -14721,7 +14721,7 @@ const WRITEUPS2027 = {
   "elig": "C"
  },
  "p8985064": {
-  "text": "A torn labrum and a knee injury dogged Gillen's high-school career in Texas, but Tampa Bay still took him 18th overall in 2024 and signed him for $4,372,900. A calf issue and a wrist injury interrupted 2025. Healthy in 2026, he broke out at 20, hitting .315/.419/.546 with 22 homers and 44 steals between High-A and Double-A, and played in the Futures Game. His plus speed and power arrived ahead of schedule, and the old shoulder injury moved him to center field. MLB Pipeline lists a 2027 ETA, while Jacob Milham says it \"feels safely 2028,\" with Jacob Melton the next man up in the Rays outfield.",
+  "text": "A torn labrum and a knee injury dogged Gillen's high-school career in Texas, but Tampa Bay still took him 18th overall in 2024 and signed him for $4,372,900. A calf issue and a wrist injury interrupted 2025. Healthy in 2026, he broke out at 20, hitting .315/.419/.546 with 22 homers and 44 steals between High-A and Double-A, and played in the Futures Game. His plus speed and power arrived ahead of schedule, and the old shoulder injury moved him to center field. MLB Pipeline lists a 2027 ETA, with Jacob Melton the next man up in the Rays outfield.",
   "sources": [
    {
     "note_id": "ne48cc84a93",
@@ -15318,7 +15318,7 @@ const WRITEUPS2027 = {
   "elig": "OF"
  },
  "p5b997e0": {
-  "text": "Lackey was a late bloomer who did not get a Division I offer until his senior year of high school, then became the best catching prospect in the 2026 draft at Georgia Tech, batting .397/.519/.772 as a junior. Minnesota took him third overall and signed him for a Twins-record $9.5 million. He struggled at Low-A, then excelled at High-A, finishing at .250/.435/.424 with three homers, 13 steals and more walks than strikeouts. He is a no-doubt catcher with unusual athleticism, plus raw power, a strong arm and a chance to be a 20-10 performer. His busy setup has to hold up against upper-level pitching. MLB Pipeline lists a 2028 ETA.",
+  "text": "Lackey was a late bloomer who did not get a Division I offer until his senior year of high school, then became the best catching prospect in the 2026 draft at Georgia Tech, batting .397/.519/.772 as a junior. Minnesota took him third overall and signed him for a Twins-record $9.5 million. He struggled at Low-A, then excelled at High-A, finishing at .250/.435/.424 with three homers, 13 steals and more walks than strikeouts. He is a no-doubt catcher with unusual athleticism, plus raw power, a strong arm and a chance to be a 20-10 performer. His busy setup has to hold up against upper-level pitching.",
   "sources": [
    {
     "note_id": "na435f74570",
@@ -15695,7 +15695,7 @@ const WRITEUPS2027 = {
   "elig": "OF"
  },
  "p8febe00": {
-  "text": "Francisca, a switch-hitting shortstop, signed with Cleveland as an international free agent in January 2023 and hit .316 and .326 in his first two pro seasons before slumping to .229 at Low-A in 2025. A shoulder issue put him on the IL early in 2026, but once he knocked off the rust, his contact skills and plate discipline returned, helped by better swing angles. He then won Arizona Fall League MVP, leading the league in batting (.427), slugging (.733), hits and RBI. He has plus speed and at least solid power, and a better chance to stick at shortstop than Arjun Nimmala. Rich Wilson sees full-time regular upside and a 2028 ETA.",
+  "text": "Francisca, a switch-hitting shortstop, signed with Cleveland as an international free agent in January 2023 and hit .316 and .326 in his first two pro seasons before slumping to .229 at Low-A in 2025. A shoulder issue put him on the IL early in 2026, but once he knocked off the rust, his contact skills and plate discipline returned, helped by better swing angles. He then won Arizona Fall League MVP, leading the league in batting (.427), slugging (.733), hits and RBI. He has plus speed and at least solid power. With Travis Bazzana at second and Brayan Rocchio and Angel Genao ahead of him at shortstop, Cleveland's likelier options when he is ready are second base or moving Bazzana to the outfield.",
   "sources": [
    {
     "note_id": "n1c6f51ecd0",
