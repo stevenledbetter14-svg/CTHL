@@ -6,12 +6,12 @@
 <title>CTHL 2027</title>
 <style>
 /* Card-back faces only (2026-11-28). The rest of the app stays on --font. */
-@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.18-6') format('woff2')}
-@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.18-6') format('woff2')}
-@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.18-6') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.18-6') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.18-6') format('woff2')}
-@font-face{font-family:'Lobster Two';font-style:italic;font-weight:700;font-display:swap;src:url('data/fonts/LobsterTwo-BoldItalic.woff2?v=2026.12.18-6') format('woff2')}
+@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.19-1') format('woff2')}
+@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.19-1') format('woff2')}
+@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.19-1') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.19-1') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.19-1') format('woff2')}
+@font-face{font-family:'Lobster Two';font-style:italic;font-weight:700;font-display:swap;src:url('data/fonts/LobsterTwo-BoldItalic.woff2?v=2026.12.19-1') format('woff2')}
 :root{
   --bg:#f2f3f5; --panel:#ffffff; --panel2:#f4f6f8; --line:#d9dbde;
   --text:#232323; --dim:#757678; --accent:#004ace; --navy:#00259e; --link:#3787d9;
@@ -919,6 +919,47 @@ a{color:var(--link)}
   .tx-list{grid-template-columns:minmax(0,1fr)}
 }
 
+
+/* Taxi Picks Cheat Sheet (Mode 2, 2026-12-19) */
+.txcs-wrap{margin-top:16px;padding-top:14px;border-top:2px solid #d9dbde;min-width:0}
+.txcs-title-row{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 14px;margin-bottom:8px}
+.txcs-title-row h3{margin:0;font-size:16px;color:var(--navy)}
+.txcs-counts{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;font-weight:700;color:var(--dim)}
+.txcs-counts .txcs-taken-n{color:#B3261E}
+.txcs-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px;padding:8px 10px;background:#f5f2ea;border:1px solid #d8d0c0;border-radius:6px;min-width:0}
+.txcs-bar input[type="search"]{flex:1 1 180px;max-width:240px;min-width:0;padding:5px 9px;font-size:13px;border:1px solid #c5bca9;border-radius:4px;background:#fff}
+.txcs-bar select{padding:5px 8px;font-size:12px;font-weight:600;border:1px solid #c5bca9;border-radius:4px;background:#fff;color:var(--navy)}
+.txcs-chips{display:flex;flex-wrap:wrap;gap:4px}
+.txcs-chip{padding:4px 8px;border:1px solid #c5bca9;border-radius:3px;background:#fff;font-size:11px;font-weight:700;color:var(--navy);cursor:pointer}
+.txcs-chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.txcs-hide{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--navy);cursor:pointer;white-space:nowrap}
+.txcs-grid{column-count:5;column-gap:14px;column-rule:1px solid #ddd6c7;background:#fbf8f1;border:1px solid #ddd6c7;border-radius:6px;padding:10px 12px}
+.txcs-hdr{display:flex;align-items:baseline;justify-content:space-between;background:var(--navy);color:#fff;padding:3px 6px 2px;margin:9px 0 2px;border-left:3px solid #d95d24;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:12.5px;letter-spacing:.5px;text-transform:uppercase;break-after:avoid;page-break-after:avoid}
+.txcs-hdr:first-child{margin-top:0}
+.txcs-hdr span:last-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;color:#f3c4a6}
+.txcs-row{width:100%;display:flex;align-items:baseline;gap:4px;padding:2px 3px;border:0;border-bottom:1px dotted #d9d1c2;background:transparent;text-align:left;cursor:pointer;font-size:11px;line-height:1.25;color:#141a3a;break-inside:avoid}
+.txcs-row:hover,.txcs-row:focus-visible{background:#efe7d6;outline:none}
+.txcs-aav{flex:0 0 26px;text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;font-weight:700;color:#1b4332}
+.txcs-name{flex:1 1 auto;min-width:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#10163a}
+.txcs-tag{flex:0 0 auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:9px;font-weight:700;padding:0 3px;border-radius:2px;background:#fdecea;color:#B3261E;border:1px solid rgba(179,38,30,.28);white-space:nowrap}
+.txcs-meta{flex:0 0 auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:9.5px;color:#55606e;white-space:nowrap}
+.txcs-row.taken{opacity:.72}
+.txcs-row.taken .txcs-name{color:#B3261E;text-decoration:line-through;text-decoration-thickness:1.5px}
+.txcs-row.taken .txcs-aav{color:#8c5450}
+.txcs-empty{padding:24px 12px;text-align:center;color:var(--dim);font-size:13px}
+@media(max-width:1280px){.txcs-grid{column-count:4}}
+@media(max-width:1020px){.txcs-grid{column-count:3}}
+@media(max-width:720px){
+  .txcs-grid{column-count:1;column-rule:none;padding:8px}
+  .txcs-bar{padding:8px}
+  .txcs-bar input[type="search"]{max-width:none;flex:1 1 140px}
+  .txcs-chips{width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}
+  .txcs-chip{flex-shrink:0}
+  .txcs-hide{margin-left:0}
+  .txcs-row{padding:5px 4px}
+  .txcs-name{font-size:14px}
+}
+
 /* ---- Preview data notes strip ---- */
 .prac-ban{background:linear-gradient(90deg,var(--navy),#0033b8);color:#f6e7b2;padding:8px 16px;
   display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;min-width:0;max-width:100%;
@@ -1295,12 +1336,20 @@ a{color:var(--link)}
     <h2>Taxi Picks</h2>
     <p class="muted" style="margin-bottom:10px">Five rounds, ten teams, straight 1–10. The highlighted cell is on the clock.</p>
     <div id="taxiPickGrid"></div>
-    <div class="txlist-bar">
-      <div class="filterbar" id="txListMode"></div>
-      <input id="txListSearch" placeholder="Search player…" autocomplete="off">
+    <div class="txcs-wrap" id="txCsWrap">
+      <div class="txcs-title-row">
+        <h3>AL Player Cheat Sheet</h3>
+        <span class="txcs-counts" id="txCsCounts"></span>
+      </div>
+      <div class="txcs-bar" id="txCsBar">
+        <input id="txCsSearch" type="search" placeholder="Search player…" autocomplete="off" aria-label="Search player">
+        <select id="txCsTeam" aria-label="Filter by AL club"><option value="">All 15 AL clubs</option></select>
+        <div class="txcs-chips" id="txCsPos" role="group" aria-label="Filter by position"></div>
+        <label class="txcs-hide"><input type="checkbox" id="txCsHideTaken"> Hide taken</label>
+      </div>
+      <div id="txCsGrid" class="txcs-grid"></div>
+      <div id="txCsEmpty" class="txcs-empty" hidden>No players match those filters.</div>
     </div>
-    <div id="txList" class="tx-list"></div>
-    <button type="button" class="btn ghost" id="txMore" hidden>Show more</button>
   </div>
 </div>
 
@@ -1432,24 +1481,25 @@ a{color:var(--link)}
      club logos, card write-ups) lives in data/*.js: one plain script each, loaded in order
      before the app. Every ?v= below must equal APP_VER: bump them together on
      each deploy so a browser never runs new code on an old cached data file. -->
-<script src="data/seed-2027.js?v=2026.12.18-6"></script>
-<script src="data/aav-2027.js?v=2026.12.18-6"></script>
-<script src="data/cards-2027.js?v=2026.12.18-6"></script>
-<script src="data/keepers-2027.js?v=2026.12.18-6"></script>
-<script src="data/rotoid.js?v=2026.12.18-6"></script>
-<script src="data/logos.js?v=2026.12.18-6"></script>
-<script src="data/writeups-2027.js?v=2026.12.18-6"></script>
-<script src="data/bio-2027.js?v=2026.12.18-6"></script>
-<script src="data/prospects-2027.js?v=2026.12.18-6"></script>
-<script src="data/future-stars-2027.js?v=2026.12.18-6"></script>
+<script src="data/seed-2027.js?v=2026.12.19-1"></script>
+<script src="data/aav-2027.js?v=2026.12.19-1"></script>
+<script src="data/cards-2027.js?v=2026.12.19-1"></script>
+<script src="data/keepers-2027.js?v=2026.12.19-1"></script>
+<script src="data/rotoid.js?v=2026.12.19-1"></script>
+<script src="data/logos.js?v=2026.12.19-1"></script>
+<script src="data/writeups-2027.js?v=2026.12.19-1"></script>
+<script src="data/bio-2027.js?v=2026.12.19-1"></script>
+<script src="data/prospects-2027.js?v=2026.12.19-1"></script>
+<script src="data/future-stars-2027.js?v=2026.12.19-1"></script>
+<script src="data/cheatsheet-core.js?v=2026.12.19-1"></script>
 <script>
 /* App build stamp (footer). Bump APP_VER on every deployed build: open pages
    fetch index.html now and then, and a different APP_VER shows the "New
    version" banner. Independent of SEED_VER, which is about the player pool.
    The data <script> tags above carry ?v=<APP_VER>: change them with it. */
-const APP_VER = '2026.12.18-6';
+const APP_VER = '2026.12.19-1';
 document.documentElement.style.setProperty('--card-tex', 'url("data/topps-cardboard-texture-2026-12-03.webp?v=' + APP_VER + '")');
-const APP_BUILT = '2026-12-18';
+const APP_BUILT = '2026-12-19';
 /* Data-file guard (2026-11-16). If a data file is missing, failed to load or
    is tagged for a different build, the app does not start: "CTHL" in the
    header turns red and a red box says what failed. Both app scripts below
@@ -4347,14 +4397,59 @@ function renderTaxiBanner(){
     + undo;
 }
 
-let txListMode='H', txListN=60;
 function txPos(p){
   if(!p) return '';
   const parts=(p.elig||'').split('/').filter(x=>x && x!=='MI' && x!=='CI' && x!=='Util');
   return parts[0] || (p.kind==='P'?'P':'');
 }
-function txListSet(v){ txListMode=v; txListN=60; renderTaxiList(); }
-function txListMore(){ txListN+=60; renderTaxiList(); }
+const txCsState = { pos: '', bound: false, pool: null };
+function txCsGetPool(){
+  if(txCsState.pool) return txCsState.pool;
+  const CS = window.CTHL_CS;
+  if(!CS) return { items: [], groups: [], total: 0 };
+  const keeperSet = CS.keeperIdSet(typeof SEED2026 !== 'undefined' ? SEED2026 : null);
+  txCsState.pool = CS.buildPool({
+    players: (typeof SEED2026 !== 'undefined' && SEED2026.players) || S.players || [],
+    writeups: typeof WRITEUPS2027 !== 'undefined' ? WRITEUPS2027 : {},
+    aav: typeof AAV_2027 !== 'undefined' ? AAV_2027 : {},
+    keeperSet
+  });
+  return txCsState.pool;
+}
+function txCsBind(){
+  if(txCsState.bound) return;
+  const grid = $('txCsGrid'), bar = $('txCsBar');
+  if(!grid || !bar) return;
+  txCsState.bound = true;
+  const CS = window.CTHL_CS;
+  const teamSel = $('txCsTeam');
+  if(teamSel && teamSel.options.length <= 1 && CS){
+    CS.AL_CLUBS.forEach(c => {
+      const o = document.createElement('option'); o.value = c; o.textContent = c; teamSel.appendChild(o);
+    });
+  }
+  const posHost = $('txCsPos');
+  if(posHost && CS){
+    const defs = [{ key: '', label: 'All' }].concat(CS.POS_GROUPS.map(g => ({ key: g.key, label: g.key })));
+    posHost.innerHTML = defs.map(d =>
+      '<button type="button" class="txcs-chip' + (d.key===''?' on':'') + '" data-pos="' + cardEsc(d.key) + '">' + cardEsc(d.label) + '</button>'
+    ).join('');
+    posHost.addEventListener('click', e => {
+      const b = e.target.closest('.txcs-chip'); if(!b) return;
+      txCsState.pos = b.dataset.pos || '';
+      posHost.querySelectorAll('.txcs-chip').forEach(x => x.classList.toggle('on', x === b));
+      renderTaxiList();
+    });
+  }
+  const srch = $('txCsSearch'); if(srch) srch.addEventListener('input', renderTaxiList);
+  if(teamSel) teamSel.addEventListener('change', renderTaxiList);
+  const hide = $('txCsHideTaken'); if(hide) hide.addEventListener('change', renderTaxiList);
+  grid.addEventListener('click', e => {
+    const row = e.target.closest('.txcs-row');
+    if(!row || !row.dataset.id) return;
+    openPick(row.dataset.id, true);
+  });
+}
 function txBind(){
   const host=$('taxiPickGrid');
   if(!host || host.dataset.bound) return;
@@ -4367,28 +4462,67 @@ function txBind(){
   });
 }
 function renderTaxiList(){
-  const host=$('txList'); if(!host) return;
-  const modeHost=$('txListMode');
-  if(modeHost) modeHost.innerHTML=[['H','HITTERS'],['P','PITCHERS']].map(([v,l])=>
-    `<button type="button" class="${txListMode===v?'on':''}" onclick="txListSet('${v}')">${l}</button>`).join('');
-  const q=((($('txListSearch')||{}).value)||'').toLowerCase();
-  let rows=S.players.filter(p=>p.kind===txListMode && !p.pick)
-    .filter(p=>!q || String(p.name).toLowerCase().includes(q));
-  rows.sort((a,b)=>(overallRank(a)||99999)-(overallRank(b)||99999) || lastKey(a.name).localeCompare(lastKey(b.name)));
-  const shown=rows.slice(0, txListN);
-  host.innerHTML=shown.map(p=>{
-    const bio=(typeof BIO!=='undefined') ? BIO[p.id] : null;
-    const age=(bio && bio.age!=null && String(bio.age)!=='') ? String(bio.age) : '';
-    const pos=txPos(p);
-    let chips='';
-    if(pos) chips+=`<span>${cardEsc(pos)}</span>`;
-    if(age) chips+=`<span>Age ${cardEsc(age)}</span>`;
-    return `<article class="tx-entry" data-id="${cardEsc(p.id)}" onclick="openPick(this.dataset.id,true)">`
-      + `<div class="tx-inner"><span class="tm" title="${cardEsc(p.team||'')}" aria-label="${cardEsc(p.team||'')}">${clubLogoHTML(p.team)}</span>`
-      + `<span class="tx-nm">${cardEsc(p.name)}</span><span class="tx-chips">${chips}</span></div></article>`;
-  }).join('');
-  const more=$('txMore');
-  if(more) more.hidden=txListN>=rows.length;
+  const grid = $('txCsGrid'); if(!grid) return;
+  txCsBind();
+  const CS = window.CTHL_CS;
+  if(!CS) return;
+  const pool = txCsGetPool();
+
+  const taken = new Map();
+  (S.picks || []).forEach(pk => {
+    if(!pk || !pk.pid) return;
+    const id = String(pk.pid);
+    const tag = pk.keeper ? 'K' : (pk.taxi ? 'TX' : ('$' + (pk.price != null ? pk.price : 0)));
+    taken.set(id, { tag, abbr: ownerAbbr(pk.team || '') });
+  });
+  (S.taxi || []).forEach(tx => {
+    if(!tx || !tx.pid) return;
+    const id = String(tx.pid);
+    if(!taken.has(id)) taken.set(id, { tag: 'TX', abbr: ownerAbbr(tx.team || '') });
+  });
+
+  let totalTaken = 0;
+  for(const item of pool.items){ if(taken.has(item.id)) totalTaken++; }
+  const totalAvail = pool.total - totalTaken;
+  const cntEl = $('txCsCounts');
+  if(cntEl){
+    cntEl.innerHTML = 'Available ' + totalAvail + ' &middot; <span class="txcs-taken-n">Taken ' + totalTaken + '</span>';
+  }
+
+  const q = CS.norm(((($('txCsSearch')||{}).value)||'').trim());
+  const team = (($('txCsTeam')||{}).value)||'';
+  const pos = txCsState.pos;
+  const hideTaken = !!(($('txCsHideTaken')||{}).checked);
+
+  let html = '';
+  let shownCount = 0;
+  for(const g of pool.groups){
+    if(pos && g.key !== pos) continue;
+    const rows = g.players.filter(item => {
+      if(team && item.team !== team) return false;
+      if(q && !item.nameNorm.includes(q)) return false;
+      if(hideTaken && taken.has(item.id)) return false;
+      return true;
+    });
+    if(!rows.length) continue;
+    shownCount += rows.length;
+    html += '<div class="txcs-hdr"><span>' + cardEsc(g.label) + '</span><span>' + rows.length + '</span></div>';
+    for(const item of rows){
+      const tk = taken.get(item.id);
+      const aavStr = item.aav > 0 ? ('$' + item.aav) : '';
+      const tagHtml = tk ? '<span class="txcs-tag">' + cardEsc(tk.tag) + (tk.abbr ? ' ' + cardEsc(tk.abbr) : '') + '</span>' : '';
+      const metaStr = item.otherElig ? (item.team + '·' + item.otherElig) : item.team;
+      html += '<button type="button" class="txcs-row' + (tk ? ' taken' : '') + '" data-id="' + cardEsc(item.id) + '">'
+        + '<span class="txcs-aav">' + cardEsc(aavStr) + '</span>'
+        + '<span class="txcs-name">' + cardEsc(item.name) + '</span>'
+        + tagHtml
+        + '<span class="txcs-meta">' + cardEsc(metaStr) + '</span>'
+        + '</button>';
+    }
+  }
+  grid.innerHTML = html;
+  const emptyEl = $('txCsEmpty');
+  if(emptyEl) emptyEl.hidden = shownCount > 0;
 }
 function renderTaxiPicks(){
   const host = $('taxiPickGrid'); if(!host) return;
@@ -4434,8 +4568,7 @@ $('dlgPrice').oninput=updateDlgMax;
 $('tsTeam').onchange=renderTeamSummary;
 $('addKind').onchange=renderEligBoxes; renderEligBoxes();
 $('keepBoardSearch').oninput=renderKeepers;
-const txSrch=$('txListSearch'); if(txSrch) txSrch.oninput=()=>{ txListN=60; renderTaxiList(); };
-const txMoreBtn=$('txMore'); if(txMoreBtn) txMoreBtn.onclick=txListMore;
+/* Taxi Picks Cheat Sheet binds its own inputs lazily inside txCsBind(). */
 try{ matchMedia('(hover: hover) and (pointer: fine)').addEventListener('change', ()=>{ if($('view-team').classList.contains('active')) renderTeamSummary(); }); }catch(e){}
 window.addEventListener('resize', ()=>{ const d=$('pickDlg'); if(d&&d.open){ fitCardBanner(); fitCardTable(); } });
 </script>
