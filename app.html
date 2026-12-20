@@ -2079,13 +2079,18 @@ function fitCardBanner(){
   el.querySelectorAll('.n1,.n2').forEach(s=>{ s.style.whiteSpace=''; s.style.overflowWrap=''; s.style.flex=''; s.style.minWidth=''; s.style.maxWidth=''; s.style.textAlign=''; });
   if(!el.clientWidth) return;
   let size=parseFloat(getComputedStyle(el).fontSize)||30;
-  while(size>15 && el.scrollWidth>el.clientWidth+1){
+  /* 2026-12-20: a centred flex row reports only the right half of an overflow in
+     scrollWidth, so compare the text's own edges with the banner instead. */
+  const over=()=>{ const ban=el.parentElement.getBoundingClientRect(); let l=Infinity, r=-Infinity;
+    el.querySelectorAll('.n1,.n2').forEach(s=>{ const q=s.getBoundingClientRect(); l=Math.min(l,q.left); r=Math.max(r,q.right); });
+    return r-l > ban.width - parseFloat(getComputedStyle(el).paddingLeft) - parseFloat(getComputedStyle(el).paddingRight) + 0.5 || l < ban.left - 0.5 || r > ban.right + 0.5; };
+  while(size>15 && over()){
     size-=0.5;
     el.style.fontSize=size+'px';
   }
   /* Floor is 15px. A name that still overflows may wrap; the phone test
      requires it to fit without going smaller. */
-  if(el.scrollWidth>el.clientWidth+1){
+  if(over()){
     el.style.whiteSpace='normal';
     el.style.overflowWrap='break-word';
     el.style.flexWrap='wrap';
@@ -4625,6 +4630,10 @@ $('keepBoardSearch').oninput=renderKeepers;
 /* Taxi Picks Cheat Sheet binds its own inputs lazily inside txCsBind(). */
 try{ matchMedia('(hover: hover) and (pointer: fine)').addEventListener('change', ()=>{ if($('view-team').classList.contains('active')) renderTeamSummary(); }); }catch(e){}
 window.addEventListener('resize', ()=>{ const d=$('pickDlg'); if(d&&d.open){ fitCardBanner(); fitCardTable(); } });
+/* 2026-12-20: the banner font (Archivo) loads only when a card back first uses it.
+   fitCardBanner() measures before that, with the fallback font, and can stop
+   shrinking while the real font still overflows. Fit again once fonts finish loading. */
+if(document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', ()=>{ const d=$('pickDlg'); if(d&&d.open) fitCardBanner(); });
 </script>
 <script>
 if(DATA_FAIL) throw new Error(DATA_FAIL);   /* data-file guard */
