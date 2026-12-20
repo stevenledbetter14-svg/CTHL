@@ -262,12 +262,12 @@
 
   /* ================= DENSE NEWSPAPER SHEET ================= */
   .cs-main {
-    max-width: 1440px;
+    max-width: 840px;
     margin: 0 auto;
     padding: 18px 24px 56px;
   }
   .cs-sheet {
-    column-count: 6;
+    column-count: 2;
     column-gap: 16px;
     column-rule: 1px solid #DDD3C1;
   }
@@ -299,8 +299,9 @@
     width: 100%;
     display: flex;
     align-items: baseline;
-    gap: 5px;
-    padding: 2.5px 4px;
+    gap: 7px;
+    padding: 6px 5px;
+    min-height: 36px;
     border: 0;
     border-bottom: 1px dotted #D7CCB9;
     background: transparent;
@@ -321,20 +322,20 @@
     box-shadow: inset 2px 0 0 var(--orange);
   }
   .cs-name {
-    font-family: var(--cond);
+    font-family: var(--sans);
     font-weight: 700;
-    font-size: 13px;
-    letter-spacing: 0.01em;
-    color: var(--navy);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    font-size: 17px;
+    line-height: 1.25;
+    letter-spacing: 0.005em;
+    color: var(--ink);
+    white-space: normal;
+    overflow-wrap: anywhere;
     flex: 1 1 auto;
     min-width: 0;
   }
   .cs-meta {
     font-family: var(--mono);
-    font-size: 10px;
+    font-size: 12px;
     color: var(--ink-muted);
     white-space: nowrap;
     flex-shrink: 0;
@@ -343,6 +344,34 @@
     color: var(--green);
     font-weight: 600;
   }
+  /* 2026-12-20: AAV + projected-keeper strikethrough, same look as the in-app sheet */
+  .cs-aav {
+    flex: 0 0 38px;
+    text-align: right;
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--green);
+  }
+  .cs-ktag {
+    flex: 0 0 auto;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 0 4px;
+    border-radius: 2px;
+    background: #FDECEA;
+    color: #B3261E;
+    border: 1px solid rgba(179, 38, 30, 0.28);
+    white-space: nowrap;
+  }
+  .cs-row.taken { opacity: 0.85; }
+  .cs-row.taken .cs-name {
+    color: #B3261E;
+    text-decoration: line-through;
+    text-decoration-thickness: 1.5px;
+  }
+  .cs-row.taken .cs-aav { color: #8C5450; }
   .cs-empty {
     text-align: center;
     padding: 48px 20px;
@@ -507,8 +536,6 @@
   }
 
   /* ================= RESPONSIVE ================= */
-  @media (max-width: 1379px) { .cs-sheet { column-count: 5; } }
-  @media (max-width: 1199px) { .cs-sheet { column-count: 3; } }
   @media (max-width: 699px) {
     .header-inner { padding: 10px 14px; flex-wrap: wrap; min-height: auto; gap: 8px 10px; }
     .header-nav { order: 3; width: 100%; justify-content: space-between; gap: 10px; padding-top: 7px; border-top: 1px solid rgba(245, 239, 230, 0.14); }
@@ -523,9 +550,9 @@
     .cs-filter-right { width: 100%; justify-content: space-between; margin-left: 0; }
     .cs-main { padding: 12px 14px 44px; }
     .cs-sheet { column-count: 1; column-rule: none; }
-    .cs-row { padding: 6px 6px; font-size: 13px; }
-    .cs-name { font-size: 14.5px; }
-    .cs-meta { font-size: 11px; }
+    .cs-row { padding: 6px 5px; font-size: 13px; }
+    .cs-name { font-size: 16px; }
+    .cs-meta { font-size: 12px; }
 
     /* Full-screen slide-up sheet on phone */
     .cs-modal-backdrop { padding: 0; align-items: flex-end; }
@@ -547,7 +574,7 @@
     .cs-masthead { background: #fff; color: #000; border-bottom: 2px solid #000; padding: 8px 0; }
     .cs-title, .cs-sub, .cs-eyebrow { color: #000; }
     .cs-main { padding: 8px 0; }
-    .cs-sheet { column-count: 5; column-gap: 10px; column-rule: 0.5pt solid #999; }
+    .cs-sheet { column-count: 3; column-gap: 10px; column-rule: 0.5pt solid #999; }
     .cs-group-hdr { background: #111; color: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .cs-row { font-size: 9pt; padding: 1.5pt 2pt; }
   }
@@ -626,12 +653,12 @@
   </div>
 
   <!-- Static data only: no Firebase, no room reads/writes, read-only -->
-  <script src="data/seed-2027.js?v=2026.12.19-1"></script>
-  <script src="data/aav-2027.js?v=2026.12.19-1"></script>
-  <script src="data/writeups-2027.js?v=2026.12.19-1"></script>
-  <script src="data/bio-2027.js?v=2026.12.19-1"></script>
-  <script src="data/cards-2027.js?v=2026.12.19-1"></script>
-  <script src="data/cheatsheet-core.js?v=2026.12.19-1"></script>
+  <script src="data/seed-2027.js?v=2026.12.20-1"></script>
+  <script src="data/aav-2027.js?v=2026.12.20-1"></script>
+  <script src="data/writeups-2027.js?v=2026.12.20-1"></script>
+  <script src="data/bio-2027.js?v=2026.12.20-1"></script>
+  <script src="data/cards-2027.js?v=2026.12.20-1"></script>
+  <script src="data/cheatsheet-core.js?v=2026.12.20-1"></script>
   <script>
   (function(){
     'use strict';
@@ -702,8 +729,12 @@
           const meta = item.otherElig
             ? esc(item.team) + ' &middot; <span class="cs-other">' + esc(item.otherElig) + '</span>'
             : esc(item.team);
-          html += '<button type="button" class="cs-row" data-id="' + esc(item.id) + '" aria-label="Read profile: ' + esc(item.name) + '">'
+          const kept = keeperSet.has(item.id);
+          const aavStr = item.aav > 0 ? ('$' + item.aav) : '';
+          html += '<button type="button" class="cs-row' + (kept ? ' taken' : '') + '" data-id="' + esc(item.id) + '" aria-label="Read profile: ' + esc(item.name) + (kept ? ' (projected keeper)' : '') + '">'
+            + '<span class="cs-aav">' + esc(aavStr) + '</span>'
             + '<span class="cs-name">' + esc(item.name) + '</span>'
+            + (kept ? '<span class="cs-ktag">K</span>' : '')
             + '<span class="cs-meta">' + meta + '</span>'
             + '</button>';
         }

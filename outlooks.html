@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>AL Team Outlooks 2027 · CTHL 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap">
+<style>
+
+  :root {
+    --navy: #0D1B2A;
+    --navy-deep: #09131E;
+    --navy-card: #132538;
+    --cream: #F7F3EB;
+    --cream-card: #FAF7F0;
+    --cream-text: #F5EFE6;
+    --ink: #16202A;
+    --ink-muted: #4C5A67;
+    --brick: #9B2C2C;
+    --brick-bright: #B83B28;
+    --green: #1B4332;
+    --green-deep: #143326;
+    --orange: #D95D24;
+    --orange-bright: #E56F35;
+    --border-light: #DED4C3;
+    --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --cond: "Barlow Condensed", "Arial Narrow", var(--sans);
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; background: var(--navy); }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+
+  /* ================= HEADER (matches cba.html) ================= */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13, 27, 42, 0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(217, 93, 36, 0.28);
+  }
+  .header-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 24px;
+    min-height: 66px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    text-decoration: none;
+    color: var(--cream-text);
+    flex-shrink: 0;
+  }
+  .brand-mark { width: 32px; height: 32px; flex-shrink: 0; }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.05; }
+  .brand-eyebrow {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--orange-bright);
+  }
+  .brand-name {
+    font-family: var(--serif);
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--cream-text);
+  }
+  .header-nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+  .header-nav a {
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: rgba(245, 239, 230, 0.84);
+    transition: color 0.15s ease;
+  }
+  .header-nav a:hover, .header-nav a:focus-visible { color: var(--orange-bright); outline: none; }
+  .header-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 15px;
+    border-radius: 3px;
+    background: var(--orange);
+    color: #FFFDF8;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.15s ease;
+  }
+  .header-cta:hover { background: var(--orange-bright); }
+
+  /* ================= MASTHEAD ================= */
+  .cs-masthead {
+    background: linear-gradient(135deg, var(--navy) 0%, #142B3E 60%, var(--green-deep) 100%);
+    color: var(--cream-text);
+    border-bottom: 4px solid var(--orange);
+    padding: 28px 24px 26px;
+  }
+  .cs-masthead-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px 24px;
+  }
+  .cs-eyebrow {
+    margin: 0 0 6px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--orange-bright);
+  }
+  .cs-title {
+    margin: 0 0 6px;
+    font-family: var(--serif);
+    font-size: clamp(2rem, 3.6vw, 2.9rem);
+    font-weight: 800;
+    line-height: 1.06;
+    color: #FFFDF8;
+  }
+  .cs-sub {
+    margin: 0;
+    font-size: 15px;
+    color: rgba(245, 239, 230, 0.86);
+    max-width: 680px;
+  }
+  .cs-meta-stamp {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    color: rgba(245, 239, 230, 0.72);
+    border: 1px solid rgba(245, 239, 230, 0.22);
+    background: rgba(9, 19, 30, 0.45);
+    padding: 7px 12px;
+    border-radius: 3px;
+  }
+
+
+  /* ================= OUTLOOKS ================= */
+  .ol-note { margin: 10px 0 0; font-size: 13.5px; color: rgba(245, 239, 230, 0.78); max-width: 680px; }
+  .ol-main { max-width: 960px; margin: 0 auto; padding: 20px 24px 60px; min-width: 0; }
+  .ol-jump { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 12px 14px; background: var(--cream-card); border: 1px solid var(--border-light); border-radius: 6px; margin-bottom: 22px; }
+  .ol-jump a { text-decoration: none; font-weight: 700; color: var(--navy); font-size: 13px; padding: 3px 7px; border: 1px solid var(--border-light); border-radius: 3px; background: #FFFDF8; }
+  .ol-jump a:hover { border-color: var(--orange); color: var(--orange); }
+  .ol-jump-div { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .ol-jump-k { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted); margin-right: 2px; }
+  .ol-body { font-size: 16.5px; line-height: 1.65; color: #1D2731; min-width: 0; }
+  .ol-body h2.ol-div { font-family: var(--serif); font-size: 30px; color: var(--navy); margin: 44px 0 8px; padding-bottom: 6px; border-bottom: 3px solid var(--orange); scroll-margin-top: 80px; }
+  .ol-body h3.ol-team { font-family: var(--serif); font-size: 25px; color: var(--navy); margin: 34px 0 10px; scroll-margin-top: 80px; }
+  .ol-body p { margin: 0 0 14px; }
+  .ol-body p.ol-label { margin: 18px 0 6px; font-family: var(--cond); font-weight: 700; font-size: 17px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange); }
+  .ol-body ul { margin: 0 0 12px; padding-left: 22px; }
+  .ol-body li { margin: 0 0 5px; }
+  .ol-body li strong { color: var(--navy); }
+  .ol-tablewrap { overflow-x: auto; max-width: 100%; margin: 8px 0 18px; border: 1px solid var(--border-light); border-radius: 6px; background: #FFFDF8; }
+  .ol-tablewrap table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .ol-tablewrap th { background: var(--navy); color: #FFFDF8; text-align: left; font-weight: 700; padding: 7px 10px; }
+  .ol-tablewrap td { padding: 6px 10px; border-top: 1px solid #E8DFCF; vertical-align: top; }
+  .ol-tablewrap tr:nth-child(even) td { background: var(--cream-card); }
+  #overview { scroll-margin-top: 80px; }
+  @media (max-width: 699px) {
+    .header-inner { padding: 10px 14px; flex-wrap: wrap; min-height: auto; gap: 8px 10px; }
+    .header-nav { order: 3; width: 100%; justify-content: space-between; gap: 10px; padding-top: 7px; border-top: 1px solid rgba(245, 239, 230, 0.14); }
+    .header-nav a { font-size: 11px; }
+    .header-cta { padding: 7px 11px; font-size: 10.5px; }
+    .cs-masthead { padding: 20px 14px 18px; }
+    .ol-main { padding: 14px 14px 44px; }
+    .ol-body { font-size: 15.5px; }
+    .ol-tablewrap table { font-size: 12.5px; }
+    .ol-tablewrap th, .ol-tablewrap td { padding: 5px 6px; }
+  }
+  footer.site-footer {
+    background: var(--navy-deep);
+    color: #AFA596;
+    padding: 28px 28px 36px;
+    text-align: center;
+    font-size: 13px;
+    border-top: 1px solid rgba(245, 239, 230, 0.08);
+  }
+  footer.site-footer p { margin: 4px 0; }
+  footer.site-footer strong { color: var(--cream-text); font-weight: 600; }
+  footer.site-footer a { color: #FFFDF8; }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="CTHL Year 46 Home">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <circle cx="18" cy="18" r="16" stroke="#D95D24" stroke-width="2" fill="#132538"/>
+          <path d="M11 6.5C15.5 11.5 15.5 24.5 11 29.5" stroke="#F5EFE6" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M25 6.5C20.5 11.5 20.5 24.5 25 29.5" stroke="#F5EFE6" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M12.2 11.2L14.5 12.2M13.2 15.4L15.4 15.8M13.2 20.6L15.4 20.2M12.2 24.8L14.5 23.8" stroke="#D95D24" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M23.8 11.2L21.5 12.2M22.8 15.4L20.6 15.8M22.8 20.6L20.6 20.2M23.8 24.8L21.5 23.8" stroke="#D95D24" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-eyebrow">Year 46</span>
+          <span class="brand-name">CTHL</span>
+        </span>
+      </a>
+      <nav class="header-nav" aria-label="Site navigation">
+        <a href="index.html">&larr; Back to CTHL 2027</a>
+        <a href="cheatsheet.html">Cheat Sheet</a>
+        <a href="cba.html">CBA Article</a>
+      </nav>
+      <a class="header-cta" href="app.html?room=cthl-2027-draft-7dc86b95ad994b0e2663b4d963bd8551">Live Draft Room <span aria-hidden="true">&#9656;</span></a>
+    </div>
+  </header>
+
+  <section class="cs-masthead">
+    <div class="cs-masthead-inner">
+      <div>
+        <p class="cs-eyebrow">Winter Reads &middot; Offseason 2026&ndash;27</p>
+        <h1 class="cs-title">AL Team Outlooks 2027</h1>
+        <p class="cs-sub">MLB GM &amp; Business-of-Baseball Perspective on all 15 American League clubs.</p>
+        <p class="ol-note">2027 payroll figures are estimates during the lockout and will change with post-lockout moves.</p>
+      </div>
+      <div class="cs-meta-stamp">15 AL Clubs &middot; AL East &middot; AL Central &middot; AL West</div>
+    </div>
+  </section>
+
+  <main class="ol-main">
+    <nav class="ol-jump" aria-label="Jump to a team"><a class="ol-jump-top" href="#overview">League Overview</a><div class="ol-jump-div"><span class="ol-jump-k">AL East</span><a href="#bal" title="Baltimore Orioles (BAL)">BAL</a><a href="#bos" title="Boston Red Sox (BOS)">BOS</a><a href="#nyy" title="New York Yankees (NYY)">NYY</a><a href="#tbr" title="Tampa Bay Rays (TBR)">TBR</a><a href="#tor" title="Toronto Blue Jays (TOR)">TOR</a></div><div class="ol-jump-div"><span class="ol-jump-k">AL Central</span><a href="#chw" title="Chicago White Sox (CHW)">CHW</a><a href="#cle" title="Cleveland Guardians (CLE)">CLE</a><a href="#det" title="Detroit Tigers (DET)">DET</a><a href="#kcr" title="Kansas City Royals (KCR)">KCR</a><a href="#min" title="Minnesota Twins (MIN)">MIN</a></div><div class="ol-jump-div"><span class="ol-jump-k">AL West</span><a href="#ath" title="Athletics (ATH)">ATH</a><a href="#hou" title="Houston Astros (HOU)">HOU</a><a href="#laa" title="Los Angeles Angels (LAA)">LAA</a><a href="#sea" title="Seattle Mariners (SEA)">SEA</a><a href="#tex" title="Texas Rangers (TEX)">TEX</a></div></nav>
+    <article class="ol-body" id="overview">
+<h2 id="league-business-amp-valuation-overview" class="ol-div">League Business &amp; Valuation Overview</h2>
+<p>MLB ownership has been a lucrative long-term asset. Forbes valued the average MLB franchise at $233M in 2000 and $2.9B in 2026, more than 12 times as much, and even after inflation the 2000 average would be about $457 million in October 2026 dollars. The table below shows what the current ownership of each American League club paid and what Forbes valued the franchise at in 2026.</p>
+<p><strong>15 AL Clubs: Purchase Price to 2026 Forbes Value</strong></p>
+<div class="ol-tablewrap"><table>
+<thead>
+<tr>
+<th>Team</th>
+<th>Year bought</th>
+<th>Price paid</th>
+<th>2026 Forbes value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baltimore Orioles (BAL)</td>
+<td>2024</td>
+<td>$1.725B (prior Angelos: $173M in 1993)</td>
+<td>$2.1B</td>
+</tr>
+<tr>
+<td>Boston Red Sox (BOS)</td>
+<td>2002</td>
+<td>$660M ($700M EV incl. $40M debt &amp; 80% NESN)</td>
+<td>$5.25B</td>
+</tr>
+<tr>
+<td>New York Yankees (NYY)</td>
+<td>1973</td>
+<td>$10M headline ($8.7M-$8.8M net after CBS kept parking/real estate)</td>
+<td>$8.5B</td>
+</tr>
+<tr>
+<td>Tampa Bay Rays (TBR)</td>
+<td>2025</td>
+<td>$1.7B (prior Sternberg: ~$200M in 2004/2005)</td>
+<td>$1.7B</td>
+</tr>
+<tr>
+<td>Toronto Blue Jays (TOR)</td>
+<td>2000</td>
+<td>$140M USD ($160M CAD/~$112M USD for 80% in 2000 + $25M CAD for 20% in 2004)</td>
+<td>$2.5B</td>
+</tr>
+<tr>
+<td>Chicago White Sox (CHW)</td>
+<td>1981</td>
+<td>$20M (some sources $19M)</td>
+<td>$1.94B</td>
+</tr>
+<tr>
+<td>Cleveland Guardians (CLE)</td>
+<td>1999</td>
+<td>$323M (agreed Nov 1999, closed Feb 2000)</td>
+<td>$1.68B</td>
+</tr>
+<tr>
+<td>Detroit Tigers (DET)</td>
+<td>1992</td>
+<td>$82M (some accounts $85M)</td>
+<td>$1.8B</td>
+</tr>
+<tr>
+<td>Kansas City Royals (KCR)</td>
+<td>2020</td>
+<td>$1.0B (agreed Aug 2019, approved Nov 2019, closed Jan 2020)</td>
+<td>$1.64B</td>
+</tr>
+<tr>
+<td>Minnesota Twins (MIN)</td>
+<td>1984</td>
+<td>$44M</td>
+<td>$1.71B</td>
+</tr>
+<tr>
+<td>Athletics (ATH)</td>
+<td>2005</td>
+<td>$180M</td>
+<td>$2.0B</td>
+</tr>
+<tr>
+<td>Houston Astros (HOU)</td>
+<td>2011</td>
+<td>$615M net ($680M less $65M MLB AL-move rebate; Forbes/SBJ cite $610M)</td>
+<td>$3.2B</td>
+</tr>
+<tr>
+<td>Los Angeles Angels (LAA)</td>
+<td>2003</td>
+<td>$183.5M (often rounded to $184M)</td>
+<td>$2.8B</td>
+</tr>
+<tr>
+<td>Seattle Mariners (SEA)</td>
+<td>2016</td>
+<td>$661M</td>
+<td>$2.35B</td>
+</tr>
+<tr>
+<td>Texas Rangers (TEX)</td>
+<td>2010</td>
+<td>$593M (Aug 2010 bankruptcy auction incl. debt)</td>
+<td>$2.7B</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="al-east" class="ol-div">AL East</h2>
+<h3 id="bal" class="ol-team">Baltimore Orioles (BAL)</h3>
+<p class="ol-label">Front Office</p>
+<ul>
+<li><strong>Owner:</strong> David Rubenstein (Baltimore Orioles LP; minority partners include Cal Ripken Jr.)</li>
+<li><strong>President of Baseball Operations:</strong> Mike Elias</li>
+<li><strong>GM:</strong> Jared Banner</li>
+<li><strong>Who makes the final baseball call:</strong> Mike Elias, President of Baseball Operations. Banner is the GM under him.</li>
+<li><strong>Ownership involvement:</strong> Rubenstein retained Elias and promoted him to President of Baseball Operations before 2025, and funded major free-agent signings. Elias hired Banner as GM in October 2026.</li>
+<li><strong>Manager (2027):</strong> Craig Albernaz (returning, Year 2)</li>
+<li><strong>Payroll stance:</strong> holding steady</li>
+</ul>
+<p class="ol-label">Ownership &amp; Forbes Valuation</p>
+<ul>
+<li><strong>Bought:</strong> 2024 for $1.725B (prior Angelos: $173M in 1993)</li>
+<li><strong>Forbes valuation (2026):</strong> $2.1B</li>
+<li><strong>Return:</strong> 1.22x the purchase price over 2 years</li>
+</ul>
+<p class="ol-label">Team Snapshot</p>
+<ul>
+<li><strong>2025:</strong> 75-87 (5th, AL East) — Missed playoffs</li>
+<li><strong>2026:</strong> 79-82 (4th, AL East; 161 G) — Missed playoffs</li>
+<li><strong>Payroll (cash / CBT):</strong> 2025 $160.1M / $175.8M · 2026 $162.9M / $215.0M · 2027 est. $162.3M / $201.8M — <strong>holding steady</strong></li>
+<li><strong>Key FA signings:</strong> 2025-26: 1B Pete Alonso (5-yr/$155M); 2025-26: SP Chris Bassitt (1-yr/$18.5M + $500K incentives); 2025-26: RP Ryan Helsley (2-yr/$28M w/ 2027 opt-out); 2025-26: SP Zach Eflin (re-signed 1-yr); 2025-26: OF Leody Taveras (1-yr); 2026-27 pre-lockout: SP Freddy Peralta (5-yr/$125M); 2026-27 pre-lockout: OF Luis Robert Jr. (re-signed 1-yr/$12M)</li>
+<li><strong>Key FA losses:</strong> 2025-26: SS Jorge Mateo (ATL); 2025-26: SP Tomoyuki Sugano (COL); 2025-26: C Gary Sánchez (MIL); 2026-27 pre-lockout: SP Trevor Rogers (CHC, 5-yr/$120M); 2026-27 pre-lockout: OF Leody Taveras (NYM)</li>
+<li><strong>Unsigned / frozen at lockout:</strong> RP Keegan Akin; SP Chris Bassitt; SP Zach Eflin; RP Andrew Kittredge; OF Heston Kjerstad; 1B Ryan Mountcastle</li>
+<li><strong>Draft (2022–2026):</strong> Baltimore's college-bat approach (Jackson Holliday went first overall in 2022 and debuted in 2024; Dylan Beavers debuted in 2025) gave way in 2026 to high-school upside with seventh-overall pick OF Eric Booth Jr.</li>
+</ul>
+<p class="ol-label">GM Outlook</p>
+<p>Baltimore is controlled by David Rubenstein's group, which includes Hall of Famer Cal Ripken Jr. among its minority partners and bought the club in 2024 for $1.725B. Forbes valued the franchise at $2.1B in 2026. On the field, the club went 75-87 in 2025 and 79-82 in 2026, missing the playoffs both years, while 2027 cash payroll holds steady at an estimated $162.3M. The chain of command runs from Rubenstein to President of Baseball Operations Mike Elias to GM Jared Banner, hired in October 2026, to manager Craig Albernaz, back for Year 2.</p>
+<p>Long known for drafting college bats, Baltimore took Jackson Holliday first overall in 2022 and watched him debut in 2024, then shifted toward high-school upside in 2026 by taking outfielder Eric Booth Jr. seventh overall. In free agency, the club added Pete Alonso (5-yr/$155M), Chris Bassitt, and Ryan Helsley before 2026, then signed Freddy Peralta (5-yr/$125M) and re-signed Luis Robert Jr. (1-yr/$12M) before the lockout. It lost Trevor Rogers to the Cubs (5-yr/$120M). Frozen by the lockout are unsigned free agents Keegan Akin, Bassitt, Zach Eflin, Andrew Kittredge, Heston Kjerstad, and Ryan Mountcastle.</p>
+<p>Baltimore enters 2027 trying to turn a young core and two expensive veteran additions into an AL East contender, with Banner framing the job as having to put it all together. The defining front-office question once the lockout lifts is whether Elias and Banner finish the roster with the outfielder and left-handed relief help they said they would seek, while keeping cash payroll essentially flat. Ownership's backing of Elias, including funding the Alonso and Peralta deals, gives the front office room to make those additions.</p>
+<h3 id="bos" class="ol-team">Boston Red Sox (BOS)</h3>
+<p class="ol-label">Front Office</p>
+<ul>
+<li><strong>Owner:</strong> John W. Henry / Fenway Sports Group LLC</li>
+<li><strong>President of Baseball Operations:</strong> Craig Breslow</li>
+<li><strong>GM:</strong> Vacant</li>
+<li><strong>Who makes the final baseball call:</strong> Craig Breslow, President of Baseball Operations. The GM seat is vacant.</li>
+<li><strong>Ownership involvement:</strong> Henry, Tom Werner, and Sam Kennedy hired Breslow as Chief Baseball Officer in October 2023, exercised his 2029-2030 options in September 2026, and made him President of Baseball Operations in November 2026.</li>
+<li><strong>Manager (2027):</strong> Chad Tracy (permanent, 3-yr deal 2027-29)</li>
+<li><strong>Payroll stance:</strong> adding</li>
+</ul>
+<p class="ol-label">Ownership &amp; Forbes Valuation</p>
+<ul>
+<li><strong>Bought:</strong> 2002 for $660M ($700M EV incl. $40M debt &amp; 80% NESN)</li>
+<li><strong>Forbes valuation (2026):</strong> $5.25B</li>
+<li><strong>Return:</strong> 7.95x the purchase price over 24 years</li>
+</ul>
+<p class="ol-label">Team Snapshot</p>
+<ul>
+<li><strong>2025:</strong> 89-73 (3rd, AL East) — Lost ALWC 2-1 to NYY</li>
+<li><strong>2026:</strong> 87-75 (3rd, AL East) — Lost ALWC 2-0 to NYY</li>
+<li><strong>Payroll (cash / CBT):</strong> 2025 $208.9M / $246.5M · 2026 $203.4M / $271.8M · 2027 est. $218.7M / $260.6M — <strong>adding</strong></li>
+<li><strong>Key FA signings:</strong> 2025-26: SP Ranger Suárez (5-yr/$130M); 2025-26: INF Isiah Kiner-Falefa (1-yr); 2025-26: RP Danny Coulombe (1-yr); 2025-26: 2B Brendan Rodgers (MiLB); 2025-26: RP Tommy Kahnle (MiLB); 2026-27 pre-lockout: 1B Jake Bauers (4-yr/$58M); 2026-27 pre-lockout: SP/RP Aaron Civale (1-yr/$4M)</li>
+<li><strong>Key FA losses:</strong> 2025-26: 3B Alex Bregman (CHC, 5-yr/$175M); 2025-26: SP/RP Steven Matz (TBR); 2025-26: SP Dustin May (STL); 2025-26: OF Rob Refsnyder (SEA); 2025-26: RP Liam Hendriks (MIN); 2025-26: 1B Nathaniel Lowe (CIN); 2026-27 pre-lockout: SP Sonny Gray (MIN, 2-yr/$55M); 2026-27 pre-lockout: SP Patrick Sandoval (COL); 2026-27 pre-lockout: INF Isiah Kiner-Falefa (ATH, 1-yr/$6M); 2026-27 pre-lockout: C Connor Wong (PIT)</li>
+<li><strong>Unsigned / frozen at lockout:</strong> None listed</li>
+<li><strong>Draft (2022–2026):</strong> Under Craig Breslow, Boston leaned on college talent with big-league readiness — C Kyle Teel (2023, MLB 2025), R2 LHP Payton Tolle (2024, MLB 2025), and RF Braden Montgomery (2024, MLB 2026) — and followed with college arms Kyson Witherspoon and Marcus Phillips in 2025 and SS Jake Schaffner in 2026.</li>
+</ul>
+<p class="ol-label">GM Outlook</p>
+<p>Boston is owned by John W. Henry and Fenway Sports Group, who bought the club in 2002 for $660M ($700M enterprise value). Forbes valued the franchise at $5.25B in 2026. President &amp; CEO Sam Kennedy said in August 2026 that the Henry family is never selling. On the field, Boston went 89-73 in 2025 and 87-75 in 2026, losing the Wild Card Series to the Yankees both years, and 2027 cash payroll is projected to rise $15.3M to $218.7M. The chain of command runs from ownership to President of Baseball Operations Craig Breslow, whose title changed from Chief Baseball Officer in November 2026, with the GM seat vacant, to manager Chad Tracy, who replaced the fired Alex Cora and signed a three-year deal.</p>
+<p>Since Breslow took over, Boston has leaned on college players with big-league readiness: Kyle Teel (2023) and Payton Tolle (2024) debuted in 2025, Braden Montgomery (2024) debuted in 2026, and the club took college arms Kyson Witherspoon and Marcus Phillips in 2025 and shortstop Jake Schaffner in 2026. Boston signed Ranger Suárez (5-yr/$130M) before 2026 after losing Alex Bregman to the Cubs (5-yr/$175M). Before the lockout it added Jake Bauers (4-yr/$58M) and Aaron Civale (1-yr/$4M), while Sonny Gray left for Minnesota (2-yr/$55M), along with Patrick Sandoval, Isiah Kiner-Falefa, and Connor Wong.</p>
+<p>Boston heads into 2027 as an upper-tier spender with a new permanent manager and confidence in its rotation, aiming to get past the Wild Card round. The defining front-office question once the lockout lifts is how Breslow resolves Trevor Story's uncertain future at shortstop and whether the club fills the open GM role.</p>
+<h3 id="nyy" class="ol-team">New York Yankees (NYY)</h3>
+<p class="ol-label">Front Office</p>
+<ul>
+<li><strong>Owner:</strong> Hal Steinbrenner (Yankee Global Enterprises)</li>
+<li><strong>GM:</strong> Brian Cashman (SVP &amp; GM)</li>
+<li><strong>Who makes the final baseball call:</strong> Brian Cashman, SVP &amp; GM. The GM reports directly to ownership.</li>
+<li><strong>Ownership involvement:</strong> George Steinbrenner hired Cashman as GM in February 1998. Hal Steinbrenner signed him to a new deal for his 30th season in 2027.</li>
+<li><strong>Manager (2027):</strong> Aaron Boone (returning, Year 10, expiring contract)</li>
+<li><strong>Payroll stance:</strong> adding</li>
+</ul>
+<p class="ol-label">Ownership &amp; Forbes Valuation</p>
+<ul>
+<li><strong>Bought:</strong> 1973 for $10M headline ($8.7M-$8.8M net after CBS kept parking/real estate)</li>
+<li><strong>Forbes valuation (2026):</strong> $8.5B</li>
+<li><strong>Return:</strong> 850x the purchase price over 53 years</li>
+</ul>
+<p class="ol-label">Team Snapshot</p>
+<ul>
+<li><strong>2025:</strong> 94-68 (2nd, AL East) — Won ALWC 2-1 vs BOS; Lost ALDS 3-1 to TOR</li>
+<li><strong>2026:</strong> 93-68 (2nd, AL East; 161 G) — Won ALWC 2-0 vs BOS; Lost ALDS 3-0 to TBR</li>
+<li><strong>Payroll (cash / CBT):</strong> 2025 $296.3M / $317.3M · 2026 $310.1M / $335.8M · 2027 est. $316.6M / $336.4M — <strong>adding</strong></li>
+<li><strong>Key FA signings:</strong> 2025-26: OF Cody Bellinger (re-signed 5-yr/$162.5M w/ opt-outs); 2025-26: OF Trent Grisham (re-signed QO); 2025-26: SP Ryan Yarbrough (re-signed 1-yr); 2025-26: 1B Paul Goldschmidt (re-signed 1-yr); 2025-26: INF Amed Rosario (re-signed 1-yr); 2025-26: SP Paul Blackburn (re-signed 1-yr); 2026-27 pre-lockout: 2B Luis Arraez (3-yr/$45M); 2026-27 pre-lockout: RP David Bednar (re-signed 1-yr/$23.15M QO); 2026-27 pre-lockout: RP Jonathan Loáisiga (2-yr/$18M); 2026-27 pre-lockout: RP Paul Blackburn (re-signed 2-yr/$12M); 2026-27 pre-lockout: RP Brent Suter (1-yr/$4M); 2026-27 pre-lockout: RP Tim Hill (re-signed 1-yr/$2.25M); 2026-27 pre-lockout: OF Victor Robles (MiLB)</li>
+<li><strong>Key FA losses:</strong> 2025-26: RP Devin Williams (NYM, 3-yr/$50M+); 2025-26: RP Luke Weaver (NYM); 2025-26: RP Mark Leiter Jr. (ATH); 2025-26: RP Ian Hamilton (ATL); 2025-26: RP Jonathan Loáisiga (ARI); 2025-26: OF Austin Slater (DET); 2026-27 pre-lockout: 2B Jazz Chisholm Jr. (TOR, 1-yr/$20M + opt); 2026-27 pre-lockout: SP Luis Gil (DET, 1-yr/$2.3M); 2026-27 pre-lockout: 1B Paul Goldschmidt (NYM, 1-yr); 2026-27 pre-lockout: LHP Ryan Yarbrough (CHC)</li>
+<li><strong>Unsigned / frozen at lockout:</strong> RP Fernando Cruz; RP Michael Fulmer; OF Trent Grisham; INF Amed Rosario; RP John Schreiber</li>
+<li><strong>Draft (2022–2026):</strong> Picking late in the first round, New York paired toolsy athletes with SEC arms: CF Spencer Jones (2022) and SS George Lombard Jr. (2023) both debuted in 2026, R2 RHP Drew Thorpe (2024 debut) became a trade chip, and 2026 brought LHP Hunter Dietz (Arkansas).</li>
+</ul>
+<p class="ol-label">GM Outlook</p>
+<p>The Yankees have been owned by the Steinbrenner family since George Steinbrenner's group bought the club in 1973 for a $10M headline price. Forbes valued the franchise at an MLB-high $8.5B in 2026. Hal Steinbrenner said in October 2026 the family has no intention of selling after a $2.6B financing and minority-equity deal with Apollo Sports Capital in August 2026. New York won 94 games in 2025 and 93 in 2026 but lost in the ALDS both years, and 2027 cash payroll is projected to rise $6.6M to $316.6M. The chain of command runs from Hal Steinbrenner directly to Brian Cashman, SVP &amp; GM, with no separate President of Baseball Operations, so the GM reports directly to ownership, and then to manager Aaron Boone, back for a 10th season on an expiring contract.</p>
+<p>New York keeps drafting late in the first round, yet Spencer Jones (2022) and George Lombard Jr. (2023) both reached the majors in 2026, and second-rounder Drew Thorpe served as a trade chip. Before 2026 the club re-signed Cody Bellinger (5-yr/$162.5M) and lost reliever Devin Williams to the Mets. Before the lockout it added contact bat Luis Arraez (3-yr/$45M), re-signed David Bednar on a $23.15M qualifying offer, and brought back Jonathan Loáisiga (2-yr/$18M). Jazz Chisholm Jr. left for Toronto, and Luis Gil, Paul Goldschmidt, and Ryan Yarbrough also departed. Unsigned at the lockout: Fernando Cruz, Michael Fulmer, Trent Grisham, Amed Rosario, and John Schreiber.</p>
+<p>New York enters 2027 as a big-spending contender that has stalled in the Division Series two years running, with an owner demanding more in October. The defining front-office question once the lockout lifts is whether Cashman can finish the bullpen, which he called the club's main priority, and how ownership handles Boone's expiring contract.</p>
+<h3 id="tbr" class="ol-team">Tampa Bay Rays (TBR)</h3>
+<p class="ol-label">Front Office</p>
+<ul>
+<li><strong>Owner:</strong> Patrick Zalupski (Tampa Bay Rays Ltd. / Dream Finders Homes)</li>
+<li><strong>President of Baseball Operations:</strong> Erik Neander</li>
+<li><strong>GM:</strong> Vacant</li>
+<li><strong>Who makes the final baseball call:</strong> Erik Neander, President of Baseball Operations. The GM seat is vacant.</li>
+<li><strong>Ownership involvement:</strong> Zalupski's group retained and backed Neander without interference while pursuing a new ballpark and a future top-15 payroll.</li>
+<li><strong>Manager (2027):</strong> Kevin Cash (returning)</li>
+<li><strong>Payroll stance:</strong> adding</li>
+</ul>
+<p class="ol-label">Ownership &amp; Forbes Valuation</p>
+<ul>
+<li><strong>Bought:</strong> 2025 for $1.7B (prior Sternberg: ~$200M in 2004/2005)</li>
+<li><strong>Forbes valuation (2026):</strong> $1.7B</li>
+<li><strong>Return:</strong> about even with the purchase price after 1 year</li>
+</ul>
+<p class="ol-label">Team Snapshot</p>
+<ul>
+<li><strong>2025:</strong> 77-85 (4th, AL East) — Missed playoffs</li>
+<li><strong>2026:</strong> 98-64 (1st, AL East) — Won ALDS 3-0 vs NYY; Won ALCS 4-2 vs CLE; Lost World Series 4-1 to MIL</li>
+<li><strong>Payroll (cash / CBT):</strong> 2025 $78.9M / $98.9M · 2026 $89.9M / $110.5M · 2027 est. $116.0M / $135.7M — <strong>adding</strong></li>
+<li><strong>Key FA signings:</strong> 2025-26: SP/RP Steven Matz (2-yr); 2025-26: SP/RP Nick Martinez (1-yr); 2025-26: OF Cedric Mullins (1-yr); 2025-26: OF Jake Fraley (re-signed 1-yr); 2026-27 pre-lockout: SP Matthew Boyd (1-yr/$13M); 2026-27 pre-lockout: SP Jeffrey Springs (1-yr); 2026-27 pre-lockout: SP Zack Littell (MiLB); Contract: SP Drew Rasmussen $20M club option exercised for 2027</li>
+<li><strong>Key FA losses:</strong> 2025-26: RP Pete Fairbanks (MIA, 1-yr); 2025-26: SP Adrian Houser (SFG); 2025-26: UTIL Christopher Morel (MIA); 2026-27 pre-lockout: SP Freddy Peralta (BAL, 5-yr/$125M); 2026-27 pre-lockout: SP Nick Martinez (CHW, 2-yr/$44M); 2026-27 pre-lockout: OF Cedric Mullins (TEX, 1-yr/$3.75M); 2026-27 pre-lockout: RP Cole Sulser (CIN, 1-yr/$1.25M); 2026-27 pre-lockout: 2B Gavin Lux (CIN)</li>
+<li><strong>Unsigned / frozen at lockout:</strong> 2B Nick Madrigal; SS Jorge Mateo</li>
+<li><strong>Draft (2022–2026):</strong> Tampa Bay keeps replenishing with high-upside prep position players — 1B Xavier Isaac (2022), OF Theo Gillen (2024), SS Daniel Pierce (2025), and No. 2 overall SS Grady Emerson plus SS Taj Marchand (2026) — building on a pitching pipeline that produced Shane McClanahan, Taj Bradley, and Joe Ryan from the 2018 draft alone.</li>
+</ul>
+<p class="ol-label">GM Outlook</p>
+<p>Tampa Bay is owned by Patrick Zalupski's group, which bought the Rays in 2025 for $1.7B. Forbes valued the franchise at $1.7B in 2026. The club jumped from 77-85 in 2025 to 98-64 and the AL pennant in 2026, losing the World Series to Milwaukee, and 2027 cash payroll is projected to rise $26.1M to $116.0M as ownership eyes a top-15 payroll. The chain of command runs from Zalupski to President of Baseball Operations Erik Neander, with the GM title vacant, to manager Kevin Cash.</p>
+<p>The Rays keep stocking the system with high-upside prep position players, including Xavier Isaac, Theo Gillen, Daniel Pierce, and No. 2 overall pick Grady Emerson in 2026. Rather than cutting costs after a deep run, they exercised Drew Rasmussen's $20M club option for 2027, a franchise-record single-season salary, and plan to keep the core intact. Before the lockout they signed Matthew Boyd (1-yr/$13M) and Jeffrey Springs (1-yr) and added Zack Littell on a minor-league deal. They lost Freddy Peralta to Baltimore (5-yr/$125M), Nick Martinez to the White Sox (2-yr/$44M), and Cedric Mullins, Cole Sulser, and Gavin Lux. Nick Madrigal and Jorge Mateo were unsigned at the lockout.</p>
+<p>Tampa Bay enters 2027 as the defending AL champion with a rising payroll and a core it wants to keep together; Neander said the club is returning a lot of this group. The defining front-office question once the lockout lifts is whether the new money can turn a near-miss into a title while offsetting the rotation losses of Peralta and Martinez.</p>
+<h3 id="tor" class="ol-team">Toronto Blue Jays (TOR)</h3>
+<p class="ol-label">Front Office</p>
+<ul>
+<li><strong>Owner:</strong> Rogers Communications (Exec Chair Edward Rogers)</li>
+<li><strong>President &amp; CEO:</strong> Mark Shapiro</li>
+<li><strong>GM:</strong> Ross Atkins (EVP &amp; GM)</li>
+<li><strong>Who makes the final baseball call:</strong> Mark Shapiro, President &amp; CEO, sits above GM Ross Atkins. Shapiro is not titled President of Baseball Operations.</li>
+<li><strong>Ownership involvement:</strong> Edward Rogers hired Shapiro in August 2015, and Shapiro hired Atkins in December 2015. Rogers kept both despite a 15-win drop from the 2025 AL pennant to last place in 2026.</li>
+<li><strong>Manager (2027):</strong> John Schneider (returning; under contract through 2028)</li>
+<li><strong>Payroll stance:</strong> holding steady</li>
+</ul>
+<p class="ol-label">Ownership &amp; Forbes Valuation</p>
+<ul>
+<li><strong>Bought:</strong> 2000 for $140M USD ($160M CAD/~$112M USD for 80% in 2000 + $25M CAD for 20% in 2004)</li>
+<li><strong>Forbes valuation (2026):</strong> $2.5B</li>
+<li><strong>Return:</strong> 17.86x the purchase price over 26 years</li>
+</ul>
+<p class="ol-label">Team Snapshot</p>
+<ul>
+<li><strong>2025:</strong> 94-68 (1st, AL East) — Won ALDS 3-1 vs NYY; Won ALCS 4-3 vs SEA; Lost World Series 4-3 to LAD</li>
+<li><strong>2026:</strong> 79-83 (5th, AL East) — Missed playoffs</li>
+<li><strong>Payroll (cash / CBT):</strong> 2025 $258.4M / $283.2M · 2026 $284.0M / $314.7M · 2027 est. $290.0M / $290.1M — <strong>holding steady</strong></li>
+<li><strong>Key FA signings:</strong> 2025-26: SP Dylan Cease (7-yr/$210M); 2025-26: 3B Kazuma Okamoto (4-yr/$60M + $5M bonus); 2025-26: RP Tyler Rogers (3-yr/$37M + opt); 2025-26: SP Cody Ponce (3-yr/$30M); 2025-26: SP Max Scherzer (re-signed 1-yr); 2026-27 pre-lockout: RP Adrian Morejón (5-yr/$115M, record RP guarantee); 2026-27 pre-lockout: SP Kaima Taira (5-yr/$80M w/ opt-out); 2026-27 pre-lockout: 2B Jazz Chisholm Jr. (1-yr/$20M + player opt)</li>
+<li><strong>Key FA losses:</strong> 2025-26: SS Bo Bichette (NYM, 3-yr/$126M); 2025-26: SP Chris Bassitt (BAL, 1-yr/$18.5M); 2025-26: RP Seranthony Domínguez (CHW, 2-yr/$20M); 2025-26: INF Isiah Kiner-Falefa (BOS, 1-yr); 2025-26: 1B Ty France (SDP); 2026-27 pre-lockout: SP Shane Bieber (SDP, 1-yr/$6M); 2026-27 pre-lockout: OF Myles Straw (KCR, 1-yr/$4.5M); 2026-27 pre-lockout: OF Davis Schneider (DET, MiLB)</li>
+<li><strong>Unsigned / frozen at lockout:</strong> DH George Springer; SP Max Scherzer; SP Jameson Taillon; SP Patrick Corbin; RP Yimi García; RP Paul Sewald; INF Luis Urías</li>
+<li><strong>Draft (2022–2026):</strong> Toronto moved from polished college players toward higher-upside prep athletes — LHP Brandon Barriera (2022), SS Arjun Nimmala (2023), and SS JoJo Parker (2025) — while 2024 first-round college arm Trey Yesavage reached MLB in 2025.</li>
+</ul>
+<p class="ol-label">GM Outlook</p>
+<p>Toronto is owned by Rogers Communications, led by Executive Chair Edward Rogers; Rogers bought 80% of the club in 2000 and the remaining 20% in 2004, for a total purchase price listed at $140M USD. Forbes valued the franchise at $2.5B in 2026. The club fell from 94-68 and the 2025 AL pennant to 79-83 and last in the AL East in 2026, while 2027 cash payroll holds near record levels at an estimated $290.0M. The chain of command runs from Edward Rogers to President &amp; CEO Mark Shapiro to EVP &amp; GM Ross Atkins to manager John Schneider, under contract through 2028, all kept in place.</p>
+<p>Toronto has shifted from polished college players toward higher-upside prep athletes such as Brandon Barriera, Arjun Nimmala, and JoJo Parker, while 2024 college arm Trey Yesavage reached MLB in 2025. After the pennant, the club signed Dylan Cease (7-yr/$210M) and Kazuma Okamoto, and lost Bo Bichette to the Mets (3-yr/$126M). Before the lockout it signed Adrian Morejón (5-yr/$115M), the highest-paid reliever in MLB history, Kaima Taira (5-yr/$80M), and Jazz Chisholm Jr. (1-yr/$20M). Shane Bieber, Myles Straw, and Davis Schneider departed. Unsigned at the lockout: George Springer, Max Scherzer, Jameson Taillon, Patrick Corbin, Yimi García, Paul Sewald, and Luis Urías.</p>
+<p>Toronto enters 2027 resisting a teardown, with Atkins saying the club will look to add to its offense and starting pitching after a season in which it never gained offensive momentum. The defining front-office question once the lockout lifts is whether more offense, and a return to star form from Vladimir Guerrero Jr., can reverse a 15-win collapse without a major change in spending.</p>
+<h2 id="al-central" class="ol-div">AL Central</h2>
+<h3 id="chw" class="ol-team">Chicago White Sox (CHW)</h3>
+<p class="ol-label">Front Office</p>
+<ul>
+<li><strong>Owner:</strong> Jerry Reinsdorf (Chicago White Sox Ltd.); Justin Ishbia owner-in-waiting</li>
+<li><strong>GM:</strong> Chris Getz (SVP &amp; GM)</li>
+<li><strong>Who makes the final baseball call:</strong> Chris Getz, SVP &amp; GM. The GM reports directly to ownership.</li>
+<li><strong>Ownership involvement:</strong> Reinsdorf promoted Getz to SVP &amp; GM in August 2023 without an external search. Getz reports to Reinsdorf as the club heads toward its handoff to Ishbia.</li>
+<li><strong>Manager (2027):</strong> Will Venable (returning with entire coaching staff)</li>
+<li><strong>Payroll stance:</strong> adding</li>
+</ul>
+<p class="ol-label">Ownership &amp; Forbes Valuation</p>
+<ul>
+<li><strong>Bought:</strong> 1981 for $20M (some sources $19M)</li>
+<li><strong>Forbes valuation (2026):</strong> $1.94B</li>
+<li><strong>Return:</strong> 97x the purchase price over 45 years</li>
+</ul>
+<p class="ol-label">Team Snapshot</p>
+<ul>
+<li><strong>2025:</strong> 60-102 (5th, AL Central) — Missed playoffs</li>
+<li><strong>2026:</strong> 84-78 (2nd, AL Central) — Won ALWC 2-0 vs HOU; Lost ALDS 3-2 to CLE</li>
+<li><strong>Payroll (cash / CBT):</strong> 2025 $84.5M / $91.7M · 2026 $93.7M / $111.3M · 2027 est. $124.9M / $147.0M — <strong>adding</strong></li>
+<li><strong>Key FA signings:</strong> 2025-26: INF Munetaka Murakami (2-yr/$34M); 2025-26: RP Seranthony Domínguez (2-yr/$20M); 2025-26: SP Anthony Kay (2-yr/$12M + club opt); 2025-26: OF Austin Hays (1-yr); 2025-26: SP/RP Sean Newcomb (1-yr); 2025-26: SP/RP Erick Fedde (1-yr); 2026-27 pre-lockout: SP Dustin May (3-yr/$52.5M); 2026-27 pre-lockout: SP Nick Martinez (2-yr/$44M); 2026-27 pre-lockout: OF Tyrone Taylor (2-yr/$17M)</li>
+<li><strong>Key FA losses:</strong> 2025-26: SP Martín Pérez (ATL); 2025-26: RP Tyler Alexander (TEX); 2025-26: OF Mike Tauchman (NYM); 2025-26: OF Michael A. Taylor (retired); 2026-27 pre-lockout: OF Randal Grichuk (MIA, 1-yr/$5M); 2026-27 pre-lockout: C Joey Bart (CHC)</li>
+<li><strong>Unsigned / frozen at lockout:</strong> SP Erick Fedde; RP Sean Newcomb; OF Tommy Pham; RP Trevor Richards; C Jake Rogers</li>
+<li><strong>Draft (2022–2026):</strong> Chicago is rebuilding its pipeline around tall lefties Noah Schultz (2022) and Hagen Smith (2024), both of whom debuted in 2026, and premium shortstops, including Billy Carlson (2025) and No. 1 overall pick Roch Cholowsky of UCLA (2026).</li>
+</ul>
+<p class="ol-label">GM Outlook</p>
+<p>The White Sox are controlled by Jerry Reinsdorf, whose group bought the club in 1981 for a reported $20M. Forbes valued the franchise at $1.94B in 2026. Justin Ishbia is owner-in-waiting, with an option for Reinsdorf to sell controlling interest to him starting in 2029. Chicago jumped from 60-102 in 2025 to 84-78 and an ALDS appearance in 2026, and 2027 cash payroll is projected to rise $31.3M to $124.9M. The chain of command runs from Reinsdorf directly to Chris Getz, SVP &amp; GM, with no separate President of Baseball Operations, so the GM reports directly to ownership, and then to 2026 AL Manager of the Year Will Venable.</p>
+<p>Chicago is replenishing its pipeline with tall lefties Noah Schultz and Hagen Smith, both of whom debuted in 2026, and premium shortstops, capped by No. 1 overall pick Roch Cholowsky in 2026. Before 2026 the club signed Munetaka Murakami (2-yr/$34M) and Seranthony Domínguez (2-yr/$20M). Before the lockout it added Dustin May (3-yr/$52.5M), Nick Martinez (2-yr/$44M), and Tyrone Taylor (2-yr/$17M), while losing Randal Grichuk and Joey Bart. Erick Fedde, Sean Newcomb, Tommy Pham, Trevor Richards, and Jake Rogers were unsigned at the lockout. Getz also said Grant Taylor will move into the 2027 rotation while Hagen Smith stays in the bullpen.</p>
+<p>Chicago enters 2027 leaning into its breakthrough, with Getz calling starting pitching the top priority and also seeking outfield upgrades. The defining front-office question once the lockout lifts is whether the club can upgrade the quality of its rotation innings through free agency or trade to build on an ALDS run.</p>
+<h3 id="cle" class="ol-team">Cleveland Guardians (CLE)</h3>
+<p class="ol-label">Front Office</p>
+<ul>
+<li><strong>Owner:</strong> Paul Dolan (Dolan family); David Blitzer minority owner (25%)</li>
+<li><strong>President of Baseball Operations:</strong> Chris Antonetti</li>
+<li><strong>GM:</strong> Mike Chernoff</li>
+<li><strong>Who makes the final baseball call:</strong> Chris Antonetti, President of Baseball Operations. Chernoff is the GM under him.</li>
+<li><strong>Ownership involvement:</strong> Paul Dolan elevated Antonetti to President of Baseball Operations and Chernoff to GM in October 2015. The Dolan family's tight payroll discipline has defined the operating model ahead of Blitzer's post-2027 option.</li>
+<li><strong>Manager (2027):</strong> Stephen Vogt (returning)</li>
+<li><strong>Payroll stance:</strong> adding</li>
+</ul>
+<p class="ol-label">Ownership &amp; Forbes Valuation</p>
+<ul>
+<li><strong>Bought:</strong> 1999 for $323M (agreed Nov 1999, closed Feb 2000)</li>
+<li><strong>Forbes valuation (2026):</strong> $1.68B</li>
+<li><strong>Return:</strong> 5.20x the purchase price over 27 years</li>
+</ul>
+<p class="ol-label">Team Snapshot</p>
+<ul>
+<li><strong>2025:</strong> 88-74 (1st, AL Central) — Lost ALWC 2-1 to DET</li>
+<li><strong>2026:</strong> 85-77 (1st, AL Central) — Won ALDS 3-2 vs CHW; Lost ALCS 4-2 to TBR</li>
+<li><strong>Payroll (cash / CBT):</strong> 2025 $101.8M / $125.8M · 2026 $86.9M / $103.1M · 2027 est. $134.1M / $150.0M — <strong>adding</strong></li>
+<li><strong>Key FA signings:</strong> 2025-26: RP Colin Holderman (1-yr); 2025-26: RP Shawn Armstrong (1-yr); 2025-26: 1B Rhys Hoskins (MiLB); 2026-27 pre-lockout: SP Foster Griffin (re-signed 3-yr/$48M); 2026-27 pre-lockout: SP Kris Bubic (1-yr/$17.5M)</li>
+<li><strong>Key FA losses:</strong> 2025-26: OF Lane Thomas (KCR); 2025-26: RP Sam Hentges (SFG); 2025-26: RP Jakob Junis (TEX); 2025-26: SP John Means (KCR); 2025-26: SP Triston McKenzie (SDP); 2025-26: OF Will Brennan (SFG); 2026-27 pre-lockout: No signed FA departures pre-lockout</li>
+<li><strong>Unsigned / frozen at lockout:</strong> RP Shawn Armstrong; OF David Fry; C Austin Hedges; 1B Rhys Hoskins; 1B Nathaniel Lowe; RP Trevor Stephan</li>
+<li><strong>Draft (2022–2026):</strong> Cleveland reliably develops solid everyday players and has added higher-ceiling college bats — RF Chase DeLauter (2022, MLB 2025), No. 1 overall pick 2B Travis Bazzana (2024, MLB 2026), and OF Jace LaViolette (2025) — plus SEC arm RHP Liam Peterson (2026); second-round LHP Parker Messick also debuted in 2025.</li>
+</ul>
+<p class="ol-label">GM Outlook</p>
+<p>Cleveland is controlled by Paul Dolan, whose father Larry bought the franchise for $323M (agreed November 1999, closed February 2000); Larry Dolan died in February 2025. Forbes's published table valued the franchise at $1.68B in 2026, up from a published $1.4B in 2025 (+14% as published). Minority owner David Blitzer, who bought 25% in 2022, can choose whether to become majority owner after the 2027 season. Cleveland won the AL Central in 2025 (88-74) and 2026 (85-77), reaching the ALCS in 2026, and 2027 cash payroll is projected to surge $47.2M to $134.1M. The chain of command runs from Dolan to President of Baseball Operations Chris Antonetti to GM Mike Chernoff to manager Stephen Vogt.</p>
+<p>Cleveland steadily develops solid everyday players and has added higher-ceiling college bats: Chase DeLauter debuted in 2025, and No. 1 overall pick Travis Bazzana debuted in 2026. The 2025-26 free-agent class was modest, led by Colin Holderman and Shawn Armstrong. Before the lockout the club re-signed Foster Griffin (3-yr/$48M) and signed Kris Bubic (1-yr/$17.5M), with no signed free-agent departures. Unsigned at the lockout: Shawn Armstrong, David Fry, Austin Hedges, Rhys Hoskins, Nathaniel Lowe, and Trevor Stephan.</p>
+<p>Cleveland enters 2027 with its championship window open and a much deeper rotation after adding two left-handers. The defining front-office question once the lockout lifts is how far the club goes with its promised payroll increase, alongside possible contract extensions for its core and an unsettled coaching staff, ahead of Blitzer's post-2027 ownership option.</p>
+<h3 id="det" class="ol-team">Detroit Tigers (DET)</h3>
+<p class="ol-label">Front Office</p>
+<ul>
+<li><strong>Owner:</strong> Christopher Ilitch (Ilitch Holdings / Olympia Entertainment)</li>
+<li><strong>President of Baseball Operations:</strong> Scott Harris</li>
+<li><strong>GM:</strong> Jeff Greenberg</li>
+<li><strong>Who makes the final baseball call:</strong> Scott Harris, President of Baseball Operations. Greenberg is the GM under him.</li>
+<li><strong>Ownership involvement:</strong> Chris Ilitch hired Harris as President of Baseball Operations in September 2022. Harris hired Greenberg as GM in September 2023. Both report to Ilitch.</li>
+<li><strong>Manager (2027):</strong> A.J. Hinch (returning)</li>
+<li><strong>Payroll stance:</strong> cutting</li>
+</ul>
+<p class="ol-label">Ownership &amp; Forbes Valuation</p>
+<ul>
+<li><strong>Bought:</strong> 1992 for $82M (some accounts $85M)</li>
+<li><strong>Forbes valuation (2026):</strong> $1.8B</li>
+<li><strong>Return:</strong> 21.95x the purchase price over 34 years</li>
+</ul>
+<p class="ol-label">Team Snapshot</p>
+<ul>
+<li><strong>2025:</strong> 87-75 (2nd, AL Central) — Won ALWC 2-1 vs CLE; Lost ALDS 3-2 to SEA</li>
+<li><strong>2026:</strong> 76-86 (4th, AL Central) — Missed playoffs</li>
+<li><strong>Payroll (cash / CBT):</strong> 2025 $155.8M / $181.4M · 2026 $205.0M / $229.8M · 2027 est. $191.4M / $224.8M — <strong>cutting</strong></li>
+<li><strong>Key FA signings:</strong> 2025-26: SP Framber Valdez (3-yr/$115M); 2025-26: SP Justin Verlander (1-yr); 2025-26: 2B Gleyber Torres (re-signed QO); 2025-26: RP Kenley Jansen (1-yr); 2025-26: RP Kyle Finnegan (re-signed 2-yr); 2025-26: SP Drew Anderson (1-yr); 2026-27 pre-lockout: SP Kevin Gausman (1-yr/$25M); 2026-27 pre-lockout: RP Emilio Pagán (1-yr/$11M); 2026-27 pre-lockout: SS Ha-Seong Kim (1-yr/$5M); 2026-27 pre-lockout: SP Luis Gil (1-yr/$2.3M); 2026-27 pre-lockout: RP Jacob Waguespack (re-signed 1-yr)</li>
+<li><strong>Key FA losses:</strong> 2025-26: RP Jason Foley (SFG); 2025-26: SP José Urquidy (PIT); 2025-26: SP Chris Paddack (MIA); 2025-26: RP Paul Sewald (ARI); 2025-26: RP Rafael Montero (NYY); 2025-26: RP Tommy Kahnle (BOS); 2026-27: LHP Tarik Skubal (traded to LAD Aug 2026; later signed 9-yr/$450M record deal with NYM); 2026-27 pre-lockout: 2B Gleyber Torres (PHI, 1-yr/$12M); 2026-27 pre-lockout: RP Kenley Jansen (SFG, 1-yr/$9M)</li>
+<li><strong>Unsigned / frozen at lockout:</strong> SP Jack Flaherty; RP Tyler Kinley; RP Burch Smith; OF Matt Vierling</li>
+<li><strong>Draft (2022–2026):</strong> Under Scott Harris, Detroit bet on high-upside prep hitters from 2023 to 2025 — CF Max Clark and SS Kevin McGonigle (both 2023, both MLB 2026), SS Bryce Rainer (2024), and SS Jordan Yost and C Michael Oliveto (2025) — before taking college RHP Cameron Flukey in 2026.</li>
+</ul>
+<p class="ol-label">GM Outlook</p>
+<p>Detroit is controlled by Christopher Ilitch, who took over after his father Mike, who bought the Tigers in 1992 for $82M, died in 2017. Forbes valued the franchise at $1.8B in 2026. The club slipped from 87-75 and an ALDS berth in 2025 to 76-86 in 2026, and 2027 cash payroll is projected to fall $13.6M to $191.4M after the August 2026 trade of Tarik Skubal. The chain of command runs from Ilitch to President of Baseball Operations Scott Harris, whom Ilitch hired in September 2022, to GM Jeff Greenberg, hired by Harris in September 2023, to manager A.J. Hinch.</p>
+<p>Under Harris, Detroit drafted patient prep hitters, and Max Clark and Kevin McGonigle, both 2023 picks, debuted in 2026; the club took college arm Cameron Flukey in 2026. Before 2026 it signed Framber Valdez (3-yr/$115M). After trading Skubal, who later signed a 9-yr/$450M record deal with the Mets, Detroit pivoted to one-year deals before the lockout: Kevin Gausman ($25M), Emilio Pagán ($11M), Ha-Seong Kim ($5M), and Luis Gil ($2.3M). Gleyber Torres and Kenley Jansen departed. Jack Flaherty, Tyler Kinley, Burch Smith, and Matt Vierling were unsigned at the lockout.</p>
+<p>Detroit enters 2027 in a bridge year, building around young players rather than through free agency, as Harris has said, with one-year veterans supplementing the core. The defining front-office question once the lockout lifts is whether Harris, who acknowledged roster-building mistakes, uses the club's remaining payroll flexibility to add before the young core peaks.</p>
+<h3 id="kcr" class="ol-team">Kansas City Royals (KCR)</h3>
+<p class="ol-label">Front Office</p>
+<ul>
+<li><strong>Owner:</strong> John Sherman (Kansas City Royals Baseball Corp.; ownership group includes Patrick Mahomes)</li>
+<li><strong>GM:</strong> J.J. Picollo (EVP &amp; GM)</li>
+<li><strong>Who makes the final baseball call:</strong> J.J. Picollo, EVP &amp; GM. The GM reports directly to ownership.</li>
+<li><strong>Ownership involvement:</strong> Sherman promoted Picollo to GM in September 2021 and EVP &amp; GM in September 2022, and extended him through 2030 in February 2025. Picollo reports directly to Sherman.</li>
+<li><strong>Manager (2027):</strong> Matt Quatraro (returning; 3-yr extension)</li>
+<li><strong>Payroll stance:</strong> cutting</li>
+</ul>
+<p class="ol-label">Ownership &amp; Forbes Valuation</p>
+<ul>
+<li><strong>Bought:</strong> 2020 for $1.0B (agreed Aug 2019, approved Nov 2019, closed Jan 2020)</li>
+<li><strong>Forbes valuation (2026):</strong> $1.64B</li>
+<li><strong>Return:</strong> 1.64x the purchase price over 6 years</li>
+</ul>
+<p class="ol-label">Team Snapshot</p>
+<ul>
+<li><strong>2025:</strong> 82-80 (3rd, AL Central) — Missed playoffs</li>
+<li><strong>2026:</strong> 69-93 (5th, AL Central) — Missed playoffs</li>
+<li><strong>Payroll (cash / CBT):</strong> 2025 $139.9M / $181.4M · 2026 $148.1M / $187.1M · 2027 est. $134.8M / $159.7M — <strong>cutting</strong></li>
+<li><strong>Key FA signings:</strong> 2025-26: OF Lane Thomas (1-yr); 2025-26: OF Starling Marte (1-yr); 2025-26: RP Alex Lange (1-yr); 2025-26: SP John Means (MiLB); 2025-26: RP Eli Morgan (MiLB); 2026-27 pre-lockout: 3B Alec Bohm (2-yr/$20M); 2026-27 pre-lockout: OF Myles Straw (1-yr/$4.5M); 2026-27 pre-lockout: RP Caleb Thielbar (1-yr/$3.25M); 2026-27 pre-lockout: RP Craig Kimbrel (re-signed 1-yr); 2026-27 pre-lockout: OF Austin Slater (MiLB); Trade: acquired SP Bryce Miller (and two other MLB pitchers) from SEA for 3B Maikel Garcia</li>
+<li><strong>Key FA losses:</strong> 2025-26: OF Mike Yastrzemski (ATL); 2025-26: SP Michael Lorenzen (COL); 2025-26: OF MJ Melendez (NYM); 2025-26: RP Hunter Harvey (CHC); 2025-26: RP Taylor Clarke (ARI); 2025-26: 2B Adam Frazier (LAA); 2026-27 pre-lockout: RP Carlos Estévez (SFG, MiLB); Trade: 3B Maikel Garcia to SEA</li>
+<li><strong>Unsigned / frozen at lockout:</strong> 2B Jonathan India; C Luke Maile; INF Josh Rojas; OF Kyle Isbel</li>
+<li><strong>Draft (2022–2026):</strong> Kansas City's pipeline has been star-or-bust beyond Bobby Witt Jr.; 2024 sixth-overall pick RF Jac Caglianone debuted in 2025, and 2026 brought CF Zion Rose (Louisville) sixth overall and RHP Taylor Rabe (Ole Miss).</li>
+</ul>
+<p class="ol-label">GM Outlook</p>
+<p>Kansas City is owned by John Sherman's group, which includes Chiefs quarterback Patrick Mahomes, who joined as a part-owner in July 2020; the group bought the club for about $1.0B (closed January 2020). Forbes valued the franchise at $1.64B in 2026. The club slid from 82-80 in 2025 to 69-93 in 2026, while 2027 cash payroll is projected to fall $13.3M to $134.8M, even as Sherman said in August 2026 the club was freeing up money to invest. The chain of command runs from Sherman directly to J.J. Picollo, EVP &amp; GM, with no separate President of Baseball Operations, so the GM reports directly to ownership, and then to manager Matt Quatraro.</p>
+<p>Kansas City's pipeline has been star-or-bust beyond Bobby Witt Jr., though 2024 sixth-overall pick Jac Caglianone debuted in 2025. Picollo traded Maikel Garcia to Seattle for starter Bryce Miller and other pitchers, then signed Alec Bohm (2-yr/$20M) to fill third base, plus Myles Straw, Caleb Thielbar, and Craig Kimbrel on short deals. Carlos Estévez left for San Francisco on a minor-league deal. Jonathan India, Luke Maile, Josh Rojas, and Kyle Isbel were unsigned at the lockout.</p>
+<p>Kansas City enters 2027 retooling on the fly, with Picollo saying the club does not need to start over but must improve on the margins. The defining front-office question once the lockout lifts is whether Picollo's promise to be aggressive in acquisitions, without aggressive payroll spending, turns freed-up money into a rebound.</p>
+<h3 id="min" class="ol-team">Minnesota Twins (MIN)</h3>
+<p class="ol-label">Front Office</p>
+<ul>
+<li><strong>Owner:</strong> Pohlad family (Tom Pohlad, principal owner / Executive Chair)</li>
+<li><strong>GM:</strong> Jeremy Zoll (GM / head of baseball ops)</li>
+<li><strong>Who makes the final baseball call:</strong> Jeremy Zoll, GM and head of baseball operations. The GM reports directly to ownership.</li>
+<li><strong>Ownership involvement:</strong> After President of Baseball Operations Derek Falvey and Tom Pohlad parted ways in January 2026, Zoll became sole head of baseball operations, reporting directly to Pohlad. Pohlad backed a roughly $190M pre-lockout spending push.</li>
+<li><strong>Manager (2027):</strong> Derek Shelton (returning, Year 2)</li>
+<li><strong>Payroll stance:</strong> adding</li>
+</ul>
+<p class="ol-label">Ownership &amp; Forbes Valuation</p>
+<ul>
+<li><strong>Bought:</strong> 1984 for $44M</li>
+<li><strong>Forbes valuation (2026):</strong> $1.71B</li>
+<li><strong>Return:</strong> 38.86x the purchase price over 42 years</li>
+</ul>
+<p class="ol-label">Team Snapshot</p>
+<ul>
+<li><strong>2025:</strong> 70-92 (4th, AL Central) — Missed playoffs</li>
+<li><strong>2026:</strong> 77-85 (3rd, AL Central) — Missed playoffs</li>
+<li><strong>Payroll (cash / CBT):</strong> 2025 $136.6M / $153.9M · 2026 $111.3M / $134.2M · 2027 est. $164.9M / $206.4M — <strong>adding</strong></li>
+<li><strong>Key FA signings:</strong> 2025-26: C Victor Caratini (2-yr/$14M); 2025-26: 1B Josh Bell (1-yr + mutual opt); 2025-26: RP Taylor Rogers (1-yr); 2025-26: RP Liam Hendriks (MiLB); 2025-26: RP Andrew Chafin (MiLB); 2026-27 pre-lockout: SP Sonny Gray (2-yr/$55M w/ opt-out); 2026-27 pre-lockout: C Ryan Jeffers (re-signed 1-yr/$23.15M QO); 2026-27 pre-lockout: RP Kevin Ginkel (2-yr/$18M); 2026-27 pre-lockout: UTIL Edmundo Sosa (2-yr/$17.5M); 2026-27 pre-lockout: RP Steven Okert (1-yr + club opt); Extension: Taj Bradley (5-yr/$72M)</li>
+<li><strong>Key FA losses:</strong> 2025-26: C Christian Vázquez (HOU); 2026-27 pre-lockout: RP Anthony Banda (ARI)</li>
+<li><strong>Unsigned / frozen at lockout:</strong> 1B Josh Bell; OF Trevor Larnach; RP A.J. Minter; SP Bailey Ober; RP Taylor Rogers; OF Matt Wallner</li>
+<li><strong>Draft (2022–2026):</strong> Minnesota blends high-floor college up-the-middle hitters with prep upside, and five of its 2022–2024 first- and second-round picks reached MLB by 2026: Brooks Lee, Connor Prielipp, Walker Jenkins, Luke Keaschall, and Kaelen Culpepper; 2026 brought No. 3 overall pick C Vahn Lackey (Georgia Tech).</li>
+</ul>
+<p class="ol-label">GM Outlook</p>
+<p>Minnesota is owned by the Pohlad family, which bought the Twins in 1984 for $44M; founder Carl Pohlad died in 2009, and Tom Pohlad is now principal owner and Executive Chair. Forbes valued the franchise at $1.71B in 2026, and the family pulled the club off the market and added three minority investors in December 2025. The club went 70-92 in 2025 and 77-85 in 2026, and 2027 cash payroll is projected to jump $53.6M (+48%) to $164.9M. The chain of command runs from Tom Pohlad directly to Jeremy Zoll, GM and sole head of baseball operations since Derek Falvey's January 2026 departure, so the GM reports directly to ownership, and then to manager Derek Shelton.</p>
+<p>Minnesota's drafts have produced well, with Brooks Lee, Walker Jenkins, Luke Keaschall, and others reaching MLB by 2026, and catcher Vahn Lackey taken third overall in 2026. Before the lockout, Zoll signed Sonny Gray (2-yr/$55M) and others and extended Taj Bradley (5-yr/$72M). Even as Pohlad and Zoll pushed 2027 cash payroll up $53.6M (+48%) to $164.9M, the club non-tendered outfielders Trevor Larnach and Matt Wallner on November 20, 2026. Larnach was projected for a $6.3M arbitration salary and had arthroscopic left wrist surgery in November; Wallner posted a .551 OPS in 34 MLB games in 2026 after a May option to Triple-A. Removing both from the 40-man roster opened outfield opportunities for younger players such as Jenkins, Emmanuel Rodriguez, and Alan Roden. Larnach, Wallner, and four others were unsigned at the lockout.</p>
+<p>Minnesota enters 2027 with new ownership money behind a stated goal of fielding a roster with a legitimate chance to win the division. The defining front-office question once the lockout lifts is whether Zoll keeps spending to finish the roster, with Byron Buxton staying put after Zoll worked to shut down trade rumors. Whether the young left-handed hitters now in line for outfield time produce is part of that question.</p>
+<h2 id="al-west" class="ol-div">AL West</h2>
+<h3 id="ath" class="ol-team">Athletics (ATH)</h3>
+<p class="ol-label">Front Office</p>
+<ul>
+<li><strong>Owner:</strong> John J. Fisher (Oakland Athletics LP)</li>
+<li><strong>President of Baseball Operations:</strong> Taylor Smith</li>
+<li><strong>GM:</strong> Cam Castro</li>
+<li><strong>Who makes the final baseball call:</strong> Taylor Smith, President of Baseball Operations. Castro is the GM under him.</li>
+<li><strong>Ownership involvement:</strong> Fisher parted ways with longtime GM David Forst in August 2026 and hired Smith and Castro in October-November 2026. Both report to ownership under Fisher's low-payroll mandate through the Las Vegas transition.</li>
+<li><strong>Manager (2027):</strong> Mark Kotsay (returning; under contract through 2028)</li>
+<li><strong>Payroll stance:</strong> holding steady</li>
+</ul>
+<p class="ol-label">Ownership &amp; Forbes Valuation</p>
+<ul>
+<li><strong>Bought:</strong> 2005 for $180M</li>
+<li><strong>Forbes valuation (2026):</strong> $2.0B</li>
+<li><strong>Return:</strong> 11.11x the purchase price over 21 years</li>
+</ul>
+<p class="ol-label">Team Snapshot</p>
+<ul>
+<li><strong>2025:</strong> 76-86 (4th, AL West) — Missed playoffs</li>
+<li><strong>2026:</strong> 64-98 (4th, AL West) — Missed playoffs</li>
+<li><strong>Payroll (cash / CBT):</strong> 2025 $79.4M / $118.2M · 2026 $95.4M / $146.7M · 2027 est. $90.5M / $127.1M — <strong>holding steady</strong></li>
+<li><strong>Key FA signings:</strong> 2025-26: SP Aaron Civale (1-yr); 2025-26: RP Mark Leiter Jr. (1-yr); 2025-26: RP Scott Barlow (1-yr); 2026-27 pre-lockout: INF Isiah Kiner-Falefa (1-yr/$6M)</li>
+<li><strong>Key FA losses:</strong> 2025-26: SP/RP Sean Newcomb (CHW); 2025-26: OF JJ Bleday (CIN); 2026-27 pre-lockout: SP Jeffrey Springs (TBR)</li>
+<li><strong>Unsigned / frozen at lockout:</strong> 2025-26: RP José Leclerc; 2025-26: RP Scott McGough; 2026-27: C Jonah Heim; 2026-27: RP Mark Leiter Jr.; 2026-27: 2B Jeff McNeil</li>
+<li><strong>Draft (2022–2026):</strong> The Athletics favor polished college position players who reach MLB quickly: SS Jacob Wilson (2023, MLB 2024) and 1B Nick Kurtz (2024, MLB 2025) became core pieces, C Daniel Susac and 3B Tommy White debuted in 2026, and 2025–26 brought LHP Jamie Arnold and OF Drew Burress.</li>
+</ul>
+<p class="ol-label">GM Outlook</p>
+<p>The Athletics are controlled by John J. Fisher, who bought the club in 2005 for $180M. Forbes valued the franchise at $2.0B in 2026. Harbinger Sports Partners took a minority stake in July 2026 to help fund the $2B Las Vegas ballpark. The club slipped from 76-86 in 2025 to 64-98 in 2026, and 2027 cash payroll is projected to dip $4.9M to $90.5M, still the lowest in the AL. The chain of command runs from Fisher to President of Baseball Operations Taylor Smith and GM Cam Castro, both hired in October-November 2026 after longtime GM David Forst departed, and then to manager Mark Kotsay, under contract through 2028.</p>
+<p>The Athletics favor polished college position players who reach the majors quickly: Jacob Wilson (2023) debuted in 2024, Nick Kurtz (2024) debuted in 2025, and Daniel Susac and Tommy White debuted in 2026. Free agency has stayed modest, with one-year deals for Aaron Civale, Mark Leiter Jr., and Scott Barlow before 2026, and Isiah Kiner-Falefa (1-yr/$6M) before the lockout. Jeffrey Springs left for Tampa Bay. Jonah Heim, Leiter Jr., and Jeff McNeil were unsigned at the lockout.</p>
+<p>The Athletics enter 2027 in the final stretch of their Sacramento stay before Las Vegas in 2028, where Fisher has signaled higher spending. The defining front-office question for Smith and Castro once the lockout lifts is how quickly they can improve a pitching staff that is the club's clear need while bridging to the new ballpark.</p>
+<h3 id="hou" class="ol-team">Houston Astros (HOU)</h3>
+<p class="ol-label">Front Office</p>
+<ul>
+<li><strong>Owner:</strong> Jim Crane (Crane Capital Group)</li>
+<li><strong>GM:</strong> Randy Flores (GM)</li>
+<li><strong>Who makes the final baseball call:</strong> Randy Flores, GM. The GM reports directly to owner Jim Crane.</li>
+<li><strong>Ownership involvement:</strong> Crane parted ways with GM Dana Brown in August 2026, oversaw baseball operations himself for a time, and hired Flores as GM on October 30, 2026. Flores reports directly to Crane.</li>
+<li><strong>Manager (2027):</strong> Brad Ausmus (hired Nov 11, 2026)</li>
+<li><strong>Payroll stance:</strong> cutting</li>
+</ul>
+<p class="ol-label">Ownership &amp; Forbes Valuation</p>
+<ul>
+<li><strong>Bought:</strong> 2011 for $615M net ($680M less $65M MLB AL-move rebate; Forbes/SBJ cite $610M)</li>
+<li><strong>Forbes valuation (2026):</strong> $3.2B</li>
+<li><strong>Return:</strong> 5.20x the purchase price over 15 years</li>
+</ul>
+<p class="ol-label">Team Snapshot</p>
+<ul>
+<li><strong>2025:</strong> 87-75 (2nd, AL West) — Missed playoffs</li>
+<li><strong>2026:</strong> 81-81 (1st, AL West) — Lost ALWC 2-0 to CHW</li>
+<li><strong>Payroll (cash / CBT):</strong> 2025 $224.2M / $238.3M · 2026 $239.9M / $235.9M · 2027 est. $224.2M / $221.4M — <strong>cutting</strong></li>
+<li><strong>Key FA signings:</strong> 2025-26: SP Tatsuya Imai (3-yr/$54M guaranteed, up to $63M); 2025-26: SP Ryan Weiss (1-yr); 2025-26: C Christian Vázquez (MiLB); 2026-27 pre-lockout: None listed pre-lockout</li>
+<li><strong>Key FA losses:</strong> 2025-26: SP Framber Valdez (DET, 3-yr/$115M); 2025-26: 3B Ramón Urías (STL); 2025-26: C Victor Caratini (MIN, 2-yr/$14M); 2025-26: RP Craig Kimbrel (NYM); 2025-26: 2B Brendan Rodgers (BOS); 2026-27 pre-lockout: RP Bryan Abreu (SDP, 3-yr/$37.5M); 2026-27 pre-lockout: OF Daulton Varsho (PHI, 1-yr/$12M); 2026-27 pre-lockout: RP Ryan Weiss (SDP, 1-yr); 2026-27 pre-lockout: RP Enyel De Los Santos (CIN); 2026-27 pre-lockout: RP Steven Okert (MIN, 1-yr + opt); 2026-27 pre-lockout: 1B LaMonte Wade Jr. (ARI); 2026-27 pre-lockout: OF Taylor Trammell (ATL)</li>
+<li><strong>Unsigned / frozen at lockout:</strong> C Christian Vázquez</li>
+<li><strong>Draft (2022–2026):</strong> Houston's pipeline was compressed after it lost 2021 draft picks as sign-stealing punishment, but mid-round products Jeremy Peña and Hunter Brown earned development credit, and college picks Drew Gilbert, Jacob Melton (both 2022), and Brice Matthews (2023) all debuted in 2025.</li>
+</ul>
+<p class="ol-label">GM Outlook</p>
+<p>Houston is owned by Jim Crane, who bought the Astros in 2011 for $615M net ($680M less a $65M rebate for moving to the AL). Forbes valued the franchise at $3.2B in 2026. Houston missed the playoffs at 87-75 in 2025, then won the AL West at 81-81 in 2026 before being swept in the Wild Card Series, and 2027 cash payroll is projected to fall $15.7M to $224.2M. The chain of command runs from Crane directly to GM Randy Flores, whom Crane personally hired on October 30, 2026, with no separate President of Baseball Operations, so the GM reports directly to ownership, and then to manager Brad Ausmus, hired November 11.</p>
+<p>Houston's pipeline was compressed after it lost 2021 draft picks as sign-stealing punishment, though mid-round products Jeremy Peña and Hunter Brown and quick college debuts from Drew Gilbert, Jacob Melton, and Brice Matthews offered credit. Before 2026 the club signed Tatsuya Imai (3-yr/$54M guaranteed) and lost Framber Valdez to Detroit (3-yr/$115M). Houston signed no major-league free agents before the lockout and lost Bryan Abreu (3-yr/$37.5M), Daulton Varsho, Ryan Weiss, Enyel De Los Santos, Steven Okert, LaMonte Wade Jr., and Taylor Trammell. Christian Vázquez was unsigned at the lockout.</p>
+<p>Houston enters 2027 with a new GM and manager, and Crane insists it is not a full teardown. Flores said there was no mandate behind the quiet winter. The defining front-office question once the lockout lifts is how Flores handles a thinning roster and the long-term decisions on the veteran core while staying under the luxury tax.</p>
+<h3 id="laa" class="ol-team">Los Angeles Angels (LAA)</h3>
+<p class="ol-label">Front Office</p>
+<ul>
+<li><strong>Owner:</strong> Arte Moreno (outgoing), with Stan Kroenke / Kroenke Sports &amp; Entertainment pending MLB approval</li>
+<li><strong>President of Baseball Operations:</strong> Vacant, pending the Kroenke sale</li>
+<li><strong>GM:</strong> Vacant, pending the Kroenke sale</li>
+<li><strong>Who makes the final baseball call:</strong> Vacant. Both baseball-operations seats are open pending the Kroenke sale.</li>
+<li><strong>Ownership involvement:</strong> The ownership transition froze baseball operations. Minasian was fired in June 2026, and interim GM Mozeliak left December 11, 2026. The baseball-operations and manager jobs stay vacant until Kroenke's group closes and installs its own leadership.</li>
+<li><strong>Manager (2027):</strong> Vacant, pending the Kroenke sale</li>
+<li><strong>Payroll stance:</strong> cutting</li>
+</ul>
+<p class="ol-label">Ownership &amp; Forbes Valuation</p>
+<ul>
+<li><strong>Bought:</strong> 2003 for $183.5M (often rounded to $184M)</li>
+<li><strong>Forbes valuation (2026):</strong> $2.8B</li>
+<li><strong>Return:</strong> 15.26x the purchase price over 23 years</li>
+<li><strong>Pending sale:</strong> Stan Kroenke agreed in September 2026 to buy majority control for a reported $4.0B-$4.5B (MLB approval expected early January 2027).</li>
+</ul>
+<p class="ol-label">Team Snapshot</p>
+<ul>
+<li><strong>2025:</strong> 72-90 (5th, AL West) — Missed playoffs</li>
+<li><strong>2026:</strong> 62-100 (5th, AL West) — Missed playoffs</li>
+<li><strong>Payroll (cash / CBT):</strong> 2025 $206.1M / $223.3M · 2026 $183.4M / $198.1M · 2027 est. $109.5M / $130.6M — <strong>cutting</strong></li>
+<li><strong>Key FA signings:</strong> 2025-26: RP Kirby Yates (1-yr); 2025-26: SP Alek Manoah (1-yr/$1.95M); 2025-26: 3B Yoán Moncada (re-signed 1-yr); 2025-26: RP Drew Pomeranz (1-yr); 2025-26: RP Jordan Romano (1-yr); 2025-26: RP Brent Suter (1-yr); 2026-27 pre-lockout: None listed pre-lockout (front office on hold pending Kroenke sale approval)</li>
+<li><strong>Key FA losses:</strong> 2025-26: RP Kenley Jansen (DET); 2025-26: SP Kyle Hendricks (retired); 2025-26: INF Luis Rengifo (MIL); 2025-26: RP Luis García (NYM); 2025-26: RP Andrew Chafin (MIN); 2026-27 pre-lockout: 3B Yoán Moncada (CHC); 2026-27 pre-lockout: RP Robert Stephenson (LAD)</li>
+<li><strong>Unsigned / frozen at lockout:</strong> C Travis d'Arnaud; 2B Adam Frazier</li>
+<li><strong>Draft (2022–2026):</strong> The Angels rushed college first-rounders Zach Neto (2022), Nolan Schanuel (2023), and Christian Moore (2024) to MLB within about a year of being drafted, then took RHP Tyler Bremner second overall in 2025 and prep OF Jared Grindlinger in 2026.</li>
+</ul>
+<p class="ol-label">GM Outlook</p>
+<p>The Angels are in the middle of an ownership change: Arte Moreno, who bought the club in 2003 for $183.5M, agreed in September 2026 to sell majority control to Stan Kroenke for a reported $4.0B-$4.5B, pending MLB approval expected in early January 2027. Forbes valued the franchise at $2.8B in 2026. The club fell from 72-90 in 2025 to 62-100 in 2026, and 2027 cash payroll is projected to plunge $73.8M to $109.5M. Both baseball-operations seats, President of Baseball Operations and GM, and the manager's job are vacant until Kroenke's group closes and installs its own leadership.</p>
+<p>The Angels rushed college first-rounders Zach Neto, Nolan Schanuel, and Christian Moore to the majors quickly, though their broader pipeline has been thin. Before 2026 they signed mostly one-year deals, including Kirby Yates, Alek Manoah, and a returning Yoán Moncada. They signed no free agents before the lockout while on hold for the sale, and lost Moncada to the Cubs and Robert Stephenson to the Dodgers. Travis d'Arnaud and Adam Frazier were unsigned at the lockout.</p>
+<p>The Angels enter 2027 in a holding pattern, with only Mike Trout and Yusei Kikuchi on guaranteed deals and a clean payroll slate. The defining front-office question is who Kroenke hires to lead baseball operations and manage, and whether the new regime rebuilds or spends once the sale closes and the lockout lifts. Until then, the Kroenke sale price, well above Forbes's $2.8B estimate, shows how much buyers will pay for a franchise even after a 100-loss season.</p>
+<h3 id="sea" class="ol-team">Seattle Mariners (SEA)</h3>
+<p class="ol-label">Front Office</p>
+<ul>
+<li><strong>Owner:</strong> John W. Stanton (Baseball Club of Seattle LP / First Avenue Entertainment)</li>
+<li><strong>President of Baseball Operations:</strong> Jerry Dipoto</li>
+<li><strong>GM:</strong> Justin Hollander (EVP &amp; GM)</li>
+<li><strong>Who makes the final baseball call:</strong> Jerry Dipoto, President of Baseball Operations. Hollander is the GM under him.</li>
+<li><strong>Ownership involvement:</strong> Dipoto was hired as GM in September 2015 and promoted to President of Baseball Operations in September 2021 under Stanton. Hollander was named GM in October 2022. Stanton voiced frustration after 2026 but retained both.</li>
+<li><strong>Manager (2027):</strong> Jason Kanzler (hired Nov 4, 2026)</li>
+<li><strong>Payroll stance:</strong> cutting</li>
+</ul>
+<p class="ol-label">Ownership &amp; Forbes Valuation</p>
+<ul>
+<li><strong>Bought:</strong> 2016 for $661M</li>
+<li><strong>Forbes valuation (2026):</strong> $2.35B</li>
+<li><strong>Return:</strong> 3.56x the purchase price over 10 years</li>
+</ul>
+<p class="ol-label">Team Snapshot</p>
+<ul>
+<li><strong>2025:</strong> 90-72 (1st, AL West) — Won ALDS 3-2 vs DET; Lost ALCS 4-3 to TOR</li>
+<li><strong>2026:</strong> 76-86 (3rd, AL West) — Missed playoffs</li>
+<li><strong>Payroll (cash / CBT):</strong> 2025 $166.5M / $196.0M · 2026 $166.9M / $202.3M · 2027 est. $145.9M / $178.1M — <strong>cutting</strong></li>
+<li><strong>Key FA signings:</strong> 2025-26: 1B Josh Naylor (re-signed 5-yr/$92.5M); 2025-26: OF Rob Refsnyder (1-yr); 2025-26: C Andrew Knizner (1-yr); 2025-26: C Mitch Garver (re-signed MiLB); 2026-27 pre-lockout: 1B Carlos Santana (MiLB); Trade: acquired 3B Maikel Garcia from KCR (sent SP Bryce Miller); Trade: acquired José Caballero</li>
+<li><strong>Key FA losses:</strong> 2025-26: 2B Jorge Polanco (NYM, 2-yr/$40M); 2025-26: 3B Eugenio Suárez (CIN, 1-yr/$15M + opt); 2025-26: RP Caleb Ferguson (CIN); 2025-26: RP Gregory Santos (SFG); 2026-27 pre-lockout: OF Victor Robles (NYY, MiLB); 2026-27 pre-lockout: OF Luke Raley (TEX, 1-yr/$2.05M); Trade: SP Bryce Miller to KCR</li>
+<li><strong>Unsigned / frozen at lockout:</strong> OF Randy Arozarena (declined QO); SS J.P. Crawford; RP Hoby Milner; OF Taylor Ward</li>
+<li><strong>Draft (2022–2026):</strong> Seattle is regarded as the game's most reliable drafting club, with homegrown Logan Gilbert, Cal Raleigh, George Kirby, and Bryan Woo followed by 2B Cole Young (2022, MLB 2025), SS Colt Emerson (2023, MLB 2026), and LHP Kade Anderson (2025, MLB 2026).</li>
+</ul>
+<p class="ol-label">GM Outlook</p>
+<p>Seattle is controlled by John W. Stanton, whose group bought Nintendo's majority stake in 2016 for $661M; the club itself was bought in 1992 for $106M. Forbes valued the franchise at $2.35B in 2026. The club fell from 90-72 and the 2025 AL West title to 76-86 in 2026, and estimated 2027 cash payroll is $145.9M, down $21.1M as of December 18. The chain of command runs from Stanton to President of Baseball Operations Jerry Dipoto to EVP &amp; GM Justin Hollander to first-time manager Jason Kanzler, hired November 4.</p>
+<p>Seattle is regarded as the game's most reliable drafting club, with Cole Young, Colt Emerson, and Kade Anderson all reaching the majors recently. Before 2026 it re-signed Josh Naylor (5-yr/$92.5M). This winter its major moves were trades, acquiring Maikel Garcia and José Caballero while sending Bryce Miller to Kansas City; its only pre-lockout free-agent signing was Carlos Santana on a minor-league deal. Luke Raley left for Texas. Randy Arozarena declined a qualifying offer, and he, J.P. Crawford, Hoby Milner, and Taylor Ward were unsigned at the lockout.</p>
+<p>Seattle enters 2027 trying to rebound from a 14-win drop with a player-development-minded manager. The defining front-office question once the lockout lifts is how Dipoto finishes the roster, since he said Seattle was not looking to add another bat and would look at free agency or other trades after dealing from the rotation.</p>
+<h3 id="tex" class="ol-team">Texas Rangers (TEX)</h3>
+<p class="ol-label">Front Office</p>
+<ul>
+<li><strong>Owner:</strong> Ray Davis (Rangers Baseball Express)</li>
+<li><strong>President of Baseball Operations:</strong> Chris Young</li>
+<li><strong>GM:</strong> Ross Fenstermaker</li>
+<li><strong>Who makes the final baseball call:</strong> Chris Young, President of Baseball Operations. Fenstermaker is the GM under him.</li>
+<li><strong>Ownership involvement:</strong> Davis hired Young as GM in December 2020 and promoted him to President of Baseball Operations in September 2024. Fenstermaker was named GM in November 2024. Davis has stood by Young through three straight playoff misses.</li>
+<li><strong>Manager (2027):</strong> Skip Schumaker (returning, Year 2)</li>
+<li><strong>Payroll stance:</strong> holding steady</li>
+</ul>
+<p class="ol-label">Ownership &amp; Forbes Valuation</p>
+<ul>
+<li><strong>Bought:</strong> 2010 for $593M (Aug 2010 bankruptcy auction incl. debt)</li>
+<li><strong>Forbes valuation (2026):</strong> $2.7B</li>
+<li><strong>Return:</strong> 4.55x the purchase price over 16 years</li>
+</ul>
+<p class="ol-label">Team Snapshot</p>
+<ul>
+<li><strong>2025:</strong> 81-81 (3rd, AL West) — Missed playoffs</li>
+<li><strong>2026:</strong> 80-82 (2nd, AL West) — Missed playoffs</li>
+<li><strong>Payroll (cash / CBT):</strong> 2025 $225.0M / $237.9M · 2026 $188.0M / $211.0M · 2027 est. $187.5M / $219.7M — <strong>holding steady</strong></li>
+<li><strong>Key FA signings:</strong> 2025-26: C Danny Jansen (2-yr); 2025-26: SP Jordan Montgomery (1-yr); 2025-26: RP Chris Martin (re-signed 1-yr); 2025-26: RP Alexis Díaz (1-yr); 2025-26: RP Jakob Junis (1-yr); 2025-26: RP Jalen Beeks (1-yr); 2025-26: RP Tyler Alexander (1-yr); 2026-27 pre-lockout: LHP Shota Imanaga (3-yr/$51M); 2026-27 pre-lockout: OF Cedric Mullins (1-yr/$3.75M); 2026-27 pre-lockout: OF Luke Raley (1-yr/$2.05M); 2026-27 pre-lockout: RP Joe Jiménez (MiLB)</li>
+<li><strong>Key FA losses:</strong> 2025-26: OF Adolis García (PHI, 1-yr/$10M); 2025-26: SP Merrill Kelly (ARI); 2025-26: SP Tyler Mahle (SFG); 2025-26: C Jonah Heim (ATL); 2025-26: RP Phil Maton (CHC); 2025-26: RP Hoby Milner (CHC); 2025-26: RP Shawn Armstrong (CLE); 2025-26: RP Danny Coulombe (BOS); 2026-27 pre-lockout: No signed FA departures pre-lockout</li>
+<li><strong>Unsigned / frozen at lockout:</strong> 11 FAs unsigned at lockout, including DH Joc Pederson; SP Jordan Montgomery; C Kyle Higashioka; C Elias Díaz; RP Jalen Beeks; RP José Buttó; RP Jakob Junis; SP Cal Quantrill; SP Trevor Williams</li>
+<li><strong>Draft (2022–2026):</strong> Texas is a rebounding draft room: RHP Kumar Rocker (2022, No. 3) debuted in 2024, LF Wyatt Langford (2023, No. 4) hit immediately in 2024, and 2025 first-round SS Gavin Fien was later traded to Washington for MacKenzie Gore; 2026 brought prep LHP Gio Rojas.</li>
+</ul>
+<p class="ol-label">GM Outlook</p>
+<p>Texas is controlled by Ray Davis, who bought the Rangers out of bankruptcy in 2010 for $593M; Sportsology Capital Partners bought a minority stake in February 2026. Forbes valued the franchise at $2.7B in 2026. The club went 81-81 in 2025 and 80-82 in 2026, missing the playoffs for a third straight year since the 2023 title, and 2027 cash payroll is projected flat at $187.5M. The chain of command runs from Davis to President of Baseball Operations Chris Young to GM Ross Fenstermaker to manager Skip Schumaker.</p>
+<p>Texas has a rebounding draft room, with Wyatt Langford (2023) reaching MLB in 2024 and 2025 first-rounder Gavin Fien later traded for MacKenzie Gore. Before 2026 the club lost Adolis García, Jonah Heim, and several pitchers. Before the lockout it signed Shota Imanaga (3-yr/$51M) and outfielders Cedric Mullins ($3.75M) and Luke Raley ($2.05M), with no signed free-agent departures. Eleven free agents were unsigned at the lockout, including Joc Pederson and Jordan Montgomery.</p>
+<p>Texas enters 2027 with no rebuild planned, as Young pushes for a different-looking roster on a flat budget and says the club is near its limit without further trades. The defining front-office question once the lockout lifts is whether Texas moves core players, with Young saying it is more willing to listen to offers, and how it fills its last rotation spot.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>Crabtown Tagliaboo Haters League</strong> · Baltimore, hon · Est. 1982 · Year 46</p>
+    <p><a href="index.html">&larr; Back to CTHL 2027</a></p>
+  </footer>
+</body>
+</html>

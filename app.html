@@ -6,12 +6,12 @@
 <title>CTHL 2027</title>
 <style>
 /* Card-back faces only (2026-11-28). The rest of the app stays on --font. */
-@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.19-1') format('woff2')}
-@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.19-1') format('woff2')}
-@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.19-1') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.19-1') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.19-1') format('woff2')}
-@font-face{font-family:'Lobster Two';font-style:italic;font-weight:700;font-display:swap;src:url('data/fonts/LobsterTwo-BoldItalic.woff2?v=2026.12.19-1') format('woff2')}
+@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.20-1') format('woff2')}
+@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.20-1') format('woff2')}
+@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.20-1') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.20-1') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.20-1') format('woff2')}
+@font-face{font-family:'Lobster Two';font-style:italic;font-weight:700;font-display:swap;src:url('data/fonts/LobsterTwo-BoldItalic.woff2?v=2026.12.20-1') format('woff2')}
 :root{
   --bg:#f2f3f5; --panel:#ffffff; --panel2:#f4f6f8; --line:#d9dbde;
   --text:#232323; --dim:#757678; --accent:#004ace; --navy:#00259e; --link:#3787d9;
@@ -130,7 +130,7 @@ label{font-size:14.5px;color:var(--dim)}
   #keepBoardTable col:nth-child(4){width:64px !important}
   #keepBoardTable col:nth-child(5){width:0 !important}
   #view-keepers table.pool td.pl .nm{font-size:14px}
-  #view-list,#view-keepers,#view-team,#view-money,#view-taxipicks,#view-futures,#view-standings,#view-draft,#view-settings{min-width:0;max-width:100%}
+  #view-list,#view-keepers,#view-team,#view-money,#view-taxipicks,#view-cheatsheet,#view-futures,#view-standings,#view-draft,#view-settings{min-width:0;max-width:100%}
 }
 /* Draft Room: pool takes only the width it needs, Teams fills the rest */
 .draftgrid{display:grid;grid-template-columns:auto auto;justify-content:start;gap:14px;align-items:start}
@@ -554,7 +554,14 @@ a{color:var(--link)}
 .cf-logo img{max-width:32px;max-height:32px;display:block}
 .cf-logo .abbr{font-size:14px;font-weight:900;color:var(--navy)}
 .cf-name{flex:1;min-width:0}
-.cf-name .pc-name{font-size:20px;font-weight:800;color:var(--navy);line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cf-name .pc-name{font-size:20px;font-weight:800;color:var(--navy);line-height:1.15;white-space:normal;overflow-wrap:anywhere}
+/* 2026-12-20: CTHL AAV moved off the name row onto its own slim line under the
+   header, so the full name has the width after the logo and AL tag. */
+.cf-aavrow{display:flex;justify-content:flex-end;min-width:0}
+.cf-aavrow:has(> .pc-aavbox[style*="display: none"]){display:none}
+.cf-aavrow .pc-aavbox{display:flex;align-items:baseline;gap:7px;padding:1px 8px}
+.cf-aavrow .pc-aavbox .v{font-size:17px}
+.cf-front.fs .cf-aavrow .pc-aavbox{background:rgba(255,253,244,.7)}
 .cf-name .pc-sub{font-size:12.5px;color:var(--dim);margin-top:1px;line-height:1.3}
 .cf-name .pc-sub b{color:var(--text)}
 .pc-aavbox{flex:0 0 auto;text-align:right;border:1px solid var(--line);border-radius:6px;padding:2px 8px}
@@ -920,8 +927,29 @@ a{color:var(--link)}
 }
 
 
-/* Taxi Picks Cheat Sheet (Mode 2, 2026-12-19) */
-.txcs-wrap{margin-top:16px;padding-top:14px;border-top:2px solid #d9dbde;min-width:0}
+/* Taxi round ticker (2026-12-20) */
+.txtk{background:#0f1d33;color:#f6f0d8;border-radius:8px;padding:8px 10px 10px;min-width:0;max-width:100%}
+.txtk-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-bottom:8px;min-width:0}
+.txtk-label{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:20px;letter-spacing:1px;color:#f3c64a;white-space:nowrap}
+.txtk-status{font-size:13px;font-weight:600;color:#d7deea;min-width:0}
+.txtk-switch{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.txtk-rb{border:1px solid #5b6b86;background:transparent;color:#e8edf5;border-radius:4px;padding:4px 9px;font-size:13px;font-weight:700;cursor:pointer;font-family:var(--font)}
+.txtk-rb.cur{border-color:#f3c64a}
+.txtk-rb.on{background:#f3c64a;border-color:#f3c64a;color:#0f1d33}
+.txtk-strip{display:flex;gap:5px;overflow-x:auto;min-width:0;max-width:100%;padding-bottom:4px;scrollbar-width:thin}
+.txtk-slot{flex:1 0 104px;min-width:104px;background:#fff;color:#141a3a;border-radius:5px;border:1px solid #c9d1de;padding:4px 6px 5px;min-height:74px}
+.txtk-slot.on{background:#f6e7a0;box-shadow:inset 0 0 0 2px #d9a400}
+.txtk-top{display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:16px}
+.txtk-slot .pn{font-size:11px;font-weight:800;color:#6b7280}
+.txtk-slot .x{border:0;background:transparent;color:var(--red);font-weight:800;cursor:pointer;padding:0 2px;font-size:13px}
+.txtk-team{font-size:13px;font-weight:800;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.txtk-slot .nm{font-size:14px;font-weight:700;line-height:1.2;overflow-wrap:anywhere;margin-top:1px}
+.txtk-slot .meta{display:flex;align-items:center;gap:3px;color:var(--dim);font-size:11px;font-weight:700;margin-top:2px}
+.txtk-slot .meta img{height:14px;width:auto}
+.txtk-slot .clock{font-size:12px;font-weight:800;color:#7a5a00;margin-top:2px}
+
+/* In-app Cheat Sheet (Mode 2, 2026-12-19; own tab 2026-12-20) */
+.txcs-wrap{min-width:0;max-width:800px;margin:0 auto}
 .txcs-title-row{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 14px;margin-bottom:8px}
 .txcs-title-row h3{margin:0;font-size:16px;color:var(--navy)}
 .txcs-counts{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;font-weight:700;color:var(--dim)}
@@ -933,22 +961,20 @@ a{color:var(--link)}
 .txcs-chip{padding:4px 8px;border:1px solid #c5bca9;border-radius:3px;background:#fff;font-size:11px;font-weight:700;color:var(--navy);cursor:pointer}
 .txcs-chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
 .txcs-hide{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--navy);cursor:pointer;white-space:nowrap}
-.txcs-grid{column-count:5;column-gap:14px;column-rule:1px solid #ddd6c7;background:#fbf8f1;border:1px solid #ddd6c7;border-radius:6px;padding:10px 12px}
+.txcs-grid{column-count:2;column-gap:26px;column-rule:1px solid #ddd6c7;background:#fbf8f1;border:1px solid #ddd6c7;border-radius:6px;padding:10px 14px}
 .txcs-hdr{display:flex;align-items:baseline;justify-content:space-between;background:var(--navy);color:#fff;padding:3px 6px 2px;margin:9px 0 2px;border-left:3px solid #d95d24;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:12.5px;letter-spacing:.5px;text-transform:uppercase;break-after:avoid;page-break-after:avoid}
 .txcs-hdr:first-child{margin-top:0}
 .txcs-hdr span:last-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;color:#f3c4a6}
-.txcs-row{width:100%;display:flex;align-items:baseline;gap:4px;padding:2px 3px;border:0;border-bottom:1px dotted #d9d1c2;background:transparent;text-align:left;cursor:pointer;font-size:11px;line-height:1.25;color:#141a3a;break-inside:avoid}
+.txcs-row{width:100%;display:flex;align-items:baseline;gap:7px;padding:5px 4px;min-height:36px;border:0;border-bottom:1px dotted #d9d1c2;background:transparent;text-align:left;cursor:pointer;font-size:11px;line-height:1.25;color:#141a3a;break-inside:avoid}
 .txcs-row:hover,.txcs-row:focus-visible{background:#efe7d6;outline:none}
-.txcs-aav{flex:0 0 26px;text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;font-weight:700;color:#1b4332}
-.txcs-name{flex:1 1 auto;min-width:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#10163a}
-.txcs-tag{flex:0 0 auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:9px;font-weight:700;padding:0 3px;border-radius:2px;background:#fdecea;color:#B3261E;border:1px solid rgba(179,38,30,.28);white-space:nowrap}
-.txcs-meta{flex:0 0 auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:9.5px;color:#55606e;white-space:nowrap}
-.txcs-row.taken{opacity:.72}
+.txcs-aav{flex:0 0 36px;text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;font-weight:700;color:#1b4332}
+.txcs-name{flex:1 1 auto;min-width:0;font-family:var(--font);font-weight:700;font-size:17px;line-height:1.25;white-space:normal;overflow-wrap:anywhere;color:#10163a}
+.txcs-tag{flex:0 0 auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;font-weight:700;padding:0 3px;border-radius:2px;background:#fdecea;color:#B3261E;border:1px solid rgba(179,38,30,.28);white-space:nowrap}
+.txcs-meta{flex:0 0 auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#3f4a58;white-space:nowrap}
+.txcs-row.taken{opacity:.85}
 .txcs-row.taken .txcs-name{color:#B3261E;text-decoration:line-through;text-decoration-thickness:1.5px}
 .txcs-row.taken .txcs-aav{color:#8c5450}
 .txcs-empty{padding:24px 12px;text-align:center;color:var(--dim);font-size:13px}
-@media(max-width:1280px){.txcs-grid{column-count:4}}
-@media(max-width:1020px){.txcs-grid{column-count:3}}
 @media(max-width:720px){
   .txcs-grid{column-count:1;column-rule:none;padding:8px}
   .txcs-bar{padding:8px}
@@ -956,8 +982,8 @@ a{color:var(--link)}
   .txcs-chips{width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}
   .txcs-chip{flex-shrink:0}
   .txcs-hide{margin-left:0}
-  .txcs-row{padding:5px 4px}
-  .txcs-name{font-size:14px}
+  .txcs-row{padding:6px 4px}
+  .txcs-name{font-size:16px}
 }
 
 /* ---- Preview data notes strip ---- */
@@ -1096,7 +1122,7 @@ a{color:var(--link)}
   </div>
 </header>
 <div id="previewNotes" class="prac-notes">
-  Preview data notes: 2027 Steamer projections are temporary until 2027 ATC drops · Future Stars are provisional pending Top-100 lists · NRIs come later · March 20, 2027 is placeholder Draft Day.
+  Preview data notes: Future Stars are provisional pending Top-100 lists · NRIs come later · March 20, 2027 is placeholder Draft Day.
 </div>
 <div id="appToast" class="app-toast" hidden role="status" aria-live="polite"></div>
 <div id="taxiBanner" class="txban" hidden></div>
@@ -1334,22 +1360,29 @@ a{color:var(--link)}
 <div class="view" id="view-taxipicks">
   <div class="card">
     <h2>Taxi Picks</h2>
-    <p class="muted" style="margin-bottom:10px">Five rounds, ten teams, straight 1–10. The highlighted cell is on the clock.</p>
+    <p class="muted" style="margin-bottom:10px">Five rounds, ten teams, straight 1–10. The ticker at the top shows one round at a time; the highlighted slot is on the clock. Use Round 1–5 to review earlier rounds.</p>
     <div id="taxiPickGrid"></div>
+  </div>
+</div>
+
+<!-- ============ CHEAT SHEET ============ -->
+<!-- 2026-12-20: the in-app Cheat Sheet is its own tab (moved out of Taxi Picks). -->
+<div class="view" id="view-cheatsheet">
+  <div class="card">
     <div class="txcs-wrap" id="txCsWrap">
-      <div class="txcs-title-row">
-        <h3>AL Player Cheat Sheet</h3>
-        <span class="txcs-counts" id="txCsCounts"></span>
-      </div>
-      <div class="txcs-bar" id="txCsBar">
-        <input id="txCsSearch" type="search" placeholder="Search player…" autocomplete="off" aria-label="Search player">
-        <select id="txCsTeam" aria-label="Filter by AL club"><option value="">All 15 AL clubs</option></select>
-        <div class="txcs-chips" id="txCsPos" role="group" aria-label="Filter by position"></div>
-        <label class="txcs-hide"><input type="checkbox" id="txCsHideTaken"> Hide taken</label>
-      </div>
-      <div id="txCsGrid" class="txcs-grid"></div>
-      <div id="txCsEmpty" class="txcs-empty" hidden>No players match those filters.</div>
+    <div class="txcs-title-row">
+      <h3>AL Player Cheat Sheet</h3>
+      <span class="txcs-counts" id="txCsCounts"></span>
     </div>
+    <div class="txcs-bar" id="txCsBar">
+      <input id="txCsSearch" type="search" placeholder="Search player…" autocomplete="off" aria-label="Search player">
+      <select id="txCsTeam" aria-label="Filter by AL club"><option value="">All 15 AL clubs</option></select>
+      <div class="txcs-chips" id="txCsPos" role="group" aria-label="Filter by position"></div>
+      <label class="txcs-hide"><input type="checkbox" id="txCsHideTaken"> Hide taken</label>
+    </div>
+    <div id="txCsGrid" class="txcs-grid"></div>
+    <div id="txCsEmpty" class="txcs-empty" hidden>No players match those filters.</div>
+  </div>
   </div>
 </div>
 
@@ -1426,8 +1459,8 @@ a{color:var(--link)}
           <div class="pc-sub" id="dlgSub"></div>
         </div>
         <div class="cf-lg" id="cfLg">AL</div>
-        <div class="pc-aavbox"><div class="lab">CTHL AAV</div><div class="v" id="dlgAav">—</div></div>
       </div>
+      <div class="cf-aavrow"><div class="pc-aavbox"><div class="lab">CTHL AAV</div><div class="v" id="dlgAav">—</div></div></div>
       <div class="cf-sub2" id="cfTag"></div>
       <div class="cf-sale">
         <div id="dlgSaleSection">
@@ -1481,23 +1514,23 @@ a{color:var(--link)}
      club logos, card write-ups) lives in data/*.js: one plain script each, loaded in order
      before the app. Every ?v= below must equal APP_VER: bump them together on
      each deploy so a browser never runs new code on an old cached data file. -->
-<script src="data/seed-2027.js?v=2026.12.19-1"></script>
-<script src="data/aav-2027.js?v=2026.12.19-1"></script>
-<script src="data/cards-2027.js?v=2026.12.19-1"></script>
-<script src="data/keepers-2027.js?v=2026.12.19-1"></script>
-<script src="data/rotoid.js?v=2026.12.19-1"></script>
-<script src="data/logos.js?v=2026.12.19-1"></script>
-<script src="data/writeups-2027.js?v=2026.12.19-1"></script>
-<script src="data/bio-2027.js?v=2026.12.19-1"></script>
-<script src="data/prospects-2027.js?v=2026.12.19-1"></script>
-<script src="data/future-stars-2027.js?v=2026.12.19-1"></script>
-<script src="data/cheatsheet-core.js?v=2026.12.19-1"></script>
+<script src="data/seed-2027.js?v=2026.12.20-1"></script>
+<script src="data/aav-2027.js?v=2026.12.20-1"></script>
+<script src="data/cards-2027.js?v=2026.12.20-1"></script>
+<script src="data/keepers-2027.js?v=2026.12.20-1"></script>
+<script src="data/rotoid.js?v=2026.12.20-1"></script>
+<script src="data/logos.js?v=2026.12.20-1"></script>
+<script src="data/writeups-2027.js?v=2026.12.20-1"></script>
+<script src="data/bio-2027.js?v=2026.12.20-1"></script>
+<script src="data/prospects-2027.js?v=2026.12.20-1"></script>
+<script src="data/future-stars-2027.js?v=2026.12.20-1"></script>
+<script src="data/cheatsheet-core.js?v=2026.12.20-1"></script>
 <script>
 /* App build stamp (footer). Bump APP_VER on every deployed build: open pages
    fetch index.html now and then, and a different APP_VER shows the "New
    version" banner. Independent of SEED_VER, which is about the player pool.
    The data <script> tags above carry ?v=<APP_VER>: change them with it. */
-const APP_VER = '2026.12.19-1';
+const APP_VER = '2026.12.20-1';
 document.documentElement.style.setProperty('--card-tex', 'url("data/topps-cardboard-texture-2026-12-03.webp?v=' + APP_VER + '")');
 const APP_BUILT = '2026-12-19';
 /* Data-file guard (2026-11-16). If a data file is missing, failed to load or
@@ -2811,7 +2844,7 @@ function dl(content,name,type){
 /* ================= RENDER ================= */
 // 'best' and 'rosters' removed 2026-08-16 — superseded by the Player Pool and
 // the Team Summary respectively.
-const NAVS=[['list','Draft List'],['draft','Projections'],['money','Money Check'],['team','Team Summary'],['standings','Standings'],['keepers','Keepers'],['futures','Future Stars'],['taxipicks','Taxi Picks'],['settings','Settings']];
+const NAVS=[['list','Draft List'],['draft','Projections'],['cheatsheet','Cheat Sheet'],['money','Money Check'],['team','Team Summary'],['standings','Standings'],['keepers','Keepers'],['futures','Future Stars'],['taxipicks','Taxi Picks'],['settings','Settings']];
 let activeView='list', mlbSel='';
 
 function show(v){
@@ -4447,7 +4480,7 @@ function txCsBind(){
   grid.addEventListener('click', e => {
     const row = e.target.closest('.txcs-row');
     if(!row || !row.dataset.id) return;
-    openPick(row.dataset.id, true);
+    openPick(row.dataset.id);
   });
 }
 function txBind(){
@@ -4455,6 +4488,8 @@ function txBind(){
   if(!host || host.dataset.bound) return;
   host.dataset.bound='1';
   host.addEventListener('click', e=>{
+    const rb=e.target.closest('[data-txround]');
+    if(rb){ taxiTickerRound = +rb.dataset.txround; renderTaxiPicks(); return; }
     const b=e.target.closest('[data-txclear]');
     if(!b) return;
     e.preventDefault();
@@ -4524,30 +4559,48 @@ function renderTaxiList(){
   const emptyEl = $('txCsEmpty');
   if(emptyEl) emptyEl.hidden = shownCount > 0;
 }
+/* 2026-12-20: Taxi round ticker replaces the rounds × teams board. It shows one
+   round at a time; null = follow the current round (Round 1 before the taxi
+   phase, Round 5 once the taxi draft is complete). */
+let taxiTickerRound = null;
+function taxiCurrentRound(){
+  if(!taxiPhaseOn()) return 1;
+  const clock = taxiClock();
+  return clock ? clock.round : taxiRoundsN();
+}
 function renderTaxiPicks(){
   const host = $('taxiPickGrid'); if(!host) return;
   txBind();
-  const order = taxiOrder(), rounds = taxiRoundsN();
-  const clock = taxiPhaseOn() ? taxiClock() : null;
-  let head='<div class="txcorner"></div>';
-  order.forEach(t=>{ head+=`<div class="txth" title="${cardEsc(t)}">${cardEsc(ownerAbbr(t))}</div>`; });
-  let body='';
-  for(let r=1;r<=rounds;r++){
-    let cells='';
-    order.forEach((team,i)=>{
-      const pick=250+(r-1)*order.length+(i+1);
-      const pk=(S.taxi||[]).find(x=>x.round===r && x.team===team);
-      const on=clock && clock.pick===pick;
-      const p=pk && S.players.find(x=>x.id===pk.pid);
-      const x=pk?`<button type="button" class="x" data-txclear="1" data-team="${cardEsc(team)}" data-round="${r}" title="Remove">✕</button>`:'';
-      const filled=pk
-        ? `<div class="nm">${cardEsc(pk.name)}</div><div class="meta">${p?clubLogoHTML(p.team):''}<span>${cardEsc(txPos(p))}</span></div>`
-        : '';
-      cells+=`<div class="txcell${on?' on':''}" data-pick="${pick}"><div class="txtopline"><span class="pn">${pick}</span><span class="txwho">${cardEsc(ownerAbbr(team))}</span>${x}</div>${filled}</div>`;
-    });
-    body+=`<div class="txround"><div class="txrl">${r}</div><div class="txcells">${cells}</div></div>`;
+  const order = taxiOrder(), rounds = taxiRoundsN(), n = order.length || 10;
+  const on = taxiPhaseOn();
+  const clock = on ? taxiClock() : null;
+  const cur = taxiCurrentRound();
+  const r = Math.min(rounds, Math.max(1, taxiTickerRound || cur));
+  let sw='';
+  for(let k=1;k<=rounds;k++){
+    sw+=`<button type="button" class="txtk-rb${k===r?' on':''}${k===cur?' cur':''}" data-txround="${k}" aria-pressed="${k===r}">Round ${k}</button>`;
   }
-  host.innerHTML=`<div class="txboard" style="--txcols:${order.length}"><div class="txhead">${head}</div>${body}</div>`;
+  let slots='';
+  order.forEach((team,i)=>{
+    const pick=250+(r-1)*n+(i+1);
+    const pk=(S.taxi||[]).find(x=>x.round===r && x.team===team);
+    const isOn=!!(clock && clock.pick===pick);
+    const p=pk && S.players.find(x=>x.id===pk.pid);
+    const x=pk?`<button type="button" class="x" data-txclear="1" data-team="${cardEsc(team)}" data-round="${r}" title="Remove" aria-label="Remove ${cardEsc(pk.name)}">✕</button>`:'';
+    const body=pk
+      ? `<div class="nm">${cardEsc(pk.name)}</div><div class="meta">${p?clubLogoHTML(p.team):''}<span>${cardEsc(txPos(p))}</span></div>`
+      : (isOn ? '<div class="clock">On the clock</div>' : '<div class="open">&nbsp;</div>');
+    slots+=`<div class="txtk-slot${isOn?' on':''}${pk?' filled':''}" data-pick="${pick}">`
+      + `<div class="txtk-top"><span class="pn">${pick}</span>${x}</div>`
+      + `<div class="txtk-team" title="${cardEsc(team)}">${cardEsc(ownerAbbr(team))}</div>`
+      + body + `</div>`;
+  });
+  const status = !on ? 'Taxi draft starts after 250 players are rostered'
+    : clock ? `Pick ${clock.pick} · ${cardEsc(clock.team)} on the clock` : 'Taxi draft complete';
+  host.innerHTML = `<div class="txtk">`
+    + `<div class="txtk-head"><span class="txtk-label">TAXI ROUND ${r}</span><span class="txtk-status">${status}</span>`
+    + `<div class="txtk-switch" role="group" aria-label="Show taxi round">${sw}</div></div>`
+    + `<div class="txtk-strip">${slots}</div></div>`;
   renderTaxiList();
 }
 function renderAll(){
