@@ -145,7 +145,20 @@
       .replace(/"/g, '&quot;');
   }
 
+  /* 2026-12-23: Future Stars marker, shared by both cheat sheets. */
+  function futureStarIds(fs){
+    const set = new Set();
+    const players = fs && fs.players;
+    if(players) for(const id of Object.keys(players)) set.add(String(id));
+    return set;
+  }
+  function fsMarkHTML(){
+    return '<span class="cs-fsm" title="Future Star" aria-label="Future Star">&#9733;</span>';
+  }
+
   global.CTHL_CS = {
+    futureStarIds,
+    fsMarkHTML,
     POS_GROUPS,
     AL_CLUBS,
     norm,

@@ -6,12 +6,12 @@
 <title>CTHL 2027</title>
 <style>
 /* Card-back faces only (2026-11-28). The rest of the app stays on --font. */
-@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.20-1') format('woff2')}
-@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.20-1') format('woff2')}
-@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.20-1') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.20-1') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.20-1') format('woff2')}
-@font-face{font-family:'Lobster Two';font-style:italic;font-weight:700;font-display:swap;src:url('data/fonts/LobsterTwo-BoldItalic.woff2?v=2026.12.20-1') format('woff2')}
+@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.23-1') format('woff2')}
+@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.23-1') format('woff2')}
+@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.23-1') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.23-1') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.23-1') format('woff2')}
+@font-face{font-family:'Lobster Two';font-style:italic;font-weight:700;font-display:swap;src:url('data/fonts/LobsterTwo-BoldItalic.woff2?v=2026.12.23-1') format('woff2')}
 :root{
   --bg:#f2f3f5; --panel:#ffffff; --panel2:#f4f6f8; --line:#d9dbde;
   --text:#232323; --dim:#757678; --accent:#004ace; --navy:#00259e; --link:#3787d9;
@@ -975,6 +975,11 @@ a{color:var(--link)}
 .txcs-row.taken .txcs-name{color:#B3261E;text-decoration:line-through;text-decoration-thickness:1.5px}
 .txcs-row.taken .txcs-aav{color:#8c5450}
 .txcs-empty{padding:24px 12px;text-align:center;color:var(--dim);font-size:13px}
+/* 2026-12-23: Future Stars marker + filter on the in-app Cheat Sheet. */
+.txcs-fsm{display:inline-block;margin-left:5px;color:#c8901a;font-size:.85em;line-height:1;vertical-align:1px}
+.txcs-row.taken .txcs-fsm{color:#b08a3a}
+.txcs-hide.txcs-fs span{color:#c8901a}
+.txcs-bar .txcs-hide.txcs-fs{margin-left:0}
 @media(max-width:720px){
   .txcs-grid{column-count:1;column-rule:none;padding:8px}
   .txcs-bar{padding:8px}
@@ -1247,115 +1252,6 @@ a{color:var(--link)}
   </div>
 </div>
 
-<!-- ============ FUTURE STARS ============ -->
-<div class="view" id="view-futures">
-  <div class="fs-banner" role="img" aria-label="Future Stars — CTHL 2027 AL Rookie Class">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 300" width="100%" role="img" aria-label="Future Stars 2027">
-  <defs>
-    <linearGradient id="fsBbg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0a1233"/><stop offset=".55" stop-color="#141d52"/><stop offset="1" stop-color="#070b22"/>
-    </linearGradient>
-    <!-- chrome / holo rainbow used on the lettering -->
-    <linearGradient id="fsBrainbow" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#19b3a6"/><stop offset=".18" stop-color="#5cc24a"/>
-      <stop offset=".36" stop-color="#d6d23a"/><stop offset=".52" stop-color="#f6cf3b"/>
-      <stop offset=".70" stop-color="#f28a2a"/><stop offset=".86" stop-color="#e2452f"/>
-      <stop offset="1" stop-color="#d4266b"/>
-    </linearGradient>
-    <linearGradient id="fsBchrome" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff" stop-opacity=".85"/><stop offset=".42" stop-color="#ffffff" stop-opacity=".05"/>
-      <stop offset=".5" stop-color="#ffffff" stop-opacity=".0"/><stop offset=".58" stop-color="#9fd8ff" stop-opacity=".25"/>
-      <stop offset="1" stop-color="#ffffff" stop-opacity=".0"/>
-    </linearGradient>
-    <linearGradient id="fsBholoSheet" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ff4fd8" stop-opacity=".35"/><stop offset=".25" stop-color="#6ff3ff" stop-opacity=".30"/>
-      <stop offset=".5" stop-color="#fff36b" stop-opacity=".22"/><stop offset=".75" stop-color="#7dff9a" stop-opacity=".28"/>
-      <stop offset="1" stop-color="#9a7bff" stop-opacity=".35"/>
-    </linearGradient>
-    <radialGradient id="fsBburst" cx=".5" cy=".55" r=".6">
-      <stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset=".35" stop-color="#bfe9ff" stop-opacity=".18"/>
-      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="fsBstar" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffd84a"/><stop offset=".45" stop-color="#f58a24"/><stop offset="1" stop-color="#d8322a"/>
-    </linearGradient>
-    <linearGradient id="fsBswoosh" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#2fc46a"/><stop offset=".5" stop-color="#e6d23c"/><stop offset="1" stop-color="#f08a2c"/>
-    </linearGradient>
-    <linearGradient id="fsBsilver" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#f4f7fb"/><stop offset=".5" stop-color="#aab6c8"/><stop offset="1" stop-color="#e6ecf4"/>
-    </linearGradient>
-    </defs>
-
-  <!-- base -->
-  <rect width="1400" height="300" fill="url(#fsBbg)"/>
-  <!-- radiating chrome burst -->
-  <g transform="translate(700 165)" opacity=".55">
-    <g fill="#ffffff" opacity=".10">
-      <polygon points="0,0 -30,-900 30,-900"/><polygon points="0,0 870,-260 900,-200"/>
-      <polygon points="0,0 870,260 900,200"/><polygon points="0,0 -870,-260 -900,-200"/>
-      <polygon points="0,0 -870,260 -900,200"/><polygon points="0,0 -30,900 30,900"/>
-    </g>
-    <g fill="#8fe3ff" opacity=".10" transform="rotate(15)">
-      <polygon points="0,0 -22,-900 22,-900"/><polygon points="0,0 870,-260 900,-200"/>
-      <polygon points="0,0 870,260 900,200"/><polygon points="0,0 -870,-260 -900,-200"/>
-      <polygon points="0,0 -870,260 -900,200"/><polygon points="0,0 -22,900 22,900"/>
-    </g>
-  </g>
-  <rect width="1400" height="300" fill="url(#fsBburst)"/>
-  <!-- holographic diagonal sheets -->
-  <g opacity=".9">
-    <polygon points="0,300 420,0 560,0 140,300" fill="url(#fsBholoSheet)"/>
-    <polygon points="820,300 1240,0 1330,0 910,300" fill="url(#fsBholoSheet)"/>
-    <polygon points="560,0 600,0 180,300 140,300" fill="#ffffff" opacity=".10"/>
-  </g>
-  <!-- fine chrome lines -->
-  <g stroke="#ffffff" stroke-opacity=".08" stroke-width="2">
-    <line x1="0" y1="60" x2="1400" y2="20"/><line x1="0" y1="250" x2="1400" y2="290"/>
-  </g>
-
-  <!-- small stars scattered -->
-  <g fill="#ffffff" opacity=".75">
-    <path transform="translate(120 70) scale(.55)" d="M0,-20 5.9,-6.2 20,-6.2 8.6,2.8 12.4,17 0,8.2 -12.4,17 -8.6,2.8 -20,-6.2 -5.9,-6.2Z"/>
-    <path transform="translate(1290 220) scale(.45)" d="M0,-20 5.9,-6.2 20,-6.2 8.6,2.8 12.4,17 0,8.2 -12.4,17 -8.6,2.8 -20,-6.2 -5.9,-6.2Z"/>
-    <path transform="translate(190 235) scale(.35)" d="M0,-20 5.9,-6.2 20,-6.2 8.6,2.8 12.4,17 0,8.2 -12.4,17 -8.6,2.8 -20,-6.2 -5.9,-6.2Z"/>
-    <path transform="translate(1230 60) scale(.6)" d="M0,-20 5.9,-6.2 20,-6.2 8.6,2.8 12.4,17 0,8.2 -12.4,17 -8.6,2.8 -20,-6.2 -5.9,-6.2Z"/>
-  </g>
-
-  <!-- top kicker -->
-  <text x="700" y="52" text-anchor="middle" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="800" letter-spacing="6" font-size="30" fill="url(#fsBsilver)">CTHL  ·  2027 AL ROOKIE CLASS</text>
-
-  <!-- wordmark: outline copy underneath, rainbow fill on top, chrome gloss -->
-  <g text-anchor="middle">
-    <text x="640" y="205" font-family="'Lobster Two', 'Segoe Script', cursive" font-style="italic" font-weight="700" font-size="168" fill="none" stroke="#1a0f05" stroke-width="16" stroke-linejoin="round">Future Stars</text>
-    <text x="640" y="205" font-family="'Lobster Two', 'Segoe Script', cursive" font-style="italic" font-weight="700" font-size="168" fill="url(#fsBrainbow)" stroke="#1a0f05" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Future Stars</text>
-    <text x="640" y="205" font-family="'Lobster Two', 'Segoe Script', cursive" font-style="italic" font-weight="700" font-size="168" fill="url(#fsBchrome)">Future Stars</text>
-  </g>
-
-  <!-- swoosh under the wordmark -->
-  <path d="M250 226 C 480 262, 820 262, 1060 214 C 820 240, 480 240, 262 214 Z" fill="url(#fsBswoosh)" stroke="#1a0f05" stroke-width="4" stroke-linejoin="round"/>
-
-  <!-- big red/orange star -->
-  <g transform="translate(1148 150) rotate(12)">
-    <path d="M0,-92 27,-28 96,-28 41,13 62,80 0,40 -62,80 -41,13 -96,-28 -27,-28Z" fill="#1a0f05"/>
-    <path d="M0,-80 23.5,-24.5 83.5,-24.5 35.5,11.5 54,69.5 0,35 -54,69.5 -35.5,11.5 -83.5,-24.5 -23.5,-24.5Z" fill="url(#fsBstar)" stroke="#1a0f05" stroke-width="3"/>
-    <path d="M0,-80 23.5,-24.5 83.5,-24.5 35.5,11.5 0,0Z" fill="#ffffff" opacity=".28"/>
-  </g>
-
-  <!-- chrome frame -->
-  <rect x="6" y="6" width="1388" height="288" rx="14" fill="none" stroke="url(#fsBsilver)" stroke-width="6"/>
-  <rect x="14" y="14" width="1372" height="272" rx="10" fill="none" stroke="#1a0f05" stroke-width="2" opacity=".6"/>
-</svg>
-  </div>
-  <div class="fs-rank" id="fsRank"></div>
-  <div id="fsFeatureHost"></div>
-  <div class="fs-logos" id="fsLogos"></div>
-  <div class="fs-mag" id="fsGrid">
-    <div class="fs-col" id="fsColL"></div>
-    <div class="fs-col" id="fsColR"></div>
-  </div>
-</div>
-
 <!-- ============ TAXI PICKS ============ -->
 <div class="view" id="view-taxipicks">
   <div class="card">
@@ -1379,6 +1275,7 @@ a{color:var(--link)}
       <select id="txCsTeam" aria-label="Filter by AL club"><option value="">All 15 AL clubs</option></select>
       <div class="txcs-chips" id="txCsPos" role="group" aria-label="Filter by position"></div>
       <label class="txcs-hide"><input type="checkbox" id="txCsHideTaken"> Hide taken</label>
+      <label class="txcs-hide txcs-fs"><input type="checkbox" id="txCsOnlyFS"> <span aria-hidden="true">&#9733;</span> Future Stars</label>
     </div>
     <div id="txCsGrid" class="txcs-grid"></div>
     <div id="txCsEmpty" class="txcs-empty" hidden>No players match those filters.</div>
@@ -1514,25 +1411,25 @@ a{color:var(--link)}
      club logos, card write-ups) lives in data/*.js: one plain script each, loaded in order
      before the app. Every ?v= below must equal APP_VER: bump them together on
      each deploy so a browser never runs new code on an old cached data file. -->
-<script src="data/seed-2027.js?v=2026.12.20-1"></script>
-<script src="data/aav-2027.js?v=2026.12.20-1"></script>
-<script src="data/cards-2027.js?v=2026.12.20-1"></script>
-<script src="data/keepers-2027.js?v=2026.12.20-1"></script>
-<script src="data/rotoid.js?v=2026.12.20-1"></script>
-<script src="data/logos.js?v=2026.12.20-1"></script>
-<script src="data/writeups-2027.js?v=2026.12.20-1"></script>
-<script src="data/bio-2027.js?v=2026.12.20-1"></script>
-<script src="data/prospects-2027.js?v=2026.12.20-1"></script>
-<script src="data/future-stars-2027.js?v=2026.12.20-1"></script>
-<script src="data/cheatsheet-core.js?v=2026.12.20-1"></script>
+<script src="data/seed-2027.js?v=2026.12.23-1"></script>
+<script src="data/aav-2027.js?v=2026.12.23-1"></script>
+<script src="data/cards-2027.js?v=2026.12.23-1"></script>
+<script src="data/keepers-2027.js?v=2026.12.23-1"></script>
+<script src="data/rotoid.js?v=2026.12.23-1"></script>
+<script src="data/logos.js?v=2026.12.23-1"></script>
+<script src="data/writeups-2027.js?v=2026.12.23-1"></script>
+<script src="data/bio-2027.js?v=2026.12.23-1"></script>
+<script src="data/prospects-2027.js?v=2026.12.23-1"></script>
+<script src="data/future-stars-2027.js?v=2026.12.23-1"></script>
+<script src="data/cheatsheet-core.js?v=2026.12.23-1"></script>
 <script>
 /* App build stamp (footer). Bump APP_VER on every deployed build: open pages
    fetch index.html now and then, and a different APP_VER shows the "New
    version" banner. Independent of SEED_VER, which is about the player pool.
    The data <script> tags above carry ?v=<APP_VER>: change them with it. */
-const APP_VER = '2026.12.20-1';
+const APP_VER = '2026.12.23-1';
 document.documentElement.style.setProperty('--card-tex', 'url("data/topps-cardboard-texture-2026-12-03.webp?v=' + APP_VER + '")');
-const APP_BUILT = '2026-12-20';
+const APP_BUILT = '2026-12-23';
 /* Data-file guard (2026-11-16). If a data file is missing, failed to load or
    is tagged for a different build, the app does not start: "CTHL" in the
    header turns red and a red box says what failed. Both app scripts below
@@ -1897,7 +1794,7 @@ function fillMissingBakedKeepers(){
     if(!taken && n < max) S.picks.push(JSON.parse(JSON.stringify(b)));
   });
 }
-const SEED_VER = '2027-actuals.20';
+const SEED_VER = '2027-actuals.21';
 /* APP_VER / APP_BUILT: defined in the data-file guard script above. */
 function seedState(){
   const s = SEED2026 ? JSON.parse(JSON.stringify(SEED2026)) : blankState();
@@ -2850,7 +2747,7 @@ function dl(content,name,type){
 /* ================= RENDER ================= */
 // 'best' and 'rosters' removed 2026-08-16 — superseded by the Player Pool and
 // the Team Summary respectively.
-const NAVS=[['list','Draft List'],['draft','Projections'],['cheatsheet','Cheat Sheet'],['money','Money Check'],['team','Team Summary'],['standings','Standings'],['keepers','Keepers'],['futures','Future Stars'],['taxipicks','Taxi Picks'],['settings','Settings']];
+const NAVS=[['list','Draft List'],['draft','Projections'],['cheatsheet','Cheat Sheet'],['money','Money Check'],['team','Team Summary'],['standings','Standings'],['keepers','Keepers'],['taxipicks','Taxi Picks'],['settings','Settings']];
 let activeView='list', mlbSel='';
 
 function show(v){
@@ -2862,7 +2759,6 @@ function show(v){
   document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));
   $('view-'+v).classList.add('active');
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.v===v));
-  if(v === 'futures' && typeof fsLayoutMasonry === 'function') fsLayoutMasonry();
 }
 // Jump to a team's Team Summary from anywhere a team name is clickable
 // (Money Check, Standings).
@@ -4103,295 +3999,6 @@ function writeupDraft(id){
   return wu.approved_by == null || wu.approved_by === '';
 }
 
-/* Future Stars magazine (build-1209). Rank and the NPB/KBO lines come from
-   FUTURE_STARS_2027. Drafted players stay on the page. The tag is the CTHL
-   team and the price from S.picks (2027 auction price or keeper salary) or
-   S.taxi ($0). Undrafted players get no tag. renderAll() redraws this on the
-   same path as the board, including undo. */
-const FS_CLUBS = ['NYY','TOR','TBR','BAL','BOS','CLE','CHW','MIN','DET','KCR','HOU','SEA','LAA','TEX','ATH'];
-const FS_LVL = {MLB:0,AAA:1,AA:2,'A+':3,A:4,RK:5,R:5,ACL:5,FCL:5,DSL:5};
-const FS_H_IDX = [5,6,7,8,9,10,11,12];
-const FS_P_IDX = [5,6,7,8,14,9,10,11,12,17];
-const FS_H_KEYS = ['G','AB','R','H','HR','RBI','SB','AVG'];
-const FS_P_KEYS = ['G','GS','IP','W','L','SV','ERA','K','BB','WHIP'];
-const FS_PLACE = {NPB:'JAPAN', KBO:'KOREA'};
-let fsClub = '';
-function fsSetClub(c){
-  const k = String(c||'').toUpperCase();
-  fsClub = (!k || fsClub === k) ? '' : k;
-  renderFutureStars();
-}
-function fsTeamKey(team){
-  const k = String(team||'').toUpperCase();
-  return (typeof LOGOALIAS === 'object' && LOGOALIAS && LOGOALIAS[k]) || k;
-}
-/* Live draft tag. S.picks is what the board reads (rebuildPickRefs copies it
-   onto p.pick). A taxi-only row in S.taxi still counts, at $0. Full CTHL
-   team name, same string as the owned card and Team Summary. */
-function fsPickOf(id){
-  const pid = String(id);
-  const k = (S.picks||[]).find(x => x && String(x.pid) === pid);
-  if(k) return k;
-  const t = (S.taxi||[]).find(x => x && String(x.pid) === pid);
-  if(t) return {team:t.team, price:0, taxi:true, pid:t.pid};
-  return null;
-}
-function fsOwnHTML(id){
-  const k = fsPickOf(id);
-  if(!k || !k.team) return '';
-  const price = k.taxi ? 0 : (k.price == null || k.price === '' ? 0 : k.price);
-  return '<span class="fs-own">' + cardEsc(k.team) + ' $' + cardEsc(price) + '</span>';
-}
-function fsLvlRank(lvl){
-  const L = String(lvl||'').toUpperCase();
-  return (L in FS_LVL) ? FS_LVL[L] : 6;
-}
-function fsCell(v){
-  if(v == null || v === '') return '—';
-  return cardEsc(v);
-}
-function fsStatTable(cap, kind, body){
-  const cols = kind === 'H' ? FS_H_KEYS : FS_P_KEYS;
-  const side = kind === 'H' ? 'Batting' : 'Pitching';
-  let h = '<div class="fs-stats"><div class="fs-cap"><span>' + cardEsc(cap) + '</span><span>' + side + '</span></div><table><thead><tr><th class="lv">Level · Team</th>';
-  cols.forEach(c => { h += '<th>' + c + '</th>'; });
-  h += '</tr></thead><tbody>';
-  body.forEach(r => {
-    h += '<tr class="' + (r.cls||'') + '"><td class="lv">' + cardEsc(r.label) + '</td>';
-    r.cells.forEach(v => { h += '<td>' + fsCell(v) + '</td>'; });
-    h += '</tr>';
-  });
-  return h + '</tbody></table></div>';
-}
-function fsRowCells(r, kind){
-  const idx = kind === 'H' ? FS_H_IDX : FS_P_IDX;
-  return idx.map(i => (i < r.length ? r[i] : null));
-}
-function fsLineCells(line, kind){
-  const keys = kind === 'H' ? FS_H_KEYS : FS_P_KEYS;
-  return keys.map(k => line ? line[k] : null);
-}
-function fsCardsCap(rows){
-  const reg = rows.filter(r => !r[2]);
-  const hasMLB = reg.some(r => r[3] === 'MLB');
-  const hasMi = reg.some(r => r[3] && r[3] !== 'MLB');
-  if(hasMLB && hasMi) return '2026 · MINORS + MLB';
-  if(hasMLB) return '2026 · MLB';
-  return '2026 · MINOR LEAGUES';
-}
-function fsIntlCap(year, league){
-  const L = String(league||'');
-  const place = FS_PLACE[L.toUpperCase()];
-  return String(year) + ' · ' + L + (place ? ' (' + place + ')' : '');
-}
-function fsStatsHTML(p, meta){
-  let h = '';
-  const all = ((typeof CARDS !== 'undefined' && CARDS.s && CARDS.s[p.id]) || []).filter(r => r[0] === 2026 || String(r[0]) === '2026');
-  const sides = [];
-  all.forEach(r => { if(r[1] && !sides.includes(r[1])) sides.push(r[1]); });
-  sides.forEach(sd => {
-    const rows = all.filter(r => r[1] === sd);
-    if(!rows.length) return;
-    const indexed = rows.map((r,i) => ({r, i}));
-    const reg = indexed.filter(x => !x.r[2]).sort((a,b) => fsLvlRank(a.r[3]) - fsLvlRank(b.r[3]) || a.i - b.i);
-    const tot = indexed.filter(x => x.r[2]);
-    const body = reg.concat(tot).map(x => ({
-      label: x.r[2] ? 'MiLB total' : ((x.r[3]||'') + (x.r[4] ? ' · ' + x.r[4] : '')),
-      cells: fsRowCells(x.r, sd),
-      cls: x.r[2] ? 'tot' : (x.r[3] === 'MLB' ? 'mlb' : '')
-    }));
-    h += fsStatTable(fsCardsCap(rows), sd, body);
-  });
-  if(meta.intl2026){
-    const g = meta.intl2026, kind = g.kind || p.kind || 'P';
-    h += fsStatTable(fsIntlCap(2026, g.league), kind, [{
-      label: (g.league||'') + (g.team ? ' · ' + g.team : ''),
-      cells: fsLineCells(g.line, kind), cls: ''
-    }]);
-  }
-  if(meta.intlLastSeason){
-    const g = meta.intlLastSeason, kind = g.kind || p.kind || 'P';
-    h += fsStatTable(fsIntlCap(g.year, g.league), kind, [{
-      label: (g.league||'') + (g.team ? ' · ' + g.team : ''),
-      cells: fsLineCells(g.line, kind), cls: ''
-    }]);
-  }
-  return h;
-}
-function fsWriteHTML(id){
-  const wu = (typeof WRITEUPS2027 !== 'undefined') && WRITEUPS2027[id];
-  const long = wu && wu.textLong != null ? String(wu.textLong) : '';
-  const text = wu && wu.text != null ? String(wu.text) : '';
-  if(long.trim()){
-    return '<div class="fs-wu">' + long.split('\n\n').map(p => '<p>' + cardEsc(p) + '</p>').join('') + '</div>';
-  }
-  if(text.trim()){
-    return '<div class="fs-wu"><p>' + cardEsc(text) + '</p><div class="fs-pending-tag">Card-back text · long form pending</div></div>';
-  }
-  return '<div class="fs-wu fs-wu-pending">Long-form write-up pending</div>';
-}
-function fsEntries(){
-  const FS = (typeof FUTURE_STARS_2027 !== 'undefined') ? FUTURE_STARS_2027 : null;
-  if(!FS || !FS.players) return [];
-  const byId = {};
-  (S.players||[]).forEach(p => { byId[String(p.id)] = p; });
-  const ranked = [], nr = [];
-  Object.keys(FS.players).forEach(id => {
-    const p = byId[id];
-    if(!p) return;
-    const meta = FS.players[id] || {};
-    (meta.displayRank == null ? nr : ranked).push({p, meta});
-  });
-  ranked.sort((a,b) => a.meta.displayRank - b.meta.displayRank);
-  nr.sort((a,b) => lastKey(a.p.name).localeCompare(lastKey(b.p.name)) || String(a.p.name).localeCompare(String(b.p.name)));
-  return ranked.concat(nr);
-}
-function fsEntryHTML(row, i){
-  const p = row.p, meta = row.meta;
-  const nr = meta.displayRank == null;
-  const rank = nr ? 'NR' : String(meta.displayRank);
-  const lab = nr ? 'Not on<br>prospect lists' : 'AL Future Stars<br>rank';
-  const bio = (typeof BIO !== 'undefined') ? BIO[p.id] : null;
-  const age = (bio && bio.age != null && String(bio.age) !== '') ? String(bio.age) : '';
-  const tm = cardEsc(p.team||'');
-  let chips = '<span class="tm" title="' + tm + '" aria-label="' + tm + '">' + clubLogoHTML(p.team) + '</span>';
-  const pos = dispElig(p);
-  if(pos) chips += '<span>' + cardEsc(pos) + '</span>';
-  if(age) chips += '<span>Age ' + cardEsc(age) + '</span>';
-  if(meta.intlLeague) chips += '<span class="intl">' + cardEsc(String(meta.intlLeague)) + ' signee</span>';
-  return '<article class="fs-entry" data-id="' + cardEsc(p.id) + '" data-rank="' + cardEsc(rank) + '" data-team="' + cardEsc(fsTeamKey(p.team)) + '" style="order:' + i + '" onclick="openPick(this.dataset.id)">'
-    + '<div class="fs-inner"><div class="fs-head">'
-    + '<div class="fs-id"><div class="fs-rankrow"><div class="fs-rk' + (nr ? ' unr' : '') + '"><b>' + cardEsc(rank) + '</b></div><span class="fs-rklab">' + lab + '</span></div>'
-    + '<div class="fs-namerow"><div class="fs-name">' + cardEsc(p.name) + '</div>' + fsOwnHTML(p.id) + '</div>'
-    + '<div class="fs-chips">' + chips + '</div>'
-    + '</div></div>'
-    + fsStatsHTML(p, meta)
-    + fsWriteHTML(p.id)
-    + '</div></article>';
-}
-function fsNonempty(s){ return s != null && String(s) !== ''; }
-function fsFeatureHas(f){
-  if(!f) return false;
-  if(fsNonempty(f.kicker) || fsNonempty(f.title) || fsNonempty(f.byline) || fsNonempty(f.factboxTitle)) return true;
-  if((f.intro||[]).some(fsNonempty) || (f.narrative||[]).some(fsNonempty) || (f.sources||[]).some(fsNonempty)) return true;
-  return (f.factbox||[]).some(r => r && (fsNonempty(r.label) || fsNonempty(r.value)));
-}
-function fsFeatureHTML(){
-  const FS = (typeof FUTURE_STARS_2027 !== 'undefined') ? FUTURE_STARS_2027 : null;
-  if(!FS) return '';
-  const meta = FS.meta || {}, f = FS.feature || {};
-  const has = fsFeatureHas(f);
-  if(!has && !meta.showFeaturePlaceholder) return '';
-  if(!has){
-    return '<section class="fs-feature" id="fsFeature"><div class="fs-kicker">PRESEASON FEATURE</div>'
-      + '<h2>[Headline: the 2027 AL rookie class — to be written]</h2>'
-      + '<div class="fs-by">CTHL · Preseason 2027 · [author]</div>'
-      + '<div class="fs-fcols"><p class="fs-ph">[Placeholder. Preseason look at the 2027 AL rookie class, modeled on MLB.com\'s "Best rookie classes in MLB since 1947": a short intro that frames the class, then sections built the same way as that article\'s class sections — a heading, a three-line fact block, and a narrative paragraph naming the standout players.]</p></div></section>';
-  }
-  let h = '<section class="fs-feature" id="fsFeature">';
-  if(fsNonempty(f.kicker)) h += '<div class="fs-kicker">' + cardEsc(f.kicker) + '</div>';
-  if(fsNonempty(f.title)) h += '<h2>' + cardEsc(f.title) + '</h2>';
-  if(fsNonempty(f.byline)) h += '<div class="fs-by">' + cardEsc(f.byline) + '</div>';
-  h += '<div class="fs-fcols">';
-  (f.intro||[]).forEach(p => { h += '<p>' + cardEsc(p) + '</p>'; });
-  if(fsNonempty(f.factboxTitle) || (f.factbox && f.factbox.length)){
-    h += '<div class="fs-fact"><div class="fs-fh">' + cardEsc(f.factboxTitle||'') + '</div><dl>';
-    (f.factbox||[]).forEach(row => { h += '<dt>' + cardEsc(row && row.label) + '</dt><dd>' + cardEsc(row && row.value) + '</dd>'; });
-    h += '</dl></div>';
-  }
-  (f.narrative||[]).forEach(p => { h += '<p>' + cardEsc(p) + '</p>'; });
-  h += '</div>';
-  return h + '</section>';
-}
-function fsRankHTML(){
-  const meta = (typeof FUTURE_STARS_2027 !== 'undefined' && FUTURE_STARS_2027.meta) || {};
-  const consensus = meta.status === 'consensus';
-  const pill = consensus ? 'CONSENSUS' : 'PROVISIONAL';
-  const txt = consensus
-    ? 'Consensus ranking: MLB Pipeline (Callis & Mayo), Prospects361 (Wilson), The Athletic (Law).'
-    : (meta.label || 'Provisional ranking until 2027 lists publish.');
-  let src;
-  if(consensus){
-    const srcs = meta.sources || {};
-    src = ['pipeline','wilson','law'].map(key => {
-      const s = srcs[key];
-      if(!s) return '';
-      return s.name + (s.asOf ? ' ' + s.asOf : '');
-    }).filter(Boolean).join(' · ');
-  } else {
-    src = 'Built from MLB Pipeline (11/11) + Bleacher Report (11/9). Consensus of Callis & Mayo, Wilson and Law replaces it when their 2027 Top 100s are out.';
-  }
-  return '<span class="fs-pill' + (consensus ? ' con' : '') + '">' + cardEsc(pill) + '</span>'
-    + '<span class="fs-rtxt">' + cardEsc(txt) + '</span>'
-    + '<span class="fs-rsrc">' + cardEsc(src) + '</span>';
-}
-function fsLogosHTML(){
-  let h = clubFilterBarHTML(FS_CLUBS, fsClub, 'fsSetClub', {allLabel:'All'});
-  if(fsClub){
-    const n = fsEntries().filter(row => fsTeamKey(row.p.team) === fsClub).length;
-    h += '<span class="fs-fstat" id="fsFilterStat">Showing ' + cardEsc(fsClub) + ' · ' + n + (n === 1 ? ' player' : ' players')
-      + ' <button type="button" class="fs-fclear" onclick="fsSetClub(\'\')">Show all</button></span>';
-  }
-  return h;
-}
-function renderFutureStars(){
-  const rank = $('fsRank'); if(rank) rank.innerHTML = fsRankHTML();
-  const feat = $('fsFeatureHost'); if(feat) feat.innerHTML = fsFeatureHTML();
-  const logos = $('fsLogos'); if(logos) logos.innerHTML = fsLogosHTML();
-  let list = fsEntries();
-  if(fsClub) list = list.filter(row => fsTeamKey(row.p.team) === fsClub);
-  const left = [], right = [];
-  list.forEach((row, i) => { (i % 2 === 0 ? left : right).push(fsEntryHTML(row, i)); });
-  const L = $('fsColL'), R = $('fsColR');
-  if(L) L.innerHTML = left.join('');
-  if(R) R.innerHTML = right.join('');
-  fsLayoutMasonry();
-  fsObserveMasonry();
-}
-
-/* 12/11 text-only: desktop masonry rows. Even entries stay left, odd stay right, so
-   reading across is still 1 | 2, 3 | 4. Each entry starts one gap below the entry
-   above it in its own column. Mobile (<=1000px) clears every inline style and
-   keeps the one-column order layout. */
-const FS_GAP = 26;
-function fsMasonryCol(col){
-  let y = 0;
-  col.style.position = 'relative';   // containing block FIRST, so left/right:0 size each entry to the column before it is measured
-  [...col.children].forEach(el => {
-    el.style.position = 'absolute';
-    el.style.left = '0'; el.style.right = '0';
-    el.style.top = y + 'px';
-    y += el.offsetHeight + FS_GAP;
-  });
-  col.style.height = Math.max(0, y - FS_GAP) + 'px';
-}
-function fsClearMasonry(col){
-  col.style.position = ''; col.style.height = '';
-  [...col.children].forEach(el => { el.style.position = ''; el.style.left = ''; el.style.right = ''; el.style.top = ''; });
-}
-function fsLayoutMasonry(){
-  const L = $('fsColL'), R = $('fsColR'), V = $('view-futures');
-  if(!L || !R) return;
-  const wide = matchMedia('(min-width:1001px)').matches && V && V.classList.contains('active');
-  if(!wide){ fsClearMasonry(L); fsClearMasonry(R); return; }
-  fsMasonryCol(L); fsMasonryCol(R);
-}
-/* Re-run the layout whenever an entry changes size (web fonts finishing late, text reflow),
-   so the first-paint measurements can never leave uneven gaps behind. */
-let fsMasonryRO = null, fsMasonryROT = 0;
-function fsObserveMasonry(){
-  if(typeof ResizeObserver === 'undefined') return;
-  if(!fsMasonryRO) fsMasonryRO = new ResizeObserver(() => {
-    cancelAnimationFrame(fsMasonryROT);
-    fsMasonryROT = requestAnimationFrame(fsLayoutMasonry);
-  });
-  fsMasonryRO.disconnect();
-  document.querySelectorAll('#fsGrid .fs-entry').forEach(el => fsMasonryRO.observe(el));
-}
-let fsResizeT = 0;
-window.addEventListener('resize', () => { clearTimeout(fsResizeT); fsResizeT = setTimeout(fsLayoutMasonry, 120); });
-if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => fsLayoutMasonry());
-
 function salariedCount(){ return (S.picks||[]).filter(k => k && !k.taxi).length; }
 function taxiPhaseOn(){ return salariedCount() >= 250; }
 function taxiRoundsN(){ return (S.settings && S.settings.taxiRounds) || 5; }
@@ -4441,7 +4048,11 @@ function txPos(p){
   const parts=(p.elig||'').split('/').filter(x=>x && x!=='MI' && x!=='CI' && x!=='Util');
   return parts[0] || (p.kind==='P'?'P':'');
 }
-const txCsState = { pos: '', bound: false, pool: null };
+const txCsState = { pos: '', bound: false, pool: null, fs: null };
+function txCsFsSet(){
+  if(!txCsState.fs) txCsState.fs = CTHL_CS.futureStarIds(typeof FUTURE_STARS_2027 !== 'undefined' ? FUTURE_STARS_2027 : null);
+  return txCsState.fs;
+}
 function txCsGetPool(){
   if(txCsState.pool) return txCsState.pool;
   const CS = window.CTHL_CS;
@@ -4483,6 +4094,7 @@ function txCsBind(){
   const srch = $('txCsSearch'); if(srch) srch.addEventListener('input', renderTaxiList);
   if(teamSel) teamSel.addEventListener('change', renderTaxiList);
   const hide = $('txCsHideTaken'); if(hide) hide.addEventListener('change', renderTaxiList);
+  const fsOnly = $('txCsOnlyFS'); if(fsOnly) fsOnly.addEventListener('change', renderTaxiList);
   grid.addEventListener('click', e => {
     const row = e.target.closest('.txcs-row');
     if(!row || !row.dataset.id) return;
@@ -4534,6 +4146,8 @@ function renderTaxiList(){
   const team = (($('txCsTeam')||{}).value)||'';
   const pos = txCsState.pos;
   const hideTaken = !!(($('txCsHideTaken')||{}).checked);
+  const onlyFS = !!(($('txCsOnlyFS')||{}).checked);
+  const fsSet = txCsFsSet();
 
   let html = '';
   let shownCount = 0;
@@ -4543,6 +4157,7 @@ function renderTaxiList(){
       if(team && item.team !== team) return false;
       if(q && !item.nameNorm.includes(q)) return false;
       if(hideTaken && taken.has(item.id)) return false;
+      if(onlyFS && !fsSet.has(item.id)) return false;
       return true;
     });
     if(!rows.length) continue;
@@ -4555,7 +4170,7 @@ function renderTaxiList(){
       const metaStr = item.otherElig ? (item.team + '·' + item.otherElig) : item.team;
       html += '<button type="button" class="txcs-row' + (tk ? ' taken' : '') + '" data-id="' + cardEsc(item.id) + '">'
         + '<span class="txcs-aav">' + cardEsc(aavStr) + '</span>'
-        + '<span class="txcs-name">' + cardEsc(item.name) + '</span>'
+        + '<span class="txcs-name">' + cardEsc(item.name) + (fsSet.has(item.id) ? CTHL_CS.fsMarkHTML() : '') + '</span>'
         + tagHtml
         + '<span class="txcs-meta">' + cardEsc(metaStr) + '</span>'
         + '</button>';
@@ -4613,7 +4228,7 @@ function renderAll(){
   // isolate view renders so one failure can't blank the others
   const safe=f=>{ try{ f(); }catch(e){ console.error(f.name, e); } };
   safe(poolRestorePicked);
-  [renderMeter,renderPool,renderTeams,renderLog,renderKeepers,renderFutureStars,renderTaxiBanner,renderTaxiPicks,renderTeamSummary,renderStandings,renderMoney,renderClubs,renderDraftList].forEach(safe);
+  [renderMeter,renderPool,renderTeams,renderLog,renderKeepers,renderTaxiBanner,renderTaxiPicks,renderTeamSummary,renderStandings,renderMoney,renderClubs,renderDraftList].forEach(safe);
 }
 
 /* ================= INIT ================= */

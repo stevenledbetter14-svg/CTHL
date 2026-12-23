@@ -1,0 +1,1198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Future Stars 2027 · Winter Reads · CTHL 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap">
+<style>
+@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.23-1') format('woff2')}
+@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.23-1') format('woff2')}
+@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.23-1') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.23-1') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.23-1') format('woff2')}
+@font-face{font-family:'Lobster Two';font-style:italic;font-weight:700;font-display:swap;src:url('data/fonts/LobsterTwo-BoldItalic.woff2?v=2026.12.23-1') format('woff2')}
+  :root {
+    --navy: #0D1B2A;
+    --navy-deep: #09131E;
+    --navy-card: #132538;
+    --cream: #F7F3EB;
+    --cream-card: #FAF7F0;
+    --cream-text: #F5EFE6;
+    --ink: #16202A;
+    --ink-muted: #4C5A67;
+    --brick: #9B2C2C;
+    --brick-bright: #B83B28;
+    --green: #1B4332;
+    --green-deep: #143326;
+    --orange: #D95D24;
+    --orange-bright: #E56F35;
+    --border-light: #DED4C3;
+    --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --cond: "Barlow Condensed", "Arial Narrow", var(--sans);
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; background: var(--navy); }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+
+  /* ================= HEADER (matches cba.html) ================= */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13, 27, 42, 0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(217, 93, 36, 0.28);
+  }
+  .header-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 24px;
+    min-height: 66px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    text-decoration: none;
+    color: var(--cream-text);
+    flex-shrink: 0;
+  }
+  .brand-mark { width: 32px; height: 32px; flex-shrink: 0; }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.05; }
+  .brand-eyebrow {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--orange-bright);
+  }
+  .brand-name {
+    font-family: var(--serif);
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--cream-text);
+  }
+  .header-nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+  .header-nav a {
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: rgba(245, 239, 230, 0.84);
+    transition: color 0.15s ease;
+  }
+  .header-nav a:hover, .header-nav a:focus-visible { color: var(--orange-bright); outline: none; }
+  .header-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 15px;
+    border-radius: 3px;
+    background: var(--orange);
+    color: #FFFDF8;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.15s ease;
+  }
+  .header-cta:hover { background: var(--orange-bright); }
+
+  /* ================= MASTHEAD ================= */
+  .cs-masthead {
+    background: linear-gradient(135deg, var(--navy) 0%, #142B3E 60%, var(--green-deep) 100%);
+    color: var(--cream-text);
+    border-bottom: 4px solid var(--orange);
+    padding: 28px 24px 26px;
+  }
+  .cs-masthead-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px 24px;
+  }
+  .cs-eyebrow {
+    margin: 0 0 6px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--orange-bright);
+  }
+  .cs-title {
+    margin: 0 0 6px;
+    font-family: var(--serif);
+    font-size: clamp(2rem, 3.6vw, 2.9rem);
+    font-weight: 800;
+    line-height: 1.06;
+    color: #FFFDF8;
+  }
+  .cs-sub {
+    margin: 0;
+    font-size: 15px;
+    color: rgba(245, 239, 230, 0.86);
+    max-width: 680px;
+  }
+  .cs-meta-stamp {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    color: rgba(245, 239, 230, 0.72);
+    border: 1px solid rgba(245, 239, 230, 0.22);
+    background: rgba(9, 19, 30, 0.45);
+    padding: 7px 12px;
+    border-radius: 3px;
+  }
+
+  /* ================= STICKY FILTER BAR ================= */
+  .cs-filter-wrap {
+    position: sticky;
+    top: 66px;
+    z-index: 80;
+    background: rgba(247, 243, 235, 0.97);
+    backdrop-filter: blur(8px);
+    border-bottom: 1.5px solid var(--border-light);
+    box-shadow: 0 3px 12px rgba(13, 27, 42, 0.06);
+  }
+  .cs-filter-bar {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 10px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 12px;
+  }
+  .cs-search {
+    flex: 1 1 200px;
+    max-width: 280px;
+    padding: 7px 11px;
+    border: 1.5px solid #C8BDA8;
+    border-radius: 3px;
+    background: #FFFDF9;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    color: var(--ink);
+  }
+  .cs-search:focus { outline: none; border-color: var(--orange); box-shadow: 0 0 0 2px rgba(217, 93, 36, 0.16); }
+  .cs-select {
+    padding: 7px 10px;
+    border: 1.5px solid #C8BDA8;
+    border-radius: 3px;
+    background: #FFFDF9;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .cs-select:focus { outline: none; border-color: var(--orange); }
+  .cs-pos-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .cs-chip {
+    padding: 5px 9px;
+    border: 1px solid #C8BDA8;
+    border-radius: 2px;
+    background: #FFFDF9;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--navy);
+    cursor: pointer;
+    transition: all 0.12s ease;
+  }
+  .cs-chip:hover { border-color: var(--orange); color: var(--orange); }
+  .cs-chip.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #FFFDF8;
+  }
+  .cs-filter-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .cs-count {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+  .cs-clear {
+    padding: 5px 10px;
+    border: 1px solid #C8BDA8;
+    border-radius: 2px;
+    background: transparent;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--brick);
+    cursor: pointer;
+  }
+  .cs-clear:hover { background: var(--brick); color: #FFFDF8; border-color: var(--brick); }
+
+  /* ================= DENSE NEWSPAPER SHEET ================= */
+  .cs-main {
+    max-width: 840px;
+    margin: 0 auto;
+    padding: 18px 24px 56px;
+  }
+  .cs-sheet {
+    column-count: 2;
+    column-gap: 16px;
+    column-rule: 1px solid #DDD3C1;
+  }
+  .cs-group-hdr {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    background: var(--navy);
+    color: #FFFDF8;
+    padding: 4px 7px 3px;
+    margin: 10px 0 3px;
+    border-left: 3px solid var(--orange);
+    font-family: var(--cond);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .cs-group-hdr:first-child { margin-top: 0; }
+  .cs-group-cnt {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    color: #F4C3A8;
+  }
+  .cs-row {
+    width: 100%;
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    padding: 6px 5px;
+    min-height: 36px;
+    border: 0;
+    border-bottom: 1px dotted #D7CCB9;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 11.5px;
+    line-height: 1.28;
+    break-inside: avoid;
+    transition: background 0.1s ease;
+  }
+  .cs-row:hover, .cs-row:focus-visible {
+    background: #EFE6D5;
+    outline: none;
+  }
+  .cs-row:focus-visible {
+    box-shadow: inset 2px 0 0 var(--orange);
+  }
+  .cs-name {
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 17px;
+    line-height: 1.25;
+    letter-spacing: 0.005em;
+    color: var(--ink);
+    white-space: normal;
+    overflow-wrap: anywhere;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .cs-meta {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .cs-meta .cs-other {
+    color: var(--green);
+    font-weight: 600;
+  }
+  /* 2026-12-20: AAV + projected-keeper strikethrough, same look as the in-app sheet */
+  .cs-aav {
+    flex: 0 0 38px;
+    text-align: right;
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--green);
+  }
+  .cs-ktag {
+    flex: 0 0 auto;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 0 4px;
+    border-radius: 2px;
+    background: #FDECEA;
+    color: #B3261E;
+    border: 1px solid rgba(179, 38, 30, 0.28);
+    white-space: nowrap;
+  }
+  .cs-row.taken { opacity: 0.85; }
+  .cs-row.taken .cs-name {
+    color: #B3261E;
+    text-decoration: line-through;
+    text-decoration-thickness: 1.5px;
+  }
+  .cs-row.taken .cs-aav { color: #8C5450; }
+  .cs-empty {
+    text-align: center;
+    padding: 48px 20px;
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    color: var(--ink-muted);
+  }
+
+  /* ================= PROFILE MODAL / DRAWER (§3.7) ================= */
+  .cs-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    background: rgba(9, 19, 30, 0.72);
+    backdrop-filter: blur(3px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .cs-modal-backdrop[hidden] { display: none; }
+  .cs-modal {
+    position: relative;
+    width: 100%;
+    max-width: 720px;
+    max-height: 88vh;
+    background: #FBF7EE;
+    color: var(--ink);
+    border: 1px solid #CBBFA9;
+    border-top: 4px solid var(--orange);
+    border-radius: 4px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .cs-modal-head {
+    padding: 20px 24px 14px;
+    border-bottom: 1px solid var(--border-light);
+    background: #F5EFE2;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .cs-modal-name {
+    margin: 0 0 4px;
+    font-family: var(--serif);
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--navy);
+  }
+  .cs-modal-sub {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--green);
+  }
+  .cs-modal-close {
+    border: 1px solid #C8BDA8;
+    background: #FFFDF9;
+    color: var(--navy);
+    width: 34px;
+    height: 34px;
+    border-radius: 3px;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .cs-modal-close:hover { background: var(--navy); color: #FFFDF8; border-color: var(--navy); }
+  .cs-modal-body {
+    padding: 18px 24px 24px;
+    overflow-y: auto;
+    flex: 1 1 auto;
+  }
+  .cs-stats-block {
+    margin: 0 0 18px;
+    padding: 10px 12px;
+    background: #F2EBD9;
+    border: 1px solid #D9CEB8;
+    border-radius: 3px;
+  }
+  .cs-stats-cap {
+    margin: 0 0 6px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .cs-stats-scroll { overflow-x: auto; }
+  .cs-stats-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--mono);
+    font-size: 11.5px;
+  }
+  .cs-stats-tbl th {
+    text-align: right;
+    padding: 3px 6px;
+    border-bottom: 1.5px solid #BCAE96;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--navy);
+    white-space: nowrap;
+  }
+  .cs-stats-tbl th:first-child,
+  .cs-stats-tbl td:first-child { text-align: left; padding-left: 2px; }
+  .cs-stats-tbl td {
+    text-align: right;
+    padding: 4px 6px;
+    border-bottom: 1px dotted #D4C8B4;
+    white-space: nowrap;
+  }
+  .cs-stats-tbl tr:last-child td { border-bottom: 0; }
+  .cs-stats-tbl tr.mlb td { font-weight: 700; color: var(--navy); }
+  .cs-stats-tbl tr.tot td { font-style: italic; color: var(--ink-muted); }
+  .cs-no-stats {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+  .cs-profile-text p {
+    margin: 0 0 14px;
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: #1D2731;
+  }
+  .cs-profile-text p:last-child { margin-bottom: 0; }
+  .cs-modal-foot {
+    padding: 12px 24px;
+    border-top: 1px solid var(--border-light);
+    background: #F5EFE2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .cs-nav-btn {
+    padding: 7px 13px;
+    border: 1px solid #C8BDA8;
+    border-radius: 3px;
+    background: #FFFDF9;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--navy);
+    cursor: pointer;
+  }
+  .cs-nav-btn:hover:not(:disabled) { background: var(--navy); color: #FFFDF8; border-color: var(--navy); }
+  .cs-nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .cs-modal-pos {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--ink-muted);
+  }
+
+  /* ================= RESPONSIVE ================= */
+  @media (max-width: 699px) {
+    .header-inner { padding: 10px 14px; flex-wrap: wrap; min-height: auto; gap: 8px 10px; }
+    .header-nav { order: 3; width: 100%; justify-content: space-between; gap: 10px; padding-top: 7px; border-top: 1px solid rgba(245, 239, 230, 0.14); }
+    .header-nav a { font-size: 11px; }
+    .header-cta { padding: 7px 11px; font-size: 10.5px; }
+    .cs-masthead { padding: 20px 14px 18px; }
+    .cs-filter-wrap { top: 0; }
+    .cs-filter-bar { padding: 9px 14px; gap: 8px; }
+    .cs-search { max-width: none; flex: 1 1 150px; }
+    .cs-pos-chips { width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; }
+    .cs-chip { flex-shrink: 0; }
+    .cs-filter-right { width: 100%; justify-content: space-between; margin-left: 0; }
+    .cs-main { padding: 12px 14px 44px; }
+    .cs-sheet { column-count: 1; column-rule: none; }
+    .cs-row { padding: 6px 5px; font-size: 13px; }
+    .cs-name { font-size: 16px; }
+    .cs-meta { font-size: 12px; }
+
+    /* Full-screen slide-up sheet on phone */
+    .cs-modal-backdrop { padding: 0; align-items: flex-end; }
+    .cs-modal {
+      max-width: none;
+      max-height: 95vh;
+      height: 95vh;
+      border-radius: 12px 12px 0 0;
+    }
+    .cs-modal-head { padding: 16px 16px 12px; }
+    .cs-modal-body { padding: 14px 16px 20px; }
+    .cs-modal-foot { padding: 10px 16px; }
+  }
+
+  /* ================= PRINT (§3.8) ================= */
+  @media print {
+    .site-header, .cs-filter-wrap, .cs-modal-backdrop, .cs-meta-stamp { display: none !important; }
+    body { background: #fff; color: #000; }
+    .cs-masthead { background: #fff; color: #000; border-bottom: 2px solid #000; padding: 8px 0; }
+    .cs-title, .cs-sub, .cs-eyebrow { color: #000; }
+    .cs-main { padding: 8px 0; }
+    .cs-sheet { column-count: 3; column-gap: 10px; column-rule: 0.5pt solid #999; }
+    .cs-group-hdr { background: #111; color: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .cs-row { font-size: 9pt; padding: 1.5pt 2pt; }
+  }
+/* Future Stars magazine, moved from the Draft Room (2026-12-23) */
+/* Shared club-filter logo buttons (Future Stars + Projections). */
+.fs-logo{background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.55);border-radius:6px;padding:3px 8px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;height:44px;min-width:52px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:16px;letter-spacing:.6px;color:#10163a}
+.fs-logo img{height:32px;width:auto;display:block;pointer-events:none}
+.fs-logo .abbr{font-size:13px;font-weight:800;color:#10163a;letter-spacing:.3px;pointer-events:none}
+.fs-logo.on{box-shadow:0 0 0 2px #10163a;outline:2px solid #e9b23c}
+.fs-draft,.cb-draft{display:inline-block;border:2px solid #1c2f62;color:#1c2f62;font:900 12px/1 Archivo,sans-serif;letter-spacing:1px;padding:3px 6px}
+.cb-draft[hidden],.fs-draft[hidden]{display:none}
+
+/* Future Stars magazine (build-1209). Our banner and holo frames. No Topps art. */
+#view-futures{margin:-16px -18px;padding:16px 18px 48px;color:#e9edf7;
+  background:
+    radial-gradient(1200px 600px at 20% -10%, rgba(120,170,255,.18), transparent 60%),
+    radial-gradient(900px 500px at 90% 10%, rgba(255,120,220,.12), transparent 60%),
+    linear-gradient(180deg,#0a0f2c 0%, #0d1440 40%, #080c26 100%)}
+#view-futures .fs-banner{position:relative;margin:0 0 14px;border-radius:16px;overflow:hidden;
+  box-shadow:0 10px 30px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.15)}
+#view-futures .fs-banner svg{display:block;width:100%;height:auto}
+#view-futures .fs-rank{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:0 0 18px;padding:10px 16px;border-radius:10px;
+  background:linear-gradient(180deg,#f7f8fb,#cfd6e2);color:#141a3a;border:2px solid #1a0f05;
+  box-shadow:inset 0 1px 0 #fff, 0 4px 12px rgba(0,0,0,.35)}
+#view-futures .fs-pill{font-family:'Barlow Condensed',sans-serif;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;
+  background:#b3261e;color:#fff;padding:4px 10px;border-radius:4px;font-size:15px}
+#view-futures .fs-pill.con{background:#0c1336}
+#view-futures .fs-rtxt{font-weight:700;font-size:17px}
+#view-futures .fs-rsrc{margin-left:auto;font-size:14px;color:#3a4266;font-weight:600;max-width:640px}
+#view-futures .fs-feature{position:relative;margin:0 0 22px;border-radius:14px;padding:22px 26px 18px;color:#141a3a;
+  background-color:#fbf6e6;background-image:var(--card-tex);background-size:cover;
+  border:3px solid #1a0f05;box-shadow:0 0 0 4px #d9dee8, 0 0 0 6px #8d99ad, 0 12px 28px rgba(0,0,0,.4)}
+#view-futures .fs-kicker{font-family:'Barlow Condensed',sans-serif;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#b3261e;font-size:16px}
+#view-futures .fs-feature h2{font-family:Archivo,sans-serif;font-weight:900;font-size:34px;line-height:1.1;margin:4px 0 6px;color:#10163a;text-transform:none;letter-spacing:0;border:0;padding:0}
+#view-futures .fs-by{font-size:14px;color:#4a4f6b;font-weight:600;margin-bottom:12px}
+#view-futures .fs-fcols{column-count:2;column-gap:34px;column-rule:1px solid #c9bfa0;font-family:Barlow,sans-serif;font-weight:500;font-size:17px;line-height:1.5}
+#view-futures .fs-fcols p{margin:0 0 10px;white-space:pre-wrap}
+#view-futures .fs-ph{border:2px dashed #8a7f5e;border-radius:8px;padding:10px 12px;background:rgba(255,255,255,.45);color:#4a4330;font-style:italic}
+#view-futures .fs-fact{break-inside:avoid;margin:8px 0 12px;border:2px solid #1c2f62;border-radius:6px;background:#fffdf4;overflow:hidden}
+#view-futures .fs-fh{background:#1c2f62;color:#f3eed4;font-family:'Barlow Condensed',sans-serif;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:4px 10px;font-size:15px;white-space:pre-wrap}
+#view-futures .fs-fact dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;padding:8px 10px;font-size:15.5px}
+#view-futures .fs-fact dt{font-weight:800;color:#1c2f62;white-space:pre-wrap}
+#view-futures .fs-fact dd{margin:0;color:#4a4330;font-style:italic;white-space:pre-wrap}
+#view-futures .fs-logos{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px}
+#view-futures .fs-fstat{margin-left:6px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:16px;letter-spacing:.8px;text-transform:uppercase;color:#e9edf7;display:inline-flex;align-items:center;gap:8px}
+#view-futures .fs-fclear{background:transparent;border:1.5px solid #e9edf7;color:#e9edf7;border-radius:4px;padding:2px 8px;font:inherit;cursor:pointer}
+#view-futures .fs-mag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}
+#view-futures .fs-col{display:flex;flex-direction:column;gap:26px;min-width:0}
+#view-futures .fs-entry{position:relative;border-radius:14px;padding:10px;cursor:default;order:0;
+  background:linear-gradient(135deg,#f7f9fc 0%,#b9c3d3 18%,#eef2f7 34%,#9aa6ba 52%,#f2f5fa 70%,#aab5c7 86%,#e9edf4 100%);
+  box-shadow:0 14px 30px rgba(0,0,0,.5), inset 0 0 0 2px #1a0f05}
+#view-futures .fs-entry::before{content:'';position:absolute;inset:0;border-radius:14px;pointer-events:none;mix-blend-mode:color;opacity:.55;
+  background:linear-gradient(120deg,#ff5fd2 0%,#5fe3ff 22%,#f7ff6b 45%,#7dff9e 65%,#9d7bff 85%,#ff5fd2 100%)}
+#view-futures .fs-inner{position:relative;border-radius:8px;overflow:hidden;border:2px solid #1a0f05;
+  background-color:#fbf6e6;background-image:var(--card-tex);background-size:cover;color:#141a3a}
+#view-futures .fs-head{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:10px 14px 6px;align-items:stretch}
+#view-futures .fs-id{display:flex;flex-direction:column;justify-content:center;gap:5px;min-width:0}
+#view-futures .fs-rankrow{display:flex;align-items:center;gap:12px}
+#view-futures .fs-rk{flex:0 0 auto;width:78px;height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;
+  box-sizing:border-box;padding:4px 6px 6px;border-radius:10px 10px 18px 18px;
+  background:linear-gradient(180deg,#2a4280 0%,#1c2f62 55%,#121c42 100%);
+  border:3px solid #e9b23c;box-shadow:0 4px 8px rgba(0,0,0,.55), 0 1px 0 #0a1028}
+#view-futures .fs-rk b{font-family:Archivo,sans-serif;font-weight:900;font-size:28px;line-height:1;color:#fff;text-shadow:0 1px 0 #0a1028;margin:0}
+#view-futures .fs-rk::after{content:'RANK';font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:9px;letter-spacing:1.2px;line-height:1;color:#e9b23c;margin-top:2px}
+#view-futures .fs-rk.unr{background:linear-gradient(180deg,#f3f5f8 0%,#c5ccd8 55%,#9aa6ba 100%);border-color:#8b95a8}
+#view-futures .fs-rk.unr b{font-size:20px;color:#141a3a;text-shadow:none}
+#view-futures .fs-rk.unr::after{content:none}
+#view-futures .fs-rklab{font-family:'Barlow Condensed',sans-serif;font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:15px;line-height:1.05;color:#4a3c1e}
+#view-futures .fs-namerow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 10px}
+#view-futures .fs-name{font-family:Archivo,sans-serif;font-weight:900;font-size:32px;line-height:1.02;text-transform:uppercase;letter-spacing:.3px;color:#10163a;min-width:0}
+#view-futures .fs-own{flex:0 0 auto;margin-top:4px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:14px;letter-spacing:.4px;
+  color:#1c2f62;background:#fffdf4;border:1.5px solid #1a0f05;border-radius:3px;padding:2px 7px;white-space:nowrap}
+#view-futures .fs-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#view-futures .fs-chips span{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:17px;letter-spacing:.8px;text-transform:uppercase;
+  background:#1c2f62;color:#f6f0d8;padding:3px 10px;border-radius:3px;border:1.5px solid #1a0f05}
+#view-futures .fs-chips span.tm{background:#fffdf4;color:#2a1a08;padding:2px 6px;display:inline-flex;align-items:center;justify-content:center;text-transform:none}
+#view-futures .fs-chips span.tm img{height:34px;width:auto;display:block}
+#view-futures .fs-chips span.tm .abbr{display:none}
+#view-futures .fs-chips span.intl{background:#b3261e;color:#fff}
+#view-futures .fs-stats{margin:0 14px 12px;border:2px solid #1c2f62;border-radius:6px;overflow:auto;background:#fffdf4}
+#view-futures .fs-cap{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#1c2f62;color:#f3eed4;padding:4px 10px;
+  font-family:'Barlow Condensed',sans-serif;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;font-size:15px}
+#view-futures .fs-stats table{width:100%;border-collapse:collapse;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;color:#141a3a}
+#view-futures .fs-stats th{background:#e2d36a;color:#1c2f62;font-weight:800;padding:4px 4px;text-align:right;border-bottom:2px solid #1c2f62}
+#view-futures .fs-stats td{padding:4px 4px;text-align:right;border-bottom:1px solid #d8cfb0}
+#view-futures .fs-stats th.lv,#view-futures .fs-stats td.lv{text-align:left;padding-left:10px;white-space:nowrap}
+#view-futures .fs-stats tr.tot td{font-weight:800;background:#f1e9cc;border-top:2px solid #1c2f62}
+#view-futures .fs-stats tr.mlb td{background:#eef3fb}
+#view-futures .fs-stats tr:last-child td{border-bottom:0}
+#view-futures .fs-wu{margin:0 14px 14px;padding:12px 14px;border:2px solid #1a0f05;border-radius:6px;background:rgba(255,253,244,.92);
+  font-family:Barlow,sans-serif;font-weight:500;font-size:19px;line-height:1.5;color:#171c3d}
+#view-futures .fs-wu p{margin:0 0 9px;white-space:pre-wrap}
+#view-futures .fs-wu p:last-child{margin:0}
+#view-futures .fs-pending-tag{display:inline-block;margin-top:8px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:12.5px;letter-spacing:1px;text-transform:uppercase;
+  border:1.5px solid #8a7f5e;color:#5a4a2a;border-radius:3px;padding:1px 6px;font-style:normal}
+#view-futures .fs-wu-pending{border-style:dashed;border-color:#8a7f5e;color:#4a4330;font-style:italic;background:rgba(255,255,255,.5)}
+@media(max-width:1000px){
+  #view-futures .fs-mag{grid-template-columns:minmax(0,1fr)}
+  #view-futures .fs-col{display:contents}
+  #view-futures .fs-fcols{column-count:1}
+  #view-futures .fs-rsrc{margin-left:0}
+}
+@media(min-width:561px) and (max-width:1100px){
+  #view-futures .fs-namerow{flex-wrap:nowrap}
+  #view-futures .fs-name{flex:1 1 0;font-size:26px}
+}
+@media(max-width:560px){
+  /* 2026-12-11 build-1211c: the <=560px main padding became 8px, so the
+     -16/-18px bleed (sized for main's 16px 18px) stuck out 10px each side. */
+  #view-futures{margin:-8px -8px;padding:12px 10px 36px}
+  #view-futures .fs-head{grid-template-columns:minmax(0,1fr);gap:12px;padding:8px 10px 6px}
+  #view-futures .fs-id{gap:5px}
+  #view-futures .fs-rk{width:60px;height:50px;border-width:2px;padding:3px 4px 4px;border-radius:8px 8px 14px 14px}
+  #view-futures .fs-rk b{font-size:22px}
+  #view-futures .fs-rk::after{font-size:7px;margin-top:1px}
+  #view-futures .fs-rk.unr b{font-size:16px}
+  #view-futures .fs-name{font-size:24px}
+  #view-futures .fs-chips span{font-size:15px;padding:2px 8px}
+  #view-futures .fs-chips span.tm{padding:1px 4px}
+  #view-futures .fs-chips span.tm img{height:26px}
+  #view-futures .fs-stats{margin:0 10px 10px}
+  #view-futures .fs-stats table{font-size:14.5px}
+  #view-futures .fs-wu{margin:0 10px 10px;font-size:18px}
+  #view-futures .fs-feature{padding:16px 14px}
+  #view-futures .fs-feature h2{font-size:26px}
+  #view-futures .fs-fact dl{grid-template-columns:1fr;gap:2px}
+  #view-futures .fs-fact dd{margin:0 0 6px}
+}
+#view-futures .fs-photo,#view-futures .fs-headshot,#view-futures img.fs-face{display:none}
+#view-futures{margin:0;}
+@media(max-width:560px){ #view-futures{margin:0;padding:12px 10px 36px} }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="CTHL Year 46 Home">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <circle cx="18" cy="18" r="16" stroke="#D95D24" stroke-width="2" fill="#132538"/>
+          <path d="M11 6.5C15.5 11.5 15.5 24.5 11 29.5" stroke="#F5EFE6" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M25 6.5C20.5 11.5 20.5 24.5 25 29.5" stroke="#F5EFE6" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M12.2 11.2L14.5 12.2M13.2 15.4L15.4 15.8M13.2 20.6L15.4 20.2M12.2 24.8L14.5 23.8" stroke="#D95D24" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M23.8 11.2L21.5 12.2M22.8 15.4L20.6 15.8M22.8 20.6L20.6 20.2M23.8 24.8L21.5 23.8" stroke="#D95D24" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-eyebrow">Year 46</span>
+          <span class="brand-name">CTHL</span>
+        </span>
+      </a>
+      <nav class="header-nav" aria-label="Site navigation">
+        <a href="index.html">&larr; Back to CTHL 2027</a>
+        <a href="cba.html">CBA Article</a>
+      </nav>
+      <a class="header-cta" href="app.html?room=cthl-2027-draft-7dc86b95ad994b0e2663b4d963bd8551">Live Draft Room <span aria-hidden="true">&#9656;</span></a>
+    </div>
+  </header>
+
+  <main class="fs-page">
+<div class="view active" id="view-futures">
+  <div class="fs-banner" role="img" aria-label="Future Stars — CTHL 2027 AL Rookie Class">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 300" width="100%" role="img" aria-label="Future Stars 2027">
+  <defs>
+    <linearGradient id="fsBbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1233"/><stop offset=".55" stop-color="#141d52"/><stop offset="1" stop-color="#070b22"/>
+    </linearGradient>
+    <!-- chrome / holo rainbow used on the lettering -->
+    <linearGradient id="fsBrainbow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#19b3a6"/><stop offset=".18" stop-color="#5cc24a"/>
+      <stop offset=".36" stop-color="#d6d23a"/><stop offset=".52" stop-color="#f6cf3b"/>
+      <stop offset=".70" stop-color="#f28a2a"/><stop offset=".86" stop-color="#e2452f"/>
+      <stop offset="1" stop-color="#d4266b"/>
+    </linearGradient>
+    <linearGradient id="fsBchrome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".85"/><stop offset=".42" stop-color="#ffffff" stop-opacity=".05"/>
+      <stop offset=".5" stop-color="#ffffff" stop-opacity=".0"/><stop offset=".58" stop-color="#9fd8ff" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".0"/>
+    </linearGradient>
+    <linearGradient id="fsBholoSheet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff4fd8" stop-opacity=".35"/><stop offset=".25" stop-color="#6ff3ff" stop-opacity=".30"/>
+      <stop offset=".5" stop-color="#fff36b" stop-opacity=".22"/><stop offset=".75" stop-color="#7dff9a" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#9a7bff" stop-opacity=".35"/>
+    </linearGradient>
+    <radialGradient id="fsBburst" cx=".5" cy=".55" r=".6">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset=".35" stop-color="#bfe9ff" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fsBstar" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd84a"/><stop offset=".45" stop-color="#f58a24"/><stop offset="1" stop-color="#d8322a"/>
+    </linearGradient>
+    <linearGradient id="fsBswoosh" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2fc46a"/><stop offset=".5" stop-color="#e6d23c"/><stop offset="1" stop-color="#f08a2c"/>
+    </linearGradient>
+    <linearGradient id="fsBsilver" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f7fb"/><stop offset=".5" stop-color="#aab6c8"/><stop offset="1" stop-color="#e6ecf4"/>
+    </linearGradient>
+    </defs>
+
+  <!-- base -->
+  <rect width="1400" height="300" fill="url(#fsBbg)"/>
+  <!-- radiating chrome burst -->
+  <g transform="translate(700 165)" opacity=".55">
+    <g fill="#ffffff" opacity=".10">
+      <polygon points="0,0 -30,-900 30,-900"/><polygon points="0,0 870,-260 900,-200"/>
+      <polygon points="0,0 870,260 900,200"/><polygon points="0,0 -870,-260 -900,-200"/>
+      <polygon points="0,0 -870,260 -900,200"/><polygon points="0,0 -30,900 30,900"/>
+    </g>
+    <g fill="#8fe3ff" opacity=".10" transform="rotate(15)">
+      <polygon points="0,0 -22,-900 22,-900"/><polygon points="0,0 870,-260 900,-200"/>
+      <polygon points="0,0 870,260 900,200"/><polygon points="0,0 -870,-260 -900,-200"/>
+      <polygon points="0,0 -870,260 -900,200"/><polygon points="0,0 -22,900 22,900"/>
+    </g>
+  </g>
+  <rect width="1400" height="300" fill="url(#fsBburst)"/>
+  <!-- holographic diagonal sheets -->
+  <g opacity=".9">
+    <polygon points="0,300 420,0 560,0 140,300" fill="url(#fsBholoSheet)"/>
+    <polygon points="820,300 1240,0 1330,0 910,300" fill="url(#fsBholoSheet)"/>
+    <polygon points="560,0 600,0 180,300 140,300" fill="#ffffff" opacity=".10"/>
+  </g>
+  <!-- fine chrome lines -->
+  <g stroke="#ffffff" stroke-opacity=".08" stroke-width="2">
+    <line x1="0" y1="60" x2="1400" y2="20"/><line x1="0" y1="250" x2="1400" y2="290"/>
+  </g>
+
+  <!-- small stars scattered -->
+  <g fill="#ffffff" opacity=".75">
+    <path transform="translate(120 70) scale(.55)" d="M0,-20 5.9,-6.2 20,-6.2 8.6,2.8 12.4,17 0,8.2 -12.4,17 -8.6,2.8 -20,-6.2 -5.9,-6.2Z"/>
+    <path transform="translate(1290 220) scale(.45)" d="M0,-20 5.9,-6.2 20,-6.2 8.6,2.8 12.4,17 0,8.2 -12.4,17 -8.6,2.8 -20,-6.2 -5.9,-6.2Z"/>
+    <path transform="translate(190 235) scale(.35)" d="M0,-20 5.9,-6.2 20,-6.2 8.6,2.8 12.4,17 0,8.2 -12.4,17 -8.6,2.8 -20,-6.2 -5.9,-6.2Z"/>
+    <path transform="translate(1230 60) scale(.6)" d="M0,-20 5.9,-6.2 20,-6.2 8.6,2.8 12.4,17 0,8.2 -12.4,17 -8.6,2.8 -20,-6.2 -5.9,-6.2Z"/>
+  </g>
+
+  <!-- top kicker -->
+  <text x="700" y="52" text-anchor="middle" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="800" letter-spacing="6" font-size="30" fill="url(#fsBsilver)">CTHL  ·  2027 AL ROOKIE CLASS</text>
+
+  <!-- wordmark: outline copy underneath, rainbow fill on top, chrome gloss -->
+  <g text-anchor="middle">
+    <text x="640" y="205" font-family="'Lobster Two', 'Segoe Script', cursive" font-style="italic" font-weight="700" font-size="168" fill="none" stroke="#1a0f05" stroke-width="16" stroke-linejoin="round">Future Stars</text>
+    <text x="640" y="205" font-family="'Lobster Two', 'Segoe Script', cursive" font-style="italic" font-weight="700" font-size="168" fill="url(#fsBrainbow)" stroke="#1a0f05" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Future Stars</text>
+    <text x="640" y="205" font-family="'Lobster Two', 'Segoe Script', cursive" font-style="italic" font-weight="700" font-size="168" fill="url(#fsBchrome)">Future Stars</text>
+  </g>
+
+  <!-- swoosh under the wordmark -->
+  <path d="M250 226 C 480 262, 820 262, 1060 214 C 820 240, 480 240, 262 214 Z" fill="url(#fsBswoosh)" stroke="#1a0f05" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- big red/orange star -->
+  <g transform="translate(1148 150) rotate(12)">
+    <path d="M0,-92 27,-28 96,-28 41,13 62,80 0,40 -62,80 -41,13 -96,-28 -27,-28Z" fill="#1a0f05"/>
+    <path d="M0,-80 23.5,-24.5 83.5,-24.5 35.5,11.5 54,69.5 0,35 -54,69.5 -35.5,11.5 -83.5,-24.5 -23.5,-24.5Z" fill="url(#fsBstar)" stroke="#1a0f05" stroke-width="3"/>
+    <path d="M0,-80 23.5,-24.5 83.5,-24.5 35.5,11.5 0,0Z" fill="#ffffff" opacity=".28"/>
+  </g>
+
+  <!-- chrome frame -->
+  <rect x="6" y="6" width="1388" height="288" rx="14" fill="none" stroke="url(#fsBsilver)" stroke-width="6"/>
+  <rect x="14" y="14" width="1372" height="272" rx="10" fill="none" stroke="#1a0f05" stroke-width="2" opacity=".6"/>
+</svg>
+  </div>
+  <div class="fs-rank" id="fsRank"></div>
+  <div id="fsFeatureHost"></div>
+  <div class="fs-logos" id="fsLogos"></div>
+  <div class="fs-mag" id="fsGrid">
+    <div class="fs-col" id="fsColL"></div>
+    <div class="fs-col" id="fsColR"></div>
+  </div>
+</div>
+  </main>
+
+  <!-- Static data only: no Firebase, no room reads/writes, read-only -->
+  <script src="data/seed-2027.js?v=2026.12.23-1"></script>
+  <script src="data/cards-2027.js?v=2026.12.23-1"></script>
+  <script src="data/writeups-2027.js?v=2026.12.23-1"></script>
+  <script src="data/bio-2027.js?v=2026.12.23-1"></script>
+  <script src="data/logos.js?v=2026.12.23-1"></script>
+  <script src="data/future-stars-2027.js?v=2026.12.23-1"></script>
+  <script>
+const $ = id => document.getElementById(id);
+function cardEsc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+/* Static page: no room, so no live draft tags. */
+const S = { players: (typeof SEED2026 !== 'undefined' && SEED2026.players) || [], picks: [], taxi: [] };
+
+const NAMEPARTICLE=new Set(['de','del','de la','della','di','da','das','dos','la','las','los','van','von','der','den','st','st.','mac','mc','le']);
+function lastKey(name){
+  const raw=String(name||'').replace(/\./g,' ').replace(/\s+/g,' ').trim();
+  if(!raw) return '';
+  let t=raw.split(' ');
+  while(t.length>1 && /^(jr|sr|ii|iii|iv|v)$/i.test(t[t.length-1])) t.pop();
+  if(t.length===1) return t[0].toLowerCase();
+  let i=t.length-1;
+  for(let j=1;j<t.length-1;j++){ if(NAMEPARTICLE.has(t[j].toLowerCase())){ i=j; break; } }
+  const last=t.slice(i).join(' '), first=t.slice(0,i).join(' ');
+  return (last+' '+first).toLowerCase()
+    .normalize('NFD').replace(/[̀-ͯ]/g,'');
+}
+function dispElig(p){
+  let parts=(p.elig||'').split('/').filter(Boolean).filter(x=>x!=='MI'&&x!=='CI');
+  if(p.kind==='H'){
+    const base=parts.filter(x=>x!=='DH'&&x!=='Util');
+    parts = base.length? base : ['DH'];
+  } else if(!parts.length) parts=['P'];
+  // comma+space (not bare comma) so the narrow Pool Elig column can wrap at
+  // a real word boundary instead of breaking mid-token — 2026-08-07
+  return parts.join(', ');
+}
+/* LOGO: moved to data/logos.js (loaded before this script). */
+const LOGOALIAS={OAK:'ATH',ATH:'ATH',KC:'KCR',KCA:'KCR',TB:'TBR',TBA:'TBR',CWS:'CHW',CHA:'CHW',ANA:'LAA',NYA:'NYY',BAL:'BAL'};
+function clubLogoHTML(c){
+  const k=String(c).toUpperCase();
+  const src=LOGO[k]||LOGO[LOGOALIAS[k]];
+  return src? `<img src="${src}" alt="${k}">` : `<span class="abbr">${c}</span>`;
+}
+/* Shared MLB-club filter bar: All/Show All, then one logo button per club.
+   Future Stars and Projections both render through this so aria/class/data-club stay in lockstep. */
+function clubFilterBarHTML(clubs, selected, onClickName, opts){
+  const allLabel = (opts && opts.allLabel != null) ? opts.allLabel : 'All';
+  let h = '<button type="button" class="fs-logo all' + (selected ? '' : ' on') + '" aria-pressed="' + (selected ? 'false' : 'true') + '" onclick="' + onClickName + '(\'\')">' + allLabel + '</button>';
+  (clubs||[]).forEach(c => {
+    const on = selected === c;
+    h += '<button type="button" class="fs-logo' + (on ? ' on' : '') + '" data-club="' + c + '" title="' + c + '" aria-label="' + c + '" aria-pressed="' + (on ? 'true' : 'false') + '" onclick="' + onClickName + '(\'' + c + '\')">' + clubLogoHTML(c) + '</button>';
+  });
+  return h;
+}
+/* Future Stars magazine (build-1209). Rank and the NPB/KBO lines come from
+   FUTURE_STARS_2027. Drafted players stay on the page. The tag is the CTHL
+   team and the price from S.picks (2027 auction price or keeper salary) or
+   S.taxi ($0). Undrafted players get no tag. renderAll() redraws this on the
+   same path as the board, including undo. */
+const FS_CLUBS = ['NYY','TOR','TBR','BAL','BOS','CLE','CHW','MIN','DET','KCR','HOU','SEA','LAA','TEX','ATH'];
+const FS_LVL = {MLB:0,AAA:1,AA:2,'A+':3,A:4,RK:5,R:5,ACL:5,FCL:5,DSL:5};
+const FS_H_IDX = [5,6,7,8,9,10,11,12];
+const FS_P_IDX = [5,6,7,8,14,9,10,11,12,17];
+const FS_H_KEYS = ['G','AB','R','H','HR','RBI','SB','AVG'];
+const FS_P_KEYS = ['G','GS','IP','W','L','SV','ERA','K','BB','WHIP'];
+const FS_PLACE = {NPB:'JAPAN', KBO:'KOREA'};
+let fsClub = '';
+function fsSetClub(c){
+  const k = String(c||'').toUpperCase();
+  fsClub = (!k || fsClub === k) ? '' : k;
+  renderFutureStars();
+}
+function fsTeamKey(team){
+  const k = String(team||'').toUpperCase();
+  return (typeof LOGOALIAS === 'object' && LOGOALIAS && LOGOALIAS[k]) || k;
+}
+/* Live draft tag. S.picks is what the board reads (rebuildPickRefs copies it
+   onto p.pick). A taxi-only row in S.taxi still counts, at $0. Full CTHL
+   team name, same string as the owned card and Team Summary. */
+function fsPickOf(id){
+  const pid = String(id);
+  const k = (S.picks||[]).find(x => x && String(x.pid) === pid);
+  if(k) return k;
+  const t = (S.taxi||[]).find(x => x && String(x.pid) === pid);
+  if(t) return {team:t.team, price:0, taxi:true, pid:t.pid};
+  return null;
+}
+function fsOwnHTML(id){
+  const k = fsPickOf(id);
+  if(!k || !k.team) return '';
+  const price = k.taxi ? 0 : (k.price == null || k.price === '' ? 0 : k.price);
+  return '<span class="fs-own">' + cardEsc(k.team) + ' $' + cardEsc(price) + '</span>';
+}
+function fsLvlRank(lvl){
+  const L = String(lvl||'').toUpperCase();
+  return (L in FS_LVL) ? FS_LVL[L] : 6;
+}
+function fsCell(v){
+  if(v == null || v === '') return '—';
+  return cardEsc(v);
+}
+function fsStatTable(cap, kind, body){
+  const cols = kind === 'H' ? FS_H_KEYS : FS_P_KEYS;
+  const side = kind === 'H' ? 'Batting' : 'Pitching';
+  let h = '<div class="fs-stats"><div class="fs-cap"><span>' + cardEsc(cap) + '</span><span>' + side + '</span></div><table><thead><tr><th class="lv">Level · Team</th>';
+  cols.forEach(c => { h += '<th>' + c + '</th>'; });
+  h += '</tr></thead><tbody>';
+  body.forEach(r => {
+    h += '<tr class="' + (r.cls||'') + '"><td class="lv">' + cardEsc(r.label) + '</td>';
+    r.cells.forEach(v => { h += '<td>' + fsCell(v) + '</td>'; });
+    h += '</tr>';
+  });
+  return h + '</tbody></table></div>';
+}
+function fsRowCells(r, kind){
+  const idx = kind === 'H' ? FS_H_IDX : FS_P_IDX;
+  return idx.map(i => (i < r.length ? r[i] : null));
+}
+function fsLineCells(line, kind){
+  const keys = kind === 'H' ? FS_H_KEYS : FS_P_KEYS;
+  return keys.map(k => line ? line[k] : null);
+}
+function fsCardsCap(rows){
+  const reg = rows.filter(r => !r[2]);
+  const hasMLB = reg.some(r => r[3] === 'MLB');
+  const hasMi = reg.some(r => r[3] && r[3] !== 'MLB');
+  if(hasMLB && hasMi) return '2026 · MINORS + MLB';
+  if(hasMLB) return '2026 · MLB';
+  return '2026 · MINOR LEAGUES';
+}
+function fsIntlCap(year, league){
+  const L = String(league||'');
+  const place = FS_PLACE[L.toUpperCase()];
+  return String(year) + ' · ' + L + (place ? ' (' + place + ')' : '');
+}
+function fsStatsHTML(p, meta){
+  let h = '';
+  const all = ((typeof CARDS !== 'undefined' && CARDS.s && CARDS.s[p.id]) || []).filter(r => r[0] === 2026 || String(r[0]) === '2026');
+  const sides = [];
+  all.forEach(r => { if(r[1] && !sides.includes(r[1])) sides.push(r[1]); });
+  sides.forEach(sd => {
+    const rows = all.filter(r => r[1] === sd);
+    if(!rows.length) return;
+    const indexed = rows.map((r,i) => ({r, i}));
+    const reg = indexed.filter(x => !x.r[2]).sort((a,b) => fsLvlRank(a.r[3]) - fsLvlRank(b.r[3]) || a.i - b.i);
+    const tot = indexed.filter(x => x.r[2]);
+    const body = reg.concat(tot).map(x => ({
+      label: x.r[2] ? 'MiLB total' : ((x.r[3]||'') + (x.r[4] ? ' · ' + x.r[4] : '')),
+      cells: fsRowCells(x.r, sd),
+      cls: x.r[2] ? 'tot' : (x.r[3] === 'MLB' ? 'mlb' : '')
+    }));
+    h += fsStatTable(fsCardsCap(rows), sd, body);
+  });
+  if(meta.intl2026){
+    const g = meta.intl2026, kind = g.kind || p.kind || 'P';
+    h += fsStatTable(fsIntlCap(2026, g.league), kind, [{
+      label: (g.league||'') + (g.team ? ' · ' + g.team : ''),
+      cells: fsLineCells(g.line, kind), cls: ''
+    }]);
+  }
+  if(meta.intlLastSeason){
+    const g = meta.intlLastSeason, kind = g.kind || p.kind || 'P';
+    h += fsStatTable(fsIntlCap(g.year, g.league), kind, [{
+      label: (g.league||'') + (g.team ? ' · ' + g.team : ''),
+      cells: fsLineCells(g.line, kind), cls: ''
+    }]);
+  }
+  return h;
+}
+function fsWriteHTML(id){
+  const wu = (typeof WRITEUPS2027 !== 'undefined') && WRITEUPS2027[id];
+  const long = wu && wu.textLong != null ? String(wu.textLong) : '';
+  const text = wu && wu.text != null ? String(wu.text) : '';
+  if(long.trim()){
+    return '<div class="fs-wu">' + long.split('\n\n').map(p => '<p>' + cardEsc(p) + '</p>').join('') + '</div>';
+  }
+  if(text.trim()){
+    return '<div class="fs-wu"><p>' + cardEsc(text) + '</p><div class="fs-pending-tag">Card-back text · long form pending</div></div>';
+  }
+  return '<div class="fs-wu fs-wu-pending">Long-form write-up pending</div>';
+}
+function fsEntries(){
+  const FS = (typeof FUTURE_STARS_2027 !== 'undefined') ? FUTURE_STARS_2027 : null;
+  if(!FS || !FS.players) return [];
+  const byId = {};
+  (S.players||[]).forEach(p => { byId[String(p.id)] = p; });
+  const ranked = [], nr = [];
+  Object.keys(FS.players).forEach(id => {
+    const p = byId[id];
+    if(!p) return;
+    const meta = FS.players[id] || {};
+    (meta.displayRank == null ? nr : ranked).push({p, meta});
+  });
+  ranked.sort((a,b) => a.meta.displayRank - b.meta.displayRank);
+  nr.sort((a,b) => lastKey(a.p.name).localeCompare(lastKey(b.p.name)) || String(a.p.name).localeCompare(String(b.p.name)));
+  return ranked.concat(nr);
+}
+function fsEntryHTML(row, i){
+  const p = row.p, meta = row.meta;
+  const nr = meta.displayRank == null;
+  const rank = nr ? 'NR' : String(meta.displayRank);
+  const lab = nr ? 'Not on<br>prospect lists' : 'AL Future Stars<br>rank';
+  const bio = (typeof BIO !== 'undefined') ? BIO[p.id] : null;
+  const age = (bio && bio.age != null && String(bio.age) !== '') ? String(bio.age) : '';
+  const tm = cardEsc(p.team||'');
+  let chips = '<span class="tm" title="' + tm + '" aria-label="' + tm + '">' + clubLogoHTML(p.team) + '</span>';
+  const pos = dispElig(p);
+  if(pos) chips += '<span>' + cardEsc(pos) + '</span>';
+  if(age) chips += '<span>Age ' + cardEsc(age) + '</span>';
+  if(meta.intlLeague) chips += '<span class="intl">' + cardEsc(String(meta.intlLeague)) + ' signee</span>';
+  return '<article class="fs-entry" data-id="' + cardEsc(p.id) + '" data-rank="' + cardEsc(rank) + '" data-team="' + cardEsc(fsTeamKey(p.team)) + '" style="order:' + i + '">'
+    + '<div class="fs-inner"><div class="fs-head">'
+    + '<div class="fs-id"><div class="fs-rankrow"><div class="fs-rk' + (nr ? ' unr' : '') + '"><b>' + cardEsc(rank) + '</b></div><span class="fs-rklab">' + lab + '</span></div>'
+    + '<div class="fs-namerow"><div class="fs-name">' + cardEsc(p.name) + '</div>' + fsOwnHTML(p.id) + '</div>'
+    + '<div class="fs-chips">' + chips + '</div>'
+    + '</div></div>'
+    + fsStatsHTML(p, meta)
+    + fsWriteHTML(p.id)
+    + '</div></article>';
+}
+function fsNonempty(s){ return s != null && String(s) !== ''; }
+function fsFeatureHas(f){
+  if(!f) return false;
+  if(fsNonempty(f.kicker) || fsNonempty(f.title) || fsNonempty(f.byline) || fsNonempty(f.factboxTitle)) return true;
+  if((f.intro||[]).some(fsNonempty) || (f.narrative||[]).some(fsNonempty) || (f.sources||[]).some(fsNonempty)) return true;
+  return (f.factbox||[]).some(r => r && (fsNonempty(r.label) || fsNonempty(r.value)));
+}
+function fsFeatureHTML(){
+  const FS = (typeof FUTURE_STARS_2027 !== 'undefined') ? FUTURE_STARS_2027 : null;
+  if(!FS) return '';
+  const meta = FS.meta || {}, f = FS.feature || {};
+  const has = fsFeatureHas(f);
+  if(!has && !meta.showFeaturePlaceholder) return '';
+  if(!has){
+    return '<section class="fs-feature" id="fsFeature"><div class="fs-kicker">PRESEASON FEATURE</div>'
+      + '<h2>[Headline: the 2027 AL rookie class — to be written]</h2>'
+      + '<div class="fs-by">CTHL · Preseason 2027 · [author]</div>'
+      + '<div class="fs-fcols"><p class="fs-ph">[Placeholder. Preseason look at the 2027 AL rookie class, modeled on MLB.com\'s "Best rookie classes in MLB since 1947": a short intro that frames the class, then sections built the same way as that article\'s class sections — a heading, a three-line fact block, and a narrative paragraph naming the standout players.]</p></div></section>';
+  }
+  let h = '<section class="fs-feature" id="fsFeature">';
+  if(fsNonempty(f.kicker)) h += '<div class="fs-kicker">' + cardEsc(f.kicker) + '</div>';
+  if(fsNonempty(f.title)) h += '<h2>' + cardEsc(f.title) + '</h2>';
+  if(fsNonempty(f.byline)) h += '<div class="fs-by">' + cardEsc(f.byline) + '</div>';
+  h += '<div class="fs-fcols">';
+  (f.intro||[]).forEach(p => { h += '<p>' + cardEsc(p) + '</p>'; });
+  if(fsNonempty(f.factboxTitle) || (f.factbox && f.factbox.length)){
+    h += '<div class="fs-fact"><div class="fs-fh">' + cardEsc(f.factboxTitle||'') + '</div><dl>';
+    (f.factbox||[]).forEach(row => { h += '<dt>' + cardEsc(row && row.label) + '</dt><dd>' + cardEsc(row && row.value) + '</dd>'; });
+    h += '</dl></div>';
+  }
+  (f.narrative||[]).forEach(p => { h += '<p>' + cardEsc(p) + '</p>'; });
+  h += '</div>';
+  return h + '</section>';
+}
+function fsRankHTML(){
+  const meta = (typeof FUTURE_STARS_2027 !== 'undefined' && FUTURE_STARS_2027.meta) || {};
+  const consensus = meta.status === 'consensus';
+  const pill = consensus ? 'CONSENSUS' : 'PROVISIONAL';
+  const txt = consensus
+    ? 'Consensus ranking: MLB Pipeline (Callis & Mayo), Prospects361 (Wilson), The Athletic (Law).'
+    : (meta.label || 'Provisional ranking until 2027 lists publish.');
+  let src;
+  if(consensus){
+    const srcs = meta.sources || {};
+    src = ['pipeline','wilson','law'].map(key => {
+      const s = srcs[key];
+      if(!s) return '';
+      return s.name + (s.asOf ? ' ' + s.asOf : '');
+    }).filter(Boolean).join(' · ');
+  } else {
+    src = 'Built from MLB Pipeline (11/11) + Bleacher Report (11/9). Consensus of Callis & Mayo, Wilson and Law replaces it when their 2027 Top 100s are out.';
+  }
+  return '<span class="fs-pill' + (consensus ? ' con' : '') + '">' + cardEsc(pill) + '</span>'
+    + '<span class="fs-rtxt">' + cardEsc(txt) + '</span>'
+    + '<span class="fs-rsrc">' + cardEsc(src) + '</span>';
+}
+function fsLogosHTML(){
+  let h = clubFilterBarHTML(FS_CLUBS, fsClub, 'fsSetClub', {allLabel:'All'});
+  if(fsClub){
+    const n = fsEntries().filter(row => fsTeamKey(row.p.team) === fsClub).length;
+    h += '<span class="fs-fstat" id="fsFilterStat">Showing ' + cardEsc(fsClub) + ' · ' + n + (n === 1 ? ' player' : ' players')
+      + ' <button type="button" class="fs-fclear" onclick="fsSetClub(\'\')">Show all</button></span>';
+  }
+  return h;
+}
+function renderFutureStars(){
+  const rank = $('fsRank'); if(rank) rank.innerHTML = fsRankHTML();
+  const feat = $('fsFeatureHost'); if(feat) feat.innerHTML = fsFeatureHTML();
+  const logos = $('fsLogos'); if(logos) logos.innerHTML = fsLogosHTML();
+  let list = fsEntries();
+  if(fsClub) list = list.filter(row => fsTeamKey(row.p.team) === fsClub);
+  const left = [], right = [];
+  list.forEach((row, i) => { (i % 2 === 0 ? left : right).push(fsEntryHTML(row, i)); });
+  const L = $('fsColL'), R = $('fsColR');
+  if(L) L.innerHTML = left.join('');
+  if(R) R.innerHTML = right.join('');
+  fsLayoutMasonry();
+  fsObserveMasonry();
+}
+
+/* 12/11 text-only: desktop masonry rows. Even entries stay left, odd stay right, so
+   reading across is still 1 | 2, 3 | 4. Each entry starts one gap below the entry
+   above it in its own column. Mobile (<=1000px) clears every inline style and
+   keeps the one-column order layout. */
+const FS_GAP = 26;
+function fsMasonryCol(col){
+  let y = 0;
+  col.style.position = 'relative';   // containing block FIRST, so left/right:0 size each entry to the column before it is measured
+  [...col.children].forEach(el => {
+    el.style.position = 'absolute';
+    el.style.left = '0'; el.style.right = '0';
+    el.style.top = y + 'px';
+    y += el.offsetHeight + FS_GAP;
+  });
+  col.style.height = Math.max(0, y - FS_GAP) + 'px';
+}
+function fsClearMasonry(col){
+  col.style.position = ''; col.style.height = '';
+  [...col.children].forEach(el => { el.style.position = ''; el.style.left = ''; el.style.right = ''; el.style.top = ''; });
+}
+function fsLayoutMasonry(){
+  const L = $('fsColL'), R = $('fsColR'), V = $('view-futures');
+  if(!L || !R) return;
+  const wide = matchMedia('(min-width:1001px)').matches && V && V.classList.contains('active');
+  if(!wide){ fsClearMasonry(L); fsClearMasonry(R); return; }
+  fsMasonryCol(L); fsMasonryCol(R);
+}
+/* Re-run the layout whenever an entry changes size (web fonts finishing late, text reflow),
+   so the first-paint measurements can never leave uneven gaps behind. */
+let fsMasonryRO = null, fsMasonryROT = 0;
+function fsObserveMasonry(){
+  if(typeof ResizeObserver === 'undefined') return;
+  if(!fsMasonryRO) fsMasonryRO = new ResizeObserver(() => {
+    cancelAnimationFrame(fsMasonryROT);
+    fsMasonryROT = requestAnimationFrame(fsLayoutMasonry);
+  });
+  fsMasonryRO.disconnect();
+  document.querySelectorAll('#fsGrid .fs-entry').forEach(el => fsMasonryRO.observe(el));
+}
+let fsResizeT = 0;
+window.addEventListener('resize', () => { clearTimeout(fsResizeT); fsResizeT = setTimeout(fsLayoutMasonry, 120); });
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => fsLayoutMasonry());
+
+renderFutureStars();
+  </script>
+</body>
+</html>
