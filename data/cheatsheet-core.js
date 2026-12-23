@@ -49,6 +49,8 @@
     if(!p) return 'DH';
     if(p.kind === 'P') return 'P';
     const toks = hitterTokens(p);
+    // 2026-12-23: UT (utility, no single position) lists under DH, like a hitter with no position.
+    if(toks.length === 1 && toks[0] === 'UT') return 'DH';
     return toks[0] || 'DH';
   }
 

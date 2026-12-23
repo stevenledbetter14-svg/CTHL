@@ -877,8 +877,8 @@
       state.q = ''; state.team = ''; state.pos = '';
       $search.value = ''; $team.value = '';
       $chips.querySelectorAll('.cs-chip').forEach(b => b.classList.toggle('active', b.dataset.pos === ''));
-      renderGrid();
       state.fs = false; $fs.checked = false;
+      renderGrid();
     });
     $sheet.addEventListener('click', e => {
       const row = e.target.closest('.cs-row');
