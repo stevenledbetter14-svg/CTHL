@@ -539,16 +539,17 @@ a{color:var(--link)}
 #pickDlg::backdrop{background:rgba(10,20,40,.6)}
 #pickDlg label{font-size:12.5px;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:.5px}
 .cf{padding:10px 10px 0}
-.cf-inner{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:10px;align-items:start}
+.cf-inner{display:grid;grid-template-columns:minmax(250px,290px) minmax(0,1fr);gap:10px;align-items:start}
 .cf-face{border-radius:10px;min-width:0}
 .cf-back{align-self:stretch}
 @media(max-width:900px){
   .cf-inner{grid-template-columns:minmax(0,1fr)}
-  .cf-front{width:100%;max-width:400px;justify-self:center}
+  .cf-front{width:100%;max-width:300px;justify-self:center}
   .cf-back{min-height:420px}   /* stacked: back stays the larger face */
 }
 /* front: plain square app panel */
-.cf-front{--tc:#00259e;aspect-ratio:1/1;background:var(--panel);border:1px solid var(--line);padding:10px 14px;position:relative;
+/* 2026-12-23 (Steven): narrower front card; height follows the content. */
+.cf-front{--tc:#00259e;background:var(--panel);border:1px solid var(--line);padding:10px 14px;position:relative;
   display:flex;flex-direction:column;gap:7px;box-sizing:border-box}
 .cf-head{display:flex;align-items:center;gap:9px;min-width:0}
 .cf-logo{flex:0 0 auto;width:34px;height:34px;display:flex;align-items:center;justify-content:center}
@@ -578,6 +579,8 @@ a{color:var(--link)}
    brush script, fill running teal > green > yellow > orange > red left to
    right, thick dark-brown outline; a green-to-yellow swoosh underneath and
    a red/orange star at the end; gold nameplate with dark-brown lettering. */
+.cf-front.fs{container-type:inline-size}
+@container (max-width:330px){.cf-front.fs .fs-o,.cf-front.fs .fs-txt{font-size:25px}.cf-front.fs .fs-star{font-size:26px}}
 .cf-front.fs .cf-banner{position:relative;text-align:left;padding:0 0 8px 2px;line-height:1;white-space:nowrap}
 .cf-front.fs .cf-banner::after{content:'';position:absolute;left:4px;right:44px;bottom:1px;height:7px;border:2px solid #2a1a08;border-radius:0 0 60% 60%/0 0 100% 100%;
   background:linear-gradient(90deg,#3fae5a 0%,#9cc43c 35%,#f2c63a 75%,#ef7d2b 100%);transform:skewX(-25deg)}
@@ -609,7 +612,10 @@ a{color:var(--link)}
 .cf-stars .t{color:#fff;background:#c8102e;border:2px solid #fff;outline:2px solid #0a3a8c;padding:2px 10px;margin:0 6px;letter-spacing:3px}
 .cf-sale{flex:1;display:flex;flex-direction:column}
 .cf-sale .pc-sec{margin:0 0 6px;font-size:12px;padding-bottom:3px}
-.cf-entry{display:flex;gap:10px;align-items:flex-end}
+/* 2026-12-23 (Steven): Team on top, Price $ directly below it. */
+.cf-entry{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.cf-entry #dlgTeamWrap{flex:none!important;width:100%}
+.cf-entry #dlgPriceWrap{width:100%}
 .cf-entry select{font-size:17px;font-weight:700;padding:5px 8px;min-width:0;width:100%}
 .cf-entry input{font-size:21px;font-weight:800;padding:2px 8px;width:86px;text-align:center}
 /* budget / spots / max bid for the chosen team. Now = normal. After (this
@@ -623,6 +629,12 @@ a{color:var(--link)}
 .cf-bud td.l{font-size:12px;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:.4px}
 .cf-bud td.ar{color:#999;font-weight:400;padding:2px 0}
 .cf-bud td.af{font-style:italic}
+/* 2026-12-23 (Steven): no separate After column; the post-sale number sits
+   in italics right beside the current number. */
+.cf-bud td .af{margin-left:7px;font-size:.92em;font-weight:700}
+.cf-bud tr.bl td .af{color:var(--green)}
+.cf-bud tr.mx td .af{color:var(--red)}
+.cf-bud tr.sp td .af{color:#444}
 .cf-bud tr.bl td.af{color:var(--green)}
 .cf-bud tr.mx td.af{color:var(--red)}
 .cf-bud td.af.none{color:#aaa;font-weight:400;font-style:normal}
@@ -1379,7 +1391,7 @@ a{color:var(--link)}
           <div class="pc-sec">Already drafted</div>
           <div class="statline" id="dlgOwnedLine" style="margin:4px 0 0"></div>
         </div>
-        <div class="cf-saleact"><button class="btn" id="dlgConfirmBtn"></button> <button class="btn ghost" type="button" id="dlgTaxiBtn" hidden>Add as Taxi</button></div>
+        <div class="cf-saleact"><button class="btn" id="dlgConfirmBtn"></button></div>
       </div>
     </section>
     <section class="cf-face cf-back" id="cardBack" aria-label="Card back">
@@ -1969,6 +1981,16 @@ function cardProjLine(p,sd){
 }
 /* One line across the full banner. Shrink until it fits; wrap only if a
    long name still overflows at the floor (phone width). */
+/* 2026-12-23: the narrower front card keeps every full name on one line by
+   shrinking the name only as far as it needs (never below 13px). */
+function fitFrontName(){
+  const n=$('dlgName'); if(!n) return;
+  n.style.fontSize='';
+  if(!n.clientWidth) return;
+  let fs=parseFloat(getComputedStyle(n).fontSize)||20;
+  const lines=()=>{ const lh=parseFloat(getComputedStyle(n).lineHeight)||fs*1.15; return Math.round(n.getBoundingClientRect().height/lh); };
+  while(lines()>1 && fs>13){ fs-=0.5; n.style.fontSize=fs+'px'; }
+}
 function fitCardBanner(){
   const el=$('cbName'); if(!el) return;
   el.style.fontSize='';
@@ -2111,8 +2133,9 @@ function openPick(id, mode){
   // have ADP, otherwise a dash (2026-11-20: the prospect-rank branch is gone,
   // no prospect rank is shown anywhere)
   const ab=$('dlgAav');
-  if(p.pick && p.pick.keeper){ ab.textContent='🔒 '+fmt$(p.pick.price); ab.previousElementSibling.textContent='Keeper'; }
-  else if(aav27Shown(p)>0){ ab.textContent=fmt$(aav27Shown(p)); ab.previousElementSibling.textContent='CTHL AAV 2027'; }
+  /* 2026-12-23 (Steven): the CTHL AAV shows on the front of every card,
+     keeper cards included; a keeper's salary is on the Already drafted line. */
+  if(aav27Shown(p)>0){ ab.textContent=fmt$(aav27Shown(p)); ab.previousElementSibling.textContent='CTHL AAV 2027'; }
   else if(prBadge){ ab.textContent=prBadge; ab.previousElementSibling.textContent='ADP'; }
   // 2026-08-16: was "LABR tier / proj" — internal jargon that read as an
   // error to anyone but us. Unpriced, un-ADP'd players just show a dash.
@@ -2199,21 +2222,18 @@ function openPick(id, mode){
      which still starts blank on a nomination. */
   const liveSale = !p.pick && !dlgTaxiMode && !dlgKeepMode;
   $('dlgAav').parentElement.style.display = '';
-  const taxiBtn=$('dlgTaxiBtn');
-  if(taxiBtn){
-    taxiBtn.hidden=!liveSale;
-    taxiBtn.onclick=liveSale ? ()=>{ openPick(p.id, true); } : null;
-  }
+  /* 2026-12-23 (Steven): the Add as Taxi button is gone from the card.
+     The Taxi Picks tab is unchanged. */
   if(liveRoomLocked()){
     confirmBtn.textContent='Reload page';
     confirmBtn.onclick=()=>{ requireWrite(); };
-    if(taxiBtn) taxiBtn.hidden=true;
   }
   cardFront(p); cardBack(p);
   const pickDlgEl=$('pickDlg');
   if(!pickDlgEl.open) pickDlgEl.showModal();
   fitCardBanner();
   fitCardTable();
+  fitFrontName();
   if(!p.pick && !dlgTaxiMode && !dlgKeepMode) $('dlgPrice').focus();
 }
 /* ================= PLAYER CARD =================
@@ -2260,15 +2280,15 @@ function updateDlgMax(){
   const af = price>=1 ? maxBid(team, price) : null;
   const over = af && (price>m.max || m.slotsLeft<=0);
   $('dlgMax').style.display='none';
-  const cell = v => af ? `<td class="af">${v}</td>` : '<td class="af none">—</td>';
+  const cell = v => af ? ` <i class="af">${v}</i>` : '';
   const d = v => (v<0?'-$':'$')+Math.abs(v);
   const mx = x => x.slotsLeft>0 ? d(x.max) : '—';     // roster full: no next bid
   $('dlgBud').innerHTML =
-    `<thead><tr><th class="l">${cardEsc(team)}</th><th>Now</th><th></th><th><i>${af?'After $'+price:'After'}</i></th></tr></thead><tbody>`
-    + `<tr class="bl"><td class="l">Budget left</td><td>$${m.left}</td><td class="ar">→</td>${cell(af&&d(af.left))}</tr>`
-    + `<tr class="sp"><td class="l">Open spots</td><td>${m.slotsLeft}</td><td class="ar">→</td>${cell(af&&af.slotsLeft)}</tr>`
-    + `<tr class="mx"><td class="l">Max bid</td><td>${mx(m)}</td><td class="ar">→</td>${cell(af&&mx(af))}</tr>`
-    + (over ? `<tr class="warn"><td colspan="4">${m.slotsLeft<=0?'No open spots':'Over the $'+m.max+' max bid'}</td></tr>` : '')
+    `<thead><tr><th class="l">${cardEsc(team)}</th><th>Now</th></tr></thead><tbody>`
+    + `<tr class="bl"><td class="l">Budget left</td><td>$${m.left}${cell(af&&d(af.left))}</td></tr>`
+    + `<tr class="sp"><td class="l">Open spots</td><td>${m.slotsLeft}${cell(af&&af.slotsLeft)}</td></tr>`
+    + `<tr class="mx"><td class="l">Max bid</td><td>${mx(m)}${cell(af&&mx(af))}</td></tr>`
+    + (over ? `<tr class="warn"><td colspan="2">${m.slotsLeft<=0?'No open spots':'Over the $'+m.max+' max bid'}</td></tr>` : '')
     + '</tbody>';
 }
 function confirmPick(){
@@ -4127,13 +4147,13 @@ function renderTaxiList(){
   (S.picks || []).forEach(pk => {
     if(!pk || !pk.pid) return;
     const id = String(pk.pid);
-    const tag = pk.keeper ? 'K' : (pk.taxi ? 'TX' : ('$' + (pk.price != null ? pk.price : 0)));
-    taken.set(id, { tag, abbr: ownerAbbr(pk.team || '') });
+    const tag = pk.keeper ? ('🔒 $' + (pk.price != null ? pk.price : 0)) : (pk.taxi ? 'TX' : ('$' + (pk.price != null ? pk.price : 0)));
+    taken.set(id, { tag, abbr: ownerAbbr(pk.team || ''), keeper: !!pk.keeper });
   });
   (S.taxi || []).forEach(tx => {
     if(!tx || !tx.pid) return;
     const id = String(tx.pid);
-    if(!taken.has(id)) taken.set(id, { tag: 'TX', abbr: ownerAbbr(tx.team || '') });
+    if(!taken.has(id)) taken.set(id, { tag: 'TX', abbr: ownerAbbr(tx.team || ''), keeper: false });
   });
 
   let totalTaken = 0;
@@ -4168,7 +4188,7 @@ function renderTaxiList(){
     for(const item of rows){
       const tk = taken.get(item.id);
       const aavStr = item.aav > 0 ? ('$' + item.aav) : '';
-      const tagHtml = tk ? '<span class="txcs-tag">' + cardEsc(tk.tag) + (tk.abbr ? ' ' + cardEsc(tk.abbr) : '') + '</span>' : '';
+      const tagHtml = tk ? '<span class="txcs-tag"' + (tk.keeper ? ' title="Keeper"' : '') + '>' + cardEsc(tk.tag) + (tk.abbr ? ' ' + cardEsc(tk.abbr) : '') + '</span>' : '';
       const metaStr = item.otherElig ? (item.team + '·' + item.otherElig) : item.team;
       html += '<button type="button" class="txcs-row' + (tk ? ' taken' : '') + '" data-id="' + cardEsc(item.id) + '">'
         + '<span class="txcs-aav">' + cardEsc(aavStr) + '</span>'

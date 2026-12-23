@@ -76,6 +76,23 @@
     return set;
   }
 
+  /* 2026-12-23 (Steven): keeper tags on both cheat sheets read
+     lock + keeper salary + abbreviated CTHL owner, e.g. "🔒 $34 Domers".
+     Same abbreviations the app uses (OWNER_ABBR in app.html). */
+  const OWNER_ABBR = {'Never Catch Up':'Catch Up','Money Bags':'Money','Fruitdaloom':'Fruit','Sisolak & Son':'Sis & Son'};
+  function ownerAbbr(t){ return OWNER_ABBR[t] || t || ''; }
+  function keeperInfoMap(seed){
+    const m = new Map();
+    for(const pk of ((seed && seed.picks) || [])){
+      if(pk && pk.keeper && pk.pid) m.set(String(pk.pid), { price: pk.price, team: pk.team || '', abbr: ownerAbbr(pk.team || '') });
+    }
+    return m;
+  }
+  function keeperTagText(k){
+    if(!k) return '';
+    return '🔒 $' + (k.price != null ? k.price : 0) + (k.abbr ? ' ' + k.abbr : '');
+  }
+
   function displayAav(id, aavMap, keeperSet){
     const row = aavMap && aavMap[id];
     if(!row) return 0;
@@ -169,6 +186,9 @@
     otherElig,
     displayElig,
     keeperIdSet,
+    keeperInfoMap,
+    keeperTagText,
+    ownerAbbr,
     displayAav,
     buildPool,
     escHtml

@@ -688,6 +688,7 @@
     const CS = window.CTHL_CS;
     const esc = CS.escHtml;
     const keeperSet = CS.keeperIdSet(typeof SEED2026 !== 'undefined' ? SEED2026 : null);
+    const keeperInfo = CS.keeperInfoMap(typeof SEED2026 !== 'undefined' ? SEED2026 : null);
     const pool = CS.buildPool({
       players: (typeof SEED2026 !== 'undefined' && SEED2026.players) || [],
       writeups: typeof WRITEUPS2027 !== 'undefined' ? WRITEUPS2027 : {},
@@ -759,7 +760,7 @@
           html += '<button type="button" class="cs-row' + (kept ? ' taken' : '') + '" data-id="' + esc(item.id) + '" aria-label="Read profile: ' + esc(item.name) + (kept ? ' (projected keeper)' : '') + '">'
             + '<span class="cs-aav">' + esc(aavStr) + '</span>'
             + '<span class="cs-name">' + esc(item.name) + (fsSet.has(item.id) ? CS.fsMarkHTML() : '') + '</span>'
-            + (kept ? '<span class="cs-ktag">K</span>' : '')
+            + (kept ? '<span class="cs-ktag" title="Projected keeper">' + esc(CS.keeperTagText(keeperInfo.get(item.id))) + '</span>' : '')
             + '<span class="cs-meta">' + meta + '</span>'
             + '</button>';
         }
