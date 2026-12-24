@@ -608,7 +608,12 @@
     .cthl-val-keeper{background:rgba(181,132,39,.15);color:#7b5608;border:1px solid rgba(181,132,39,.38)}
     .cthl-val-sold{background:rgba(11,93,59,.12);color:#0b5d3b;border:1px solid rgba(11,93,59,.32)}
     .cthl-val-taxi{background:rgba(11,31,58,.08);color:#23395d;border:1px solid rgba(11,31,58,.2)}
-  </style>
+  
+  /* Dec 24 PM: editorial masthead banner (16:9, full image shown, no cropping) */
+  .mast-banner { margin: 0; padding: 0; background: #070b22; line-height: 0; }
+  .mast-banner picture { display: block; max-width: 1280px; margin: 0 auto; aspect-ratio: 16 / 9; }
+  .mast-banner img { display: block; width: 100%; height: 100%; object-fit: contain; }
+</style>
 </head>
 <body>
   <header class="site-header">
@@ -644,6 +649,13 @@
       <div class="cs-meta-stamp">Full Player Pool &middot; Read-Only Offseason Guide</div>
     </div>
   </section>
+
+  <figure class="mast-banner">
+    <picture>
+      <source srcset="assets/player-pool-2027.webp" type="image/webp">
+      <img src="assets/player-pool-2027.jpg" alt="Player Pool Write-Ups 2027: American League stars playing poker around a card table" width="1920" height="1080" fetchpriority="high" decoding="async">
+    </picture>
+  </figure>
 
   <div class="cs-filter-wrap">
     <div class="cs-filter-bar" role="region" aria-label="Filter players">
@@ -684,14 +696,14 @@
   </div>
 
   <!-- Read-only Winter Reads guide: seed defaults + read-only GET of live room picks (zero writes) -->
-  <script src="data/seed-2027.js?v=2026.12.24-1"></script>
-  <script src="data/aav-2027.js?v=2026.12.24-1"></script>
-  <script src="data/adp-2027.js?v=2026.12.24-1"></script>
-  <script src="data/writeups-2027.js?v=2026.12.24-1"></script>
-  <script src="data/bio-2027.js?v=2026.12.24-1"></script>
-  <script src="data/cards-2027.js?v=2026.12.24-1"></script>
-  <script src="data/future-stars-2027.js?v=2026.12.24-1"></script>
-  <script src="data/cheatsheet-core.js?v=2026.12.24-1"></script>
+  <script src="data/seed-2027.js?v=2026.12.24-2"></script>
+  <script src="data/aav-2027.js?v=2026.12.24-2"></script>
+  <script src="data/adp-2027.js?v=2026.12.24-2"></script>
+  <script src="data/writeups-2027.js?v=2026.12.24-2"></script>
+  <script src="data/bio-2027.js?v=2026.12.24-2"></script>
+  <script src="data/cards-2027.js?v=2026.12.24-2"></script>
+  <script src="data/future-stars-2027.js?v=2026.12.24-2"></script>
+  <script src="data/cheatsheet-core.js?v=2026.12.24-2"></script>
   <script>
   (function(){
     'use strict';

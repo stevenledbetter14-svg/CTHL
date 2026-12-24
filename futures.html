@@ -9,12 +9,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap">
 <style>
-@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.24-1') format('woff2')}
-@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.24-1') format('woff2')}
-@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.24-1') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.24-1') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.24-1') format('woff2')}
-@font-face{font-family:'Lobster Two';font-style:italic;font-weight:700;font-display:swap;src:url('data/fonts/LobsterTwo-BoldItalic.woff2?v=2026.12.24-1') format('woff2')}
+@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.24-2') format('woff2')}
+@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.24-2') format('woff2')}
+@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.24-2') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.24-2') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.24-2') format('woff2')}
+@font-face{font-family:'Lobster Two';font-style:italic;font-weight:700;font-display:swap;src:url('data/fonts/LobsterTwo-BoldItalic.woff2?v=2026.12.24-2') format('woff2')}
   :root {
     --navy: #0D1B2A;
     --navy-deep: #09131E;
@@ -723,7 +723,12 @@
     .cthl-val-sold{background:rgba(11,93,59,.12);color:#0b5d3b;border:1px solid rgba(11,93,59,.32)}
     .cthl-val-taxi{background:rgba(11,31,58,.08);color:#23395d;border:1px solid rgba(11,31,58,.2)}
     .fs-entry .cthl-val-strip{margin:8px 0 4px}
-  </style>
+  
+  /* Dec 24 PM: editorial masthead banner (16:9, full image shown, no cropping) */
+  .mast-banner { margin: 0; padding: 0; background: #070b22; line-height: 0; }
+  .mast-banner picture { display: block; max-width: 1280px; margin: 0 auto; aspect-ratio: 16 / 9; }
+  .mast-banner img { display: block; width: 100%; height: 100%; object-fit: contain; }
+</style>
 </head>
 <body>
   <header class="site-header">
@@ -748,6 +753,13 @@
       <a class="header-cta" href="app.html?room=cthl-2027-draft-7dc86b95ad994b0e2663b4d963bd8551">Live Draft Room <span aria-hidden="true">&#9656;</span></a>
     </div>
   </header>
+
+  <figure class="mast-banner">
+    <picture>
+      <source srcset="assets/future-stars-2027.webp" type="image/webp">
+      <img src="assets/future-stars-2027.jpg" alt="Future Stars 2027: six American League prospects in their parent-club caps" width="1920" height="1080" fetchpriority="high" decoding="async">
+    </picture>
+  </figure>
 
   <main class="fs-page">
 <div class="view active" id="view-futures">
@@ -860,14 +872,14 @@
   </main>
 
   <!-- Read-only Winter Reads guide: seed defaults + read-only GET of live room picks (zero writes) -->
-  <script src="data/seed-2027.js?v=2026.12.24-1"></script>
-  <script src="data/aav-2027.js?v=2026.12.24-1"></script>
-  <script src="data/cheatsheet-core.js?v=2026.12.24-1"></script>
-  <script src="data/cards-2027.js?v=2026.12.24-1"></script>
-  <script src="data/writeups-2027.js?v=2026.12.24-1"></script>
-  <script src="data/bio-2027.js?v=2026.12.24-1"></script>
-  <script src="data/logos.js?v=2026.12.24-1"></script>
-  <script src="data/future-stars-2027.js?v=2026.12.24-1"></script>
+  <script src="data/seed-2027.js?v=2026.12.24-2"></script>
+  <script src="data/aav-2027.js?v=2026.12.24-2"></script>
+  <script src="data/cheatsheet-core.js?v=2026.12.24-2"></script>
+  <script src="data/cards-2027.js?v=2026.12.24-2"></script>
+  <script src="data/writeups-2027.js?v=2026.12.24-2"></script>
+  <script src="data/bio-2027.js?v=2026.12.24-2"></script>
+  <script src="data/logos.js?v=2026.12.24-2"></script>
+  <script src="data/future-stars-2027.js?v=2026.12.24-2"></script>
   <script>
 const $ = id => document.getElementById(id);
 function cardEsc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }

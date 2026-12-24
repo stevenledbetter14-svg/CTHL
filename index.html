@@ -1560,6 +1560,25 @@ if (/[?&](room|mode|view)=/.test(location.search)) location.replace("app.html" +
   }
 
   #reads .editorial-intro { grid-template-columns: 1fr; }
+
+  /* Dec 24 PM: Winter Reads card banners (16:9, full image shown, no cropping) */
+  .winter-card .read-banner,
+  .winter-card .read-banner picture { display: block; }
+  .winter-card .read-banner {
+    margin: -24px -24px 18px;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #0B1F3A;
+    border-bottom: 3px solid var(--orange);
+    border-radius: 0;
+  }
+  .winter-card .read-banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+  }
 </style>
 </head>
 <body>
@@ -1583,7 +1602,6 @@ if (/[?&](room|mode|view)=/.test(location.search)) location.replace("app.html" +
         <a href="cheatsheet.html">Cheat Sheet</a>
         <a href="#cba">CBA</a>
         <a href="#trends">Trends</a>
-        <a href="#room">Draft Room</a>
       </nav>
       <a class="header-cta" href="app.html?room=cthl-2027-draft-7dc86b95ad994b0e2663b4d963bd8551">Live Draft Room <span class="tri" aria-hidden="true">&#9656;</span></a>
     </div>
@@ -1978,6 +1996,10 @@ if (/[?&](room|mode|view)=/.test(location.search)) location.replace("app.html" +
               <span class="badge">Winter Read</span>
               <p class="mono-date">Full player pool</p>
             </div>
+            <picture class="read-banner">
+  <source srcset="assets/player-pool-2027.webp" type="image/webp">
+  <img src="assets/player-pool-2027.jpg" alt="Player Pool Write-Ups 2027: American League stars playing poker around a card table" width="1920" height="1080" loading="lazy" decoding="async">
+</picture>
             <h3>Full Player Pool Write-Ups</h3>
             <p class="k-stat">All players in the player pool now have a long-form offseason profile, written like a page from a fantasy baseball magazine: how he got here, how 2025 and 2026 went, his health, and where he fits in 2027. Open the Cheat Sheet, find any player by position, and tap his name to read the full profile.</p>
             <a class="pdf-btn" href="cheatsheet.html">Open the Cheat Sheet &#8594;</a>
@@ -1998,6 +2020,10 @@ if (/[?&](room|mode|view)=/.test(location.search)) location.replace("app.html" +
               <span class="badge">Winter Read</span>
               <p class="mono-date">15 AL clubs</p>
             </div>
+            <picture class="read-banner">
+  <source srcset="assets/al-outlooks-2027.webp" type="image/webp">
+  <img src="assets/al-outlooks-2027.jpg" alt="AL Team Outlooks 2027: American League players in action" width="1920" height="1080" loading="lazy" decoding="async">
+</picture>
             <h3>AL Team Outlooks 2027</h3>
             <p class="k-stat">An ownership-management point of view on all 15 American League clubs: a front-office executive breakdown of who owns each team, who runs baseball operations, and who makes the final call, plus front-office decisions, payroll dynamics, and how 2025 and 2026 set up 2027.</p>
             <a class="pdf-btn" href="outlooks.html">Read the Team Outlooks &#8594;</a>
@@ -2008,6 +2034,10 @@ if (/[?&](room|mode|view)=/.test(location.search)) location.replace("app.html" +
               <span class="badge">Winter Read</span>
               <p class="mono-date">2027 AL rookie class</p>
             </div>
+            <picture class="read-banner">
+  <source srcset="assets/future-stars-2027.webp" type="image/webp">
+  <img src="assets/future-stars-2027.jpg" alt="Future Stars 2027: six American League prospects in their parent-club caps" width="1920" height="1080" loading="lazy" decoding="async">
+</picture>
             <h3>Future Stars 2027</h3>
             <p class="k-stat">Building a dynasty in a keeper league: why spend 2027 money on a 2028 player? The Future Stars preseason feature, ranking and write-ups for the 2027 AL rookie class.</p>
             <a class="pdf-btn" href="futures.html">Read Future Stars &#8594;</a>
