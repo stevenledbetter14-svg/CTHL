@@ -105,16 +105,16 @@
   /* 2026-12-24: NFBC 2027 Draft Champions ADP tiebreak for $0 / non-AAV players.
      Tiebreak sort only — never displayed on screen or in PDFs. */
   function adpVal(id, adpMap){
-    const map = adpMap || (typeof global.ADP_2027 !== 'undefined' ? global.ADP_2027 : null);
+    const map = adpMap || (typeof ADP_2027 !== 'undefined' ? ADP_2027 : null);
     if(!map) return Infinity;
     const n = Number(map[String(id)]);
     return Number.isFinite(n) && n > 0 ? n : Infinity;
   }
 
   function comparePlayers(a, b, opts){
-    const aavMap = (opts && opts.aav) || (typeof global.AAV_2027 !== 'undefined' ? global.AAV_2027 : {});
+    const aavMap = (opts && opts.aav) || (typeof AAV_2027 !== 'undefined' ? AAV_2027 : {});
     const keeperSet = (opts && opts.keeperSet) || new Set();
-    const adpMap = (opts && opts.adp) || (typeof global.ADP_2027 !== 'undefined' ? global.ADP_2027 : {});
+    const adpMap = (opts && opts.adp) || (typeof ADP_2027 !== 'undefined' ? ADP_2027 : {});
     const aavA = (a && typeof a.aav === 'number') ? a.aav : displayAav(String(a && a.id), aavMap, keeperSet);
     const aavB = (b && typeof b.aav === 'number') ? b.aav : displayAav(String(b && b.id), aavMap, keeperSet);
     const ha = aavA > 0 ? 1 : 0;
@@ -137,7 +137,7 @@
     const writeups = (opts && opts.writeups) || {};
     const aavMap = (opts && opts.aav) || {};
     const keeperSet = (opts && opts.keeperSet) || new Set();
-    const adpMap = (opts && opts.adp) || (typeof global.ADP_2027 !== 'undefined' ? global.ADP_2027 : {});
+    const adpMap = (opts && opts.adp) || (typeof ADP_2027 !== 'undefined' ? ADP_2027 : {});
 
     const byId = new Map();
     for(const p of players) byId.set(String(p.id), p);
@@ -213,7 +213,7 @@
 
   function valueStripHTML(id, opts){
     const pid = String(id);
-    const aavMap = (opts && opts.aav) || (typeof global.AAV_2027 !== 'undefined' ? global.AAV_2027 : {});
+    const aavMap = (opts && opts.aav) || (typeof AAV_2027 !== 'undefined' ? AAV_2027 : {});
     const pickMap = (opts && opts.pickMap) || new Map();
     const pk = pickMap.get(pid) || null;
     const keeperSet = (opts && opts.keeperSet) || (pk && pk.keeper ? new Set([pid]) : new Set());
