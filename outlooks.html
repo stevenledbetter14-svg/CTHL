@@ -225,6 +225,9 @@
   .ol-team-banner { display: block; margin: 34px 0 12px; aspect-ratio: 12 / 5; overflow: hidden; border-radius: 4px; background: #070b22; line-height: 0; }
   .ol-team-banner img { display: block; width: 100%; height: 100%; object-fit: contain; }
   .ol-body h3.ol-team.has-banner { margin-top: 0; }
+  /* Dec 24 PM polish: page title kept for screen readers; the masthead banner carries it visually */
+  .cs-masthead-inner > div:first-child { flex: 1 1 0; min-width: 0; }
+  .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 </style>
 </head>
 <body>
@@ -256,7 +259,7 @@
     <div class="cs-masthead-inner">
       <div>
         <p class="cs-eyebrow">Winter Reads &middot; Offseason 2026&ndash;27</p>
-        <h1 class="cs-title">AL Team Outlooks 2027</h1>
+        <h1 class="cs-title sr-only">AL Team Outlooks 2027</h1>
         <p class="cs-sub">MLB GM &amp; Business-of-Baseball Perspective on all 15 American League clubs.</p>
         <p class="ol-note">2027 payroll figures are estimates during the lockout and will change with post-lockout moves.</p>
       </div>
