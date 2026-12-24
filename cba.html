@@ -1340,6 +1340,268 @@
     .sources-block { padding: 44px 18px 48px; }
     .sources-block .sources-list { grid-template-columns: 1fr; }
   }
+
+  /* ================= KALSHI PREDICTION-MARKET HERO (v3, Dec 24 2026) ================= */
+  .section-pulse {
+    background: #0a0c0e;
+    color: #f3f5f7;
+    padding: 56px 24px 60px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .pulse-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  .pulse-kicker-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-bottom: 14px;
+  }
+  .pulse-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Barlow Condensed', system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #00d285;
+  }
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #00d285;
+    box-shadow: 0 0 8px rgba(0, 210, 133, 0.7);
+  }
+  .pulse-credit {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #9ba5b0;
+    letter-spacing: 0.03em;
+  }
+  .pulse-title {
+    margin: 0 0 12px;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(28px, 3.8vw, 44px);
+    line-height: 1.12;
+    font-weight: 700;
+    color: #ffffff;
+    max-width: 24ch;
+  }
+  .pulse-lede {
+    margin: 0 0 28px;
+    font-size: 16.5px;
+    line-height: 1.58;
+    color: #b8c1cb;
+    max-width: 68ch;
+  }
+  .kalshi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .kalshi-subhead {
+    margin: 26px 0 12px;
+    font-family: 'Barlow Condensed', system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #8b96a3;
+  }
+  .kalshi-card {
+    background: #131619;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 16px;
+    padding: 18px 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+  }
+  .kalshi-card-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .kalshi-ico {
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(145deg, #5752d6 0%, #2d2a8c 100%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(45, 42, 140, 0.35);
+  }
+  .kalshi-q {
+    margin: 0;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 16px;
+    line-height: 1.32;
+    font-weight: 700;
+    color: #f4f6f8;
+  }
+  .kalshi-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .kalshi-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .kalshi-bar-col {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .kalshi-lbl {
+    font-size: 14px;
+    font-weight: 500;
+    color: #e6ebf0;
+    line-height: 1;
+  }
+  .kalshi-track {
+    width: 100%;
+    height: 3px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+  }
+  .kalshi-fill-yes {
+    height: 100%;
+    border-radius: 999px;
+    background: #00d285;
+  }
+  .kalshi-fill-no {
+    height: 100%;
+    border-radius: 999px;
+    background: #ef4e5b;
+  }
+  .kalshi-pct {
+    flex: 0 0 auto;
+    min-width: 64px;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 14.5px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .kalshi-pct-yes {
+    color: #00d285;
+    background: rgba(0, 210, 133, 0.10);
+    border: 1px solid rgba(0, 210, 133, 0.45);
+  }
+  .kalshi-pct-no {
+    color: #ef4e5b;
+    background: rgba(239, 78, 91, 0.10);
+    border: 1px solid rgba(239, 78, 91, 0.45);
+  }
+  .sentiment-box {
+    margin-top: 24px;
+    background: #131619;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-left: 3px solid #d4a64a;
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .sentiment-kicker {
+    margin: 0 0 6px;
+    font-family: 'Barlow Condensed', system-ui, sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: #e4bc69;
+  }
+  .sentiment-box p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.58;
+    color: #d6dde5;
+  }
+  .sentiment-box strong {
+    color: #ffffff;
+  }
+  .pulse-cta {
+    margin-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+  @media (max-width: 760px) {
+    .section-pulse { padding: 38px 16px 44px; }
+    .kalshi-grid { grid-template-columns: 1fr; gap: 12px; }
+    .kalshi-card { padding: 15px 14px 14px; }
+    .kalshi-q { font-size: 15px; }
+    .kalshi-pct { min-width: 58px; height: 32px; font-size: 13.5px; }
+  }
+
+  .cba-tbl-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 20px 0 22px;
+    border-radius: 10px;
+    border: 1px solid rgba(11, 31, 58, 0.14);
+    background: #ffffff;
+  }
+  .cba-cmp-tbl {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: 14px;
+    line-height: 1.45;
+    color: #162230;
+  }
+  .cba-cmp-tbl th, .cba-cmp-tbl td {
+    padding: 11px 13px;
+    text-align: left;
+    border-bottom: 1px solid rgba(11, 31, 58, 0.10);
+    vertical-align: top;
+  }
+  .cba-cmp-tbl thead th {
+    background: #0b1f3a;
+    color: #f7f3e8;
+    font-family: 'Barlow Condensed', system-ui, sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .cba-cmp-tbl tbody tr:last-child td { border-bottom: none; }
+  .cba-cmp-tbl tbody td:first-child { font-weight: 700; color: #0b1f3a; white-space: nowrap; }
+  .cba-editorial-fig {
+    margin: 28px 0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(11, 31, 58, 0.12);
+    background: #0b1f3a;
+  }
+  .cba-editorial-fig img { width: 100%; height: auto; display: block; }
+  .cba-editorial-fig figcaption {
+    padding: 10px 14px;
+    font-size: 12.5px;
+    color: #c8d2dc;
+    letter-spacing: 0.03em;
+  }
 </style>
 </head>
 <body>
@@ -1366,46 +1628,268 @@
   </header>
 
   <main id="top">
-    <section class="cba-hero" aria-label="Ebbets Field locked gates">
-      <div class="cba-hero-media">
-        <picture>
-          <source srcset="assets/cba-ebbets-gates.webp" type="image/webp">
-          <img src="assets/cba-ebbets-gates.jpg" alt="Nostalgic golden-hour view of Ebbets Field's wrought-iron gates, closed with a chain and padlock, with the Ebbets Field Home of the Brooklyn Baseball Club sign on the right brick pillar" width="1400" height="788" fetchpriority="high">
-        </picture>
-      </div>
-      <div class="cba-hero-scrim" aria-hidden="true"></div>
-      <div class="cba-hero-inner">
-        <p class="eyebrow">Winter Read · CBA Lockout</p>
-        <h1 class="hero-h">The 2026–27 MLB Lockout: What's at Stake and What It Means for CTHL</h1>
-        <p class="hero-caption">Locked gates · Ebbets Field · MLB lockout, offseason 2026–27</p>
+    <section class="section-pulse" id="lockout-pulse" aria-labelledby="cba-hero-title">
+      <div class="pulse-inner">
+        <div class="pulse-kicker-row">
+          <span class="pulse-pill"><span class="pulse-dot" aria-hidden="true"></span>LOCKOUT &middot; DAY 23</span>
+          <span class="pulse-credit">Kalshi &middot; As of Dec 24, 2026</span>
+        </div>
+        <h1 id="cba-hero-title" class="pulse-title">Will We Have Baseball in 2027—and When Does It Start?</h1>
+        <p class="pulse-lede">If you're a betting man, start here. Before the legal talk and payroll math, the prediction markets are putting real money behind two questions: whether a 2027 season gets played, and how late Opening Day slips.</p>
+
+        <div class="kalshi-grid">
+          <article class="kalshi-card">
+            <div class="kalshi-card-head">
+              <div class="kalshi-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6.8 6.4c1.9 2.2 1.9 9 0 11.2"/><path d="M17.2 6.4c-1.9 2.2-1.9 9 0 11.2"/></svg></div>
+              <h3 class="kalshi-q">Will there be a Pro Baseball champion in the 2027 season?</h3>
+            </div>
+            <div class="kalshi-rows">
+              <div class="kalshi-row">
+                <div class="kalshi-bar-col">
+                  <span class="kalshi-lbl">Yes</span>
+                  <div class="kalshi-track"><div class="kalshi-fill-yes" style="width:71%"></div></div>
+                </div>
+                <span class="kalshi-pct kalshi-pct-yes">71%</span>
+              </div>
+              <div class="kalshi-row">
+                <div class="kalshi-bar-col">
+                  <span class="kalshi-lbl">No</span>
+                  <div class="kalshi-track"><div class="kalshi-fill-no" style="width:30%"></div></div>
+                </div>
+                <span class="kalshi-pct kalshi-pct-no">30%</span>
+              </div>
+            </div>
+          </article>
+          <article class="kalshi-card">
+            <div class="kalshi-card-head">
+              <div class="kalshi-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6.8 6.4c1.9 2.2 1.9 9 0 11.2"/><path d="M17.2 6.4c-1.9 2.2-1.9 9 0 11.2"/></svg></div>
+              <h3 class="kalshi-q">Will Opening Day start before March 25, 2027?</h3>
+            </div>
+            <div class="kalshi-rows">
+              <div class="kalshi-row">
+                <div class="kalshi-bar-col">
+                  <span class="kalshi-lbl">Yes</span>
+                  <div class="kalshi-track"><div class="kalshi-fill-yes" style="width:15%"></div></div>
+                </div>
+                <span class="kalshi-pct kalshi-pct-yes">15%</span>
+              </div>
+              <div class="kalshi-row">
+                <div class="kalshi-bar-col">
+                  <span class="kalshi-lbl">No</span>
+                  <div class="kalshi-track"><div class="kalshi-fill-no" style="width:85%"></div></div>
+                </div>
+                <span class="kalshi-pct kalshi-pct-no">85%</span>
+              </div>
+            </div>
+          </article>
+          <article class="kalshi-card">
+            <div class="kalshi-card-head">
+              <div class="kalshi-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6.8 6.4c1.9 2.2 1.9 9 0 11.2"/><path d="M17.2 6.4c-1.9 2.2-1.9 9 0 11.2"/></svg></div>
+              <h3 class="kalshi-q">Will Opening Day start before June 15, 2027?</h3>
+            </div>
+            <div class="kalshi-rows">
+              <div class="kalshi-row">
+                <div class="kalshi-bar-col">
+                  <span class="kalshi-lbl">Yes</span>
+                  <div class="kalshi-track"><div class="kalshi-fill-yes" style="width:55%"></div></div>
+                </div>
+                <span class="kalshi-pct kalshi-pct-yes">55%</span>
+              </div>
+              <div class="kalshi-row">
+                <div class="kalshi-bar-col">
+                  <span class="kalshi-lbl">No</span>
+                  <div class="kalshi-track"><div class="kalshi-fill-no" style="width:45%"></div></div>
+                </div>
+                <span class="kalshi-pct kalshi-pct-no">45%</span>
+              </div>
+            </div>
+          </article>
+          <article class="kalshi-card">
+            <div class="kalshi-card-head">
+              <div class="kalshi-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6.8 6.4c1.9 2.2 1.9 9 0 11.2"/><path d="M17.2 6.4c-1.9 2.2-1.9 9 0 11.2"/></svg></div>
+              <h3 class="kalshi-q">Will the 2027 season play a full 162-game schedule (&gt;2,425 games)?</h3>
+            </div>
+            <div class="kalshi-rows">
+              <div class="kalshi-row">
+                <div class="kalshi-bar-col">
+                  <span class="kalshi-lbl">Yes</span>
+                  <div class="kalshi-track"><div class="kalshi-fill-yes" style="width:25%"></div></div>
+                </div>
+                <span class="kalshi-pct kalshi-pct-yes">25%</span>
+              </div>
+              <div class="kalshi-row">
+                <div class="kalshi-bar-col">
+                  <span class="kalshi-lbl">No</span>
+                  <div class="kalshi-track"><div class="kalshi-fill-no" style="width:75%"></div></div>
+                </div>
+                <span class="kalshi-pct kalshi-pct-no">75%</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="kalshi-subhead">New CBA Terms</p>
+        <div class="kalshi-grid">
+          <article class="kalshi-card">
+            <div class="kalshi-card-head">
+              <div class="kalshi-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6.8 6.4c1.9 2.2 1.9 9 0 11.2"/><path d="M17.2 6.4c-1.9 2.2-1.9 9 0 11.2"/></svg></div>
+              <h3 class="kalshi-q">Hard salary cap in the new CBA?</h3>
+            </div>
+            <div class="kalshi-rows">
+              <div class="kalshi-row">
+                <div class="kalshi-bar-col">
+                  <span class="kalshi-lbl">Yes</span>
+                  <div class="kalshi-track"><div class="kalshi-fill-yes" style="width:37%"></div></div>
+                </div>
+                <span class="kalshi-pct kalshi-pct-yes">37%</span>
+              </div>
+              <div class="kalshi-row">
+                <div class="kalshi-bar-col">
+                  <span class="kalshi-lbl">No</span>
+                  <div class="kalshi-track"><div class="kalshi-fill-no" style="width:63%"></div></div>
+                </div>
+                <span class="kalshi-pct kalshi-pct-no">63%</span>
+              </div>
+            </div>
+          </article>
+          <article class="kalshi-card">
+            <div class="kalshi-card-head">
+              <div class="kalshi-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6.8 6.4c1.9 2.2 1.9 9 0 11.2"/><path d="M17.2 6.4c-1.9 2.2-1.9 9 0 11.2"/></svg></div>
+              <h3 class="kalshi-q">Salary floor in the new CBA?</h3>
+            </div>
+            <div class="kalshi-rows">
+              <div class="kalshi-row">
+                <div class="kalshi-bar-col">
+                  <span class="kalshi-lbl">Yes</span>
+                  <div class="kalshi-track"><div class="kalshi-fill-yes" style="width:42%"></div></div>
+                </div>
+                <span class="kalshi-pct kalshi-pct-yes">42%</span>
+              </div>
+              <div class="kalshi-row">
+                <div class="kalshi-bar-col">
+                  <span class="kalshi-lbl">No</span>
+                  <div class="kalshi-track"><div class="kalshi-fill-no" style="width:58%"></div></div>
+                </div>
+                <span class="kalshi-pct kalshi-pct-no">58%</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="sentiment-box">
+          <p class="sentiment-kicker">Public Sentiment &middot; AP/Ipsos Poll &amp; Fan Reaction</p>
+          <p>Roughly <strong>60%</strong> of baseball fans favor a salary cap and <strong>50%</strong> support a floor, yet if games are lost, <strong>~40%</strong> blame both sides, <strong>~33%</strong> blame the owners, and only <strong>~10%</strong> blame the players. Online, fan skepticism leans heavily against ownership.</p>
+        </div>
       </div>
     </section>
 
     <article class="article" id="article">
       <div class="article-col">
-      <p class="art-date">As of December 18, 2026</p>
-      <p>Baseball is officially on pause. The 2022–2026 collective bargaining agreement expired at 11:59 PM ET on Tuesday, December 1, and MLB owners locked out the players two minutes later at 12:01 AM ET on December 2.</p>
-      <p>Since then, the two sides have met twice—December 10 and Thursday, December 17, their final bargaining session of 2026. The December 17 meeting lasted about an hour, never touched core economics (including the salary cap), and broke with no date set for the next round of talks.</p>
-      <p><strong>What is frozen right now:</strong> Major-league free-agent signings, trades involving 40-man roster players, and any club contact with 40-man players. The Winter Meetings and the draft lottery did not happen as scheduled. Minor leaguers who are not on a 40-man roster are unaffected and can still sign or be traded.</p>
-      <p><strong>What it means for CTHL:</strong> On paper, spring training camps are still scheduled to open February 9, spring games begin February 19, and Opening Day is March 24, 2027. No delay has been announced. For now, our 2027 CTHL Auction stays on its placeholder date—the weekend before Opening Day—unless the league pushes the calendar back.</p>
-      <h2>Lockout vs. Strike, and Luxury Tax vs. Cap</h2>
-      <p>Two quick distinctions frame everything on the table. First, this is a <strong>lockout</strong> (owners closing the doors and halting 40-man business until a new deal is signed), not a <strong>strike</strong> (players stopping work). Second, under the expired CBA, MLB had no <strong>salary cap</strong>—clubs could spend freely, paying a <strong>luxury tax</strong> (Competitive Balance Tax, or CBT) once payroll topped $244 million in 2026, with draft-pick penalties at higher tiers. Owners now want to replace that with a hard <strong>salary cap and floor</strong>—a strict ceiling and minimum on team payrolls, like the NFL, NBA, and NHL. Baseball has never had one.</p>
-      <h2>The Five Core Side-by-Sides</h2>
-      <p>Fifteen issues are on the table, but almost every disagreement rolls up into five main buckets.</p>
-      <div class="side-groups">
-      <article class="side-group">
-        <h3>1. Salary Cap, Floor &amp; Revenue Split</h3>
-        <div class="side-grid">
-          <div class="side side-owners">
-            <p class="side-label">Owners (MLB):</p>
-            <p>Want a hard $258.2M salary cap and $180.2M floor starting in 2028, ending the luxury tax after 2027, paired with a 50-50 baseball revenue split. They argue a cap and floor will narrow payroll gaps and bring MLB in line with the other major North American leagues.</p>
-          </div>
-          <div class="side side-players">
-            <p class="side-label">Players (MLBPA):</p>
-            <p>Flatly reject a salary cap in any year, calling it an "owner protection plan," and dispute that the owners' revenue-split math actually gives players half after deductions. Instead, the union wants to keep the current system, raise the luxury-tax threshold from $244M to $300M in 2027 without draft-pick penalties, and add a "competitive integrity tax" on clubs spending under $150M.</p>
-          </div>
-        </div>
-      </article>
+      <p class="art-date">Winter Read &middot; CBA Lockout &middot; As of December 24, 2026</p>
+
+      <h2>Public Sentiment: Fans Are Picking Sides</h2>
+      <p>Every labor fight turns into a battle for the fans, and readers inevitably pick a side. A Dec. 15 AP/Ipsos poll shows the split: roughly <strong>60%</strong> of baseball fans like the idea of a salary cap and <strong>50%</strong> support a floor, yet if games get canceled, <strong>~40%</strong> say they'll blame both sides, <strong>~33%</strong> blame the owners, and only <strong>~10%</strong> blame the players. Across baseball Twitter/X, skepticism leans sharply against ownership—fans want competitive balance, but they don't buy the owners' financial claims.</p>
+
+      <h2>The Salary Cap Fight: What's at Stake for 2027</h2>
+      <p>The fight comes down to one question: will Major League Baseball get a salary cap? Owners locked out the players at 12:01 AM ET on Dec. 2. The two sides met on Dec. 10 and Dec. 17 without touching core economics, and talks are paused until January. As of Dec. 24, the lockout is on Day 23.</p>
+
+      <figure class="cba-editorial-fig">
+        <picture>
+          <source srcset="assets/cba-ebbets-gates.webp" type="image/webp">
+          <img src="assets/cba-ebbets-gates.jpg" alt="Nostalgic golden-hour view of Ebbets Field's wrought-iron gates, closed with a chain and padlock" width="1400" height="788" loading="lazy" decoding="async">
+        </picture>
+        <figcaption>Locked gates &middot; Ebbets Field &middot; MLB lockout, offseason 2026–27</figcaption>
+      </figure>
+
+      <h2>The Proposal: $258.2M Cap, $180.2M Floor</h2>
+      <p>MLB proposes a <strong>$258.2 million hard cap and a $180.2 million floor starting in 2028</strong>, paired with:</p>
+      <ul>
+        <li>a <strong>50% revenue split</strong>, which the MLBPA says deductions push well below 50%;</li>
+        <li><strong>equal sharing of local media revenue</strong>;</li>
+        <li><strong>major cuts to amateur signing bonuses</strong>;</li>
+        <li><strong>NBA-style limits on contract length and value</strong>, plus an incumbent-team edge so small-market clubs can offer their own stars more than outside bidders (such as Detroit keeping Tarik Skubal instead of losing him to a big-market club).</li>
+      </ul>
+      <p>Using 2026 luxury-tax payrolls, MLB estimated that <strong>eight clubs</strong> would have to cut a combined <strong>$528 million</strong> to get under the cap (Dodgers, Mets, Yankees, Phillies, Blue Jays, Red Sox, Cubs, and Padres), while <strong>twelve clubs</strong> would have to add a combined <strong>$636 million</strong> to reach the floor.</p>
+      <p>The union's answer is no cap, a $300M luxury-tax threshold (up from $244M), and a $1.5M minimum salary. The red line is old: players struck over a proposed cap in 1994, and that World Series was never played.</p>
+
+      <h2>How the Other Leagues Do It</h2>
+      <div class="cba-tbl-scroll">
+        <table class="cba-cmp-tbl">
+          <thead>
+            <tr>
+              <th></th>
+              <th>NFL</th>
+              <th>NHL</th>
+              <th>NBA</th>
+              <th>MLB (today)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Cap type</td>
+              <td>Hard cap</td>
+              <td>Hard cap</td>
+              <td>Soft cap + tax + two aprons</td>
+              <td>No cap; tax above $244M</td>
+            </tr>
+            <tr>
+              <td>2026 cap</td>
+              <td>$301.2M</td>
+              <td>$104.0M (26–27)</td>
+              <td>$165.0M (26–27)</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>Floor</td>
+              <td>90% cash per club (multi-year); 95% league-wide</td>
+              <td>$76.9M</td>
+              <td>90% of cap ($148.5M)</td>
+              <td>None</td>
+            </tr>
+            <tr>
+              <td>Player share</td>
+              <td>Set by cap formula</td>
+              <td>50% of hockey revenue (escrow)</td>
+              <td>Negotiated revenue share</td>
+              <td>Negotiated; owners propose 50%</td>
+            </tr>
+            <tr>
+              <td>Revenue sharing</td>
+              <td>National TV split ~equally</td>
+              <td>Shared among clubs</td>
+              <td>Shared among clubs</td>
+              <td>48% of local media pooled</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>NFL:</strong> National TV money is split about equally, so every club starts from nearly the same base, and its cash floor stops owners from pocketing shared money.</li>
+        <li><strong>NHL:</strong> Players get 50% of hockey revenue, with escrow holdbacks keeping the split exact. That cap came only after the 2004–05 lockout wiped out a full season.</li>
+        <li><strong>NBA:</strong> Teams can exceed the cap to re-sign their own players ("Bird rights"), while luxury-tax aprons strip roster tools from top spenders and individual deals max out at 25%–35% of the cap.</li>
+      </ul>
+
+      <h2>What Could Work for MLB</h2>
+      <ol>
+        <li><strong>Pool the TV money, then make clubs spend it (NFL model).</strong> The union already agreed to pool local media revenue equally without a cap. Add an NFL-style floor, and low-spending clubs can't pocket shared money.</li>
+        <li><strong>Tie player pay to revenue growth (NHL model).</strong> A fixed share lets players ride the next national TV deal after 2028—though players dislike escrow and dispute how owners count revenue.</li>
+        <li><strong>Protect homegrown stars and phase it in (NBA model).</strong> MLB is already borrowing this: its incumbent-team edge works like Bird rights, and its contract limits mirror NBA max deals. A phased rollout (which MLB says it's open to discussing) avoids instant big-market fire sales.</li>
+      </ol>
+
+      <h2>The Realistic Endgame</h2>
+      <p>Reporting indicates owners are willing to miss games to get a cap, while the union sees a healthy sport. Kalshi traders give a hard cap a <strong>37%</strong> chance in the next CBA. History and the current stalemate point the same way: the union is unlikely to accept a hard cap without real pain, and it will probably take a <strong>shortened season</strong>, with missed paychecks on both sides, before the players seriously consider one.</p>
+
+      <h2>The Other Issues</h2>
+      <ul>
+        <li><strong>Salary Floor &amp; Local Media Revenue (Kalshi: floor 42%).</strong> The floor may be the union's best leverage, answering the fairness argument without a cap—the MLBPA has proposed a "competitive integrity tax" on clubs under $150M. The RSN collapse gives both sides reason to centralize local TV money, though owners have tied pooling to the cap.</li>
+        <li><strong>International Amateur Draft (Kalshi: 37%).</strong> MLB wants a 12-round international draft starting as early as fall 2027 with players signing a year older; the union rejected it Nov. 20. Meanwhile, the lockout has paused the Jan. 15 signing period, holding up over $200M for young Latin American players.</li>
+        <li><strong>Playoff Expansion (Kalshi: 21%).</strong> Kalshi defines this as more than 12 teams. MLB hasn't proposed adding teams—it pitched a best-of-seven Division Series (rejected by the union), and both sides want reseeding but disagree on how it works.</li>
+      </ul>
+
+      <h2>What to Watch Next</h2>
+      <p>Talks resume in January. Watch for the first bargaining session that actually puts core economics on the table, then Feb. 19 when spring training games are scheduled to begin, ahead of Opening Night (Mar. 24) and Opening Day (Mar. 25).</p>
+      </div>
+    </article>
       <article class="side-group">
         <h3>2. Local TV &amp; Media Pooling</h3>
         <div class="side-grid">

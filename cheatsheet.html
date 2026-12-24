@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
-<title>CTHL Cheat Sheet · 689 AL Player Profiles · CTHL 2027</title>
+<title>CTHL Cheat Sheet · AL Player Profiles · CTHL 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap">
@@ -599,7 +599,16 @@
     .cs-group-hdr { background: #111; color: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .cs-row { font-size: 9pt; padding: 1.5pt 2pt; }
   }
-</style>
+
+    .cthl-val-strip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 14px;padding:9px 12px;border-radius:8px;background:#f4f0e6;border:1px solid rgba(11,31,58,.12);font-family:var(--sans);font-size:13px;color:#0b1f3a}
+    .cthl-val-aav{display:inline-flex;align-items:baseline;gap:6px}
+    .cthl-val-lbl{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5a6573}
+    .cthl-val-aav strong{font-size:15px;font-weight:800;color:#0b1f3a}
+    .cthl-val-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;line-height:1.2}
+    .cthl-val-keeper{background:rgba(181,132,39,.15);color:#7b5608;border:1px solid rgba(181,132,39,.38)}
+    .cthl-val-sold{background:rgba(11,93,59,.12);color:#0b5d3b;border:1px solid rgba(11,93,59,.32)}
+    .cthl-val-taxi{background:rgba(11,31,58,.08);color:#23395d;border:1px solid rgba(11,31,58,.2)}
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -630,9 +639,9 @@
       <div>
         <p class="cs-eyebrow">Winter Reads &middot; Offseason 2026&ndash;27</p>
         <h1 class="cs-title">CTHL Cheat Sheet</h1>
-        <p class="cs-sub">All 689 active American League players by position. Tap any name to read his full offseason profile.</p>
+        <p class="cs-sub">All players in the player pool by position. Tap any name to read his full offseason profile.</p>
       </div>
-      <div class="cs-meta-stamp">689 Active AL &middot; Read-Only Offseason Guide</div>
+      <div class="cs-meta-stamp">Full Player Pool &middot; Read-Only Offseason Guide</div>
     </div>
   </section>
 
@@ -645,7 +654,7 @@
       <div id="csPosChips" class="cs-pos-chips" role="group" aria-label="Filter by position"></div>
       <label class="cs-fs-toggle"><input type="checkbox" id="csOnlyFS"> <span aria-hidden="true">&#9733;</span> Future Stars</label>
       <div class="cs-filter-right">
-        <span id="csCount" class="cs-count">689 of 689 players</span>
+        <span id="csCount" class="cs-count">Full player pool</span>
         <button id="csClear" type="button" class="cs-clear">Clear</button>
       </div>
     </div>
@@ -674,14 +683,15 @@
     </div>
   </div>
 
-  <!-- Static data only: no Firebase, no room reads/writes, read-only -->
-  <script src="data/seed-2027.js?v=2026.12.23-1"></script>
-  <script src="data/aav-2027.js?v=2026.12.23-1"></script>
-  <script src="data/writeups-2027.js?v=2026.12.23-1"></script>
-  <script src="data/bio-2027.js?v=2026.12.23-1"></script>
-  <script src="data/cards-2027.js?v=2026.12.23-1"></script>
-  <script src="data/future-stars-2027.js?v=2026.12.23-1"></script>
-  <script src="data/cheatsheet-core.js?v=2026.12.23-1"></script>
+  <!-- Read-only Winter Reads guide: seed defaults + read-only GET of live room picks (zero writes) -->
+  <script src="data/seed-2027.js?v=2026.12.24-1"></script>
+  <script src="data/aav-2027.js?v=2026.12.24-1"></script>
+  <script src="data/adp-2027.js?v=2026.12.24-1"></script>
+  <script src="data/writeups-2027.js?v=2026.12.24-1"></script>
+  <script src="data/bio-2027.js?v=2026.12.24-1"></script>
+  <script src="data/cards-2027.js?v=2026.12.24-1"></script>
+  <script src="data/future-stars-2027.js?v=2026.12.24-1"></script>
+  <script src="data/cheatsheet-core.js?v=2026.12.24-1"></script>
   <script>
   (function(){
     'use strict';
@@ -689,6 +699,8 @@
     const esc = CS.escHtml;
     const keeperSet = CS.keeperIdSet(typeof SEED2026 !== 'undefined' ? SEED2026 : null);
     const keeperInfo = CS.keeperInfoMap(typeof SEED2026 !== 'undefined' ? SEED2026 : null);
+    let pickInfo = CS.pickInfoMap((typeof SEED2026 !== 'undefined' && SEED2026.picks) || [], (typeof SEED2026 !== 'undefined' && SEED2026.taxi) || []);
+    const ROOM_DB = 'https://cthl-draft-room-default-rtdb.firebaseio.com/drafts/cthl-2027-draft-7dc86b95ad994b0e2663b4d963bd8551';
     const pool = CS.buildPool({
       players: (typeof SEED2026 !== 'undefined' && SEED2026.players) || [],
       writeups: typeof WRITEUPS2027 !== 'undefined' ? WRITEUPS2027 : {},
@@ -827,7 +839,8 @@
       const rawText = (wu.textLong && wu.textLong.trim()) ? wu.textLong : (wu.text || '');
       const paras = rawText.split(/\n\n+/).filter(Boolean).map(p => '<p>' + esc(p) + '</p>').join('');
 
-      $mBody.innerHTML = stats2026HTML(item) + '<div class="cs-profile-text">' + paras + '</div>';
+      const valStrip = CS.valueStripHTML(id, { aav: (typeof AAV_2027 !== 'undefined' ? AAV_2027 : {}), keeperSet, pickMap: pickInfo });
+      $mBody.innerHTML = valStrip + stats2026HTML(item) + '<div class="cs-profile-text">' + paras + '</div>';
       $mBody.scrollTop = 0;
 
       const idx = flatVisible.findIndex(x => x.id === id);
@@ -920,6 +933,21 @@
       if(hm && byId.has(hm[1])) openProfile(hm[1], false);
       else if(!hm) closeProfile();
     });
+
+    // Read-only GET of live room picks/taxi for post-draft owner & $ updates (zero writes; falls back silently to SEED2026.picks)
+    if(typeof fetch === 'function'){
+      Promise.all([
+        fetch(ROOM_DB + '/picks.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
+        fetch(ROOM_DB + '/taxi.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)
+      ]).then(([livePicks, liveTaxi]) => {
+        const pArr = Array.isArray(livePicks) ? livePicks : (livePicks && typeof livePicks === 'object' ? Object.values(livePicks) : null);
+        const tArr = Array.isArray(liveTaxi) ? liveTaxi : (liveTaxi && typeof liveTaxi === 'object' ? Object.values(liveTaxi) : []);
+        if(pArr && pArr.length){
+          pickInfo = CS.pickInfoMap(pArr, tArr);
+          if(activeId && !$backdrop.hidden) openProfile(activeId, false);
+        }
+      }).catch(() => {});
+    }
   })();
   </script>
 </body>

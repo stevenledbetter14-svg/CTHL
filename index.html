@@ -1344,6 +1344,222 @@ if (/[?&](room|mode|view)=/.test(location.search)) location.replace("app.html" +
     .stub-front { width: 222px; }
     .medallion-svg { width: 214px; }
   }
+
+  /* ================= KALSHI PREDICTION-MARKET HERO (v3, Dec 24 2026) ================= */
+  .section-pulse {
+    background: #0a0c0e;
+    color: #f3f5f7;
+    padding: 56px 24px 60px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .pulse-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  .pulse-kicker-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-bottom: 14px;
+  }
+  .pulse-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Barlow Condensed', system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #00d285;
+  }
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #00d285;
+    box-shadow: 0 0 8px rgba(0, 210, 133, 0.7);
+  }
+  .pulse-credit {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #9ba5b0;
+    letter-spacing: 0.03em;
+  }
+  .pulse-title {
+    margin: 0 0 12px;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(28px, 3.8vw, 44px);
+    line-height: 1.12;
+    font-weight: 700;
+    color: #ffffff;
+    max-width: 24ch;
+  }
+  .pulse-lede {
+    margin: 0 0 28px;
+    font-size: 16.5px;
+    line-height: 1.58;
+    color: #b8c1cb;
+    max-width: 68ch;
+  }
+  .kalshi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .kalshi-subhead {
+    margin: 26px 0 12px;
+    font-family: 'Barlow Condensed', system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #8b96a3;
+  }
+  .kalshi-card {
+    background: #131619;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 16px;
+    padding: 18px 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+  }
+  .kalshi-card-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .kalshi-ico {
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(145deg, #5752d6 0%, #2d2a8c 100%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(45, 42, 140, 0.35);
+  }
+  .kalshi-q {
+    margin: 0;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 16px;
+    line-height: 1.32;
+    font-weight: 700;
+    color: #f4f6f8;
+  }
+  .kalshi-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .kalshi-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .kalshi-bar-col {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .kalshi-lbl {
+    font-size: 14px;
+    font-weight: 500;
+    color: #e6ebf0;
+    line-height: 1;
+  }
+  .kalshi-track {
+    width: 100%;
+    height: 3px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+  }
+  .kalshi-fill-yes {
+    height: 100%;
+    border-radius: 999px;
+    background: #00d285;
+  }
+  .kalshi-fill-no {
+    height: 100%;
+    border-radius: 999px;
+    background: #ef4e5b;
+  }
+  .kalshi-pct {
+    flex: 0 0 auto;
+    min-width: 64px;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 14.5px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .kalshi-pct-yes {
+    color: #00d285;
+    background: rgba(0, 210, 133, 0.10);
+    border: 1px solid rgba(0, 210, 133, 0.45);
+  }
+  .kalshi-pct-no {
+    color: #ef4e5b;
+    background: rgba(239, 78, 91, 0.10);
+    border: 1px solid rgba(239, 78, 91, 0.45);
+  }
+  .sentiment-box {
+    margin-top: 24px;
+    background: #131619;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-left: 3px solid #d4a64a;
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .sentiment-kicker {
+    margin: 0 0 6px;
+    font-family: 'Barlow Condensed', system-ui, sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: #e4bc69;
+  }
+  .sentiment-box p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.58;
+    color: #d6dde5;
+  }
+  .sentiment-box strong {
+    color: #ffffff;
+  }
+  .pulse-cta {
+    margin-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+  @media (max-width: 760px) {
+    .section-pulse { padding: 38px 16px 44px; }
+    .kalshi-grid { grid-template-columns: 1fr; gap: 12px; }
+    .kalshi-card { padding: 15px 14px 14px; }
+    .kalshi-q { font-size: 15px; }
+    .kalshi-pct { min-width: 58px; height: 32px; font-size: 13.5px; }
+  }
+
+  #reads .editorial-intro { grid-template-columns: 1fr; }
 </style>
 </head>
 <body>
@@ -1585,24 +1801,174 @@ if (/[?&](room|mode|view)=/.test(location.search)) location.replace("app.html" +
       </div>
     </section>
 
+
+    <section class="section-pulse" id="lockout-pulse" aria-labelledby="pulse-title">
+      <div class="pulse-inner">
+        <div class="pulse-kicker-row">
+          <span class="pulse-pill"><span class="pulse-dot" aria-hidden="true"></span>LOCKOUT PULSE &middot; DAY 23</span>
+          <span class="pulse-credit">Kalshi &middot; As of Dec 24, 2026</span>
+        </div>
+        <h2 id="pulse-title" class="pulse-title">Will we have baseball in 2027—and when does it start?</h2>
+        <p class="pulse-lede">Before you dig into the CBA fight, start with the question every owner is asking. The prediction markets are pricing the odds in real time, and fans are already picking sides.</p>
+
+        <div class="kalshi-grid">
+          <article class="kalshi-card">
+            <div class="kalshi-card-head">
+              <div class="kalshi-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6.8 6.4c1.9 2.2 1.9 9 0 11.2"/><path d="M17.2 6.4c-1.9 2.2-1.9 9 0 11.2"/></svg></div>
+              <h3 class="kalshi-q">Will there be a Pro Baseball champion in the 2027 season?</h3>
+            </div>
+            <div class="kalshi-rows">
+              <div class="kalshi-row">
+                <div class="kalshi-bar-col">
+                  <span class="kalshi-lbl">Yes</span>
+                  <div class="kalshi-track"><div class="kalshi-fill-yes" style="width:71%"></div></div>
+                </div>
+                <span class="kalshi-pct kalshi-pct-yes">71%</span>
+              </div>
+              <div class="kalshi-row">
+                <div class="kalshi-bar-col">
+                  <span class="kalshi-lbl">No</span>
+                  <div class="kalshi-track"><div class="kalshi-fill-no" style="width:30%"></div></div>
+                </div>
+                <span class="kalshi-pct kalshi-pct-no">30%</span>
+              </div>
+            </div>
+          </article>
+          <article class="kalshi-card">
+            <div class="kalshi-card-head">
+              <div class="kalshi-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6.8 6.4c1.9 2.2 1.9 9 0 11.2"/><path d="M17.2 6.4c-1.9 2.2-1.9 9 0 11.2"/></svg></div>
+              <h3 class="kalshi-q">Will Opening Day start before March 25, 2027?</h3>
+            </div>
+            <div class="kalshi-rows">
+              <div class="kalshi-row">
+                <div class="kalshi-bar-col">
+                  <span class="kalshi-lbl">Yes</span>
+                  <div class="kalshi-track"><div class="kalshi-fill-yes" style="width:15%"></div></div>
+                </div>
+                <span class="kalshi-pct kalshi-pct-yes">15%</span>
+              </div>
+              <div class="kalshi-row">
+                <div class="kalshi-bar-col">
+                  <span class="kalshi-lbl">No</span>
+                  <div class="kalshi-track"><div class="kalshi-fill-no" style="width:85%"></div></div>
+                </div>
+                <span class="kalshi-pct kalshi-pct-no">85%</span>
+              </div>
+            </div>
+          </article>
+          <article class="kalshi-card">
+            <div class="kalshi-card-head">
+              <div class="kalshi-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6.8 6.4c1.9 2.2 1.9 9 0 11.2"/><path d="M17.2 6.4c-1.9 2.2-1.9 9 0 11.2"/></svg></div>
+              <h3 class="kalshi-q">Will Opening Day start before May 31, 2027?</h3>
+            </div>
+            <div class="kalshi-rows">
+              <div class="kalshi-row">
+                <div class="kalshi-bar-col">
+                  <span class="kalshi-lbl">Yes</span>
+                  <div class="kalshi-track"><div class="kalshi-fill-yes" style="width:45%"></div></div>
+                </div>
+                <span class="kalshi-pct kalshi-pct-yes">45%</span>
+              </div>
+              <div class="kalshi-row">
+                <div class="kalshi-bar-col">
+                  <span class="kalshi-lbl">No</span>
+                  <div class="kalshi-track"><div class="kalshi-fill-no" style="width:55%"></div></div>
+                </div>
+                <span class="kalshi-pct kalshi-pct-no">55%</span>
+              </div>
+            </div>
+          </article>
+          <article class="kalshi-card">
+            <div class="kalshi-card-head">
+              <div class="kalshi-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6.8 6.4c1.9 2.2 1.9 9 0 11.2"/><path d="M17.2 6.4c-1.9 2.2-1.9 9 0 11.2"/></svg></div>
+              <h3 class="kalshi-q">Will the 2027 season play a full 162-game schedule (&gt;2,425 games)?</h3>
+            </div>
+            <div class="kalshi-rows">
+              <div class="kalshi-row">
+                <div class="kalshi-bar-col">
+                  <span class="kalshi-lbl">Yes</span>
+                  <div class="kalshi-track"><div class="kalshi-fill-yes" style="width:25%"></div></div>
+                </div>
+                <span class="kalshi-pct kalshi-pct-yes">25%</span>
+              </div>
+              <div class="kalshi-row">
+                <div class="kalshi-bar-col">
+                  <span class="kalshi-lbl">No</span>
+                  <div class="kalshi-track"><div class="kalshi-fill-no" style="width:75%"></div></div>
+                </div>
+                <span class="kalshi-pct kalshi-pct-no">75%</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="kalshi-subhead">New CBA Terms</p>
+        <div class="kalshi-grid">
+          <article class="kalshi-card">
+            <div class="kalshi-card-head">
+              <div class="kalshi-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6.8 6.4c1.9 2.2 1.9 9 0 11.2"/><path d="M17.2 6.4c-1.9 2.2-1.9 9 0 11.2"/></svg></div>
+              <h3 class="kalshi-q">Hard salary cap in the new CBA?</h3>
+            </div>
+            <div class="kalshi-rows">
+              <div class="kalshi-row">
+                <div class="kalshi-bar-col">
+                  <span class="kalshi-lbl">Yes</span>
+                  <div class="kalshi-track"><div class="kalshi-fill-yes" style="width:37%"></div></div>
+                </div>
+                <span class="kalshi-pct kalshi-pct-yes">37%</span>
+              </div>
+              <div class="kalshi-row">
+                <div class="kalshi-bar-col">
+                  <span class="kalshi-lbl">No</span>
+                  <div class="kalshi-track"><div class="kalshi-fill-no" style="width:63%"></div></div>
+                </div>
+                <span class="kalshi-pct kalshi-pct-no">63%</span>
+              </div>
+            </div>
+          </article>
+          <article class="kalshi-card">
+            <div class="kalshi-card-head">
+              <div class="kalshi-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6.8 6.4c1.9 2.2 1.9 9 0 11.2"/><path d="M17.2 6.4c-1.9 2.2-1.9 9 0 11.2"/></svg></div>
+              <h3 class="kalshi-q">Salary floor in the new CBA?</h3>
+            </div>
+            <div class="kalshi-rows">
+              <div class="kalshi-row">
+                <div class="kalshi-bar-col">
+                  <span class="kalshi-lbl">Yes</span>
+                  <div class="kalshi-track"><div class="kalshi-fill-yes" style="width:42%"></div></div>
+                </div>
+                <span class="kalshi-pct kalshi-pct-yes">42%</span>
+              </div>
+              <div class="kalshi-row">
+                <div class="kalshi-bar-col">
+                  <span class="kalshi-lbl">No</span>
+                  <div class="kalshi-track"><div class="kalshi-fill-no" style="width:58%"></div></div>
+                </div>
+                <span class="kalshi-pct kalshi-pct-no">58%</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="sentiment-box">
+          <p class="sentiment-kicker">Public Sentiment Pulse &middot; As of Dec 24, 2026</p>
+          <p>Fans want competitive balance—a Dec. 15 AP/Ipsos poll found roughly <strong>60%</strong> favor a salary cap and <strong>50%</strong> favor a floor—yet if games are lost, <strong>~40%</strong> blame both sides, <strong>~33%</strong> blame the owners, and only <strong>~10%</strong> blame the players. Online, fan skepticism runs heavily against ownership.</p>
+        </div>
+
+        <div class="pulse-cta">
+          <a class="btn-primary" href="cba.html">Read the CBA Analysis <span aria-hidden="true">&#8594;</span></a>
+        </div>
+      </div>
+    </section>
+
     <section class="section section-cream" id="reads" aria-labelledby="reads-title">
       <div class="inner">
         <div class="editorial-intro">
           <div>
             <p class="eyebrow">League Documents &amp; Offseason Prep</p>
             <h2 id="reads-title" class="section-title">Winter reads &amp; printable PDFs</h2>
-            <p class="section-lede">Before the auction gavel drops: four winter reads — the 689 player profiles in the CTHL Cheat Sheet, the 2027 MLB CBA lockout analysis, and the AL Team Outlooks — plus the printable Draft List and Keeper List PDFs.</p>
+            <p class="section-lede">Before the auction gavel drops: four winter reads — the player profiles for all players in the player pool in the CTHL Cheat Sheet, the 2027 MLB CBA lockout analysis, the AL Team Outlooks, and Future Stars — plus the printable Draft List and Keeper List PDFs.</p>
           </div>
-          <figure class="photo-frame">
-            <picture>
-              <source srcset="assets/eutaw-iron-gates.webp" type="image/webp">
-              <img src="assets/eutaw-iron-gates.jpg" alt="Brick archway and ornate wrought-iron baseball gates along Eutaw Street at Camden Yards" width="1200" height="800" loading="lazy" decoding="async">
-            </picture>
-            <figcaption>
-              <span>Eutaw Street · Baltimore</span>
-              <span>Offseason 2026–27</span>
-            </figcaption>
-          </figure>
         </div>
 
         <h3 class="reads-subhead"><span class="reads-subhead-kicker">Winter Reads</span></h3>
@@ -1610,20 +1976,20 @@ if (/[?&](room|mode|view)=/.test(location.search)) location.replace("app.html" +
           <article class="read-card winter-card feature-card">
             <div class="read-meta">
               <span class="badge">Winter Read</span>
-              <p class="mono-date">689 players</p>
+              <p class="mono-date">Full player pool</p>
             </div>
-            <h3>689 Player Write-Ups</h3>
-            <p class="k-stat">All 689 active American League players now have a long-form offseason profile, written like a page from a fantasy baseball magazine: how he got here, how 2025 and 2026 went, his health, and where he fits in 2027. Open the Cheat Sheet, find any player by position, and tap his name to read the full profile.</p>
+            <h3>Full Player Pool Write-Ups</h3>
+            <p class="k-stat">All players in the player pool now have a long-form offseason profile, written like a page from a fantasy baseball magazine: how he got here, how 2025 and 2026 went, his health, and where he fits in 2027. Open the Cheat Sheet, find any player by position, and tap his name to read the full profile.</p>
             <a class="pdf-btn" href="cheatsheet.html">Open the Cheat Sheet &#8594;</a>
           </article>
 
           <article class="read-card winter-card">
             <div class="read-meta">
               <span class="badge">Winter Read</span>
-              <p class="mono-date">As of Dec 18, 2026</p>
+              <p class="mono-date">As of Dec 24, 2026</p>
             </div>
             <h3>2027 MLB CBA Lockout Analysis</h3>
-            <p class="k-stat">MLB owners locked out the players on December 2, 2026, and the last bargaining session of the year ended December 17 with no next date set. The full article breaks down the five core issues — salary cap, floor and revenue split; local TV and media pooling; player pay, free agency and contract rules; the draft and international amateurs; and the schedule and playoffs — with the owners' side and the MLBPA's side by side, and looks at what a long stalemate could mean for spring training and our Draft Day.</p>
+            <p class="k-stat">Day 23 of the lockout: Kalshi prediction-market odds on a 2027 season and Opening Day, AP/Ipsos public sentiment polling, the $258.2M cap and $180.2M floor fight, how the NFL, NHL, and NBA handle caps and revenue sharing, and what to watch when talks resume in January.</p>
             <a class="pdf-btn" href="cba.html">Read the CBA article &#8594;</a>
           </article>
 
@@ -1653,7 +2019,7 @@ if (/[?&](room|mode|view)=/.test(location.search)) location.replace("app.html" +
           <article class="read-card">
             <div class="read-meta">
               <span class="badge">PDF</span>
-              <p class="mono-date">Dec 18, 2026</p>
+              <p class="mono-date">Dec 24, 2026</p>
             </div>
             <h3>2027 Draft List</h3>
             <p class="k-stat">Printable AL-only draft board for offseason prep and Draft Day table work.</p>
@@ -1688,9 +2054,9 @@ if (/[?&](room|mode|view)=/.test(location.search)) location.replace("app.html" +
 
     <section class="section section-navy" id="cba" aria-labelledby="cba-title">
       <div class="inner">
-        <p class="eyebrow">CBA status · as of Dec 18, 2026</p>
+        <p class="eyebrow">CBA status · as of Dec 24, 2026</p>
         <h2 id="cba-title" class="section-title">MLB CBA lockout analysis</h2>
-        <p class="section-lede cba-snapshot">MLB owners locked out the players at 12:01 AM ET on Dec. 2, 2026. The Dec. 17 talks, the last bargaining session of 2026, lasted about an hour, never touched core economics, and ended with no next date set. Spring camps (Feb. 9) and Opening Day (March 24, 2027) are still on the books.</p>
+        <p class="section-lede cba-snapshot">Day 23 of the lockout: MLB owners locked out the players at 12:01 AM ET on Dec. 2. The two sides met on Dec. 10 and Dec. 17 without touching core economics, and talks are paused until January. Spring training games are scheduled for Feb. 19, ahead of Opening Night (Mar. 24) and Opening Day (Mar. 25).</p>
 
         <figure class="cba-gates">
           <picture>

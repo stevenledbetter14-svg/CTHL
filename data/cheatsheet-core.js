@@ -1,4 +1,4 @@
-/* CTHL 2027 shared Cheat Sheet helper (used by cheatsheet.html and app.html) */
+/* CTHL 2027 shared Cheat Sheet & Draft List helper (used by cheatsheet.html, futures.html, and app.html) */
 (function(global){
   'use strict';
 
@@ -102,11 +102,42 @@
     return Number.isFinite(n) && n > 0 ? n : 0;
   }
 
+  /* 2026-12-24: NFBC 2027 Draft Champions ADP tiebreak for $0 / non-AAV players.
+     Tiebreak sort only — never displayed on screen or in PDFs. */
+  function adpVal(id, adpMap){
+    const map = adpMap || (typeof global.ADP_2027 !== 'undefined' ? global.ADP_2027 : null);
+    if(!map) return Infinity;
+    const n = Number(map[String(id)]);
+    return Number.isFinite(n) && n > 0 ? n : Infinity;
+  }
+
+  function comparePlayers(a, b, opts){
+    const aavMap = (opts && opts.aav) || (typeof global.AAV_2027 !== 'undefined' ? global.AAV_2027 : {});
+    const keeperSet = (opts && opts.keeperSet) || new Set();
+    const adpMap = (opts && opts.adp) || (typeof global.ADP_2027 !== 'undefined' ? global.ADP_2027 : {});
+    const aavA = (a && typeof a.aav === 'number') ? a.aav : displayAav(String(a && a.id), aavMap, keeperSet);
+    const aavB = (b && typeof b.aav === 'number') ? b.aav : displayAav(String(b && b.id), aavMap, keeperSet);
+    const ha = aavA > 0 ? 1 : 0;
+    const hb = aavB > 0 ? 1 : 0;
+    if(ha !== hb) return hb - ha;
+    if(ha && aavB !== aavA) return aavB - aavA;
+    // Both $0 / non-AAV: NFBC 2027 DC ADP ascending, then alphabetical by last name
+    const adpA = (a && typeof a.adp === 'number') ? a.adp : adpVal(a && a.id, adpMap);
+    const adpB = (b && typeof b.adp === 'number') ? b.adp : adpVal(b && b.id, adpMap);
+    if(adpA !== adpB) return adpA - adpB;
+    const lkA = (a && a.lk != null) ? a.lk : lastKey(a && a.name);
+    const lkB = (b && b.lk != null) ? b.lk : lastKey(b && b.name);
+    const c = lkA.localeCompare(lkB);
+    if(c !== 0) return c;
+    return String((a && a.name) || '').localeCompare(String((b && b.name) || ''));
+  }
+
   function buildPool(opts){
     const players = (opts && opts.players) || [];
     const writeups = (opts && opts.writeups) || {};
     const aavMap = (opts && opts.aav) || {};
     const keeperSet = (opts && opts.keeperSet) || new Set();
+    const adpMap = (opts && opts.adp) || (typeof global.ADP_2027 !== 'undefined' ? global.ADP_2027 : {});
 
     const byId = new Map();
     for(const p of players) byId.set(String(p.id), p);
@@ -130,6 +161,7 @@
         otherElig: otherElig(p),
         displayElig: displayElig(p),
         aav,
+        adp: adpVal(id, adpMap),
         lk: lastKey(p.name || ''),
         p
       };
@@ -137,15 +169,7 @@
       if(groups.has(pos)) groups.get(pos).push(item);
     }
 
-    const cmp = (a, b) => {
-      const ha = a.aav > 0 ? 1 : 0;
-      const hb = b.aav > 0 ? 1 : 0;
-      if(ha !== hb) return hb - ha;
-      if(ha && b.aav !== a.aav) return b.aav - a.aav;
-      const c = a.lk.localeCompare(b.lk);
-      if(c !== 0) return c;
-      return a.name.localeCompare(b.name);
-    };
+    const cmp = (a, b) => comparePlayers(a, b, { aav: aavMap, keeperSet, adp: adpMap });
 
     const orderedGroups = POS_GROUPS.map(g => {
       const list = groups.get(g.key) || [];
@@ -154,6 +178,61 @@
     });
 
     return { items, groups: orderedGroups, total: items.length };
+  }
+
+  /* 2026-12-24: Dynamic CTHL AAV + keeper / post-draft owner strip for long write-up views.
+     Drives from seed/live picks outside prose. */
+  function pickInfoMap(picks, taxi){
+    const m = new Map();
+    for(const pk of (picks || [])){
+      if(pk && pk.pid && pk.team){
+        m.set(String(pk.pid), {
+          pid: String(pk.pid),
+          team: String(pk.team),
+          abbr: ownerAbbr(String(pk.team)),
+          price: pk.price != null ? pk.price : 0,
+          keeper: !!pk.keeper,
+          taxi: !!pk.taxi
+        });
+      }
+    }
+    for(const tx of (taxi || [])){
+      if(tx && tx.pid && tx.team && !m.has(String(tx.pid))){
+        m.set(String(tx.pid), {
+          pid: String(tx.pid),
+          team: String(tx.team),
+          abbr: ownerAbbr(String(tx.team)),
+          price: 0,
+          keeper: false,
+          taxi: true
+        });
+      }
+    }
+    return m;
+  }
+
+  function valueStripHTML(id, opts){
+    const pid = String(id);
+    const aavMap = (opts && opts.aav) || (typeof global.AAV_2027 !== 'undefined' ? global.AAV_2027 : {});
+    const pickMap = (opts && opts.pickMap) || new Map();
+    const pk = pickMap.get(pid) || null;
+    const keeperSet = (opts && opts.keeperSet) || (pk && pk.keeper ? new Set([pid]) : new Set());
+    const aav = displayAav(pid, aavMap, keeperSet);
+    const aavTxt = aav > 0 ? ('$' + aav) : '—';
+    let statusHTML = '';
+    if(pk){
+      if(pk.keeper){
+        statusHTML = '<span class="cthl-val-badge cthl-val-keeper" title="Kept by ' + escHtml(pk.team) + ' for $' + escHtml(pk.price) + '">' + escHtml(keeperTagText(pk)) + '</span>';
+      } else if(pk.taxi){
+        statusHTML = '<span class="cthl-val-badge cthl-val-taxi">🚕 On ' + escHtml(pk.team) + "\'s taxi squad</span>";
+      } else {
+        statusHTML = '<span class="cthl-val-badge cthl-val-sold">Owned by ' + escHtml(pk.team) + ' — $' + escHtml(pk.price) + '</span>';
+      }
+    }
+    return '<div class="cthl-val-strip" data-pid="' + escHtml(pid) + '">'
+      + '<span class="cthl-val-aav"><span class="cthl-val-lbl">CTHL AAV</span> <strong>' + escHtml(aavTxt) + '</strong></span>'
+      + statusHTML
+      + '</div>';
   }
 
   function escHtml(s){
@@ -190,7 +269,11 @@
     keeperTagText,
     ownerAbbr,
     displayAav,
+    adpVal,
+    comparePlayers,
     buildPool,
+    pickInfoMap,
+    valueStripHTML,
     escHtml
   };
 })(typeof window !== 'undefined' ? window : globalThis);

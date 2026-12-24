@@ -1213,6 +1213,111 @@ const FUTURE_STARS_2027 = {
    },
    "intlLeague": null,
    "intl2026": null
+  },
+  "p344d7a8": {
+   "mlbam": 829398,
+   "ranks": {
+    "pipeline": null,
+    "wilson": null,
+    "law": null,
+    "br": null
+   },
+   "avg": null,
+   "displayRank": null,
+   "rookie2027": "Y",
+   "rookieBasis": {
+    "mlbAB": 0,
+    "mlbIP": 0.0,
+    "serviceDays": null,
+    "source": "MLB Stats API people/829398: no MLB debut; CARDS.s has minor league rows only",
+    "checked": "2026-12-24"
+   },
+   "intlLeague": null,
+   "intl2026": null
+  },
+  "p129da74": {
+   "mlbam": 695722,
+   "ranks": {
+    "pipeline": null,
+    "wilson": null,
+    "law": null,
+    "br": null
+   },
+   "avg": null,
+   "displayRank": null,
+   "rookie2027": "Y",
+   "rookieBasis": {
+    "mlbAB": 0,
+    "mlbIP": 0.0,
+    "serviceDays": null,
+    "source": "MLB Stats API people/695722: no MLB debut; CARDS.s has minor league rows only",
+    "checked": "2026-12-24"
+   },
+   "intlLeague": null,
+   "intl2026": null
+  },
+  "p2346c02": {
+   "mlbam": 825927,
+   "ranks": {
+    "pipeline": null,
+    "wilson": null,
+    "law": null,
+    "br": null
+   },
+   "avg": null,
+   "displayRank": null,
+   "rookie2027": "Y",
+   "rookieBasis": {
+    "mlbAB": 0,
+    "mlbIP": 0.0,
+    "serviceDays": null,
+    "source": "MLB Stats API people/825927: no MLB debut; CARDS.s has minor league rows only",
+    "checked": "2026-12-24"
+   },
+   "intlLeague": null,
+   "intl2026": null
+  },
+  "p164f049": {
+   "mlbam": 805127,
+   "ranks": {
+    "pipeline": null,
+    "wilson": null,
+    "law": null,
+    "br": null
+   },
+   "avg": null,
+   "displayRank": null,
+   "rookie2027": "Y",
+   "rookieBasis": {
+    "mlbAB": 0,
+    "mlbIP": 0.0,
+    "serviceDays": null,
+    "source": "MLB Stats API people/805127: no MLB debut; CARDS.s has minor league rows only",
+    "checked": "2026-12-24"
+   },
+   "intlLeague": null,
+   "intl2026": null
+  },
+  "p48b0944": {
+   "mlbam": 829769,
+   "ranks": {
+    "pipeline": null,
+    "wilson": null,
+    "law": null,
+    "br": null
+   },
+   "avg": null,
+   "displayRank": null,
+   "rookie2027": "Y",
+   "rookieBasis": {
+    "mlbAB": 0,
+    "mlbIP": 0.0,
+    "serviceDays": null,
+    "source": "MLB Stats API people/829769: no MLB debut; CARDS.s has minor league rows only",
+    "checked": "2026-12-24"
+   },
+   "intlLeague": null,
+   "intl2026": null
   }
  },
  "feature": {

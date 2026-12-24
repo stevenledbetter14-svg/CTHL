@@ -9,12 +9,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap">
 <style>
-@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.23-1') format('woff2')}
-@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.23-1') format('woff2')}
-@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.23-1') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.23-1') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.23-1') format('woff2')}
-@font-face{font-family:'Lobster Two';font-style:italic;font-weight:700;font-display:swap;src:url('data/fonts/LobsterTwo-BoldItalic.woff2?v=2026.12.23-1') format('woff2')}
+@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.24-1') format('woff2')}
+@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.24-1') format('woff2')}
+@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.24-1') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.24-1') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.24-1') format('woff2')}
+@font-face{font-family:'Lobster Two';font-style:italic;font-weight:700;font-display:swap;src:url('data/fonts/LobsterTwo-BoldItalic.woff2?v=2026.12.24-1') format('woff2')}
   :root {
     --navy: #0D1B2A;
     --navy-deep: #09131E;
@@ -713,7 +713,17 @@
 #view-futures .fs-photo,#view-futures .fs-headshot,#view-futures img.fs-face{display:none}
 #view-futures{margin:0;}
 @media(max-width:560px){ #view-futures{margin:0;padding:12px 10px 36px} }
-</style>
+
+    .cthl-val-strip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 14px;padding:9px 12px;border-radius:8px;background:#f4f0e6;border:1px solid rgba(11,31,58,.12);font-family:var(--sans);font-size:13px;color:#0b1f3a}
+    .cthl-val-aav{display:inline-flex;align-items:baseline;gap:6px}
+    .cthl-val-lbl{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5a6573}
+    .cthl-val-aav strong{font-size:15px;font-weight:800;color:#0b1f3a}
+    .cthl-val-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;line-height:1.2}
+    .cthl-val-keeper{background:rgba(181,132,39,.15);color:#7b5608;border:1px solid rgba(181,132,39,.38)}
+    .cthl-val-sold{background:rgba(11,93,59,.12);color:#0b5d3b;border:1px solid rgba(11,93,59,.32)}
+    .cthl-val-taxi{background:rgba(11,31,58,.08);color:#23395d;border:1px solid rgba(11,31,58,.2)}
+    .fs-entry .cthl-val-strip{margin:8px 0 4px}
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -849,18 +859,20 @@
 </div>
   </main>
 
-  <!-- Static data only: no Firebase, no room reads/writes, read-only -->
-  <script src="data/seed-2027.js?v=2026.12.23-1"></script>
-  <script src="data/cards-2027.js?v=2026.12.23-1"></script>
-  <script src="data/writeups-2027.js?v=2026.12.23-1"></script>
-  <script src="data/bio-2027.js?v=2026.12.23-1"></script>
-  <script src="data/logos.js?v=2026.12.23-1"></script>
-  <script src="data/future-stars-2027.js?v=2026.12.23-1"></script>
+  <!-- Read-only Winter Reads guide: seed defaults + read-only GET of live room picks (zero writes) -->
+  <script src="data/seed-2027.js?v=2026.12.24-1"></script>
+  <script src="data/aav-2027.js?v=2026.12.24-1"></script>
+  <script src="data/cheatsheet-core.js?v=2026.12.24-1"></script>
+  <script src="data/cards-2027.js?v=2026.12.24-1"></script>
+  <script src="data/writeups-2027.js?v=2026.12.24-1"></script>
+  <script src="data/bio-2027.js?v=2026.12.24-1"></script>
+  <script src="data/logos.js?v=2026.12.24-1"></script>
+  <script src="data/future-stars-2027.js?v=2026.12.24-1"></script>
   <script>
 const $ = id => document.getElementById(id);
 function cardEsc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
-/* Static page: no room, so no live draft tags. */
-const S = { players: (typeof SEED2026 !== 'undefined' && SEED2026.players) || [], picks: [], taxi: [] };
+/* Seed picks by default (shows keepers pre-draft) + read-only GET of live room picks/taxi post-draft (zero writes). */
+const S = { players: (typeof SEED2026 !== 'undefined' && SEED2026.players) || [], picks: (typeof SEED2026 !== 'undefined' && SEED2026.picks) ? SEED2026.picks.slice() : [], taxi: (typeof SEED2026 !== 'undefined' && SEED2026.taxi) ? SEED2026.taxi.slice() : [] };
 
 const NAMEPARTICLE=new Set(['de','del','de la','della','di','da','das','dos','la','las','los','van','von','der','den','st','st.','mac','mc','le']);
 function lastKey(name){
@@ -1064,6 +1076,7 @@ function fsEntryHTML(row, i){
     + '<div class="fs-id"><div class="fs-rankrow"><div class="fs-rk' + (nr ? ' unr' : '') + '"><b>' + cardEsc(rank) + '</b></div><span class="fs-rklab">' + lab + '</span></div>'
     + '<div class="fs-namerow"><div class="fs-name">' + cardEsc(p.name) + '</div>' + fsOwnHTML(p.id) + '</div>'
     + '<div class="fs-chips">' + chips + '</div>'
+    + (typeof CTHL_CS !== 'undefined' ? CTHL_CS.valueStripHTML(p.id, { aav: (typeof AAV_2027 !== 'undefined' ? AAV_2027 : {}), keeperSet: new Set((S.picks||[]).filter(x=>x&&x.keeper&&x.pid).map(x=>String(x.pid))), pickMap: CTHL_CS.pickInfoMap(S.picks, S.taxi) }) : '')
     + '</div></div>'
     + fsStatsHTML(p, meta)
     + fsWriteHTML(p.id)
@@ -1193,6 +1206,21 @@ window.addEventListener('resize', () => { clearTimeout(fsResizeT); fsResizeT = s
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => fsLayoutMasonry());
 
 renderFutureStars();
+if(typeof fetch === 'function'){
+  const ROOM_DB = 'https://cthl-draft-room-default-rtdb.firebaseio.com/drafts/cthl-2027-draft-7dc86b95ad994b0e2663b4d963bd8551';
+  Promise.all([
+    fetch(ROOM_DB + '/picks.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
+    fetch(ROOM_DB + '/taxi.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)
+  ]).then(([livePicks, liveTaxi]) => {
+    const pArr = Array.isArray(livePicks) ? livePicks : (livePicks && typeof livePicks === 'object' ? Object.values(livePicks) : null);
+    const tArr = Array.isArray(liveTaxi) ? liveTaxi : (liveTaxi && typeof liveTaxi === 'object' ? Object.values(liveTaxi) : []);
+    if(pArr && pArr.length){
+      S.picks = pArr;
+      S.taxi = tArr;
+      renderFutureStars();
+    }
+  }).catch(() => {});
+}
   </script>
 </body>
 </html>
