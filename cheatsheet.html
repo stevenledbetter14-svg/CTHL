@@ -636,6 +636,26 @@
   /* Dec 25 audible: club logo inside the vintage frame on the profile modal. */
   .cs-modal-photo-frame.cs-modal-logo-frame { display: flex; align-items: center; justify-content: center; padding: 8px; box-sizing: border-box; }
   .cs-modal-logo-frame img.cs-modal-photo { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
+
+  /* 2026-12-25: full laptop width, 3 columns on laptop, 2 on tablet, 1 on phone. */
+  @media (min-width: 720px) and (max-width: 1023px) {
+    .cs-main { max-width: none; padding: 14px 14px 48px; }
+    .cs-sheet { column-count: 2; column-gap: 12px; }
+  }
+  @media (min-width: 1024px) {
+    .cs-main { max-width: 1560px; padding: 14px 20px 48px; }
+    .cs-filter-bar { max-width: 1560px; padding-left: 20px; padding-right: 20px; }
+    .cs-sheet { column-count: 3; column-gap: 12px; }
+    .cs-row { gap: 4px; padding: 5px 2px; }
+    .cs-aav { flex-basis: 30px; }
+    .cs-name { font-size: 17px; white-space: nowrap; overflow-wrap: normal; font-family: "Barlow Condensed", "Arial Narrow", var(--sans); }
+    .cs-ktag { font-size: 10px; padding-left: 3px; padding-right: 3px; }
+    .cs-aav { font-size: 13px; }
+    .cs-meta { font-size: 11px; }
+  }
+  @media (min-width: 1360px) {
+    .cs-sheet { column-count: 4; column-gap: 12px; }
+  }
 </style>
 </head>
 <body>
@@ -722,15 +742,15 @@
   </div>
 
   <!-- Read-only Winter Reads guide: seed defaults + read-only GET of live room picks (zero writes) -->
-  <script src="data/seed-2027.js?v=2026.12.25-2"></script>
-  <script src="data/aav-2027.js?v=2026.12.25-2"></script>
-  <script src="data/adp-2027.js?v=2026.12.25-2"></script>
-  <script src="data/writeups-2027.js?v=2026.12.25-2"></script>
-  <script src="data/bio-2027.js?v=2026.12.25-2"></script>
-  <script src="data/cards-2027.js?v=2026.12.25-2"></script>
-  <script src="data/future-stars-2027.js?v=2026.12.25-2"></script>
-  <script src="data/cheatsheet-core.js?v=2026.12.25-2"></script>
-  <script src="data/logos.js?v=2026.12.25-2"></script>
+  <script src="data/seed-2027.js?v=2026.12.25-3"></script>
+  <script src="data/aav-2027.js?v=2026.12.25-3"></script>
+  <script src="data/adp-2027.js?v=2026.12.25-3"></script>
+  <script src="data/writeups-2027.js?v=2026.12.25-3"></script>
+  <script src="data/bio-2027.js?v=2026.12.25-3"></script>
+  <script src="data/cards-2027.js?v=2026.12.25-3"></script>
+  <script src="data/future-stars-2027.js?v=2026.12.25-3"></script>
+  <script src="data/cheatsheet-core.js?v=2026.12.25-3"></script>
+  <script src="data/logos.js?v=2026.12.25-3"></script>
     <script>
   (function(){
     'use strict';

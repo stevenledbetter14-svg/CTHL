@@ -1675,6 +1675,9 @@
   .sent-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #10b981, #34d399); }
   .sent-bar-pct { flex: 0 0 54px; text-align: right; font-size: 14px; font-weight: 800; color: #34d399; }
 
+  /* 2026-12-25: land below the sticky header when opened at cba.html#article. */
+  #article { scroll-margin-top: 84px; }
+  @media (max-width: 720px) { #article { scroll-margin-top: 112px; } }
 </style>
 </head>
 <body>

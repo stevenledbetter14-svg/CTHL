@@ -7,12 +7,12 @@
 <title>CTHL 2027</title>
 <style>
 /* Card-back faces only (2026-11-28). The rest of the app stays on --font. */
-@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.25-2') format('woff2')}
-@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.25-2') format('woff2')}
-@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.25-2') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.25-2') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.25-2') format('woff2')}
-@font-face{font-family:'Lobster Two';font-style:italic;font-weight:700;font-display:swap;src:url('data/fonts/LobsterTwo-BoldItalic.woff2?v=2026.12.25-2') format('woff2')}
+@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.25-3') format('woff2')}
+@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.25-3') format('woff2')}
+@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.25-3') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.25-3') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.25-3') format('woff2')}
+@font-face{font-family:'Lobster Two';font-style:italic;font-weight:700;font-display:swap;src:url('data/fonts/LobsterTwo-BoldItalic.woff2?v=2026.12.25-3') format('woff2')}
 :root{
   --bg:#f2f3f5; --panel:#ffffff; --panel2:#f4f6f8; --line:#d9dbde;
   --text:#232323; --dim:#757678; --accent:#004ace; --navy:#00259e; --link:#3787d9;
@@ -1368,6 +1368,34 @@ body:has(#view-money.active) .mc-page{overflow:visible!important}
 .cf-photo-frame.cf-logo-frame{display:flex;align-items:center;justify-content:center;padding:8px;box-sizing:border-box}
 .cf-photo-frame.cf-logo-frame img{width:100%;height:100%;object-fit:contain;object-position:center;display:block}
 .cf-photo-frame.cf-logo-frame .abbr{font-size:16px;font-weight:900;color:var(--navy)}
+
+/* 2026-12-25: Cheat Sheet 3 columns on laptop, 2 on tablet, 1 on phone; tight padding so the sheet uses the screen width. */
+@media(min-width:720px) and (max-width:1023px){
+  .txcs-grid{column-count:2;column-gap:12px;padding:10px 12px}
+}
+@media(min-width:1024px){
+  body:has(#view-cheatsheet.active) main{padding-left:8px;padding-right:8px}
+  #view-cheatsheet .card{padding:8px 10px}
+  .txcs-grid{column-count:3;column-gap:12px;column-rule:1px solid #ddd6c7;padding:8px 10px}
+  .txcs-row{gap:6px;padding:6px 4px}
+  .txcs-aav{flex:0 0 38px;font-size:15px}
+  .txcs-name{font-size:17px;white-space:nowrap;overflow-wrap:normal}
+  .txcs-tag{font-size:12px;padding:0 4px}
+  .txcs-meta{font-size:12.5px}
+}
+@media(min-width:1024px) and (max-width:1279px){
+  .txcs-name{font-family:'Barlow Condensed','Arial Narrow',var(--font);font-size:18px}
+  .txcs-row{gap:4px;padding-left:2px;padding-right:2px}
+  .txcs-aav{flex:0 0 30px;font-size:13px}
+  .txcs-tag{font-size:10px;padding:0 2px}
+  .txcs-meta{font-size:10.5px}
+}
+/* 2026-12-25: pull the top Standings table together so TOTAL POINTS sits next to the team name. */
+@media(min-width:761px){
+  .espn-st-tbl.espn-st-rank{width:auto;max-width:100%}
+  .espn-st-tbl.espn-st-rank .st-tm{padding-right:28px}
+  .espn-st-tbl.espn-st-rank .st-num{padding-left:14px;padding-right:14px}
+}
 </style>
 </head>
 <body>
@@ -1663,24 +1691,24 @@ body:has(#view-money.active) .mc-page{overflow:visible!important}
      club logos, card write-ups) lives in data/*.js: one plain script each, loaded in order
      before the app. Every ?v= below must equal APP_VER: bump them together on
      each deploy so a browser never runs new code on an old cached data file. -->
-<script src="data/seed-2027.js?v=2026.12.25-2"></script>
-<script src="data/aav-2027.js?v=2026.12.25-2"></script>
-<script src="data/adp-2027.js?v=2026.12.25-2"></script>
-<script src="data/cards-2027.js?v=2026.12.25-2"></script>
-<script src="data/keepers-2027.js?v=2026.12.25-2"></script>
-<script src="data/rotoid.js?v=2026.12.25-2"></script>
-<script src="data/logos.js?v=2026.12.25-2"></script>
-<script src="data/writeups-2027.js?v=2026.12.25-2"></script>
-<script src="data/bio-2027.js?v=2026.12.25-2"></script>
-<script src="data/prospects-2027.js?v=2026.12.25-2"></script>
-<script src="data/future-stars-2027.js?v=2026.12.25-2"></script>
-<script src="data/cheatsheet-core.js?v=2026.12.25-2"></script>
+<script src="data/seed-2027.js?v=2026.12.25-3"></script>
+<script src="data/aav-2027.js?v=2026.12.25-3"></script>
+<script src="data/adp-2027.js?v=2026.12.25-3"></script>
+<script src="data/cards-2027.js?v=2026.12.25-3"></script>
+<script src="data/keepers-2027.js?v=2026.12.25-3"></script>
+<script src="data/rotoid.js?v=2026.12.25-3"></script>
+<script src="data/logos.js?v=2026.12.25-3"></script>
+<script src="data/writeups-2027.js?v=2026.12.25-3"></script>
+<script src="data/bio-2027.js?v=2026.12.25-3"></script>
+<script src="data/prospects-2027.js?v=2026.12.25-3"></script>
+<script src="data/future-stars-2027.js?v=2026.12.25-3"></script>
+<script src="data/cheatsheet-core.js?v=2026.12.25-3"></script>
 <script>
 /* App build stamp (footer). Bump APP_VER on every deployed build: open pages
    fetch index.html now and then, and a different APP_VER shows the "New
    version" banner. Independent of SEED_VER, which is about the player pool.
    The data <script> tags above carry ?v=<APP_VER>: change them with it. */
-const APP_VER = '2026.12.25-2';
+const APP_VER = '2026.12.25-3';
 document.documentElement.style.setProperty('--card-tex', 'url("data/topps-cardboard-texture-2026-12-03.webp?v=' + APP_VER + '")');
 const APP_BUILT = '2026-12-25';
 /* Data-file guard (2026-11-16). If a data file is missing, failed to load or

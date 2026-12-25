@@ -1501,6 +1501,17 @@ if (/[?&](room|mode|view)=/.test(location.search)) location.replace("app.html" +
   .sent-bar-pct { flex: 0 0 54px; text-align: right; font-size: 14px; font-weight: 800; color: #34d399; }
 
 
+
+  /* 2026-12-25: World Series 2027 question is the centerpiece of the hero Kalshi card. */
+  .kalshi-card-hero .kalshi-q {
+    font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+    line-height: 1.15;
+    font-weight: 900;
+    letter-spacing: -0.01em;
+  }
+  @media (max-width: 760px) {
+    .kalshi-card-hero .kalshi-q { font-size: 1.7rem; }
+  }
 </style>
 </head>
 <body>
@@ -1594,33 +1605,6 @@ if (/[?&](room|mode|view)=/.test(location.search)) location.replace("app.html" +
         <div class="heritage-rule" aria-hidden="true"><span></span><i class="diamond"></i><span></span></div>
       </div>
     </section>
-
-    <section class="phone-showcase-band" aria-label="CTHL Draft App on Your Phone">
-      <div class="phone-showcase-inner">
-        <div class="phone-showcase-copy">
-          <p class="eyebrow">Draft Day Ready &middot; Mobile First</p>
-          <h2 class="phone-showcase-title">No Laptop, No Problem</h2>
-          <p class="phone-showcase-lead"><strong>No Laptop, No Problem</strong> — the draft app works on your phone, tablet, or iPad.</p>
-          <p class="phone-showcase-sub"><strong>No computer needed at draft. Draft from your phone.</strong> Every player card, live budget math, What If bid preview, Draft List, Cheat Sheet, and Taxi ticker fits right in your pocket.</p>
-          <div class="phone-showcase-cta">
-            <a class="btn-primary" href="app.html?room=cthl-2027-draft-7dc86b95ad994b0e2663b4d963bd8551">Open Live Draft Room <span aria-hidden="true">&#8594;</span></a>
-          </div>
-        </div>
-        <div class="phone-showcase-device">
-          <a class="phone-frame-link" href="app.html?room=cthl-2027-draft-7dc86b95ad994b0e2663b4d963bd8551" aria-label="Open the Live Draft Room" style="display:block;text-decoration:none;color:inherit">
-            <div class="phone-bezel">
-              <div class="phone-notch" aria-hidden="true"></div>
-              <picture class="phone-screen">
-                <source srcset="assets/app-mobile-preview.webp" type="image/webp">
-                <img src="assets/app-mobile-preview.jpg" alt="Live CTHL Draft App preview on a phone showing a player card with CTHL AAV, Now and What If budget columns, and 2026 stats" width="390" height="844" loading="lazy" decoding="async">
-              </picture>
-            </div>
-            <span class="phone-caption">Tap to open the Live Draft Room &#8599;</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
 
     <section class="section-pulse" id="lockout-pulse" aria-labelledby="pulse-title">
       <div class="pulse-inner">
@@ -1808,10 +1792,38 @@ if (/[?&](room|mode|view)=/.test(location.search)) location.replace("app.html" +
         </div>
 
         <div class="pulse-cta">
-          <a class="btn-primary" href="cba.html">Read the CBA Analysis <span aria-hidden="true">&#8594;</span></a>
+          <a class="btn-primary" href="cba.html#article">Read the CBA Analysis <span aria-hidden="true">&#8594;</span></a>
         </div>
       </div>
     </section>
+
+
+    <section class="phone-showcase-band" aria-label="CTHL Draft App on Your Phone">
+      <div class="phone-showcase-inner">
+        <div class="phone-showcase-copy">
+          <p class="eyebrow">Draft Day Ready &middot; Mobile First</p>
+          <h2 class="phone-showcase-title">No Laptop, No Problem</h2>
+          <p class="phone-showcase-lead"><strong>No Laptop, No Problem</strong> — the draft app works on your phone, tablet, or iPad.</p>
+          <p class="phone-showcase-sub"><strong>No computer needed at draft. Draft from your phone.</strong> Every player card, live budget math, What If bid preview, Draft List, Cheat Sheet, and Taxi ticker fits right in your pocket.</p>
+          <div class="phone-showcase-cta">
+            <a class="btn-primary" href="app.html?room=cthl-2027-draft-7dc86b95ad994b0e2663b4d963bd8551">Open Live Draft Room <span aria-hidden="true">&#8594;</span></a>
+          </div>
+        </div>
+        <div class="phone-showcase-device">
+          <a class="phone-frame-link" href="app.html?room=cthl-2027-draft-7dc86b95ad994b0e2663b4d963bd8551" aria-label="Open the Live Draft Room" style="display:block;text-decoration:none;color:inherit">
+            <div class="phone-bezel">
+              <div class="phone-notch" aria-hidden="true"></div>
+              <picture class="phone-screen">
+                <source srcset="assets/app-mobile-preview.webp" type="image/webp">
+                <img src="assets/app-mobile-preview.jpg" alt="Live CTHL Draft App preview on a phone showing a player card with CTHL AAV, Now and What If budget columns, and 2026 stats" width="390" height="844" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <span class="phone-caption">Tap to open the Live Draft Room &#8599;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
 
     <section class="section section-cream" id="reads" aria-labelledby="reads-title">
       <div class="inner">
@@ -1850,7 +1862,7 @@ if (/[?&](room|mode|view)=/.test(location.search)) location.replace("app.html" +
             </div>
             <h3>2027 MLB CBA Lockout Analysis</h3>
             <p class="k-stat">Day 23 of the lockout: Kalshi prediction-market odds on a 2027 season and Opening Day, AP/Ipsos public sentiment polling, the $258.2M cap and $180.2M floor fight, how the NFL, NHL, and NBA handle caps and revenue sharing, and what to watch when talks resume in January.</p>
-            <a class="pdf-btn" href="cba.html">Read the CBA article &#8594;</a>
+            <a class="pdf-btn" href="cba.html#article">Read the CBA article &#8594;</a>
           </article>
 
           <article class="read-card winter-card">
@@ -1993,7 +2005,7 @@ if (/[?&](room|mode|view)=/.test(location.search)) location.replace("app.html" +
         </div>
 
         <p class="cba-more">
-          <a class="btn-primary" href="cba.html">Read the full CBA article <span aria-hidden="true">&#8594;</span></a>
+          <a class="btn-primary" href="cba.html#article">Read the full CBA article <span aria-hidden="true">&#8594;</span></a>
         </p>
       </div>
     </section>
