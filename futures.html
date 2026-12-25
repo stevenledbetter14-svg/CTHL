@@ -710,7 +710,11 @@
   #view-futures .fs-fact dl{grid-template-columns:1fr;gap:2px}
   #view-futures .fs-fact dd{margin:0 0 6px}
 }
-#view-futures .fs-photo,#view-futures .fs-headshot,#view-futures img.fs-face{display:none}
+/* Dec 25 review: old headshot hide removed so MLBAM headshots show */
+#view-futures .fs-headshot,#view-futures img.fs-face{display:none}
+#view-futures .fs-photo-frame .fs-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+#view-futures .fs-head{display:flex;flex-direction:row;align-items:flex-start;gap:14px}
+#view-futures .fs-photo-frame{flex:0 0 auto}
 #view-futures{margin:0;}
 @media(max-width:560px){ #view-futures{margin:0;padding:12px 10px 36px} }
 

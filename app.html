@@ -3980,21 +3980,47 @@ function renderTeamSummary(){
   };
   const AVG=(h,ab)=>(ab?h/ab:0).toFixed(3).slice(1);
 
+  /* Dec 25 review: Team Summary active-lineup stats are 2027 Steamer (p27),
+     same source as the Projections tab (poolStat). Fall back to the 2026
+     fields only when a player has no 2027 projection. */
+  const tsP = (p,k) => {
+    const s = p && p.p27;
+    if(k==='AB'){
+      if(s && s.AB!=null) return +s.AB||0;
+      if(s && s.PA!=null) return +s.PA||0;
+      return (p && p.AB)||0;
+    }
+    if(k==='AVG'){
+      if(s && s.AVG!=null) return +s.AVG||0;
+      const ab=tsP(p,'AB'), h=tsP(p,'H');
+      return ab ? h/ab : 0;
+    }
+    if(k==='KBB'){
+      if(s && s.KBB!=null && isFinite(s.KBB)) return +s.KBB;
+      const so=tsP(p,'SO'), bb=tsP(p,'BB');
+      return bb ? so/bb : null;
+    }
+    if(s && s[k]!=null) return +s[k]||0;
+    return (p && p[k])||0;
+  };
+  const fmtAvg = v => (v||0).toFixed(3).replace(/^0/,'');
+  const fmtEra = v => (v||v===0) ? (+v).toFixed(2) : '—';
+
   function hitSec(groups, rows, withTot){
     const t={R:0,HR:0,RBI:0,SB:0,AB:0,H:0,$:0};
     const head='<div class="slot">Pos</div><div class="tspl">Player</div>'
       + num('$','div')+num('AB')+num('R')+num('HR')+num('RBI')+num('SB')+num('AVG');
     let body='';
     rows.forEach(({label,p,pid,slot,noClick})=>{
-      if(p){ t.R+=p.R||0;t.HR+=p.HR||0;t.RBI+=p.RBI||0;t.SB+=p.SB||0;t.AB+=p.AB||0;t.H+=p.H||0;t.$+=p.price||0; }
+      if(p){ t.R+=tsP(p,'R');t.HR+=tsP(p,'HR');t.RBI+=tsP(p,'RBI');t.SB+=tsP(p,'SB');t.AB+=tsP(p,'AB');t.H+=tsP(p,'H');t.$+=p.price||0; }
       body+=rowOpen(label,p,pid,slot,noClick)
-        + (p ? num('$'+p.price,'div')+num(p.AB)+num(p.R)+num(p.HR)+num(p.RBI)+num(p.SB)+num(AVG(p.H,p.AB))
+        + (p ? num('$'+p.price,'div')+num(tsP(p,'AB'))+num(tsP(p,'R'))+num(tsP(p,'HR'))+num(tsP(p,'RBI'))+num(tsP(p,'SB'))+num(fmtAvg(tsP(p,'AVG')))
              : num('','div')+num('')+num('')+num('')+num('')+num('')+num(''))
         + '</div>';
     });
     const tot = withTot ? '<div class="slot">TOT</div><div class="tspl"></div>'
       + num('$'+t.$,'div')+num(t.AB)+num(t.R)+num(t.HR)+num(t.RBI)+num(t.SB)
-      + num(AVG(t.H,t.AB)) : '';
+      + num(t.AB?fmtAvg(t.H/t.AB):'.000') : '';
     return sec('ts-hit',groups,head,body,tot);
   }
   function pitSec(groups, rows, withTot){
@@ -4003,10 +4029,14 @@ function renderTeamSummary(){
       + num('$/IP','div')+num('W')+num('SV')+num('K')+num('BB')+num('ERA')+num('K/BB');
     let body='';
     rows.forEach(({label,p,pid,slot,noClick})=>{
-      if(p){ t.W+=p.W||0;t.SV+=p.SV||0;t.IP+=p.IP||0;t.ER+=(p.ERA||0)*(p.IP||0)/9;t.SO+=p.SO||0;t.BB+=p.BB||0;t.$+=p.price||0; }
+      if(p){
+        const ip=tsP(p,'IP'), era=tsP(p,'ERA');
+        t.W+=tsP(p,'W');t.SV+=tsP(p,'SV');t.IP+=ip;t.ER+=era*ip/9;t.SO+=tsP(p,'SO');t.BB+=tsP(p,'BB');t.$+=p.price||0;
+      }
+      const kbb = p ? tsP(p,'KBB') : null;
       body+=rowOpen(label,p,pid,slot,noClick)
-        + (p ? num('$'+p.price+'/'+p.IP,'div')+num(p.W)+num(p.SV)+num(p.SO)+num(p.BB)
-               +num(p.ERA)+num(p.BB?(p.SO/p.BB).toFixed(2):'—')
+        + (p ? num('$'+p.price+'/'+tsP(p,'IP'),'div')+num(tsP(p,'W'))+num(tsP(p,'SV'))+num(tsP(p,'SO'))+num(tsP(p,'BB'))
+               +num(fmtEra(tsP(p,'ERA')))+num(kbb==null?'—':(+kbb).toFixed(2))
              : num('','div')+num('')+num('')+num('')+num('')+num('')+num(''))
         + '</div>';
     });
