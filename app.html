@@ -7,12 +7,12 @@
 <title>CTHL 2027</title>
 <style>
 /* Card-back faces only (2026-11-28). The rest of the app stays on --font. */
-@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.24-2') format('woff2')}
-@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.24-2') format('woff2')}
-@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.24-2') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.24-2') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.24-2') format('woff2')}
-@font-face{font-family:'Lobster Two';font-style:italic;font-weight:700;font-display:swap;src:url('data/fonts/LobsterTwo-BoldItalic.woff2?v=2026.12.24-2') format('woff2')}
+@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.25-1') format('woff2')}
+@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.25-1') format('woff2')}
+@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.25-1') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.25-1') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.25-1') format('woff2')}
+@font-face{font-family:'Lobster Two';font-style:italic;font-weight:700;font-display:swap;src:url('data/fonts/LobsterTwo-BoldItalic.woff2?v=2026.12.25-1') format('woff2')}
 :root{
   --bg:#f2f3f5; --panel:#ffffff; --panel2:#f4f6f8; --line:#d9dbde;
   --text:#232323; --dim:#757678; --accent:#004ace; --navy:#00259e; --link:#3787d9;
@@ -1126,6 +1126,243 @@ a{color:var(--link)}
   #view-team .ts-active .slot{font-size:12.5px;padding:4px 3px}
   #view-team .ts-active .tspl{gap:6px;padding:5px 6px}
 }
+
+/* ==================== DEC 25, 2026 UI UPGRADES ==================== */
+/* Bottom clearance for persistent ESPN BottomLine Taxi Score Bug */
+main{padding-bottom:84px}
+body.bl-collapsed main{padding-bottom:44px}
+#verStamp{padding-bottom:68px}
+body.bl-collapsed #verStamp{padding-bottom:36px}
+
+/* Item 1: .cf-bud NOW / italic WHAT IF columns */
+.cf-bud th.af-h{font-style:italic;color:var(--dim);padding-left:10px}
+.cf-bud td.af{font-style:italic;padding-left:10px;font-weight:700}
+.cf-bud tr.bl td.af{color:var(--green)}
+.cf-bud tr.mx td.af{color:var(--red)}
+.cf-bud tr.sp td.af{color:#444}
+.cf-bud td.af.none{color:#aaa;font-weight:400;font-style:normal}
+
+/* Item 9: Official MLBAM headshot on front player card */
+.cf-portrait-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0}
+.cf-photo-frame{flex:0 0 auto;width:72px;height:88px;border-radius:6px;overflow:hidden;border:2px solid #c9b996;background:linear-gradient(180deg,#f5f0e1 0%,#e4dcc6 100%);box-shadow:inset 0 0 0 1px rgba(28,47,98,.18),0 2px 6px rgba(0,0,0,.15);display:flex;align-items:flex-end;justify-content:center}
+.cf-front.fs .cf-photo-frame{border-color:#2a1a08;background:linear-gradient(180deg,#fff7df 0%,#e9cf8b 100%)}
+.cf-front.as .cf-photo-frame{border-color:#c8102e}
+.cf-photo{width:100%;height:100%;object-fit:cover;object-position:50% 15%;display:block}
+.cf-portrait-row .cf-aavrow{flex:1 1 auto;justify-content:flex-end}
+.cf-portrait-row .pc-aavbox{padding:4px 10px}
+.cf-portrait-row .pc-aavbox .v{font-size:21px}
+
+/* Item 3: Full-width, zoomed-in Draft List */
+.dlcard{max-width:none;width:100%}
+.dlname{font-size:28px}
+.dlcount{font-size:15.5px;margin-bottom:14px}
+.dlsec{font-size:19px;margin-bottom:18px}
+.dlhead,.dlcols{column-gap:18px}
+.dlhead{padding:5px 2px}
+.dlrow{padding-top:6px}
+.dlrow .dlnm{font-size:18.5px;padding-bottom:3px}
+.dlm{flex:0 0 42px}
+.dlown{flex:0 0 100px}
+.dlrow .dlm{font-size:15.5px;padding-bottom:3px}
+.dlrow .dlown{font-size:14.5px;padding-bottom:3px}
+.dlhc .dlm,.dlhc .dlown{font-size:13.5px}
+@media(max-width:760px){
+  .dlname{font-size:22px}
+  .dlsec{font-size:16px}
+  .dlrow .dlnm{font-size:15.5px}
+  .dlm{flex:0 0 34px}
+  .dlown{flex:0 0 76px}
+  .dlrow .dlm,.dlrow .dlown{font-size:13px}
+}
+@media(max-width:400px){
+  .dlown{flex:0 0 58px;font-size:11.5px}
+  .dlm{flex:0 0 28px}
+  .dlrow .dlnm,.dlname{font-size:14.5px}
+}
+
+/* Item 4: Full-width, zoomed-in Cheat Sheet + MLB Club Logo Buttons + 1987 Topps Future Stars Button */
+.txcs-wrap{max-width:none;width:100%}
+.txcs-title-row h3{font-size:22px}
+.txcs-counts{font-size:15px}
+.txcs-teams{margin-bottom:10px;gap:6px}
+.txcs-teams .txcs-tbtn{padding:5px 8px;border:1.5px solid #c5bca9;border-radius:6px;transition:transform .1s,box-shadow .1s}
+.txcs-teams .txcs-tbtn img{height:30px}
+.txcs-teams .txcs-tbtn.active{border-color:var(--navy);box-shadow:0 0 0 2px var(--navy);background:#eef3ff}
+.txcs-teams .txcs-tbtn.active .dlab{background:var(--navy);color:#fff}
+.txcs-bar{gap:10px;padding:12px 14px;margin-bottom:14px}
+.txcs-chips{gap:6px}
+.txcs-chip{padding:9px 15px;font-size:16px;font-weight:800;border-radius:6px;border-width:1.5px}
+.txcs-hide.txcs-hide-lg{font-size:16px;padding:9px 14px;background:#fff;border:1.5px solid #c5bca9;border-radius:6px;margin-left:auto}
+.txcs-hide.txcs-hide-lg input{width:18px;height:18px;accent-color:var(--navy)}
+.txcs-fs-btn{
+  display:inline-flex;align-items:center;gap:6px;cursor:pointer;
+  padding:7px 16px;border-radius:7px;
+  border:2.5px solid #2a1a08;
+  background:linear-gradient(180deg,#0c4da2 0%,#083270 100%);
+  box-shadow:0 2px 0 #2a1a08;
+  transition:transform .1s,box-shadow .1s,filter .12s;
+  white-space:nowrap;
+}
+.txcs-fs-btn .fs-btxt{
+  font-family:'Lobster Two','Segoe Script','Brush Script MT',cursive;
+  font-style:italic;font-weight:700;font-size:21px;line-height:1;letter-spacing:.3px;
+  background:linear-gradient(90deg,#3ee0c5 0%,#7be65a 28%,#ffe047 55%,#ff9330 80%,#ff473e 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(1px 1px 0 #2a1a08);
+}
+.txcs-fs-btn .fs-bstar{
+  font-size:20px;line-height:1;color:#ffd23a;
+  text-shadow:1px 1px 0 #c8102e,-1px -1px 0 #2a1a08;
+}
+.txcs-fs-btn:hover{filter:brightness(1.08)}
+.txcs-fs-btn.on{
+  background:linear-gradient(180deg,#c8102e 0%,#8f0b20 100%);
+  border-color:#ffd23a;
+  box-shadow:0 0 0 2px #2a1a08,0 2px 8px rgba(200,16,46,.38);
+  transform:translateY(-1px);
+}
+.txcs-grid{column-count:2;column-gap:34px;padding:14px 20px}
+.txcs-hdr{font-size:16px;padding:5px 10px;margin:12px 0 4px}
+.txcs-hdr span:last-child{font-size:13px}
+.txcs-row{padding:7px 6px;min-height:42px;gap:10px}
+.txcs-aav{flex:0 0 46px;font-size:17px}
+.txcs-name{font-size:20px}
+.txcs-tag{font-size:13.5px;padding:1px 6px}
+.txcs-meta{font-size:14px}
+@media(max-width:720px){
+  .txcs-grid{column-count:1;padding:10px}
+  .txcs-chip{padding:7px 11px;font-size:14px}
+  .txcs-hide.txcs-hide-lg{font-size:14px;padding:7px 10px;margin-left:0}
+  .txcs-fs-btn{padding:6px 12px}
+  .txcs-fs-btn .fs-btxt{font-size:18px}
+  .txcs-name{font-size:17px}
+  .txcs-aav{font-size:15px;flex:0 0 38px}
+}
+
+/* Item 5: Money Check compact 5x2 team cards + 5x2 Pick Log */
+body:has(#view-money.active){height:auto!important;display:block!important}
+body:has(#view-money.active) .mc-page{overflow:visible!important}
+.mc-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:8px 0 14px}
+.mc-card{background:#f8fafc;border:1.5px solid #cfd8e3;border-radius:8px;padding:10px 12px;cursor:pointer;transition:border-color .12s,box-shadow .12s;min-width:0}
+.mc-card:hover{border-color:var(--navy);box-shadow:0 3px 10px rgba(0,37,158,.1);background:#fff}
+.mc-card.done{opacity:.58}
+.mc-cname{font-size:15.5px;font-weight:800;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:6px;border-bottom:1px solid #e5e9f0;padding-bottom:4px}
+.mc-primary{display:grid;grid-template-columns:1.2fr .85fr 1fr;gap:6px;align-items:baseline;margin-bottom:6px}
+.mc-stat{display:flex;flex-direction:column;min-width:0}
+.mc-stat .v{font-variant-numeric:tabular-nums;line-height:1.05;font-weight:900}
+.mc-stat .k{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--dim);margin-top:2px}
+.mc-left .v{font-size:23px;color:var(--green)}
+.mc-needs .v{font-size:20px;color:#111}
+.mc-max .v{font-size:20px;color:var(--red)}
+.mc-sub{font-size:12.5px;color:var(--dim);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc-sub b{color:#334155;font-weight:700}
+#view-money .mc-board{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#view-money .mc-th{font-size:13.5px;padding:5px 4px}
+#view-money .mc-cell{font-size:13px;padding:3px 6px}
+@media(max-width:1024px){
+  .mc-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #view-money .mc-board{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* Item 6: Team Summary Bench/Taxi compact 1-10 under Pitchers */
+.ts-col-p{display:flex;flex-direction:column;gap:14px}
+.ts-bench-compact .tsband{display:flex;justify-content:space-between;align-items:center}
+.ts-bn-hint{font-size:11.5px;font-weight:600;opacity:.85;text-transform:none;letter-spacing:0}
+.ts-bench-compact .ts-bn-row{display:grid;grid-template-columns:42px minmax(0,1fr) 64px;align-items:center}
+.ts-bench-compact .ts-bn-row .slot{text-align:center;font-weight:800}
+.ts-bench-compact .ts-bn-row .num{text-align:right;padding-right:10px;font-weight:700}
+.ts-tx-pill{display:inline-block;font-size:10.5px;font-weight:800;background:#1c2f62;color:#ffd23a;padding:1px 5px;border-radius:3px;letter-spacing:.4px;margin-right:4px;vertical-align:1px}
+
+/* Item 7: Clean Two-Section ESPN-Style Standings */
+.espn-st-block{margin-bottom:22px}
+.espn-st-title{font-size:17px;font-weight:900;text-transform:uppercase;letter-spacing:.6px;color:var(--navy);border-bottom:2.5px solid var(--navy);padding-bottom:5px;margin-bottom:8px}
+.espn-st-tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;background:#fff}
+.espn-st-tbl th,.espn-st-tbl td{padding:10px 12px;border-bottom:1px solid #e2e8f0;white-space:nowrap}
+.espn-st-tbl thead th{background:#f1f5f9;font-size:13.5px;font-weight:800;color:#334155;text-transform:uppercase;letter-spacing:.4px;border-bottom:2px solid #cbd5e1}
+.espn-st-tbl thead tr.st-grp th{background:#e2e8f0;font-size:12.5px;padding:6px 12px;text-align:center;color:var(--navy);letter-spacing:.8px}
+.espn-st-tbl th.sortable{cursor:pointer;user-select:none}
+.espn-st-tbl th.sortable:hover{background:#e2e8f0;color:var(--navy)}
+.espn-st-tbl tbody tr:hover{background:#f8fafc}
+.espn-st-tbl .st-rk{width:54px;text-align:center;font-weight:900;font-size:18px;color:var(--dim)}
+.espn-st-tbl .st-tm{text-align:left;font-size:19px;color:var(--navy);cursor:pointer}
+.espn-st-tbl .st-tm:hover b{text-decoration:underline}
+.espn-st-tbl .st-cnt{margin-left:10px;font-size:13px;font-weight:700;color:var(--dim)}
+.espn-st-tbl .st-num{text-align:right;font-size:19px;font-weight:700;color:#111}
+.espn-st-tbl .st-tot{font-size:21px;font-weight:900;color:var(--navy)}
+.espn-st-tbl .st-div{border-left:2px solid #cbd5e1}
+.espn-st-cats .st-tm{font-size:17.5px}
+.espn-st-cats .st-num{font-size:18px;padding:9px 10px}
+@media(max-width:760px){
+  .espn-st-tbl th,.espn-st-tbl td{padding:7px 6px}
+  .espn-st-tbl .st-rk,.espn-st-tbl .st-tm,.espn-st-tbl .st-num,.espn-st-cats .st-num{font-size:14px}
+  .espn-st-tbl .st-tot{font-size:15.5px}
+}
+
+/* Item 8: ESPN BottomLine Taxi Score Bug Ticker */
+#view-taxipicks{display:none!important}
+.espn-bl{
+  position:fixed;left:0;right:0;bottom:0;z-index:250;
+  display:flex;align-items:stretch;
+  background:#0b162c;color:#f8fafc;
+  border-top:3px solid #c8102e;
+  box-shadow:0 -4px 18px rgba(0,0,0,.35);
+  font-family:var(--font);
+  min-height:54px;
+}
+.espn-bug{
+  flex:0 0 auto;display:flex;align-items:center;gap:8px;
+  padding:6px 12px;background:#111f3d;border-right:2px solid #24365c;
+  white-space:nowrap;
+}
+.espn-brand{
+  background:#c8102e;color:#fff;font-weight:900;font-size:13px;
+  letter-spacing:1px;padding:3px 8px;border-radius:3px;
+}
+.espn-rd{font-weight:900;font-size:14px;color:#ffd23a;letter-spacing:.5px}
+.espn-rds{display:inline-flex;gap:3px}
+.espn-rb{
+  background:#1c2e54;color:#cbd5e1;border:1px solid #334a78;border-radius:3px;
+  padding:2px 6px;font-size:11.5px;font-weight:800;cursor:pointer;
+}
+.espn-rb.on{background:#ffd23a;color:#0b162c;border-color:#ffd23a}
+.espn-rb.cur:not(.on){border-color:#ffd23a;color:#ffd23a}
+.espn-status{font-size:12px;font-weight:800;padding:3px 8px;border-radius:3px;letter-spacing:.3px}
+.espn-status.pre{background:#1c2e54;color:#94a3b8}
+.espn-status.live{background:#ffd23a;color:#0b162c}
+.espn-status.done{background:#166534;color:#fff}
+.espn-strip{
+  flex:1 1 auto;display:flex;align-items:center;gap:6px;
+  overflow-x:auto;padding:5px 10px;scrollbar-width:thin;min-width:0;
+}
+.espn-item{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;
+  background:#142342;border:1px solid #24365c;border-radius:4px;
+  padding:4px 8px;font-size:12.5px;white-space:nowrap;
+}
+.espn-item.otc{background:#3b2b04;border-color:#ffd23a;box-shadow:0 0 0 1px #ffd23a}
+.espn-item.filled{background:#102a3d;border-color:#2c5282}
+.espn-pn{font-size:11px;font-weight:800;color:#94a3b8;font-variant-numeric:tabular-nums}
+.espn-tm{font-weight:800;color:#e2e8f0}
+.espn-pl{font-weight:800;color:#7dd3fc}
+.espn-pos{font-size:10.5px;font-weight:700;color:#94a3b8}
+.espn-otc-pill{background:#ffd23a;color:#0b162c;font-size:10px;font-weight:900;padding:1px 5px;border-radius:2px;letter-spacing:.4px}
+.espn-open{color:#64748b}
+.espn-x{background:none;border:0;color:#f87171;font-weight:900;cursor:pointer;padding:0 2px;font-size:12px}
+.espn-tog{
+  flex:0 0 auto;background:#111f3d;color:#cbd5e1;border:0;border-left:1px solid #24365c;
+  padding:0 12px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;
+}
+.espn-tog:hover{background:#1c2e54;color:#fff}
+.espn-bl.collapsed{min-height:30px}
+.espn-bl.collapsed .espn-strip,.espn-bl.collapsed .espn-rds{display:none}
+.espn-bl.collapsed .espn-bug{padding:3px 10px}
+@media(max-width:760px){
+  .espn-bl{flex-wrap:wrap;min-height:46px}
+  .espn-bug{width:100%;border-right:0;border-bottom:1px solid #24365c;padding:4px 8px;overflow-x:auto}
+  .espn-strip{padding:4px 8px}
+  .espn-tog{padding:4px 10px}
+}
+
 </style>
 </head>
 <body>
@@ -1139,9 +1376,6 @@ a{color:var(--link)}
     <span id="clubChips" style="display:contents"></span>
   </div>
 </header>
-<div id="previewNotes" class="prac-notes">
-  Preview data notes: Future Stars are provisional pending Top-100 lists · NRIs come later · March 20, 2027 is placeholder Draft Day.
-</div>
 <div id="appToast" class="app-toast" hidden role="status" aria-live="polite"></div>
 <div id="taxiBanner" class="txban" hidden></div>
 <main>
@@ -1223,10 +1457,8 @@ a{color:var(--link)}
 <div class="view" id="view-standings">
   <div class="card">
     <h2>Team Rankings <span class="muted" id="standSub"></span></h2>
-    <p class="muted" style="font-size:15.5px;margin-bottom:10px">
-      Active lineup only — bench and taxi players don't score, same as CBS.
-      Each cell shows the category total with its roto points beneath.
-      Click any heading to sort.</p>
+    <p class="muted" style="font-size:15px;margin-bottom:12px">
+      Active lineup only — bench and taxi players don't score. Click any column heading to sort.</p>
     <div style="overflow:auto"><div id="standGrid"></div></div>
   </div>
 </div>
@@ -1283,12 +1515,11 @@ a{color:var(--link)}
       <h3>AL Player Cheat Sheet</h3>
       <span class="txcs-counts" id="txCsCounts"></span>
     </div>
+    <div class="dlteams txcs-teams" id="txCsTeams" role="group" aria-label="Filter by AL club"></div>
     <div class="txcs-bar" id="txCsBar">
-      <input id="txCsSearch" type="search" placeholder="Search player…" autocomplete="off" aria-label="Search player">
-      <select id="txCsTeam" aria-label="Filter by AL club"><option value="">All 15 AL clubs</option></select>
       <div class="txcs-chips" id="txCsPos" role="group" aria-label="Filter by position"></div>
-      <label class="txcs-hide"><input type="checkbox" id="txCsHideTaken"> Hide taken</label>
-      <label class="txcs-hide txcs-fs"><input type="checkbox" id="txCsOnlyFS"> <span aria-hidden="true">&#9733;</span> Future Stars</label>
+      <label class="txcs-hide txcs-hide-lg"><input type="checkbox" id="txCsHideTaken"> Hide taken</label>
+      <button type="button" id="txCsOnlyFS" class="txcs-fs-btn" aria-pressed="false"><span class="fs-btxt">Future Stars</span><span class="fs-bstar" aria-hidden="true">&#9733;</span></button>
     </div>
     <div id="txCsGrid" class="txcs-grid"></div>
     <div id="txCsEmpty" class="txcs-empty" hidden>No players match those filters.</div>
@@ -1318,6 +1549,7 @@ a{color:var(--link)}
 
 </main>
 <footer id="verStamp"></footer>
+<div id="taxiBottomLine" class="espn-bl" role="region" aria-label="Taxi Draft Score Bug Ticker"></div>
 <div id="verBanner" role="button" tabindex="0" hidden onclick="location.reload()">New version available. Tap to reload.</div>
 
 <!-- add player dialog -->
@@ -1370,7 +1602,10 @@ a{color:var(--link)}
         </div>
         <div class="cf-lg" id="cfLg">AL</div>
       </div>
-      <div class="cf-aavrow"><div class="pc-aavbox"><div class="lab">CTHL AAV</div><div class="v" id="dlgAav">—</div></div></div>
+      <div class="cf-portrait-row">
+        <div class="cf-photo-frame"><img id="dlgPhoto" class="cf-photo" src="data/no-photo.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='data/no-photo.svg'"></div>
+        <div class="cf-aavrow"><div class="pc-aavbox"><div class="lab">CTHL AAV</div><div class="v" id="dlgAav">—</div></div></div>
+      </div>
       <div class="cf-sub2" id="cfTag"></div>
       <div class="cf-sale">
         <div id="dlgSaleSection">
@@ -1424,26 +1659,27 @@ a{color:var(--link)}
      club logos, card write-ups) lives in data/*.js: one plain script each, loaded in order
      before the app. Every ?v= below must equal APP_VER: bump them together on
      each deploy so a browser never runs new code on an old cached data file. -->
-<script src="data/seed-2027.js?v=2026.12.24-2"></script>
-<script src="data/aav-2027.js?v=2026.12.24-2"></script>
-<script src="data/adp-2027.js?v=2026.12.24-2"></script>
-<script src="data/cards-2027.js?v=2026.12.24-2"></script>
-<script src="data/keepers-2027.js?v=2026.12.24-2"></script>
-<script src="data/rotoid.js?v=2026.12.24-2"></script>
-<script src="data/logos.js?v=2026.12.24-2"></script>
-<script src="data/writeups-2027.js?v=2026.12.24-2"></script>
-<script src="data/bio-2027.js?v=2026.12.24-2"></script>
-<script src="data/prospects-2027.js?v=2026.12.24-2"></script>
-<script src="data/future-stars-2027.js?v=2026.12.24-2"></script>
-<script src="data/cheatsheet-core.js?v=2026.12.24-2"></script>
+<script src="data/seed-2027.js?v=2026.12.25-1"></script>
+<script src="data/aav-2027.js?v=2026.12.25-1"></script>
+<script src="data/adp-2027.js?v=2026.12.25-1"></script>
+<script src="data/cards-2027.js?v=2026.12.25-1"></script>
+<script src="data/keepers-2027.js?v=2026.12.25-1"></script>
+<script src="data/rotoid.js?v=2026.12.25-1"></script>
+<script src="data/logos.js?v=2026.12.25-1"></script>
+<script src="data/writeups-2027.js?v=2026.12.25-1"></script>
+<script src="data/bio-2027.js?v=2026.12.25-1"></script>
+<script src="data/prospects-2027.js?v=2026.12.25-1"></script>
+<script src="data/future-stars-2027.js?v=2026.12.25-1"></script>
+<script src="data/cheatsheet-core.js?v=2026.12.25-1"></script>
+<script src="data/mlbam-2027.js?v=2026.12.25-1"></script>
 <script>
 /* App build stamp (footer). Bump APP_VER on every deployed build: open pages
    fetch index.html now and then, and a different APP_VER shows the "New
    version" banner. Independent of SEED_VER, which is about the player pool.
    The data <script> tags above carry ?v=<APP_VER>: change them with it. */
-const APP_VER = '2026.12.24-2';
+const APP_VER = '2026.12.25-1';
 document.documentElement.style.setProperty('--card-tex', 'url("data/topps-cardboard-texture-2026-12-03.webp?v=' + APP_VER + '")');
-const APP_BUILT = '2026-12-24';
+const APP_BUILT = '2026-12-25';
 /* Data-file guard (2026-11-16). If a data file is missing, failed to load or
    is tagged for a different build, the app does not start: "CTHL" in the
    header turns red and a red box says what failed. Both app scripts below
@@ -1460,7 +1696,8 @@ const DATA_FAIL = (function(){
     'writeups-2027.js': typeof WRITEUPS2027 !== 'undefined',
     'bio-2027.js': typeof BIO !== 'undefined',
     'prospects-2027.js': typeof PROSPECTS2027 !== 'undefined',
-    'future-stars-2027.js': typeof FUTURE_STARS_2027 !== 'undefined'
+    'future-stars-2027.js': typeof FUTURE_STARS_2027 !== 'undefined',
+    'mlbam-2027.js': typeof MLBAM2027 !== 'undefined'
   };
   const bad = [];
   const tags = [...document.querySelectorAll('script[src^="data/"]')].map(s => s.getAttribute('src'));
@@ -1916,7 +2153,7 @@ function migrate(){
 function rotoUrl(p){
   // 12/11/2026: full-URL overrides (NBC pages served without /mlb/) win over the slug/id paths.
   if(typeof ROTOURL!=='undefined'){ const o=ROTOURL[knorm(p.name)]; if(o) return {url:o, direct:true}; }
-  const r = (p.rwId&&p.rwSlug) ? [p.rwSlug,p.rwId] : ROTOID[knorm(p.name)];
+  const r = (p.rwId&&p.rwSlug) ? [p.rwSlug,p.rwId] : (ROTOID[p.id] || ROTOID[knorm(p.name)]);
   // fallback used to be an nbcsports search URL, but that lands on a dead
   // Rotoworld search page — 2026-08-07, Steven confirmed the site's own
   // player-news hub is the right default to land on when we don't have a
@@ -2121,6 +2358,12 @@ function openPick(id, mode){
   const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
   $('dlgLogoWrap').innerHTML = clubLogoHTML(p.team);
   $('dlgName').textContent = p.name;
+  const photoEl = $('dlgPhoto');
+  if(photoEl){
+    const mid = (typeof MLBAM2027!=='undefined' && MLBAM2027) ? MLBAM2027[p.id] : null;
+    photoEl.alt = p.name;
+    photoEl.src = mid ? ('https://img.mlbstatic.com/mlb-photos/image/upload/d_people:generic:headshot:67:current.png/w_213,q_auto:best/v1/people/' + mid + '/headshot/67/current') : 'data/no-photo.svg';
+  }
   const prBadge = posRankBadge(p);
   // no ADP, no prospect tag, but still a real ord — this is the "not blank,
   // it's LABR's own projection tier" case (see 2026-08-07 Cody Freeman
@@ -2282,15 +2525,15 @@ function updateDlgMax(){
   const af = price>=1 ? maxBid(team, price) : null;
   const over = af && (price>m.max || m.slotsLeft<=0);
   $('dlgMax').style.display='none';
-  const cell = v => af ? ` <i class="af">${v}</i>` : '';
   const d = v => (v<0?'-$':'$')+Math.abs(v);
   const mx = x => x.slotsLeft>0 ? d(x.max) : '—';     // roster full: no next bid
+  const afCell = v => af ? `<td class="af">${v}</td>` : '<td class="af none">—</td>';
   $('dlgBud').innerHTML =
-    `<thead><tr><th class="l">${cardEsc(team)}</th><th>Now</th></tr></thead><tbody>`
-    + `<tr class="bl"><td class="l">Budget left</td><td>$${m.left}${cell(af&&d(af.left))}</td></tr>`
-    + `<tr class="sp"><td class="l">Open spots</td><td>${m.slotsLeft}${cell(af&&af.slotsLeft)}</td></tr>`
-    + `<tr class="mx"><td class="l">Max bid</td><td>${mx(m)}${cell(af&&mx(af))}</td></tr>`
-    + (over ? `<tr class="warn"><td colspan="2">${m.slotsLeft<=0?'No open spots':'Over the $'+m.max+' max bid'}</td></tr>` : '')
+    `<thead><tr><th class="l">${cardEsc(team)}</th><th>Now</th><th class="af-h">What If</th></tr></thead><tbody>`
+    + `<tr class="bl"><td class="l">Budget left</td><td>$${m.left}</td>${afCell(af&&d(af.left))}</tr>`
+    + `<tr class="sp"><td class="l">Open spots</td><td>${m.slotsLeft}</td>${afCell(af&&af.slotsLeft)}</tr>`
+    + `<tr class="mx"><td class="l">Max bid</td><td>${mx(m)}</td>${afCell(af&&mx(af))}</tr>`
+    + (over ? `<tr class="warn"><td colspan="3">${m.slotsLeft<=0?'No open spots':'Over the $'+m.max+' max bid'}</td></tr>` : '')
     + '</tbody>';
 }
 function confirmPick(){
@@ -2771,7 +3014,7 @@ function dl(content,name,type){
 /* ================= RENDER ================= */
 // 'best' and 'rosters' removed 2026-08-16 — superseded by the Player Pool and
 // the Team Summary respectively.
-const NAVS=[['list','Draft List'],['draft','Projections'],['cheatsheet','Cheat Sheet'],['money','Money Check'],['team','Team Summary'],['standings','Standings'],['keepers','Keepers'],['taxipicks','Taxi Picks'],['settings','Settings']];
+const NAVS=[['list','Draft List'],['draft','Projections'],['cheatsheet','Cheat Sheet'],['money','Money Check'],['team','Team Summary'],['standings','Standings'],['keepers','Keepers'],['settings','Settings']];
 let activeView='list', mlbSel='';
 
 function show(v){
@@ -3668,23 +3911,20 @@ function renderMoney(){
   const dead=rows.filter(r=>r.m.slotsLeft<=0).reduce((s,r)=>s+r.m.left,0);
   const esc=s=>String(s).replace(/'/g,"\\'");
   const e=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
-  const head=`<tr><th class="pl">Team</th><th class="st">Spent</th><th class="st">Left</th><th class="st">Needs</th><th class="st">Max Bid</th></tr>`;
-  const rowHtml=({t,m})=>{
-    const done=m.slotsLeft<=0;
-    return `<tr${done?' style="opacity:.55"':''}>
-      <td class="pl" style="font-weight:700;color:var(--navy)" onclick="goTeam('${esc(t)}')" title="${e(t)}">${e(ownerAbbr(t))}${done?' <span class="pill drafted">DONE</span>':''}</td>
-      <td class="st">$${m.spent}</td>
-      <td class="st" style="font-weight:800;color:${done?'var(--dim)':'var(--green)'}">${done?'—':'$'+m.left}</td>
-      <td class="st">${m.slotsLeft}</td>
-      <td class="st" style="font-weight:800;color:${done?'var(--dim)':'var(--red)'}">${done?'—':'$'+Math.max(m.max,0)}</td>
-    </tr>`;
-  };
-  const tbl=list=>`<table class="money">${head}${list.map(rowHtml).join('')}</table>`;
-  /* 2026-12-18 (Steven): tighter columns + bigger type. Desktop (>=1100px) shows
-     two side-by-side 5-team tables; narrower screens keep the single 10-row table. */
-  const half=Math.ceil(rows.length/2);
-  $('moneyBoard').innerHTML=`<div class="mc-one">${tbl(rows)}</div>`
-    +`<div class="mc-two"><div class="mc-half">${tbl(rows.slice(0,half))}</div><div class="mc-half">${tbl(rows.slice(half))}</div></div>`;
+  const cards = rows.map(({t,m})=>{
+    const done = m.slotsLeft<=0;
+    const has = S.settings.slots - m.slotsLeft;
+    return `<div class="mc-card${done?' done':''}" onclick="goTeam('${esc(t)}')" title="Open ${e(t)} Team Summary">
+      <div class="mc-cname">${e(t)}${done?' <span class="pill drafted">DONE</span>':''}</div>
+      <div class="mc-primary">
+        <div class="mc-stat mc-left"><span class="v">${done?'—':'$'+m.left}</span><span class="k">Left</span></div>
+        <div class="mc-stat mc-needs"><span class="v">${m.slotsLeft}</span><span class="k">Needs</span></div>
+        <div class="mc-stat mc-max"><span class="v">${done?'—':'$'+Math.max(m.max,0)}</span><span class="k">Max Bid</span></div>
+      </div>
+      <div class="mc-sub">Spent <b>$${m.spent}</b> · Has <b>${has}</b></div>
+    </div>`;
+  }).join('');
+  $('moneyBoard').innerHTML = `<div class="mc-cards">${cards}</div>`;
   const nPicks=S.picks.filter(k=>!k.taxi).length;
   const big=(v,c)=>`<b style="color:${c};font-weight:800">${v}</b>`;
   $('moneyFoot').innerHTML =
@@ -3785,25 +4025,36 @@ function renderTeamSummary(){
     const row={label:s.n,p:s.p||null,pid:s.pid||null,slot:i};
     if(s.n==='P') pitRows.push(row); else hitRows.push(row);
   });
+  const taxi=r.taxi.filter(t=>t.p).map(t=>({label:'TAXI',p:{...t.p,price:0},pid:t.p.id,noClick:true,isTaxi:true}));
+  const bnList=[];
+  bnFilled.forEach(x=>bnList.push({...x, isTaxi:false}));
+  taxi.forEach(x=>bnList.push(x));
+  bnOpen.forEach(x=>bnList.push({...x, isTaxi:false}));
+  while(bnList.length < 10) bnList.push({label:'BN', p:null, pid:null, slot:null, noClick:true, isTaxi:false});
+  const bnTen = bnList.slice(0, 10);
+  let bnBody = '';
+  bnTen.forEach((item, idx)=>{
+    const numIdx = idx + 1;
+    const taxiAttr = item.isTaxi ? ' data-taxi="1"' : '';
+    const slotAttr = (!item.noClick && item.slot!=null) ? ` data-slot="${item.slot}"` : '';
+    const pidAttr = item.pid ? ` data-pid="${esc(item.pid)}"` : '';
+    const dragAttr = (!item.noClick && item.pid && tsFine()) ? ' draggable="true"' : '';
+    const badge = item.isTaxi ? '<span class="ts-tx-pill">TAXI</span> ' : '';
+    const priceTxt = item.p ? (item.isTaxi ? '$0' : ('$'+(item.p.price||0))) : '';
+    const plHtml = item.p
+      ? `<div class="tspl">${badge}${plCellHTML(item.p, item.p.keeper?'<span class="lock">🔒</span> ':'')}${item.noClick?'':'<button type="button" class="tsmove" hidden>Move…</button>'}</div>`
+      : '<div class="tspl">— open</div>';
+    bnBody += `<div class="tsrow ts-bn-row${item.p?'':' empty'}"${taxiAttr}${slotAttr}${pidAttr}${dragAttr}><div class="slot">${numIdx}</div>${plHtml}<div class="num div">${priceTxt}</div></div>`;
+  });
+  const benchSec = '<div class="tssec ts-bench-compact">'
+    + '<div class="tsband"><span>Bench / Taxi (1–10)</span><span class="ts-bn-hint">Drag to active slot</span></div>'
+    + '<div class="tsrow tshead ts-bn-row"><div class="slot">#</div><div class="tspl">Player</div><div class="num div">$</div></div>'
+    + '<div class="tsbody">' + bnBody + '</div></div>';
+
   let html='<div class="ts-active" id="tsActive">'
     + '<div class="ts-col">'+hitSec(['Hitters','Hitting'], hitRows, true)+'</div>'
-    + '<div class="ts-col ts-col-p">'+pitSec(['Pitchers','Pitching'], pitRows, true)+'</div>'
-    + '<div class="ts-rest">';
-
-  const taxi=r.taxi.filter(t=>t.p).map(t=>({label:'TAXI',p:{...t.p,price:0},pid:t.p.id,noClick:true}));
-  const all=[...bnFilled,...taxi];
-  const H=all.filter(x=>x.p && x.p.kind==='H'), P=all.filter(x=>x.p && x.p.kind==='P');
-  if(H.length) html+=hitSec(['Bench / Taxi — Hitters','Hitting'], H, true);
-  if(P.length) html+=pitSec(['Bench / Taxi — Pitchers','Pitching'], P, true);
-  if(!all.length && !bnOpen.length) html+='<p class="muted" style="font-size:16px">No bench or taxi players yet.</p>';
-  if(bnOpen.length){
-    html+='<div class="tssec ts-bench"><div class="tsband"><span>Bench</span></div><div class="tsbody">';
-    bnOpen.forEach(s=>{
-      html+=`<div class="tsrow empty" data-slot="${s.slot}"><div class="slot">BN</div><div class="tspl">— open</div></div>`;
-    });
-    html+='</div></div>';
-  }
-  html+='</div></div>';
+    + '<div class="ts-col ts-col-p">'+pitSec(['Pitchers','Pitching'], pitRows, true)+benchSec+'</div>'
+    + '</div>';
   $('tsSections').innerHTML=html;
   tsBind();
 }
@@ -3826,10 +4077,15 @@ function renderTeamSummary(){
    taxi players score nothing. Note this differs from the old projected
    standings, which counted every salaried pick including the bench. */
 let standSortKey='TOT', standSortDir=-1;
+let standCatSortKey='RANK', standCatSortDir=1;
 function standSort(k){
   if(standSortKey===k) standSortDir*=-1;
-  // ERA sorts low-good on first click; everything else high-good
-  else { standSortKey=k; standSortDir = (k==='ERA') ? 1 : -1; }
+  else { standSortKey=k; standSortDir = (k==='RANK'||k==='TEAM') ? 1 : -1; }
+  renderStandings();
+}
+function standCatSort(k){
+  if(standCatSortKey===k) standCatSortDir*=-1;
+  else { standCatSortKey=k; standCatSortDir = (k==='ERA'||k==='RANK'||k==='TEAM') ? 1 : -1; }
   renderStandings();
 }
 function standStats(){
@@ -3903,41 +4159,67 @@ function renderStandings(){
      three point columns purely because its HEADING is the longest word in the
      table. Measured, not guessed — an earlier pass at 88px columns summed to
      1406 and would have forced a horizontal scroll. */
-  const tplCols=['66px','190px'].concat(STAND_CATS.map(()=>'78px')).concat(['96px','108px','100px','1fr']);
-  const tpl=tplCols.join(' ');
-  const sum=(a,b)=>'calc('+tplCols.slice(a,b).join(' + ')+')';
-  const band=`${sum(0,2)} ${sum(2,7)} ${sum(7,11)} 1fr`;
-  const arrow=k=> k===standSortKey ? (standSortDir>0?' ▲':' ▼') : '';
-  const hd=(k,lab,cls)=>`<div class="num sortable ${cls||''}" onclick="standSort('${k}')">${lab}${arrow(k)}</div>`;
-
-  let head=`<div class="slot sortable" onclick="standSort('RANK')">Rank${arrow('RANK')}</div>`
-    + `<div class="stteam sortable" onclick="standSort('TEAM')">Team${arrow('TEAM')}</div>`
-    + STAND_CATS.map(([c])=>hd(c,STAND_LABEL[c], (c==='BA'||c==='ERA')?'div':'')).join('')
-    + hd('HITP','Hitting','div')+hd('PITP','Pitching')+hd('TOT','Total')
-    + '<div></div>';
-
   const esc=x=>String(x).replace(/'/g,"\\'");
-  let body='';
-  rows.forEach(s=>{
-    body+='<div class="tsrow">'
-      + `<div class="slot">${rankOf[s.team]}</div>`
-      + `<div class="stteam link" onclick="goTeam('${esc(s.team)}')" title="Click for ${s.team}'s Team Summary">${s.team}`
-      + `<span class="cnt">${s.nH}H · ${s.nP}P</span></div>`
-      + STAND_CATS.map(([c])=>{
-          const p=catPts[c][s.team];
-          return `<div class="stcell ${(c==='BA'||c==='ERA')?'div':''}">`
-            + `<span class="v">${STAND_FMT[c](s[c])}</span><span class="p">${p.toFixed(1)}</span></div>`;
-        }).join('')
-      + `<div class="stcell tot div"><span class="v">${hitPts[s.team].toFixed(1)}</span></div>`
-      + `<div class="stcell tot"><span class="v">${pitPts[s.team].toFixed(1)}</span></div>`
-      + `<div class="stcell tot grand"><span class="v">${pts[s.team].toFixed(1)}</span></div>`
-      + '<div></div></div>';
-  });
+  const eHtml=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+  const arr1 = k => k===standSortKey ? (standSortDir>0?' ▲':' ▼') : '';
+  const arr2 = k => k===standCatSortKey ? (standCatSortDir>0?' ▲':' ▼') : '';
 
-  $('standGrid').innerHTML =
-     `<div class="tssec stsec" style="--tpl:${tpl};--tplband:${band}">`
-   + '<div class="tsband"><span>Team</span><span>Hitting</span><span>Pitching</span><span>Points</span></div>'
-   + `<div class="tsrow tshead">${head}</div><div class="tsbody">${body}</div></div>`;
+  // Section 1: Standings (ranked 1-10)
+  const s1Rows = rows.map(s=>`<tr>
+      <td class="st-rk">${rankOf[s.team]}</td>
+      <td class="st-tm" onclick="goTeam('${esc(s.team)}')" title="Open ${eHtml(s.team)} Team Summary"><b>${eHtml(s.team)}</b><span class="st-cnt">${s.nH}H · ${s.nP}P</span></td>
+      <td class="st-num st-tot">${pts[s.team].toFixed(1)}</td>
+      <td class="st-num">${hitPts[s.team].toFixed(1)}</td>
+      <td class="st-num">${pitPts[s.team].toFixed(1)}</td>
+    </tr>`).join('');
+
+  const sec1 = `<div class="espn-st-block">
+    <div class="espn-st-title">Standings</div>
+    <table class="espn-st-tbl espn-st-rank">
+      <thead><tr>
+        <th class="st-rk sortable" onclick="standSort('RANK')">RK${arr1('RANK')}</th>
+        <th class="st-tm sortable" onclick="standSort('TEAM')">TEAM${arr1('TEAM')}</th>
+        <th class="st-num sortable" onclick="standSort('TOT')">TOTAL POINTS${arr1('TOT')}</th>
+        <th class="st-num sortable" onclick="standSort('HITP')">HITTING${arr1('HITP')}</th>
+        <th class="st-num sortable" onclick="standSort('PITP')">PITCHING${arr1('PITP')}</th>
+      </tr></thead>
+      <tbody>${s1Rows}</tbody>
+    </table>
+  </div>`;
+
+  // Section 2: Season / Category Stats (9 CTHL categories, every column sortable)
+  const catRowsData = [...stats].sort((a,b)=>{
+    const x = keyVal(a, standCatSortKey), y = keyVal(b, standCatSortKey);
+    const c = (typeof x==='string') ? String(x).localeCompare(String(y)) : (x - y);
+    return c * standCatSortDir;
+  });
+  const CAT_LABELS = { BA:'AVG', HR:'HR', R:'R', RBI:'RBI', SB:'SB', ERA:'ERA', KBB:'K/BB', SV:'SV', W:'W' };
+  const s2Rows = catRowsData.map(s=>`<tr>
+      <td class="st-rk">${rankOf[s.team]}</td>
+      <td class="st-tm" onclick="goTeam('${esc(s.team)}')" title="Open ${eHtml(s.team)} Team Summary"><b>${eHtml(s.team)}</b></td>
+      ${STAND_CATS.map(([c], idx)=>`<td class="st-num${idx===0||idx===5?' st-div':''}">${STAND_FMT[c](s[c])}</td>`).join('')}
+    </tr>`).join('');
+
+  const sec2 = `<div class="espn-st-block">
+    <div class="espn-st-title">Season Category Stats</div>
+    <table class="espn-st-tbl espn-st-cats">
+      <thead>
+        <tr class="st-grp">
+          <th colspan="2"></th>
+          <th colspan="5" class="st-div st-gh">HITTING</th>
+          <th colspan="4" class="st-div st-gp">PITCHING</th>
+        </tr>
+        <tr>
+          <th class="st-rk sortable" onclick="standCatSort('RANK')">RK${arr2('RANK')}</th>
+          <th class="st-tm sortable" onclick="standCatSort('TEAM')">TEAM${arr2('TEAM')}</th>
+          ${STAND_CATS.map(([c], idx)=>`<th class="st-num sortable${idx===0||idx===5?' st-div':''}" onclick="standCatSort('${c}')">${CAT_LABELS[c]}${arr2(c)}</th>`).join('')}
+        </tr>
+      </thead>
+      <tbody>${s2Rows}</tbody>
+    </table>
+  </div>`;
+
+  $('standGrid').innerHTML = sec1 + sec2;
 
   const drafted=stats.reduce((n,s)=>n+s.nH+s.nP,0);
   $('standSub').textContent = `— ${drafted} active roster spots filled`;
@@ -4074,7 +4356,7 @@ function txPos(p){
   const parts=(p.elig||'').split('/').filter(x=>x && x!=='MI' && x!=='CI' && x!=='Util');
   return parts[0] || (p.kind==='P'?'P':'');
 }
-const txCsState = { pos: '', bound: false, pool: null, fs: null };
+const txCsState = { pos: '', team: '', onlyFS: false, bound: false, pool: null, fs: null };
 function txCsFsSet(){
   if(!txCsState.fs) txCsState.fs = CTHL_CS.futureStarIds(typeof FUTURE_STARS_2027 !== 'undefined' ? FUTURE_STARS_2027 : null);
   return txCsState.fs;
@@ -4099,10 +4381,22 @@ function txCsBind(){
   if(!grid || !bar) return;
   txCsState.bound = true;
   const CS = window.CTHL_CS;
-  const teamSel = $('txCsTeam');
-  if(teamSel && teamSel.options.length <= 1 && CS){
-    CS.AL_CLUBS.forEach(c => {
-      const o = document.createElement('option'); o.value = c; o.textContent = c; teamSel.appendChild(o);
+  const teamsHost = $('txCsTeams');
+  if(teamsHost && CS){
+    teamsHost.innerHTML = CS.AL_CLUBS.map(c => {
+      const logo = (typeof LOGO!=='undefined' && LOGO[c]) ? ('<img src="'+LOGO[c]+'" alt="'+cardEsc(c)+'">') : '';
+      return '<button type="button" class="dlteam txcs-tbtn" data-club="' + cardEsc(c) + '" title="' + cardEsc(c) + '" aria-pressed="false">' + logo + '<span class="dlab">' + cardEsc(c) + '</span></button>';
+    }).join('');
+    teamsHost.addEventListener('click', e => {
+      const b = e.target.closest('.txcs-tbtn'); if(!b) return;
+      const cl = b.dataset.club || '';
+      txCsState.team = (txCsState.team === cl) ? '' : cl;
+      teamsHost.querySelectorAll('.txcs-tbtn').forEach(x => {
+        const active = x.dataset.club === txCsState.team;
+        x.classList.toggle('active', active);
+        x.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      renderTaxiList();
     });
   }
   const posHost = $('txCsPos');
@@ -4118,21 +4412,37 @@ function txCsBind(){
       renderTaxiList();
     });
   }
-  const srch = $('txCsSearch'); if(srch) srch.addEventListener('input', renderTaxiList);
-  if(teamSel) teamSel.addEventListener('change', renderTaxiList);
   const hide = $('txCsHideTaken'); if(hide) hide.addEventListener('change', renderTaxiList);
-  const fsOnly = $('txCsOnlyFS'); if(fsOnly) fsOnly.addEventListener('change', renderTaxiList);
+  const fsBtn = $('txCsOnlyFS');
+  if(fsBtn){
+    fsBtn.addEventListener('click', () => {
+      txCsState.onlyFS = !txCsState.onlyFS;
+      fsBtn.classList.toggle('on', txCsState.onlyFS);
+      fsBtn.setAttribute('aria-pressed', txCsState.onlyFS ? 'true' : 'false');
+      renderTaxiList();
+    });
+  }
   grid.addEventListener('click', e => {
     const row = e.target.closest('.txcs-row');
     if(!row || !row.dataset.id) return;
     openPick(row.dataset.id);
   });
 }
+let taxiBottomCollapsed = false;
 function txBind(){
-  const host=$('taxiPickGrid');
+  const host=$('taxiBottomLine');
   if(!host || host.dataset.bound) return;
   host.dataset.bound='1';
   host.addEventListener('click', e=>{
+    const tog=e.target.closest('[data-txcollapse]');
+    if(tog){
+      taxiBottomCollapsed = !taxiBottomCollapsed;
+      host.classList.toggle('collapsed', taxiBottomCollapsed);
+      document.body.classList.toggle('bl-collapsed', taxiBottomCollapsed);
+      tog.textContent = taxiBottomCollapsed ? '▲ Show Taxi' : '▼ Hide';
+      tog.setAttribute('aria-expanded', taxiBottomCollapsed ? 'false' : 'true');
+      return;
+    }
     const rb=e.target.closest('[data-txround]');
     if(rb){ taxiTickerRound = +rb.dataset.txround; renderTaxiPicks(); return; }
     const b=e.target.closest('[data-txclear]');
@@ -4169,11 +4479,11 @@ function renderTaxiList(){
     cntEl.innerHTML = 'Available ' + totalAvail + ' &middot; <span class="txcs-taken-n">Taken ' + totalTaken + '</span>';
   }
 
-  const q = CS.norm(((($('txCsSearch')||{}).value)||'').trim());
-  const team = (($('txCsTeam')||{}).value)||'';
+  const q = '';
+  const team = txCsState.team || '';
   const pos = txCsState.pos;
   const hideTaken = !!(($('txCsHideTaken')||{}).checked);
-  const onlyFS = !!(($('txCsOnlyFS')||{}).checked);
+  const onlyFS = !!txCsState.onlyFS;
   const fsSet = txCsFsSet();
 
   let html = '';
@@ -4217,38 +4527,47 @@ function taxiCurrentRound(){
   return clock ? clock.round : taxiRoundsN();
 }
 function renderTaxiPicks(){
-  const host = $('taxiPickGrid'); if(!host) return;
+  const host = $('taxiBottomLine'); if(!host) return;
   txBind();
   const order = taxiOrder(), rounds = taxiRoundsN(), n = order.length || 10;
   const on = taxiPhaseOn();
   const clock = on ? taxiClock() : null;
   const cur = taxiCurrentRound();
   const r = Math.min(rounds, Math.max(1, taxiTickerRound || cur));
-  let sw='';
+  let sw = '';
   for(let k=1;k<=rounds;k++){
-    sw+=`<button type="button" class="txtk-rb${k===r?' on':''}${k===cur?' cur':''}" data-txround="${k}" aria-pressed="${k===r}">Round ${k}</button>`;
+    sw += `<button type="button" class="espn-rb${k===r?' on':''}${k===cur?' cur':''}" data-txround="${k}" aria-pressed="${k===r}">R${k}</button>`;
   }
-  let slots='';
+  let items = '';
   order.forEach((team,i)=>{
-    const pick=250+(r-1)*n+(i+1);
-    const pk=(S.taxi||[]).find(x=>x.round===r && x.team===team);
-    const isOn=!!(clock && clock.pick===pick);
-    const p=pk && S.players.find(x=>x.id===pk.pid);
-    const x=pk?`<button type="button" class="x" data-txclear="1" data-team="${cardEsc(team)}" data-round="${r}" title="Remove" aria-label="Remove ${cardEsc(pk.name)}">✕</button>`:'';
-    const body=pk
-      ? `<div class="nm">${cardEsc(pk.name)}</div><div class="meta">${p?clubLogoHTML(p.team):''}<span>${cardEsc(txPos(p))}</span></div>`
-      : (isOn ? '<div class="clock">On the clock</div>' : '<div class="open">&nbsp;</div>');
-    slots+=`<div class="txtk-slot${isOn?' on':''}${pk?' filled':''}" data-pick="${pick}">`
-      + `<div class="txtk-top"><span class="pn">${pick}</span>${x}</div>`
-      + `<div class="txtk-team" title="${cardEsc(team)}">${cardEsc(ownerAbbr(team))}</div>`
-      + body + `</div>`;
+    const pick = 250+(r-1)*n+(i+1);
+    const pk = (S.taxi||[]).find(x=>x.round===r && x.team===team);
+    const isOn = !!(clock && clock.pick===pick);
+    const p = pk && S.players.find(x=>x.id===pk.pid);
+    const x = pk ? `<button type="button" class="espn-x" data-txclear="1" data-team="${cardEsc(team)}" data-round="${r}" title="Remove taxi pick" aria-label="Remove ${cardEsc(pk.name)}">✕</button>` : '';
+    const val = pk
+      ? `<span class="espn-pl">${cardEsc(pk.name)}</span>${p?'<span class="espn-pos">'+cardEsc(p.team)+'</span>':''}${x}`
+      : (isOn ? '<span class="espn-otc-pill">ON CLOCK</span>' : '<span class="espn-open">—</span>');
+    items += `<div class="espn-item${isOn?' otc':''}${pk?' filled':''}" data-pick="${pick}">`
+      + `<span class="espn-pn">#${pick}</span>`
+      + `<span class="espn-tm" title="${cardEsc(team)}">${cardEsc(ownerAbbr(team))}</span>`
+      + val + '</div>';
   });
-  const status = !on ? 'Taxi draft starts after 250 players are rostered'
-    : clock ? `Pick ${clock.pick} · ${cardEsc(clock.team)} on the clock` : 'Taxi draft complete';
-  host.innerHTML = `<div class="txtk">`
-    + `<div class="txtk-head"><span class="txtk-label">TAXI ROUND ${r}</span><span class="txtk-status">${status}</span>`
-    + `<div class="txtk-switch" role="group" aria-label="Show taxi round">${sw}</div></div>`
-    + `<div class="txtk-strip">${slots}</div></div>`;
+  const clockBadge = !on
+    ? '<span class="espn-status pre">STARTS AT PICK 251</span>'
+    : clock
+      ? `<span class="espn-status live"><b>#${clock.pick}</b> ${cardEsc(ownerAbbr(clock.team))} ON CLOCK</span>`
+      : '<span class="espn-status done">TAXI COMPLETE</span>';
+  host.classList.toggle('collapsed', taxiBottomCollapsed);
+  host.innerHTML =
+      '<div class="espn-bug">'
+    +   '<span class="espn-brand">TAXI</span>'
+    +   `<span class="espn-rd">RD ${r}</span>`
+    +   `<div class="espn-rds" role="group" aria-label="Taxi round">${sw}</div>`
+    +   clockBadge
+    + '</div>'
+    + `<div class="espn-strip">${items}</div>`
+    + `<button type="button" class="espn-tog" data-txcollapse="1" aria-expanded="${!taxiBottomCollapsed}">${taxiBottomCollapsed?'▲ Show Taxi':'▼ Hide'}</button>`;
   renderTaxiList();
 }
 function renderAll(){

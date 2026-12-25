@@ -9,12 +9,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap">
 <style>
-@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.24-2') format('woff2')}
-@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.24-2') format('woff2')}
-@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.24-2') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.24-2') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.24-2') format('woff2')}
-@font-face{font-family:'Lobster Two';font-style:italic;font-weight:700;font-display:swap;src:url('data/fonts/LobsterTwo-BoldItalic.woff2?v=2026.12.24-2') format('woff2')}
+@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.25-1') format('woff2')}
+@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.25-1') format('woff2')}
+@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.25-1') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.25-1') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.25-1') format('woff2')}
+@font-face{font-family:'Lobster Two';font-style:italic;font-weight:700;font-display:swap;src:url('data/fonts/LobsterTwo-BoldItalic.woff2?v=2026.12.25-1') format('woff2')}
   :root {
     --navy: #0D1B2A;
     --navy-deep: #09131E;
@@ -728,6 +728,34 @@
   .mast-banner { margin: 0; padding: 0; background: #070b22; line-height: 0; }
   .mast-banner picture { display: block; max-width: 1280px; margin: 0 auto; aspect-ratio: 16 / 9; }
   .mast-banner img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+  /* Dec 25: Larger CTHL AAV, larger 2026 ACTUALS table, and MLBAM headshot */
+  .cs-modal-head-id { display: flex; align-items: center; gap: 16px; min-width: 0; }
+  .cs-modal-photo-frame {
+    flex: 0 0 auto; width: 68px; height: 84px; border-radius: 8px; overflow: hidden;
+    border: 2px solid #c9b996; background: linear-gradient(180deg,#f5f0e1 0%,#e4dcc6 100%);
+    box-shadow: 0 2px 8px rgba(0,0,0,.14);
+  }
+  .cs-modal-photo { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; display: block; }
+  .cthl-val-strip { padding: 12px 16px; gap: 10px 16px; margin-bottom: 16px; }
+  .cthl-val-lbl { font-size: 13px; letter-spacing: 0.09em; }
+  .cthl-val-aav strong { font-size: 24px; line-height: 1; font-weight: 900; color: #0b1f3a; }
+  .cthl-val-badge { font-size: 14px; padding: 5px 12px; }
+  .cs-stats-cap { font-size: 12.5px; font-weight: 700; color: #0b1f3a; margin-bottom: 8px; }
+  .cs-stats-tbl { font-size: 14.5px; }
+  .cs-stats-tbl th { font-size: 12px; padding: 6px 8px; border-bottom-width: 2px; color: #0b1f3a; }
+  .cs-stats-tbl td { padding: 7px 8px; color: #162231; }
+  .cs-stats-tbl tr.mlb td { font-weight: 800; color: #0b1f3a; }
+
+  .fs-head { display: flex; align-items: flex-start; gap: 14px; }
+  .fs-photo-frame {
+    flex: 0 0 auto; width: 68px; height: 84px; border-radius: 8px; overflow: hidden;
+    border: 2px solid #c9b996; background: linear-gradient(180deg,#f5f0e1 0%,#e4dcc6 100%);
+    box-shadow: 0 2px 6px rgba(0,0,0,.14);
+  }
+  .fs-photo { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; display: block; }
+  .fs-id { flex: 1 1 auto; min-width: 0; }
+
 </style>
 </head>
 <body>
@@ -873,14 +901,15 @@
   </main>
 
   <!-- Read-only Winter Reads guide: seed defaults + read-only GET of live room picks (zero writes) -->
-  <script src="data/seed-2027.js?v=2026.12.24-2"></script>
-  <script src="data/aav-2027.js?v=2026.12.24-2"></script>
-  <script src="data/cheatsheet-core.js?v=2026.12.24-2"></script>
-  <script src="data/cards-2027.js?v=2026.12.24-2"></script>
-  <script src="data/writeups-2027.js?v=2026.12.24-2"></script>
-  <script src="data/bio-2027.js?v=2026.12.24-2"></script>
-  <script src="data/logos.js?v=2026.12.24-2"></script>
-  <script src="data/future-stars-2027.js?v=2026.12.24-2"></script>
+  <script src="data/seed-2027.js?v=2026.12.25-1"></script>
+  <script src="data/aav-2027.js?v=2026.12.25-1"></script>
+  <script src="data/cheatsheet-core.js?v=2026.12.25-1"></script>
+  <script src="data/cards-2027.js?v=2026.12.25-1"></script>
+  <script src="data/writeups-2027.js?v=2026.12.25-1"></script>
+  <script src="data/bio-2027.js?v=2026.12.25-1"></script>
+  <script src="data/logos.js?v=2026.12.25-1"></script>
+  <script src="data/future-stars-2027.js?v=2026.12.25-1"></script>
+  <script src="data/mlbam-2027.js?v=2026.12.25-1"></script>
   <script>
 const $ = id => document.getElementById(id);
 function cardEsc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
@@ -1084,8 +1113,11 @@ function fsEntryHTML(row, i){
   if(pos) chips += '<span>' + cardEsc(pos) + '</span>';
   if(age) chips += '<span>Age ' + cardEsc(age) + '</span>';
   if(meta.intlLeague) chips += '<span class="intl">' + cardEsc(String(meta.intlLeague)) + ' signee</span>';
+  const mid = (typeof MLBAM2027 !== 'undefined' && MLBAM2027) ? MLBAM2027[p.id] : null;
+  const photoUrl = mid ? ('https://img.mlbstatic.com/mlb-photos/image/upload/d_people:generic:headshot:67:current.png/w_213,q_auto:best/v1/people/' + mid + '/headshot/67/current') : 'data/no-photo.svg';
+  const photoHtml = '<div class="fs-photo-frame"><img class="fs-photo" src="' + photoUrl + '" alt="' + cardEsc(p.name) + '" loading="lazy" onerror="this.onerror=null;this.src=\'data/no-photo.svg\'"></div>';
   return '<article class="fs-entry" data-id="' + cardEsc(p.id) + '" data-rank="' + cardEsc(rank) + '" data-team="' + cardEsc(fsTeamKey(p.team)) + '" style="order:' + i + '">'
-    + '<div class="fs-inner"><div class="fs-head">'
+    + '<div class="fs-inner"><div class="fs-head">' + photoHtml
     + '<div class="fs-id"><div class="fs-rankrow"><div class="fs-rk' + (nr ? ' unr' : '') + '"><b>' + cardEsc(rank) + '</b></div><span class="fs-rklab">' + lab + '</span></div>'
     + '<div class="fs-namerow"><div class="fs-name">' + cardEsc(p.name) + '</div>' + fsOwnHTML(p.id) + '</div>'
     + '<div class="fs-chips">' + chips + '</div>'

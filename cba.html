@@ -1602,6 +1602,79 @@
     color: #c8d2dc;
     letter-spacing: 0.03em;
   }
+
+  /* Dec 25: Hero-scale centerpiece Kalshi card + Visual Public Sentiment chart card */
+  .kalshi-card-hero {
+    grid-column: 1 / -1;
+    padding: 26px 28px 24px;
+    border: 1.5px solid rgba(217, 93, 36, 0.55);
+    background: linear-gradient(135deg, #171c24 0%, #10151d 100%);
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.42);
+  }
+  .kalshi-card-hero .kalshi-ico {
+    width: 46px; height: 46px;
+    background: rgba(217, 93, 36, 0.2);
+    border: 1px solid rgba(217, 93, 36, 0.5);
+  }
+  .kalshi-card-hero .kalshi-q {
+    font-size: clamp(1.25rem, 2.3vw, 1.65rem);
+    line-height: 1.2;
+    color: #ffffff;
+  }
+  .kalshi-card-hero .kalshi-track { height: 12px; }
+  .kalshi-card-hero .kalshi-pct { font-size: 26px; min-width: 62px; }
+  .kalshi-card-hero .kalshi-lbl { font-size: 14px; }
+
+  .sentiment-card {
+    margin-top: 22px;
+    padding: 22px 24px;
+    border-radius: 14px;
+    background: #14171c;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #e6ebf1;
+  }
+  .sentiment-head {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+    gap: 6px 14px; margin-bottom: 16px;
+  }
+  .sentiment-title {
+    margin: 0; font-size: 1.15rem; font-weight: 800; color: #ffffff; letter-spacing: -0.01em;
+  }
+  .sentiment-src {
+    font-size: 12px; font-weight: 600; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .sentiment-cols {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px;
+  }
+  @media (max-width: 720px) { .sentiment-cols { grid-template-columns: 1fr; } }
+  .sent-block-lbl {
+    margin: 0 0 10px; font-size: 12px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.08em; color: #9fb0c4;
+  }
+  .blame-bar {
+    display: flex; height: 28px; border-radius: 8px; overflow: hidden;
+    background: #1f2530; border: 1px solid rgba(255,255,255,0.08);
+  }
+  .blame-seg {
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 800; color: #fff; white-space: nowrap;
+  }
+  .blame-both { width: 48%; background: #475569; }
+  .blame-owners { width: 40%; background: #e11d48; }
+  .blame-players { width: 12%; background: #2563eb; }
+  .blame-legend {
+    display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 10px; font-size: 13px; color: #cbd5e1;
+  }
+  .blame-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .blame-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  .blame-note { margin: 8px 0 0; font-size: 13px; color: #94a3b8; line-height: 1.45; }
+  .sent-bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .sent-bar-row:last-of-type { margin-bottom: 0; }
+  .sent-bar-lbl { flex: 0 0 98px; font-size: 13.5px; font-weight: 700; color: #e2e8f0; }
+  .sent-bar-track { flex: 1; height: 12px; border-radius: 999px; background: #222834; overflow: hidden; }
+  .sent-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #10b981, #34d399); }
+  .sent-bar-pct { flex: 0 0 54px; text-align: right; font-size: 14px; font-weight: 800; color: #34d399; }
+
 </style>
 </head>
 <body>
@@ -1638,10 +1711,10 @@
         <p class="pulse-lede">If you're a betting man, start here. Before the legal talk and payroll math, the prediction markets are putting real money behind two questions: whether a 2027 season gets played, and how late Opening Day slips.</p>
 
         <div class="kalshi-grid">
-          <article class="kalshi-card">
+          <article class="kalshi-card kalshi-card-hero">
             <div class="kalshi-card-head">
-              <div class="kalshi-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6.8 6.4c1.9 2.2 1.9 9 0 11.2"/><path d="M17.2 6.4c-1.9 2.2-1.9 9 0 11.2"/></svg></div>
-              <h3 class="kalshi-q">Will there be a Pro Baseball champion in the 2027 season?</h3>
+              <div class="kalshi-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6.8 6.4c1.9 2.2 1.9 9 0 11.2"/><path d="M17.2 6.4c-1.9 2.2-1.9 9 0 11.2"/></svg></div>
+              <h3 class="kalshi-q">Will there be a World Series in 2027?</h3>
             </div>
             <div class="kalshi-rows">
               <div class="kalshi-row">
@@ -1776,9 +1849,41 @@
           </article>
         </div>
 
-        <div class="sentiment-box">
-          <p class="sentiment-kicker">Public Sentiment &middot; AP/Ipsos Poll &amp; Fan Reaction</p>
-          <p>Roughly <strong>60%</strong> of baseball fans favor a salary cap and <strong>50%</strong> support a floor, yet if games are lost, <strong>~40%</strong> blame both sides, <strong>~33%</strong> blame the owners, and only <strong>~10%</strong> blame the players. Online, fan skepticism leans heavily against ownership.</p>
+        <div class="sentiment-card" aria-label="Public sentiment polling on the 2027 MLB lockout">
+          <div class="sentiment-head">
+            <h3 class="sentiment-title">Which Side Are Fans On?</h3>
+            <span class="sentiment-src">AP/Ipsos Poll &middot; Dec 15, 2026</span>
+          </div>
+          <div class="sentiment-cols">
+            <div>
+              <p class="sent-block-lbl">Who fans blame if games are lost</p>
+              <div class="blame-bar" role="img" aria-label="Both sides about 40 percent, Owners about 33 percent, Players about 10 percent">
+                <div class="blame-seg blame-both">~40%</div>
+                <div class="blame-seg blame-owners">~33%</div>
+                <div class="blame-seg blame-players">~10%</div>
+              </div>
+              <div class="blame-legend">
+                <span><i class="blame-dot" style="background:#475569"></i>Both Sides <strong>~40%</strong></span>
+                <span><i class="blame-dot" style="background:#e11d48"></i>Owners <strong>~33%</strong></span>
+                <span><i class="blame-dot" style="background:#2563eb"></i>Players <strong>~10%</strong></span>
+              </div>
+              <p class="blame-note">Fans blame owners more than <strong>3-to-1</strong> over players if games disappear.</p>
+            </div>
+            <div>
+              <p class="sent-block-lbl">Competitive balance support</p>
+              <div class="sent-bar-row">
+                <span class="sent-bar-lbl">Salary Cap</span>
+                <div class="sent-bar-track"><div class="sent-bar-fill" style="width:60%"></div></div>
+                <span class="sent-bar-pct">~60%</span>
+              </div>
+              <div class="sent-bar-row">
+                <span class="sent-bar-lbl">Salary Floor</span>
+                <div class="sent-bar-track"><div class="sent-bar-fill" style="width:50%"></div></div>
+                <span class="sent-bar-pct">~50%</span>
+              </div>
+              <p class="blame-note">Online and on X, fan skepticism runs heavily against ownership.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1789,6 +1894,9 @@
 
       <h2>Public Sentiment: Fans Are Picking Sides</h2>
       <p>Every labor fight turns into a battle for the fans, and readers inevitably pick a side. A Dec. 15 AP/Ipsos poll shows the split: roughly <strong>60%</strong> of baseball fans like the idea of a salary cap and <strong>50%</strong> support a floor, yet if games get canceled, <strong>~40%</strong> say they'll blame both sides, <strong>~33%</strong> blame the owners, and only <strong>~10%</strong> blame the players. Across baseball Twitter/X, skepticism leans sharply against ownership—fans want competitive balance, but they don't buy the owners' financial claims.</p>
+
+      <h2>Why the World Series Is the Real Red Line</h2>
+      <p>Both owners and the MLBPA know there is one line neither side can afford to cross: canceling October. Both sides would rather lose spring training, April, or even May games than wipe out the World Series and trigger lasting fan fury—which is why mid-June and Father's Day represent the real drop-dead pressure point for a 2027 deal.</p>
 
       <h2>The Salary Cap Fight: What's at Stake for 2027</h2>
       <p>The fight comes down to one question: will Major League Baseball get a salary cap? Owners locked out the players at 12:01 AM ET on Dec. 2. The two sides met on Dec. 10 and Dec. 17 without touching core economics, and talks are paused until January. As of Dec. 24, the lockout is on Day 23.</p>
@@ -1929,7 +2037,6 @@
   <footer class="site-footer">
     <p><strong>Crabtown Tagliaboo Haters League</strong> · Baltimore, hon · Est. 1982 · Year 46</p>
     <p class="footer-cbs">League home site: <a href="https://crabtown.baseball.cbssports.com" target="_blank" rel="noopener">Crabtown Tagliaboo Haters League on CBS Sports &#8599; · crabtown.baseball.cbssports.com</a></p>
-    <p>Steamer projections are temporary until 2027 ATC; Future Stars are provisional; March 20 is a placeholder Draft Day.</p>
   </footer>
 </body>
 </html>
