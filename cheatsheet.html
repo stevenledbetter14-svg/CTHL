@@ -632,6 +632,10 @@
   .cs-stats-tbl td { padding: 7px 8px; color: #162231; }
   .cs-stats-tbl tr.mlb td { font-weight: 800; color: #0b1f3a; }
 
+
+  /* Dec 25 audible: club logo inside the vintage frame on the profile modal. */
+  .cs-modal-photo-frame.cs-modal-logo-frame { display: flex; align-items: center; justify-content: center; padding: 8px; box-sizing: border-box; }
+  .cs-modal-logo-frame img.cs-modal-photo { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
 </style>
 </head>
 <body>
@@ -700,7 +704,7 @@
     <div class="cs-modal" role="dialog" aria-modal="true" aria-labelledby="csModalName" tabindex="-1">
       <div class="cs-modal-head">
         <div class="cs-modal-head-id">
-          <div class="cs-modal-photo-frame"><img id="csModalPhoto" class="cs-modal-photo" src="data/no-photo.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='data/no-photo.svg'"></div>
+          <div class="cs-modal-photo-frame cs-modal-logo-frame" id="csModalPhoto"></div>
           <div>
             <h2 id="csModalName" class="cs-modal-name"></h2>
             <p id="csModalSub" class="cs-modal-sub"></p>
@@ -726,8 +730,8 @@
   <script src="data/cards-2027.js?v=2026.12.25-1"></script>
   <script src="data/future-stars-2027.js?v=2026.12.25-1"></script>
   <script src="data/cheatsheet-core.js?v=2026.12.25-1"></script>
-  <script src="data/mlbam-2027.js?v=2026.12.25-1"></script>
-  <script>
+  <script src="data/logos.js?v=2026.12.25-1"></script>
+    <script>
   (function(){
     'use strict';
     const CS = window.CTHL_CS;
@@ -872,9 +876,10 @@
       $mSub.textContent = subParts.join(' · ');
       const $mPhoto = document.getElementById('csModalPhoto');
       if($mPhoto){
-        const mid = (typeof MLBAM2027 !== 'undefined' && MLBAM2027) ? MLBAM2027[id] : null;
-        $mPhoto.alt = item.name;
-        $mPhoto.src = mid ? ('https://img.mlbstatic.com/mlb-photos/image/upload/d_people:generic:headshot:67:current.png/w_213,q_auto:best/v1/people/' + mid + '/headshot/67/current') : 'data/no-photo.svg';
+        const k = String(item.team || '').toUpperCase();
+        const alias = {OAK:'ATH', KC:'KCR', KCA:'KCR', TB:'TBR', TBA:'TBR', CWS:'CHW', CHA:'CHW', ANA:'LAA', NYA:'NYY'};
+        const src = (typeof LOGO !== 'undefined' && LOGO) ? (LOGO[k] || LOGO[alias[k]]) : null;
+        $mPhoto.innerHTML = src ? ('<img class="cs-modal-photo" src="' + src + '" alt="' + esc(k) + '">') : ('<span class="abbr">' + esc(item.team || '') + '</span>');
       }
 
       const wu = (typeof WRITEUPS2027 !== 'undefined' && WRITEUPS2027[id]) || {};

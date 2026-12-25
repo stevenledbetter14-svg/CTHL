@@ -913,8 +913,7 @@
   <script src="data/bio-2027.js?v=2026.12.25-1"></script>
   <script src="data/logos.js?v=2026.12.25-1"></script>
   <script src="data/future-stars-2027.js?v=2026.12.25-1"></script>
-  <script src="data/mlbam-2027.js?v=2026.12.25-1"></script>
-  <script>
+    <script>
 const $ = id => document.getElementById(id);
 function cardEsc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
 /* Seed picks by default (shows keepers pre-draft) + read-only GET of live room picks/taxi post-draft (zero writes). */
@@ -1117,11 +1116,8 @@ function fsEntryHTML(row, i){
   if(pos) chips += '<span>' + cardEsc(pos) + '</span>';
   if(age) chips += '<span>Age ' + cardEsc(age) + '</span>';
   if(meta.intlLeague) chips += '<span class="intl">' + cardEsc(String(meta.intlLeague)) + ' signee</span>';
-  const mid = (typeof MLBAM2027 !== 'undefined' && MLBAM2027) ? MLBAM2027[p.id] : null;
-  const photoUrl = mid ? ('https://img.mlbstatic.com/mlb-photos/image/upload/d_people:generic:headshot:67:current.png/w_213,q_auto:best/v1/people/' + mid + '/headshot/67/current') : 'data/no-photo.svg';
-  const photoHtml = '<div class="fs-photo-frame"><img class="fs-photo" src="' + photoUrl + '" alt="' + cardEsc(p.name) + '" loading="lazy" onerror="this.onerror=null;this.src=\'data/no-photo.svg\'"></div>';
   return '<article class="fs-entry" data-id="' + cardEsc(p.id) + '" data-rank="' + cardEsc(rank) + '" data-team="' + cardEsc(fsTeamKey(p.team)) + '" style="order:' + i + '">'
-    + '<div class="fs-inner"><div class="fs-head">' + photoHtml
+    + '<div class="fs-inner"><div class="fs-head">'
     + '<div class="fs-id"><div class="fs-rankrow"><div class="fs-rk' + (nr ? ' unr' : '') + '"><b>' + cardEsc(rank) + '</b></div><span class="fs-rklab">' + lab + '</span></div>'
     + '<div class="fs-namerow"><div class="fs-name">' + cardEsc(p.name) + '</div>' + fsOwnHTML(p.id) + '</div>'
     + '<div class="fs-chips">' + chips + '</div>'
