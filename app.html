@@ -7,12 +7,12 @@
 <title>CTHL 2027</title>
 <style>
 /* Card-back faces only (2026-11-28). The rest of the app stays on --font. */
-@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.25-3') format('woff2')}
-@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.25-3') format('woff2')}
-@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.25-3') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.25-3') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.25-3') format('woff2')}
-@font-face{font-family:'Lobster Two';font-style:italic;font-weight:700;font-display:swap;src:url('data/fonts/LobsterTwo-BoldItalic.woff2?v=2026.12.25-3') format('woff2')}
+@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.26-1') format('woff2')}
+@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.26-1') format('woff2')}
+@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.26-1') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.26-1') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.26-1') format('woff2')}
+@font-face{font-family:'Lobster Two';font-style:italic;font-weight:700;font-display:swap;src:url('data/fonts/LobsterTwo-BoldItalic.woff2?v=2026.12.26-1') format('woff2')}
 :root{
   --bg:#f2f3f5; --panel:#ffffff; --panel2:#f4f6f8; --line:#d9dbde;
   --text:#232323; --dim:#757678; --accent:#004ace; --navy:#00259e; --link:#3787d9;
@@ -539,7 +539,7 @@ a{color:var(--link)}
 #pickDlg::backdrop{background:rgba(10,20,40,.6)}
 #pickDlg label{font-size:12.5px;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:.5px}
 .cf{padding:10px 10px 0}
-.cf-inner{display:grid;grid-template-columns:minmax(250px,290px) minmax(0,1fr);gap:10px;align-items:start}
+.cf-inner{display:grid;grid-template-columns:minmax(250px,290px) minmax(0,1fr);gap:10px;align-items:stretch}
 .cf-face{border-radius:10px;min-width:0}
 .cf-back{align-self:stretch}
 @media(max-width:900px){
@@ -606,10 +606,10 @@ a{color:var(--link)}
 .cf-lg{display:none;flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:#0a3a8c;color:#fff;border:2px solid #fff;outline:2px solid #111;
   font:900 13px/30px var(--font);text-align:center}
 .cf-front.as .cf-lg{display:block}
-.cf-stars{display:none;text-align:center;font:900 18px/1 var(--font);letter-spacing:2px;padding:3px 0}
+.cf-stars{display:none;text-align:center;font:900 16px/1 var(--font);letter-spacing:1px;padding:3px 0;white-space:nowrap}
 .cf-front.as .cf-stars{display:block}
 .cf-stars .r{color:#c8102e}.cf-stars .w{color:#fff;text-shadow:0 0 1px #0a3a8c,0 0 1px #0a3a8c,0 0 1px #0a3a8c}.cf-stars .b{color:#0a3a8c}
-.cf-stars .t{color:#fff;background:#c8102e;border:2px solid #fff;outline:2px solid #0a3a8c;padding:2px 10px;margin:0 6px;letter-spacing:3px}
+.cf-stars .t{color:#fff;background:#c8102e;border:2px solid #fff;outline:2px solid #0a3a8c;padding:2px 7px;margin:0 4px;letter-spacing:2px;white-space:nowrap}
 .cf-sale{flex:1;display:flex;flex-direction:column}
 .cf-sale .pc-sec{margin:0 0 6px;font-size:12px;padding-bottom:3px}
 /* 2026-12-23 (Steven): Team on top, Price $ directly below it. */
@@ -1369,6 +1369,37 @@ body:has(#view-money.active) .mc-page{overflow:visible!important}
 .cf-photo-frame.cf-logo-frame img{width:100%;height:100%;object-fit:contain;object-position:center;display:block}
 .cf-photo-frame.cf-logo-frame .abbr{font-size:16px;font-weight:900;color:var(--navy)}
 
+/* 2026-12-26: laptop player card front fills the height of the taller back,
+   and its contents scale up so the space is used. Phone layout unchanged. */
+@media(min-width:901px){
+  .cf-front{align-self:stretch;height:100%;gap:12px;padding:14px 16px}
+  .cf-front .cf-name .pc-name{font-size:26px}
+  .cf-front .cf-name .pc-sub{font-size:14px}
+  .cf-front .cf-photo-frame{width:104px;height:122px}
+  /* logo above the AAV badge, both centered, so the larger badge never covers the logo */
+  .cf-front .cf-portrait-row{flex-direction:column;align-items:center;justify-content:center;gap:8px}
+  .cf-front .cf-portrait-row .cf-aavrow{flex:0 0 auto;justify-content:center;width:100%}
+  .cf-front .cf-sale{justify-content:flex-start}
+  .cf-front #dlgOwnedSection{margin-top:auto;margin-bottom:auto}
+  .cf-front #dlgOwnedSection .pc-sec{font-size:14px}
+  .cf-front #dlgOwnedLine{font-size:19px;white-space:nowrap}
+  .cf-front .cf-photo-frame.cf-logo-frame{padding:10px}
+  .cf-front .cf-portrait-row{margin:6px 0}
+  .cf-front .cf-portrait-row .pc-aavbox{padding:5px 14px}
+  .cf-front .cf-portrait-row .pc-aavbox .lab{font-size:12px}
+  .cf-front .cf-portrait-row .pc-aavbox .v{font-size:30px}
+  .cf-front .cf-sale .pc-sec{font-size:13.5px;margin-bottom:8px}
+  .cf-front .cf-entry{gap:10px}
+  .cf-front .cf-entry select{font-size:19px;padding:7px 10px}
+  .cf-front .cf-entry input{font-size:24px;width:100px;padding:4px 8px}
+  .cf-front .cf-bud td{font-size:19px;padding:4px 6px}
+  .cf-front .cf-bud td.l{font-size:13px}
+  .cf-front .cf-saleact{padding-top:12px}
+  .cf-front .cf-saleact .btn{font-size:19px;padding:10px 26px}
+  .cf-front .cf-stars{font-size:18px;letter-spacing:1.5px}
+}
+
+
 /* 2026-12-25: Cheat Sheet 3 columns on laptop, 2 on tablet, 1 on phone; tight padding so the sheet uses the screen width. */
 @media(min-width:720px) and (max-width:1023px){
   .txcs-grid{column-count:2;column-gap:12px;padding:10px 12px}
@@ -1691,26 +1722,26 @@ body:has(#view-money.active) .mc-page{overflow:visible!important}
      club logos, card write-ups) lives in data/*.js: one plain script each, loaded in order
      before the app. Every ?v= below must equal APP_VER: bump them together on
      each deploy so a browser never runs new code on an old cached data file. -->
-<script src="data/seed-2027.js?v=2026.12.25-3"></script>
-<script src="data/aav-2027.js?v=2026.12.25-3"></script>
-<script src="data/adp-2027.js?v=2026.12.25-3"></script>
-<script src="data/cards-2027.js?v=2026.12.25-3"></script>
-<script src="data/keepers-2027.js?v=2026.12.25-3"></script>
-<script src="data/rotoid.js?v=2026.12.25-3"></script>
-<script src="data/logos.js?v=2026.12.25-3"></script>
-<script src="data/writeups-2027.js?v=2026.12.25-3"></script>
-<script src="data/bio-2027.js?v=2026.12.25-3"></script>
-<script src="data/prospects-2027.js?v=2026.12.25-3"></script>
-<script src="data/future-stars-2027.js?v=2026.12.25-3"></script>
-<script src="data/cheatsheet-core.js?v=2026.12.25-3"></script>
+<script src="data/seed-2027.js?v=2026.12.26-1"></script>
+<script src="data/aav-2027.js?v=2026.12.26-1"></script>
+<script src="data/adp-2027.js?v=2026.12.26-1"></script>
+<script src="data/cards-2027.js?v=2026.12.26-1"></script>
+<script src="data/keepers-2027.js?v=2026.12.26-1"></script>
+<script src="data/rotoid.js?v=2026.12.26-1"></script>
+<script src="data/logos.js?v=2026.12.26-1"></script>
+<script src="data/writeups-2027.js?v=2026.12.26-1"></script>
+<script src="data/bio-2027.js?v=2026.12.26-1"></script>
+<script src="data/prospects-2027.js?v=2026.12.26-1"></script>
+<script src="data/future-stars-2027.js?v=2026.12.26-1"></script>
+<script src="data/cheatsheet-core.js?v=2026.12.26-1"></script>
 <script>
 /* App build stamp (footer). Bump APP_VER on every deployed build: open pages
    fetch index.html now and then, and a different APP_VER shows the "New
    version" banner. Independent of SEED_VER, which is about the player pool.
    The data <script> tags above carry ?v=<APP_VER>: change them with it. */
-const APP_VER = '2026.12.25-3';
+const APP_VER = '2026.12.26-1';
 document.documentElement.style.setProperty('--card-tex', 'url("data/topps-cardboard-texture-2026-12-03.webp?v=' + APP_VER + '")');
-const APP_BUILT = '2026-12-25';
+const APP_BUILT = '2026-12-26';
 /* Data-file guard (2026-11-16). If a data file is missing, failed to load or
    is tagged for a different build, the app does not start: "CTHL" in the
    header turns red and a red box says what failed. Both app scripts below
@@ -2182,7 +2213,7 @@ function migrate(){
 /* ROTOID: moved to data/rotoid.js (loaded before this script). */
 function rotoUrl(p){
   // 12/11/2026: full-URL overrides (NBC pages served without /mlb/) win over the slug/id paths.
-  if(typeof ROTOURL!=='undefined'){ const o=ROTOURL[knorm(p.name)]; if(o) return {url:o, direct:true}; }
+  if(typeof ROTOURL!=='undefined'){ const o=ROTOURL[p.id] || ROTOURL[knorm(p.name)]; if(o) return {url:o, direct:true}; }
   const r = (p.rwId&&p.rwSlug) ? [p.rwSlug,p.rwId] : (ROTOID[p.id] || ROTOID[knorm(p.name)]);
   // fallback used to be an nbcsports search URL, but that lands on a dead
   // Rotoworld search page — 2026-08-07, Steven confirmed the site's own

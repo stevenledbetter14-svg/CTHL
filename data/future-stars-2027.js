@@ -1318,6 +1318,27 @@ const FUTURE_STARS_2027 = {
    },
    "intlLeague": null,
    "intl2026": null
+  },
+  "p507727b": {
+   "mlbam": 814450,
+   "ranks": {
+    "pipeline": null,
+    "wilson": null,
+    "law": null,
+    "br": null
+   },
+   "avg": null,
+   "displayRank": null,
+   "rookie2027": "Y",
+   "rookieBasis": {
+    "mlbAB": 0,
+    "mlbIP": 0.0,
+    "serviceDays": null,
+    "source": "MLB Stats API people/814450: no MLB debut; CARDS.s has minor league rows only",
+    "checked": "2026-12-26"
+   },
+   "intlLeague": null,
+   "intl2026": null
   }
  },
  "feature": {
