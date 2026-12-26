@@ -1512,6 +1512,92 @@ if (/[?&](room|mode|view)=/.test(location.search)) location.replace("app.html" +
   @media (max-width: 760px) {
     .kalshi-card-hero .kalshi-q { font-size: 1.7rem; }
   }
+
+  /* 2026-12-26: Lockout Pulse polish. Larger market cards, fan poll moved under the World Series card at hero scale. */
+  .kalshi-card {
+    padding: 24px 26px 22px;
+    gap: 18px;
+  }
+  .kalshi-ico {
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+  }
+  .kalshi-ico svg { width: 26px; height: 26px; }
+  .kalshi-q {
+    font-size: 22px;
+    line-height: 1.25;
+  }
+  .kalshi-q, .sentiment-title { text-wrap: balance; }
+  .kalshi-card-head { align-items: center; gap: 14px; }
+  .kalshi-rows { gap: 14px; }
+  .kalshi-lbl { font-size: 16px; font-weight: 600; }
+  .kalshi-track { height: 9px; }
+  .kalshi-pct {
+    min-width: 82px;
+    height: 44px;
+    padding: 0 14px;
+    font-size: 21px;
+  }
+  .kalshi-subhead { font-size: 16px; margin: 30px 0 14px; }
+  .kalshi-card-hero .kalshi-ico {
+    flex: 0 0 54px;
+    width: 54px;
+    height: 54px;
+  }
+  .kalshi-card-hero .kalshi-ico svg { width: 30px; height: 30px; }
+  .kalshi-card-hero .kalshi-lbl { font-size: 16px; }
+
+  .sentiment-card {
+    grid-column: 1 / -1;
+    margin-top: 0;
+    padding: 28px 30px 26px;
+    border-radius: 16px;
+    border: 1.5px solid rgba(212, 166, 74, 0.55);
+    background: linear-gradient(135deg, #171c24 0%, #10151d 100%);
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.42);
+  }
+  .sentiment-head { margin-bottom: 22px; align-items: center; }
+  .sentiment-title {
+    font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+    line-height: 1.15;
+    font-weight: 900;
+    letter-spacing: -0.01em;
+  }
+  .sentiment-src { font-size: 14px; }
+  .sentiment-cols { gap: 28px 40px; }
+  .sent-block-lbl { font-size: 15px; margin-bottom: 14px; letter-spacing: 0.1em; }
+  .blame-bar { height: 46px; border-radius: 10px; }
+  .blame-seg { font-size: 18px; }
+  .blame-legend { font-size: 16px; margin-top: 14px; gap: 10px 20px; }
+  .blame-dot { width: 12px; height: 12px; }
+  .blame-note { font-size: 16px; margin-top: 12px; }
+  .sent-bar-row { gap: 16px; margin-bottom: 18px; }
+  .sent-bar-lbl { flex: 0 0 148px; font-size: 18px; }
+  .sent-bar-track { height: 20px; }
+  .sent-bar-pct { flex: 0 0 78px; font-size: 24px; }
+
+  @media (max-width: 760px) {
+    .kalshi-card { padding: 18px 16px 16px; gap: 16px; }
+    .kalshi-ico { flex-basis: 42px; width: 42px; height: 42px; }
+    .kalshi-ico svg { width: 22px; height: 22px; }
+    .kalshi-q { font-size: 19px; }
+    .kalshi-pct { min-width: 68px; height: 38px; font-size: 18px; padding: 0 10px; }
+    .kalshi-track { height: 8px; }
+    .kalshi-card-hero { padding: 20px 16px 18px; }
+    .kalshi-card-hero .kalshi-ico { flex-basis: 46px; width: 46px; height: 46px; }
+    .sentiment-card { padding: 20px 16px 18px; }
+    .sentiment-title { font-size: 1.7rem; }
+    .sentiment-src { font-size: 12px; }
+    .blame-bar { height: 40px; }
+    .blame-seg { font-size: 15px; }
+    .blame-legend { font-size: 14px; }
+    .sent-bar-lbl { flex-basis: 108px; font-size: 16px; }
+    .sent-bar-track { height: 16px; }
+    .sent-bar-pct { flex-basis: 62px; font-size: 20px; }
+    .blame-note { font-size: 14.5px; }
+  }
 </style>
 </head>
 <body>
@@ -1613,7 +1699,7 @@ if (/[?&](room|mode|view)=/.test(location.search)) location.replace("app.html" +
           <span class="pulse-credit">Kalshi &middot; As of Dec 24, 2026</span>
         </div>
         <h2 id="pulse-title" class="pulse-title">Will we have baseball in 2027—and when does it start?</h2>
-        <p class="pulse-lede">Before you dig into the CBA fight, start with the question every owner is asking. The prediction markets are pricing the odds in real time, and fans are already picking sides.</p>
+        <p class="pulse-lede">Before you dig into the CBA fight, start with the question every baseball fan is asking. The prediction markets are pricing the odds in real time, and fans are already picking sides.</p>
 
         <div class="kalshi-grid">
           <article class="kalshi-card kalshi-card-hero">
@@ -1638,6 +1724,43 @@ if (/[?&](room|mode|view)=/.test(location.search)) location.replace("app.html" +
               </div>
             </div>
           </article>
+          <div class="sentiment-card" aria-label="Public sentiment polling on the 2027 MLB lockout">
+            <div class="sentiment-head">
+              <h3 class="sentiment-title">Which Side Are Fans On?</h3>
+              <span class="sentiment-src">AP/Ipsos Poll &middot; Dec 15, 2026</span>
+            </div>
+            <div class="sentiment-cols">
+              <div>
+                <p class="sent-block-lbl">Who fans blame if games are lost</p>
+                <div class="blame-bar" role="img" aria-label="Both sides about 40 percent, Owners about 33 percent, Players about 10 percent">
+                  <div class="blame-seg blame-both">~40%</div>
+                  <div class="blame-seg blame-owners">~33%</div>
+                  <div class="blame-seg blame-players">~10%</div>
+                </div>
+                <div class="blame-legend">
+                  <span><i class="blame-dot" style="background:#475569"></i>Both Sides <strong>~40%</strong></span>
+                  <span><i class="blame-dot" style="background:#e11d48"></i>Owners <strong>~33%</strong></span>
+                  <span><i class="blame-dot" style="background:#2563eb"></i>Players <strong>~10%</strong></span>
+                </div>
+                <p class="blame-note">Fans blame owners more than <strong>3-to-1</strong> over players if games disappear.</p>
+              </div>
+              <div>
+                <p class="sent-block-lbl">Competitive balance support</p>
+                <div class="sent-bar-row">
+                  <span class="sent-bar-lbl">Salary Cap</span>
+                  <div class="sent-bar-track"><div class="sent-bar-fill" style="width:60%"></div></div>
+                  <span class="sent-bar-pct">~60%</span>
+                </div>
+                <div class="sent-bar-row">
+                  <span class="sent-bar-lbl">Salary Floor</span>
+                  <div class="sent-bar-track"><div class="sent-bar-fill" style="width:50%"></div></div>
+                  <span class="sent-bar-pct">~50%</span>
+                </div>
+                <p class="blame-note">Online and on X, fan skepticism runs heavily against ownership.</p>
+              </div>
+            </div>
+          </div>
+
           <article class="kalshi-card">
             <div class="kalshi-card-head">
               <div class="kalshi-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6.8 6.4c1.9 2.2 1.9 9 0 11.2"/><path d="M17.2 6.4c-1.9 2.2-1.9 9 0 11.2"/></svg></div>
@@ -1679,28 +1802,6 @@ if (/[?&](room|mode|view)=/.test(location.search)) location.replace("app.html" +
                   <div class="kalshi-track"><div class="kalshi-fill-no" style="width:55%"></div></div>
                 </div>
                 <span class="kalshi-pct kalshi-pct-no">55%</span>
-              </div>
-            </div>
-          </article>
-          <article class="kalshi-card">
-            <div class="kalshi-card-head">
-              <div class="kalshi-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6.8 6.4c1.9 2.2 1.9 9 0 11.2"/><path d="M17.2 6.4c-1.9 2.2-1.9 9 0 11.2"/></svg></div>
-              <h3 class="kalshi-q">Will the 2027 season play a full 162-game schedule (&gt;2,425 games)?</h3>
-            </div>
-            <div class="kalshi-rows">
-              <div class="kalshi-row">
-                <div class="kalshi-bar-col">
-                  <span class="kalshi-lbl">Yes</span>
-                  <div class="kalshi-track"><div class="kalshi-fill-yes" style="width:25%"></div></div>
-                </div>
-                <span class="kalshi-pct kalshi-pct-yes">25%</span>
-              </div>
-              <div class="kalshi-row">
-                <div class="kalshi-bar-col">
-                  <span class="kalshi-lbl">No</span>
-                  <div class="kalshi-track"><div class="kalshi-fill-no" style="width:75%"></div></div>
-                </div>
-                <span class="kalshi-pct kalshi-pct-no">75%</span>
               </div>
             </div>
           </article>
@@ -1752,43 +1853,6 @@ if (/[?&](room|mode|view)=/.test(location.search)) location.replace("app.html" +
               </div>
             </div>
           </article>
-        </div>
-
-        <div class="sentiment-card" aria-label="Public sentiment polling on the 2027 MLB lockout">
-          <div class="sentiment-head">
-            <h3 class="sentiment-title">Which Side Are Fans On?</h3>
-            <span class="sentiment-src">AP/Ipsos Poll &middot; Dec 15, 2026</span>
-          </div>
-          <div class="sentiment-cols">
-            <div>
-              <p class="sent-block-lbl">Who fans blame if games are lost</p>
-              <div class="blame-bar" role="img" aria-label="Both sides about 40 percent, Owners about 33 percent, Players about 10 percent">
-                <div class="blame-seg blame-both">~40%</div>
-                <div class="blame-seg blame-owners">~33%</div>
-                <div class="blame-seg blame-players">~10%</div>
-              </div>
-              <div class="blame-legend">
-                <span><i class="blame-dot" style="background:#475569"></i>Both Sides <strong>~40%</strong></span>
-                <span><i class="blame-dot" style="background:#e11d48"></i>Owners <strong>~33%</strong></span>
-                <span><i class="blame-dot" style="background:#2563eb"></i>Players <strong>~10%</strong></span>
-              </div>
-              <p class="blame-note">Fans blame owners more than <strong>3-to-1</strong> over players if games disappear.</p>
-            </div>
-            <div>
-              <p class="sent-block-lbl">Competitive balance support</p>
-              <div class="sent-bar-row">
-                <span class="sent-bar-lbl">Salary Cap</span>
-                <div class="sent-bar-track"><div class="sent-bar-fill" style="width:60%"></div></div>
-                <span class="sent-bar-pct">~60%</span>
-              </div>
-              <div class="sent-bar-row">
-                <span class="sent-bar-lbl">Salary Floor</span>
-                <div class="sent-bar-track"><div class="sent-bar-fill" style="width:50%"></div></div>
-                <span class="sent-bar-pct">~50%</span>
-              </div>
-              <p class="blame-note">Online and on X, fan skepticism runs heavily against ownership.</p>
-            </div>
-          </div>
         </div>
 
         <div class="pulse-cta">
