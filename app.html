@@ -2108,7 +2108,7 @@ function fillMissingBakedKeepers(){
     if(!taken && n < max) S.picks.push(JSON.parse(JSON.stringify(b)));
   });
 }
-const SEED_VER = '2027-actuals.22';
+const SEED_VER = '2027-actuals.23';
 /* APP_VER / APP_BUILT: defined in the data-file guard script above. */
 function seedState(){
   const s = SEED2026 ? JSON.parse(JSON.stringify(SEED2026)) : blankState();
@@ -2419,16 +2419,8 @@ function openPick(id, mode){
   const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
   $('dlgLogoWrap').innerHTML = clubLogoHTML(p.team);
   $('dlgName').textContent = p.name;
-  const prBadge = posRankBadge(p);
-  // no ADP, no prospect tag, but still a real ord — this is the "not blank,
-  // it's LABR's own projection tier" case (see 2026-08-07 Cody Freeman
-  // question: no NFBC ADP at all, but ord~1149 from our projections still
-  // legitimately ranks him ahead of very-deep-ADP players). Card would
-  // otherwise look empty for a player that does have a signal, so flag it.
-  const projOnly = !prBadge && !isProspect(p) && p.val<=0 && (p.ord||0)>0;
-  $('dlgSub').innerHTML = `<b>${esc(p.team)}</b> · ${esc(dispElig(p))||'—'}`
-    + (prBadge ? ` · <span style="opacity:.8" title="Rank among AL-eligible players by NFBC ADP">ADP ${esc(prBadge)}</span>` : '')
-    + (projOnly ? ` · <span style="opacity:.6" title="No NFBC ADP — ranked off our own projection order instead">no ADP</span>` : '');
+  // 2026-12-26 (Eno): no ADP badge or "no ADP" tag on the card; ADP stays a behind-the-scenes sort tiebreak only.
+  $('dlgSub').innerHTML = `<b>${esc(p.team)}</b> · ${esc(dispElig(p))||'—'}`;
   // unpriced players still get something in the box — position rank when we
   // have ADP, otherwise a dash (2026-11-20: the prospect-rank branch is gone,
   // no prospect rank is shown anywhere)
@@ -2436,7 +2428,6 @@ function openPick(id, mode){
   /* 2026-12-23 (Steven): the CTHL AAV shows on the front of every card,
      keeper cards included; a keeper's salary is on the Already drafted line. */
   if(aav27Shown(p)>0){ ab.textContent=fmt$(aav27Shown(p)); ab.previousElementSibling.textContent='CTHL AAV 2027'; }
-  else if(prBadge){ ab.textContent=prBadge; ab.previousElementSibling.textContent='ADP'; }
   // 2026-08-16: was "LABR tier / proj" — internal jargon that read as an
   // error to anyone but us. Unpriced, un-ADP'd players just show a dash.
   else { ab.textContent='—'; ab.previousElementSibling.textContent='CTHL AAV'; }
@@ -3303,7 +3294,7 @@ function renderPool(){
     + statW.map(w=>`<col style="width:${w}">`).join('')
     + '<col></colgroup>';                            // Owner absorbs the remainder
   let head='<tr>'
-    + `<th class="st rank" onclick="poolSort('rank')" title="Overall rank across the whole pool — AAV first, then the same LABR/ADP order used on Best Available and the Taxi Board">Rank${arrow('rank')}</th>`
+    + `<th class="st rank" onclick="poolSort('rank')" title="Overall rank across the whole pool — CTHL AAV first, then the same order used on Best Available and the Taxi Board">Rank${arrow('rank')}</th>`
     + `<th class="pl" onclick="poolSort('name')">Player${arrow('name')}</th>`
     + `<th class="st aav" onclick="poolSort('val')" title="CTHL AAV — keeper-inflated 2027 auction price. Kept players show 🔒 keeper salary but rank by their AAV.">AAV${arrow('val')}</th>`
     + POOL_COLS[poolMode].map(([k,l])=>`<th class="st" onclick="poolSort('${k}')">${l}${arrow(k)}</th>`).join('')
