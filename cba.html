@@ -1678,6 +1678,9 @@
   /* 2026-12-27: Public Sentiment section moved below the article, same cream column. */
   .article-after { padding-top: 0; }
   .article-after .article-col h2 { margin-top: 0; }
+  .sentiment-moved { max-width: 1120px; margin: 36px auto 0; }
+  .sentiment-moved .sentiment-card { margin-top: 0; }
+  @media (max-width: 720px) { .sentiment-moved { margin-top: 28px; } }
 
   /* 2026-12-25: land below the sticky header when opened at cba.html#article. */
   #article { scroll-margin-top: 84px; }
@@ -1855,43 +1858,6 @@
             </div>
           </article>
         </div>
-
-        <div class="sentiment-card" aria-label="Public sentiment polling on the 2027 MLB lockout">
-          <div class="sentiment-head">
-            <h3 class="sentiment-title">Which Side Are Fans On?</h3>
-            <span class="sentiment-src">AP/Ipsos Poll &middot; Dec 15, 2026</span>
-          </div>
-          <div class="sentiment-cols">
-            <div>
-              <p class="sent-block-lbl">Who fans blame if games are lost</p>
-              <div class="blame-bar" role="img" aria-label="Both sides about 40 percent, Owners about 33 percent, Players about 10 percent">
-                <div class="blame-seg blame-both">~40%</div>
-                <div class="blame-seg blame-owners">~33%</div>
-                <div class="blame-seg blame-players">~10%</div>
-              </div>
-              <div class="blame-legend">
-                <span><i class="blame-dot" style="background:#475569"></i>Both Sides <strong>~40%</strong></span>
-                <span><i class="blame-dot" style="background:#e11d48"></i>Owners <strong>~33%</strong></span>
-                <span><i class="blame-dot" style="background:#2563eb"></i>Players <strong>~10%</strong></span>
-              </div>
-              <p class="blame-note">Fans blame owners more than <strong>3-to-1</strong> over players if games disappear.</p>
-            </div>
-            <div>
-              <p class="sent-block-lbl">Competitive balance support</p>
-              <div class="sent-bar-row">
-                <span class="sent-bar-lbl">Salary Cap</span>
-                <div class="sent-bar-track"><div class="sent-bar-fill" style="width:60%"></div></div>
-                <span class="sent-bar-pct">~60%</span>
-              </div>
-              <div class="sent-bar-row">
-                <span class="sent-bar-lbl">Salary Floor</span>
-                <div class="sent-bar-track"><div class="sent-bar-fill" style="width:50%"></div></div>
-                <span class="sent-bar-pct">~50%</span>
-              </div>
-              <p class="blame-note">Online and on X, fan skepticism runs heavily against ownership.</p>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -2012,6 +1978,44 @@
       <div class="article-col">
       <h2>Public Sentiment: Fans Are Picking Sides</h2>
       <p>Every labor fight turns into a battle for the fans, and readers inevitably pick a side. A Dec. 15 AP/Ipsos poll shows the split: roughly <strong>60%</strong> of baseball fans like the idea of a salary cap and <strong>50%</strong> support a floor, yet if games get canceled, <strong>~40%</strong> say they'll blame both sides, <strong>~33%</strong> blame the owners, and only <strong>~10%</strong> blame the players. Across baseball Twitter/X, skepticism leans sharply against ownership—fans want competitive balance, but they don't buy the owners' financial claims.</p>
+      </div>
+      <div class="sentiment-moved">
+          <div class="sentiment-card" aria-label="Public sentiment polling on the 2027 MLB lockout">
+            <div class="sentiment-head">
+              <h3 class="sentiment-title">Which Side Are Fans On?</h3>
+              <span class="sentiment-src">AP/Ipsos Poll &middot; Dec 15, 2026</span>
+            </div>
+            <div class="sentiment-cols">
+              <div>
+                <p class="sent-block-lbl">Who fans blame if games are lost</p>
+                <div class="blame-bar" role="img" aria-label="Both sides about 40 percent, Owners about 33 percent, Players about 10 percent">
+                  <div class="blame-seg blame-both">~40%</div>
+                  <div class="blame-seg blame-owners">~33%</div>
+                  <div class="blame-seg blame-players">~10%</div>
+                </div>
+                <div class="blame-legend">
+                  <span><i class="blame-dot" style="background:#475569"></i>Both Sides <strong>~40%</strong></span>
+                  <span><i class="blame-dot" style="background:#e11d48"></i>Owners <strong>~33%</strong></span>
+                  <span><i class="blame-dot" style="background:#2563eb"></i>Players <strong>~10%</strong></span>
+                </div>
+                <p class="blame-note">Fans blame owners more than <strong>3-to-1</strong> over players if games disappear.</p>
+              </div>
+              <div>
+                <p class="sent-block-lbl">Competitive balance support</p>
+                <div class="sent-bar-row">
+                  <span class="sent-bar-lbl">Salary Cap</span>
+                  <div class="sent-bar-track"><div class="sent-bar-fill" style="width:60%"></div></div>
+                  <span class="sent-bar-pct">~60%</span>
+                </div>
+                <div class="sent-bar-row">
+                  <span class="sent-bar-lbl">Salary Floor</span>
+                  <div class="sent-bar-track"><div class="sent-bar-fill" style="width:50%"></div></div>
+                  <span class="sent-bar-pct">~50%</span>
+                </div>
+                <p class="blame-note">Online and on X, fan skepticism runs heavily against ownership.</p>
+              </div>
+            </div>
+          </div>
       </div>
     </section>
 
