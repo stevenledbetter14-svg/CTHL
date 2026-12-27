@@ -1675,6 +1675,10 @@
   .sent-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #10b981, #34d399); }
   .sent-bar-pct { flex: 0 0 54px; text-align: right; font-size: 14px; font-weight: 800; color: #34d399; }
 
+  /* 2026-12-27: Public Sentiment section moved below the article, same cream column. */
+  .article-after { padding-top: 0; }
+  .article-after .article-col h2 { margin-top: 0; }
+
   /* 2026-12-25: land below the sticky header when opened at cba.html#article. */
   #article { scroll-margin-top: 84px; }
   @media (max-width: 720px) { #article { scroll-margin-top: 112px; } }
@@ -1895,15 +1899,6 @@
       <div class="article-col">
       <p class="art-date">Winter Read &middot; CBA Lockout &middot; As of December 27, 2026</p>
 
-      <h2>Public Sentiment: Fans Are Picking Sides</h2>
-      <p>Every labor fight turns into a battle for the fans, and readers inevitably pick a side. A Dec. 15 AP/Ipsos poll shows the split: roughly <strong>60%</strong> of baseball fans like the idea of a salary cap and <strong>50%</strong> support a floor, yet if games get canceled, <strong>~40%</strong> say they'll blame both sides, <strong>~33%</strong> blame the owners, and only <strong>~10%</strong> blame the players. Across baseball Twitter/X, skepticism leans sharply against ownership—fans want competitive balance, but they don't buy the owners' financial claims.</p>
-
-      <h2>Why the World Series Is the Real Red Line</h2>
-      <p>Both owners and the MLBPA know there is one line neither side can afford to cross: canceling October. Both sides would rather lose spring training, April, or even May games than wipe out the World Series and trigger lasting fan fury—which is why mid-June and Father's Day represent the real drop-dead pressure point for a 2027 deal.</p>
-
-      <h2>The Salary Cap Fight: What's at Stake for 2027</h2>
-      <p>The fight comes down to one question: will Major League Baseball get a salary cap? Owners locked out the players at 12:01 AM ET on Dec. 2. The two sides met on Dec. 10 and Dec. 17 without touching core economics, and talks are paused until January. As of Dec. 24, the lockout is on Day 23.</p>
-
       <figure class="cba-editorial-fig">
         <picture>
           <source srcset="assets/cba-ebbets-gates.webp" type="image/webp">
@@ -2012,6 +2007,13 @@
       <p>Talks resume in January. Watch for the first bargaining session that actually puts core economics on the table, then Feb. 19 when spring training games are scheduled to begin, ahead of Opening Night (Mar. 24) and Opening Day (Mar. 25).</p>
       </div>
     </article>
+
+    <section class="article article-after" aria-label="Public Sentiment: Fans Are Picking Sides">
+      <div class="article-col">
+      <h2>Public Sentiment: Fans Are Picking Sides</h2>
+      <p>Every labor fight turns into a battle for the fans, and readers inevitably pick a side. A Dec. 15 AP/Ipsos poll shows the split: roughly <strong>60%</strong> of baseball fans like the idea of a salary cap and <strong>50%</strong> support a floor, yet if games get canceled, <strong>~40%</strong> say they'll blame both sides, <strong>~33%</strong> blame the owners, and only <strong>~10%</strong> blame the players. Across baseball Twitter/X, skepticism leans sharply against ownership—fans want competitive balance, but they don't buy the owners' financial claims.</p>
+      </div>
+    </section>
 
     <section class="sources-block" id="sources" aria-labelledby="sources-title">
       <div class="inner">
