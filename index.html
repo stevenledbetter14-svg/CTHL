@@ -284,15 +284,16 @@ if (/[?&](room|mode|view)=/.test(location.search)) location.replace("app.html" +
     display: inline-flex;
     align-items: center;
     gap: 12px;
-    max-width: 100%;
-    padding: 12px 18px 12px 14px;
+    max-width: min(100%, 660px);
+    padding: 14px 18px 14px 14px;
     background: rgba(247, 243, 235, 0.96);
     border-left: 5px solid var(--orange);
     border-radius: 3px;
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
     font-size: 17px;
     font-weight: 600;
-    line-height: 1.35;
+    line-height: 1.45;
+    text-wrap: pretty;
     color: var(--navy);
   }
   .hero-phone strong { font-weight: 800; color: var(--brick); }
@@ -1101,7 +1102,7 @@ if (/[?&](room|mode|view)=/.test(location.search)) location.replace("app.html" +
     .hero-date { font-size: 18px; }
     .hero-arrow-cta .rule { width: 38px; }
     .countdown-card { max-width: none; padding: 14px 14px 16px; }
-    .hero-phone { font-size: 15.5px; padding: 11px 14px 11px 12px; }
+    .hero-phone { font-size: 15.5px; padding: 12px 14px 12px 12px; }
     .hero-cbs { font-size: 13.5px; }
     .hero-cbs .cbs-url { font-size: 12.5px; }
     .cbs-link { font-size: 21px; }
@@ -1787,7 +1788,7 @@ if (/[?&](room|mode|view)=/.test(location.search)) location.replace("app.html" +
           </div>
           <p class="hero-phone">
             <svg class="phone-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2" stroke="currentColor" stroke-width="2"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            <span><strong>No Laptop, No Problem</strong> — the draft app works on your phone, tablet, or iPad.</span>
+            <span><strong>No Laptop, No Problem</strong> — the draft app works on your phone, tablet, or iPad. Draft List, live budget math, Projections, Cheat Sheet, and Taxi Ticker right in the palm of your hand.</span>
           </p>
         </div>
 
@@ -2000,33 +2001,6 @@ if (/[?&](room|mode|view)=/.test(location.search)) location.replace("app.html" +
     </section>
 
 
-    <section class="phone-showcase-band" aria-label="CTHL Draft App on Your Phone">
-      <div class="phone-showcase-inner">
-        <div class="phone-showcase-copy">
-          <p class="eyebrow">Draft Day Ready &middot; Mobile First</p>
-          <h2 class="phone-showcase-title">No Laptop, No Problem</h2>
-          <p class="phone-showcase-lead"><strong>No Laptop, No Problem</strong> — the draft app works on your phone, tablet, or iPad.</p>
-          <p class="phone-showcase-sub"><strong>No computer needed at draft. Draft from your phone.</strong> Every player card, live budget math, What If bid preview, Draft List, Cheat Sheet, and Taxi ticker fits right in your pocket.</p>
-          <div class="phone-showcase-cta">
-            <a class="btn-primary" href="app.html?room=cthl-2027-draft-7dc86b95ad994b0e2663b4d963bd8551">Open Live Draft Room <span aria-hidden="true">&#8594;</span></a>
-          </div>
-        </div>
-        <div class="phone-showcase-device">
-          <a class="phone-frame-link" href="app.html?room=cthl-2027-draft-7dc86b95ad994b0e2663b4d963bd8551" aria-label="Open the Live Draft Room" style="display:block;text-decoration:none;color:inherit">
-            <div class="phone-bezel">
-              <div class="phone-notch" aria-hidden="true"></div>
-              <picture class="phone-screen">
-                <source srcset="assets/app-mobile-preview.webp" type="image/webp">
-                <img src="assets/app-mobile-preview.jpg" alt="Live CTHL Draft App preview on a phone showing a player card with CTHL AAV, Now and What If budget columns, and 2026 stats" width="390" height="844" loading="lazy" decoding="async">
-              </picture>
-            </div>
-            <span class="phone-caption">Tap to open the Live Draft Room &#8599;</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-
     <section class="section section-cream" id="reads" aria-labelledby="reads-title">
       <div class="inner">
         <div class="editorial-intro">
@@ -2127,16 +2101,6 @@ if (/[?&](room|mode|view)=/.test(location.search)) location.replace("app.html" +
             <h2 id="trends-title" class="section-title">CTHL historical league trends</h2>
             <p class="section-lede">Five seasons of verified auction ledgers show how Crabtown owners actually spend: steady keeper inflation near 17% and a disciplined 75/25 split favoring bats over arms.</p>
           </div>
-          <figure class="photo-frame">
-            <picture>
-              <source srcset="assets/gate-h-plaza.webp" type="image/webp">
-              <img src="assets/gate-h-plaza.jpg" alt="Camden Yards Gate H and retired numbers 22, 8, and 5 along the brick Eutaw Street plaza" width="1200" height="675" loading="lazy" decoding="async">
-            </picture>
-            <figcaption>
-              <span>Gate H · Retired Numbers Plaza</span>
-              <span>CTHL Ledger · 2022–2026</span>
-            </figcaption>
-          </figure>
         </div>
 
         <div class="trends-grid">
