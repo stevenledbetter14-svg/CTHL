@@ -1599,6 +1599,129 @@ if (/[?&](room|mode|view)=/.test(location.search)) location.replace("app.html" +
     .sent-bar-pct { flex-basis: 62px; font-size: 20px; }
     .blame-note { font-size: 14.5px; }
   }
+
+  /* 2026-12-30: CBA & Kalshi quick read on the landing page (#cba) */
+  #cba .cba-legacy-anchor { display: block; height: 0; }
+  #cba, #cba [id] { scroll-margin-top: 84px; }
+  #cba .pulse-title { max-width: 820px; margin-left: auto; margin-right: auto; }
+  #cba .pulse-kicker-row { max-width: 1120px; margin-left: auto; margin-right: auto; }
+  #cba .cba-prose { max-width: 820px; margin: 0 auto; }
+  #cba .cba-prose p {
+    margin: 0 0 18px;
+    font-size: 17.5px;
+    line-height: 1.68;
+    color: #d6dde5;
+  }
+  #cba .cba-prose p.cba-lede { font-size: 18px; color: #e6ebf0; margin-bottom: 8px; }
+  #cba .cba-prose strong { color: #ffffff; }
+  #cba .cba-sub { margin-top: 52px; }
+  #cba .cba-sub h3 {
+    margin: 0 0 16px;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(23px, 2.6vw, 30px);
+    line-height: 1.2;
+    font-weight: 700;
+    color: #ffffff;
+  }
+  #cba .cba-cite { margin-left: 2px; font-size: 0.68em; line-height: 0; }
+  #cba .cba-cite + .cba-cite { margin-left: 3px; }
+  #cba .cba-cite a { color: #f2a277; text-decoration: none; font-weight: 600; }
+  #cba .cba-cite a:hover, #cba .cba-cite a:focus-visible { text-decoration: underline; }
+  #cba .cba-media-grid,
+  #cba .cba-kalshi-grid {
+    max-width: 1120px;
+    margin: 26px auto 28px;
+  }
+  #cba .cba-media-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 0;
+  }
+  #cba .kalshi-card { padding: 17px 18px 16px; gap: 12px; border-radius: 14px; }
+  #cba .kalshi-card-head { gap: 10px; }
+  #cba .kalshi-ico { flex: 0 0 32px; width: 32px; height: 32px; border-radius: 9px; }
+  #cba .kalshi-ico svg { width: 18px; height: 18px; }
+  #cba .kalshi-q { font-size: 16.5px; line-height: 1.3; }
+  #cba .kalshi-rows { gap: 10px; }
+  #cba .kalshi-lbl { font-size: 14px; }
+  #cba .kalshi-track { height: 9px; }
+  #cba .kalshi-pct { min-width: 62px; height: 32px; font-size: 15px; padding: 0 10px; }
+  #cba .cba-media-tile { gap: 6px; justify-content: flex-start; }
+  #cba .cba-media-lbl {
+    margin: 0;
+    font-family: 'Barlow Condensed', system-ui, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #f2a277;
+  }
+  #cba .cba-media-val {
+    margin: 0;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(28px, 3vw, 36px);
+    font-weight: 700;
+    line-height: 1.05;
+    color: #ffffff;
+  }
+  #cba .cba-media-val span { font-family: system-ui, sans-serif; font-size: 15px; font-weight: 600; color: #b8c1cb; }
+  #cba .cba-media-sub { margin: 0; font-size: 14px; line-height: 1.45; color: #b8c1cb; }
+  #cba .cba-poll {
+    margin-top: 36px;
+    padding-top: 36px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  #cba .cba-sources {
+    max-width: 820px;
+    margin: 28px auto 0;
+    color: #d6dde5;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  #cba .cba-sources summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 16px;
+    padding: 6px 0;
+  }
+  #cba .cba-sources ol { margin: 12px 0 0; padding-left: 28px; }
+  #cba .cba-sources li { margin: 0 0 8px; padding-left: 4px; }
+  #cba .cba-sources li:target { background: rgba(242, 162, 119, 0.14); border-radius: 4px; }
+  #cba .cba-sources a { color: #f2a277; text-decoration: underline; text-underline-offset: 2px; }
+  #cba .cba-sources a:hover, #cba .cba-sources a:focus-visible { color: #ffffff; }
+  #reads .winter-grid > .feature-card { grid-column: 1 / -1; }
+  /* Feature card spans both columns; lay it out side by side so its 16:9 banner stays a normal height. */
+  @media (min-width: 761px) {
+    #reads .winter-grid > .feature-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      grid-template-rows: auto auto 1fr auto;
+      column-gap: 28px;
+      align-content: center;
+    }
+    #reads .winter-grid > .feature-card > .read-banner {
+      grid-column: 1;
+      grid-row: 1 / span 4;
+      align-self: center;
+      margin: -24px 0 -22px -24px;
+    }
+    #reads .winter-grid > .feature-card > .read-meta,
+    #reads .winter-grid > .feature-card > h3,
+    #reads .winter-grid > .feature-card > .k-stat,
+    #reads .winter-grid > .feature-card > .pdf-btn { grid-column: 2; }
+    #reads .winter-grid > .feature-card > .pdf-btn { justify-self: start; }
+  }
+  @media (max-width: 760px) {
+    #cba, #cba [id] { scroll-margin-top: 112px; }
+    #cba .cba-media-grid { grid-template-columns: 1fr; gap: 12px; }
+    #cba .cba-sub { margin-top: 40px; }
+    #cba .cba-prose p { font-size: 17px; }
+    #cba .kalshi-card { padding: 16px 14px 14px; }
+    #cba .kalshi-q { font-size: 16px; }
+    #reads .winter-grid > .feature-card { grid-column: auto; }
+  }
 </style>
 </head>
 <body>
@@ -1693,38 +1816,114 @@ if (/[?&](room|mode|view)=/.test(location.search)) location.replace("app.html" +
       </div>
     </section>
 
-    <section class="section-pulse" id="lockout-pulse" aria-labelledby="pulse-title">
-      <div class="pulse-inner">
+    <section class="section-pulse" id="cba" aria-labelledby="cba-title">
+      <div class="pulse-inner cba-quick">
+        <span id="lockout-pulse" class="cba-legacy-anchor" aria-hidden="true"></span>
         <div class="pulse-kicker-row">
-          <span class="pulse-pill"><span class="pulse-dot" aria-hidden="true"></span>LOCKOUT PULSE &middot; DAY 27</span>
-          <span class="pulse-credit">Kalshi &middot; As of Dec 28, 2026</span>
+          <span class="pulse-pill"><span class="pulse-dot" aria-hidden="true"></span>LOCKOUT &middot; DAY 29</span>
+          <span class="pulse-credit">Kalshi &middot; As of Dec 30, 2026</span>
         </div>
-        <h2 id="pulse-title" class="pulse-title">Will we have baseball in 2027—and when does it start?</h2>
-        <p class="pulse-lede">Before you dig into the CBA fight, start with the question every baseball fan is asking. The prediction markets are pricing the odds in real time, and fans are already picking sides.</p>
+        <h2 id="cba-title" class="pulse-title">The TV money at the heart of the MLB lockout</h2>
+        <div class="cba-prose">
+          <p class="cba-lede">MLB owners locked out the players on Dec. 2. At stake is the next big national TV deal, when baseball's current contracts expire after 2028.<sup class="cba-cite"><a href="#src-1" aria-label="Source 1">1</a></sup></p>
+        </div>
 
-        <div class="kalshi-grid">
-          <article class="kalshi-card kalshi-card-hero">
-            <div class="kalshi-card-head">
-              <div class="kalshi-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6.8 6.4c1.9 2.2 1.9 9 0 11.2"/><path d="M17.2 6.4c-1.9 2.2-1.9 9 0 11.2"/></svg></div>
-              <h3 class="kalshi-q">Will there be a World Series in 2027?</h3>
-            </div>
-            <div class="kalshi-rows">
-              <div class="kalshi-row">
-                <div class="kalshi-bar-col">
-                  <span class="kalshi-lbl">Yes</span>
-                  <div class="kalshi-track"><div class="kalshi-fill-yes" style="width:62%"></div></div>
-                </div>
-                <span class="kalshi-pct kalshi-pct-yes">62%</span>
+        <div class="cba-sub" id="cba-tv-deal">
+          <div class="cba-prose">
+            <h3>1. The 2028 TV Deal</h3>
+            <p>Unlike the NFL, MLB doesn't own its teams' local broadcast rights — clubs sold them to regional sports networks (RSNs). Cord-cutting gutted that cable model, bankrupting Bally Sports' parent in 2023 and leaving MLB running local broadcasts for nearly half its teams.<sup class="cba-cite"><a href="#src-2" aria-label="Source 2">2</a></sup><sup class="cba-cite"><a href="#src-3" aria-label="Source 3">3</a></sup><sup class="cba-cite"><a href="#src-4" aria-label="Source 4">4</a></sup></p>
+            <p>The numbers tell the story: MLB makes about <strong>$2 billion a year</strong> on its national deals, while the NBA makes roughly <strong>$7 billion a year</strong> ($76–$77 billion over 11 years) with half the games. Commissioner Rob Manfred wants to centralize local and national rights into one big package after 2028 — a model Braves chairman Terry McGuirk estimated could reach <strong>$9–$10 billion a year</strong> (up to $100 billion over 11 years).<sup class="cba-cite"><a href="#src-4" aria-label="Source 4">4</a></sup><sup class="cba-cite"><a href="#src-5" aria-label="Source 5">5</a></sup><sup class="cba-cite"><a href="#src-6" aria-label="Source 6">6</a></sup><sup class="cba-cite"><a href="#src-7" aria-label="Source 7">7</a></sup><sup class="cba-cite"><a href="#src-8" aria-label="Source 8">8</a></sup></p>
+          </div>
+          <div class="cba-media-grid" aria-label="Media revenue comparison, per year">
+            <article class="kalshi-card cba-media-tile">
+              <p class="cba-media-lbl">MLB today</p>
+              <p class="cba-media-val">~$2B <span>/ year</span></p>
+              <p class="cba-media-sub">national deals, 2026–2028 (2,430 games)</p>
+            </article>
+            <article class="kalshi-card cba-media-tile">
+              <p class="cba-media-lbl">NBA</p>
+              <p class="cba-media-val">~$7B <span>/ year</span></p>
+              <p class="cba-media-sub">$76–$77B over 11 years (1,230 games)</p>
+            </article>
+            <article class="kalshi-card cba-media-tile">
+              <p class="cba-media-lbl">MLB after 2028</p>
+              <p class="cba-media-val">~$9–$10B <span>/ year</span></p>
+              <p class="cba-media-sub">up to $100B over 11 years (Terry McGuirk estimate)</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="cba-sub" id="cba-60-game-trap">
+          <div class="cba-prose">
+            <h3>2. The 60-Game Trap</h3>
+            <p>A long lockout threatens that payday. <strong>If more than 60 regular-season games are lost in 2027, MLB's current national TV deals automatically extend through 2029</strong> — pushing a potential <strong>~$7–$8 billion</strong> jump in single-year TV revenue into 2030, and forcing MLB to negotiate straight into the <strong>NFL's 2029 media opt-out window</strong>.<sup class="cba-cite"><a href="#src-9" aria-label="Source 9">9</a></sup><sup class="cba-cite"><a href="#src-10" aria-label="Source 10">10</a></sup><sup class="cba-cite"><a href="#src-17" aria-label="Source 17">17</a></sup></p>
+            <p>The first game is scheduled for March 24, and most teams begin March 25. Kalshi gives an on-time start little chance, but still favors playing a World Series.<sup class="cba-cite"><a href="#src-11" aria-label="Source 11">11</a></sup><sup class="cba-cite"><a href="#src-12" aria-label="Source 12">12</a></sup></p>
+          </div>
+          <div class="kalshi-grid cba-kalshi-grid">
+            <article class="kalshi-card" data-kalshi-ticker="KXMLBOPENINGDAY-27-27MAR25">
+              <div class="kalshi-card-head"><div class="kalshi-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6.8 6.4c1.9 2.2 1.9 9 0 11.2"/><path d="M17.2 6.4c-1.9 2.2-1.9 9 0 11.2"/></svg></div><h4 class="kalshi-q">Will Opening Day start before March 25, 2027?</h4></div>
+              <div class="kalshi-rows">
+                <div class="kalshi-row"><div class="kalshi-bar-col"><span class="kalshi-lbl">Yes</span><div class="kalshi-track" aria-hidden="true"><div class="kalshi-fill-yes" style="width:10%"></div></div></div><span class="kalshi-pct kalshi-pct-yes">10%</span></div>
+                <div class="kalshi-row"><div class="kalshi-bar-col"><span class="kalshi-lbl">No</span><div class="kalshi-track" aria-hidden="true"><div class="kalshi-fill-no" style="width:90%"></div></div></div><span class="kalshi-pct kalshi-pct-no">90%</span></div>
               </div>
-              <div class="kalshi-row">
-                <div class="kalshi-bar-col">
-                  <span class="kalshi-lbl">No</span>
-                  <div class="kalshi-track"><div class="kalshi-fill-no" style="width:38%"></div></div>
-                </div>
-                <span class="kalshi-pct kalshi-pct-no">38%</span>
+            </article>
+            <article class="kalshi-card" data-kalshi-ticker="KXMLBWSDECLARE-27DEC01-Y">
+              <div class="kalshi-card-head"><div class="kalshi-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6.8 6.4c1.9 2.2 1.9 9 0 11.2"/><path d="M17.2 6.4c-1.9 2.2-1.9 9 0 11.2"/></svg></div><h4 class="kalshi-q">Will there be a World Series in 2027?</h4></div>
+              <div class="kalshi-rows">
+                <div class="kalshi-row"><div class="kalshi-bar-col"><span class="kalshi-lbl">Yes</span><div class="kalshi-track" aria-hidden="true"><div class="kalshi-fill-yes" style="width:64%"></div></div></div><span class="kalshi-pct kalshi-pct-yes">64%</span></div>
+                <div class="kalshi-row"><div class="kalshi-bar-col"><span class="kalshi-lbl">No</span><div class="kalshi-track" aria-hidden="true"><div class="kalshi-fill-no" style="width:36%"></div></div></div><span class="kalshi-pct kalshi-pct-no">36%</span></div>
               </div>
-            </div>
-          </article>
+            </article>
+          </div>
+          <div class="cba-prose">
+            <p>By <strong>Monday, May 31, 2027 (Memorial Day)</strong>, each team is scheduled to have played about 60 games. MLB could still compress 102 games into the rest of the season after a later start.<sup class="cba-cite"><a href="#src-9" aria-label="Source 9">9</a></sup><sup class="cba-cite"><a href="#src-11" aria-label="Source 11">11</a></sup></p>
+            <p>Kalshi traders are nearly evenly divided. More than 1,530 games averages out to over 102 games per team, or fewer than 60 lost.<sup class="cba-cite"><a href="#src-12" aria-label="Source 12">12</a></sup></p>
+          </div>
+          <div class="kalshi-grid cba-kalshi-grid">
+            <article class="kalshi-card" data-kalshi-ticker="KXMLBOPENINGDAY-27-27MAY31">
+              <div class="kalshi-card-head"><div class="kalshi-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6.8 6.4c1.9 2.2 1.9 9 0 11.2"/><path d="M17.2 6.4c-1.9 2.2-1.9 9 0 11.2"/></svg></div><h4 class="kalshi-q">Will Opening Day start before May 31, 2027?</h4></div>
+              <div class="kalshi-rows">
+                <div class="kalshi-row"><div class="kalshi-bar-col"><span class="kalshi-lbl">Yes</span><div class="kalshi-track" aria-hidden="true"><div class="kalshi-fill-yes" style="width:46%"></div></div></div><span class="kalshi-pct kalshi-pct-yes">46%</span></div>
+                <div class="kalshi-row"><div class="kalshi-bar-col"><span class="kalshi-lbl">No</span><div class="kalshi-track" aria-hidden="true"><div class="kalshi-fill-no" style="width:54%"></div></div></div><span class="kalshi-pct kalshi-pct-no">54%</span></div>
+              </div>
+            </article>
+            <article class="kalshi-card" data-kalshi-ticker="KXMLBSEASONGAMES-27-1530">
+              <div class="kalshi-card-head"><div class="kalshi-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6.8 6.4c1.9 2.2 1.9 9 0 11.2"/><path d="M17.2 6.4c-1.9 2.2-1.9 9 0 11.2"/></svg></div><h4 class="kalshi-q">Will more than 1,530 games be played in 2027?</h4></div>
+              <div class="kalshi-rows">
+                <div class="kalshi-row"><div class="kalshi-bar-col"><span class="kalshi-lbl">Yes</span><div class="kalshi-track" aria-hidden="true"><div class="kalshi-fill-yes" style="width:50%"></div></div></div><span class="kalshi-pct kalshi-pct-yes">50%</span></div>
+                <div class="kalshi-row"><div class="kalshi-bar-col"><span class="kalshi-lbl">No</span><div class="kalshi-track" aria-hidden="true"><div class="kalshi-fill-no" style="width:50%"></div></div></div><span class="kalshi-pct kalshi-pct-no">50%</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="cba-sub" id="cba-zero-sum">
+          <div class="cba-prose">
+            <h3>3. The Zero-Sum Game</h3>
+            <p>You'll hear the term <strong>"zero-sum game"</strong> throughout this lockout. It means the pie is fixed: every dollar one player gets comes directly out of another player's pocket.</p>
+            <p>That's how the MLB Players Association describes the owners' proposed <strong>$258.2 million</strong> hard salary cap, paired with a <strong>$180.2 million</strong> floor. The union rejects a hard cap and agreed in November to pool local media revenue equally without one.<sup class="cba-cite"><a href="#src-1" aria-label="Source 1">1</a></sup><sup class="cba-cite"><a href="#src-13" aria-label="Source 13">13</a></sup><sup class="cba-cite"><a href="#src-14" aria-label="Source 14">14</a></sup></p>
+            <p>Players also question the owners' case for a cap. On Dec. 2, Mets player rep Marcus Semien said, "we're literally being told false information to try and get us to accept a salary cap." On Dec. 23, MLB told Congress it had lost money for seven straight seasons; the union said MLB ignored Congress's request for financial information.<sup class="cba-cite"><a href="#src-15" aria-label="Source 15">15</a></sup><sup class="cba-cite"><a href="#src-16" aria-label="Source 16">16</a></sup></p>
+            <p>Kalshi traders give both a hard cap and a salary floor less than a 50% chance.<sup class="cba-cite"><a href="#src-12" aria-label="Source 12">12</a></sup></p>
+          </div>
+          <div class="kalshi-grid cba-kalshi-grid">
+            <article class="kalshi-card" data-kalshi-ticker="KXMLBCBATERMS-27DEC01CAP-YES">
+              <div class="kalshi-card-head"><div class="kalshi-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6.8 6.4c1.9 2.2 1.9 9 0 11.2"/><path d="M17.2 6.4c-1.9 2.2-1.9 9 0 11.2"/></svg></div><h4 class="kalshi-q">Hard salary cap in the new CBA?</h4></div>
+              <div class="kalshi-rows">
+                <div class="kalshi-row"><div class="kalshi-bar-col"><span class="kalshi-lbl">Yes</span><div class="kalshi-track" aria-hidden="true"><div class="kalshi-fill-yes" style="width:37%"></div></div></div><span class="kalshi-pct kalshi-pct-yes">37%</span></div>
+                <div class="kalshi-row"><div class="kalshi-bar-col"><span class="kalshi-lbl">No</span><div class="kalshi-track" aria-hidden="true"><div class="kalshi-fill-no" style="width:63%"></div></div></div><span class="kalshi-pct kalshi-pct-no">63%</span></div>
+              </div>
+            </article>
+            <article class="kalshi-card" data-kalshi-ticker="KXMLBCBATERMS-27DEC01FLOOR-YES">
+              <div class="kalshi-card-head"><div class="kalshi-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6.8 6.4c1.9 2.2 1.9 9 0 11.2"/><path d="M17.2 6.4c-1.9 2.2-1.9 9 0 11.2"/></svg></div><h4 class="kalshi-q">Salary floor in the new CBA?</h4></div>
+              <div class="kalshi-rows">
+                <div class="kalshi-row"><div class="kalshi-bar-col"><span class="kalshi-lbl">Yes</span><div class="kalshi-track" aria-hidden="true"><div class="kalshi-fill-yes" style="width:43%"></div></div></div><span class="kalshi-pct kalshi-pct-yes">43%</span></div>
+                <div class="kalshi-row"><div class="kalshi-bar-col"><span class="kalshi-lbl">No</span><div class="kalshi-track" aria-hidden="true"><div class="kalshi-fill-no" style="width:57%"></div></div></div><span class="kalshi-pct kalshi-pct-no">57%</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="cba-poll">
           <div class="sentiment-card" aria-label="Public sentiment polling on the 2027 MLB lockout">
             <div class="sentiment-head">
               <h3 class="sentiment-title">Which Side Are Fans On?</h3>
@@ -1761,104 +1960,31 @@ if (/[?&](room|mode|view)=/.test(location.search)) location.replace("app.html" +
               </div>
             </div>
           </div>
-
-          <article class="kalshi-card">
-            <div class="kalshi-card-head">
-              <div class="kalshi-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6.8 6.4c1.9 2.2 1.9 9 0 11.2"/><path d="M17.2 6.4c-1.9 2.2-1.9 9 0 11.2"/></svg></div>
-              <h3 class="kalshi-q">Will Opening Day start before March 25, 2027?</h3>
-            </div>
-            <div class="kalshi-rows">
-              <div class="kalshi-row">
-                <div class="kalshi-bar-col">
-                  <span class="kalshi-lbl">Yes</span>
-                  <div class="kalshi-track"><div class="kalshi-fill-yes" style="width:8%"></div></div>
-                </div>
-                <span class="kalshi-pct kalshi-pct-yes">8%</span>
-              </div>
-              <div class="kalshi-row">
-                <div class="kalshi-bar-col">
-                  <span class="kalshi-lbl">No</span>
-                  <div class="kalshi-track"><div class="kalshi-fill-no" style="width:92%"></div></div>
-                </div>
-                <span class="kalshi-pct kalshi-pct-no">92%</span>
-              </div>
-            </div>
-          </article>
-          <article class="kalshi-card">
-            <div class="kalshi-card-head">
-              <div class="kalshi-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6.8 6.4c1.9 2.2 1.9 9 0 11.2"/><path d="M17.2 6.4c-1.9 2.2-1.9 9 0 11.2"/></svg></div>
-              <h3 class="kalshi-q">Will Opening Day start before May 31, 2027?</h3>
-            </div>
-            <div class="kalshi-rows">
-              <div class="kalshi-row">
-                <div class="kalshi-bar-col">
-                  <span class="kalshi-lbl">Yes</span>
-                  <div class="kalshi-track"><div class="kalshi-fill-yes" style="width:46%"></div></div>
-                </div>
-                <span class="kalshi-pct kalshi-pct-yes">46%</span>
-              </div>
-              <div class="kalshi-row">
-                <div class="kalshi-bar-col">
-                  <span class="kalshi-lbl">No</span>
-                  <div class="kalshi-track"><div class="kalshi-fill-no" style="width:54%"></div></div>
-                </div>
-                <span class="kalshi-pct kalshi-pct-no">54%</span>
-              </div>
-            </div>
-          </article>
         </div>
 
-        <p class="kalshi-subhead">New CBA Terms</p>
-        <div class="kalshi-grid">
-          <article class="kalshi-card">
-            <div class="kalshi-card-head">
-              <div class="kalshi-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6.8 6.4c1.9 2.2 1.9 9 0 11.2"/><path d="M17.2 6.4c-1.9 2.2-1.9 9 0 11.2"/></svg></div>
-              <h3 class="kalshi-q">Hard salary cap in the new CBA?</h3>
-            </div>
-            <div class="kalshi-rows">
-              <div class="kalshi-row">
-                <div class="kalshi-bar-col">
-                  <span class="kalshi-lbl">Yes</span>
-                  <div class="kalshi-track"><div class="kalshi-fill-yes" style="width:37%"></div></div>
-                </div>
-                <span class="kalshi-pct kalshi-pct-yes">37%</span>
-              </div>
-              <div class="kalshi-row">
-                <div class="kalshi-bar-col">
-                  <span class="kalshi-lbl">No</span>
-                  <div class="kalshi-track"><div class="kalshi-fill-no" style="width:63%"></div></div>
-                </div>
-                <span class="kalshi-pct kalshi-pct-no">63%</span>
-              </div>
-            </div>
-          </article>
-          <article class="kalshi-card">
-            <div class="kalshi-card-head">
-              <div class="kalshi-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6.8 6.4c1.9 2.2 1.9 9 0 11.2"/><path d="M17.2 6.4c-1.9 2.2-1.9 9 0 11.2"/></svg></div>
-              <h3 class="kalshi-q">Salary floor in the new CBA?</h3>
-            </div>
-            <div class="kalshi-rows">
-              <div class="kalshi-row">
-                <div class="kalshi-bar-col">
-                  <span class="kalshi-lbl">Yes</span>
-                  <div class="kalshi-track"><div class="kalshi-fill-yes" style="width:43%"></div></div>
-                </div>
-                <span class="kalshi-pct kalshi-pct-yes">43%</span>
-              </div>
-              <div class="kalshi-row">
-                <div class="kalshi-bar-col">
-                  <span class="kalshi-lbl">No</span>
-                  <div class="kalshi-track"><div class="kalshi-fill-no" style="width:57%"></div></div>
-                </div>
-                <span class="kalshi-pct kalshi-pct-no">57%</span>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <div class="pulse-cta">
-          <a class="btn-primary" href="cba.html#article">Read the CBA Analysis <span aria-hidden="true">&#8594;</span></a>
-        </div>
+        <details class="cba-sources" id="cba-sources">
+          <summary>Sources</summary>
+          <ol>
+            <li id="src-1">USA Today, "What is the MLB lockout?", Dec. 2, 2026 — <a href="https://www.usatoday.com/story/sports/mlb/mlb/2026/12/02/what-is-mlb-lockout-why-when/93058293007/" target="_blank" rel="noopener">lockout start</a>. Owners' proposed cap and floor: ESPN, Dec. 17, 2026 — <a href="https://www.espn.com/mlb/story/_/id/50811250/mlb-mlbpa-hold-final-cba-talks-year-no-movement" target="_blank" rel="noopener">MLB, MLBPA hold final CBA talks of year</a></li>
+            <li id="src-2">Yahoo Sports, Dec. 4, 2023 — <a href="https://sports.yahoo.com/how-the-collapse-of-the-regional-sports-network-is-affecting-mlb-economics-now-and-in-the-future-155227283.html" target="_blank" rel="noopener">RSN collapse, cable bundles, and fees</a></li>
+            <li id="src-3">Forbes, March 14, 2023 — <a href="https://www.forbes.com/sites/maurybrown/2023/03/14/bally-sports-regional-networks-go-to-bankruptcy-heres-what-happens-next/" target="_blank" rel="noopener">Diamond Sports Group / Bally Sports bankruptcy</a></li>
+            <li id="src-4">Sports Business Journal, Feb. 13, 2026 — <a href="https://www.sportsbusinessjournal.com/Articles/2026/02/13/mlbs-media-path-to-2028-features-centralizing-today-and-consolidating-tomorrow/" target="_blank" rel="noopener">MLB's media path to 2028; nearly half the league centralized; current national revenue; McGuirk's estimate</a></li>
+            <li id="src-5">NBA, July 24, 2024 — <a href="https://pr.nba.com/nba-walt-disney-company-nbcuniversal-amazon-prime-video-media-agreements/" target="_blank" rel="noopener">11-year media agreements with Disney, NBCUniversal, and Amazon</a>; Reuters, July 24, 2024, $77 billion — <a href="https://www.reuters.com/business/media-telecom/nba-signs-broadcasting-deal-with-disney-amazon-comcast-2024-07-24/" target="_blank" rel="noopener">NBA signs broadcasting deal</a> (SBJ reports $76 billion; hence the $76–$77 billion range)</li>
+            <li id="src-6">CNBC Sport, Dec. 9, 2026 — <a href="https://www.cnbc.com/2026/12/09/baseball-agent-scott-boras-the-biggest-teams-deserve-best-players-.html" target="_blank" rel="noopener">Boras on MLB media rights and the NBA</a></li>
+            <li id="src-7">Sports Business Journal, June 18, 2025 — <a href="https://www.sportsbusinessjournal.com/Articles/2025/06/18/manfred-national-media-rights-deal-key-to-increasing-franchise-values/" target="_blank" rel="noopener">Manfred: "We are pursuing a strategy not dissimilar from what the NBA did"</a></li>
+            <li id="src-8">Front Office Sports, Dec. 16, 2026 — <a href="https://frontofficesports.com/article/scott-boras-mlbs-success-means-it-doesnt-need-a-salary-cap/" target="_blank" rel="noopener">Boras on the post-2028 media money and owners seeking a cap</a></li>
+            <li id="src-9">ESPN, Dec. 9, 2026 — <a href="https://www.espn.co.uk/mlb/story/_/id/50722858/lockout-tv-rights-deal-2027-season" target="_blank" rel="noopener">TV rights deadline and 102-game season</a></li>
+            <li id="src-10">OutKick, Dec. 10, 2026 — <a href="https://www.foxnews.com/outkick-sports/baseball-superagent-scott-boras-media-rights-playing-big-role-mlbs-lockout" target="_blank" rel="noopener">Boras on missing more than 60 games</a></li>
+            <li id="src-11">MLB Stats API, <a href="https://statsapi.mlb.com/api/v1/schedule?sportId=1&amp;gameType=R&amp;startDate=2027-03-01&amp;endDate=2027-10-10" target="_blank" rel="noopener">official 2027 regular-season schedule</a></li>
+            <li id="src-12">Kalshi public market data, Dec. 30, 2026 — <a href="https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXMLBWSDECLARE" target="_blank" rel="noopener">World Series market</a>; <a href="https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXMLBOPENINGDAY" target="_blank" rel="noopener">Opening Day markets</a>; <a href="https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXMLBSEASONGAMES" target="_blank" rel="noopener">season games markets</a>; <a href="https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXMLBCBATERMS" target="_blank" rel="noopener">CBA terms markets</a>; public page: <a href="https://kalshi.com/markets/kxmlbopeningday/pro-baseball-opening-day/kxmlbopeningday-27" target="_blank" rel="noopener">Kalshi Opening Day</a></li>
+            <li id="src-13">USA Today, Dec. 1, 2026 — <a href="https://www.usatoday.com/story/sports/mlb/2026/12/01/read-mlbpa-statement-mlb-lockout/93041404007/" target="_blank" rel="noopener">MLBPA lockout statement on the zero-sum game</a></li>
+            <li id="src-14">Sports Business Journal, Dec. 14, 2026 — <a href="https://www.sportsbusinessjournal.com/Articles/2026/12/14/salary-cap-dispute-threatens-mlbs-financial-momentum/" target="_blank" rel="noopener">pooling local TV revenue and the salary cap</a>; The South Shore Press, Dec. 14, 2026 — <a href="https://www.southshorepress.com/sports/mlb-lockout-talks-stall-over-salary-cap-as-spring-training-nears-d03aad46" target="_blank" rel="noopener">union's Nov. 23 agreement to pool media revenue without a cap</a></li>
+            <li id="src-15">The Athletic via HeraldNet, Dec. 3, 2026 — <a href="https://www.heraldnet.com/2026/12/03/mlb-players-question-leagues-credibility/" target="_blank" rel="noopener">Marcus Semien's Dec. 2 remarks</a></li>
+            <li id="src-16">USA Today, Dec. 23, 2026 — <a href="https://www.usatoday.com/story/sports/mlb/mlb/2026/12/23/mlb-lockout-congress-letter-salary-cap/93362550007/" target="_blank" rel="noopener">MLB's letter to Congress</a></li>
+            <li id="src-17">CNBC, Sept. 10, 2026 — <a href="https://www.cnbc.com/2026/09/10/nfl-roger-goodell-tv-packages-deal.html" target="_blank" rel="noopener">NFL Commissioner Roger Goodell on the league's 2029–30 media-rights opt-out clause</a></li>
+            <li id="src-18">Associated Press, Dec. 15, 2026, via The Atlanta Journal-Constitution — <a href="https://www.ajc.com/news/2026/12/who-baseball-fans-would-blame-if-the-mlb-lockout-cancels-games-in-2027-according-to-a-new-poll/" target="_blank" rel="noopener">AP/Ipsos fan poll</a></li>
+          </ol>
+        </details>
       </div>
     </section>
 
@@ -1896,7 +2022,7 @@ if (/[?&](room|mode|view)=/.test(location.search)) location.replace("app.html" +
           <div>
             <p class="eyebrow">League Documents &amp; Offseason Prep</p>
             <h2 id="reads-title" class="section-title">Winter reads &amp; printable PDFs</h2>
-            <p class="section-lede">Before the auction gavel drops: four winter reads — the player profiles for all players in the player pool in the CTHL Cheat Sheet, the 2027 MLB CBA lockout analysis, the AL Team Outlooks, and Future Stars — plus the printable Draft List and Keeper List PDFs.</p>
+            <p class="section-lede">Before the auction gavel drops: three winter reads — the player profiles for all players in the player pool in the CTHL Cheat Sheet, the AL Team Outlooks, and Future Stars — plus the printable Draft List and Keeper List PDFs.</p>
           </div>
         </div>
 
@@ -1916,20 +2042,7 @@ if (/[?&](room|mode|view)=/.test(location.search)) location.replace("app.html" +
             <a class="pdf-btn" href="cheatsheet.html">Open the Cheat Sheet &#8594;</a>
           </article>
 
-          <article class="read-card winter-card">
-            <picture class="read-banner">
-  <source srcset="assets/cba-ebbets-gates.webp" type="image/webp">
-  <img src="assets/cba-ebbets-gates.jpg" alt="Locked wrought-iron gates at Ebbets Field during the MLB lockout" width="1400" height="788" loading="lazy" decoding="async">
-</picture>
-            <div class="read-meta">
-              <span class="badge">Winter Read</span>
-              <p class="mono-date">As of Dec 28, 2026</p>
-            </div>
-            <h3>2027 MLB CBA Lockout Analysis</h3>
-            <p class="k-stat">Day 27 of the lockout: Kalshi prediction-market odds on a 2027 season and Opening Day, AP/Ipsos public sentiment polling, the $258.2M cap and $180.2M floor fight, how the NFL, NHL, and NBA handle caps and revenue sharing, and what to watch when talks resume in January.</p>
-            <a class="pdf-btn" href="cba.html#article">Read the CBA article &#8594;</a>
-          </article>
-
+          
           <article class="read-card winter-card">
             <picture class="read-banner">
   <source srcset="assets/al-outlooks-2027.webp" type="image/webp">
@@ -1992,87 +2105,6 @@ if (/[?&](room|mode|view)=/.test(location.search)) location.replace("app.html" +
           </article>
         </div>
 
-      </div>
-    </section>
-
-    <section class="section section-navy" id="cba" aria-labelledby="cba-title">
-      <div class="inner">
-        <p class="eyebrow">CBA status · as of Dec 28, 2026</p>
-        <h2 id="cba-title" class="section-title">MLB CBA lockout analysis</h2>
-        <p class="section-lede cba-snapshot">Day 27 of the lockout: MLB owners locked out the players at 12:01 AM ET on Dec. 2. The two sides met on Dec. 10 and Dec. 17 without touching core economics, and talks are paused until January. Spring training games are scheduled for Feb. 19, ahead of Opening Night (Mar. 24) and Opening Day (Mar. 25).</p>
-
-        <figure class="cba-gates">
-          <picture>
-            <source srcset="assets/cba-ebbets-gates.webp" type="image/webp">
-            <img src="assets/cba-ebbets-gates.jpg" alt="Nostalgic golden-hour view of Ebbets Field's wrought-iron gates, closed with a chain and padlock, with the Ebbets Field Home of the Brooklyn Baseball Club sign on the right brick pillar" width="1400" height="788" loading="lazy" decoding="async">
-          </picture>
-          <figcaption>Locked gates · MLB lockout, offseason 2026–27</figcaption>
-        </figure>
-
-        <h3 class="sub-title">The Big 4 · Owners vs. MLBPA</h3>
-        <p class="section-lede big4-lead">On paper, the lockout comes down to four disputes—a salary cap and floor, the revenue split, local TV pooling, and player pay. Underneath all four is the real prize: who controls the massive post-2028 media rights windfall once MLB's national TV deals expire and local broadcasts are centralized.</p>
-        <div class="issue-list big4" id="big4-list">
-          <article class="issue">
-            <p class="eye">Big 4 · 1 of 4</p>
-            <h4>Salary Cap &amp; Floor</h4>
-            <div class="pov">
-              <div>
-                <p class="eye">Owners</p>
-                <p>Want a hard $258.2M salary cap and $180.2M floor starting in 2028, ending the luxury tax after 2027.</p>
-              </div>
-              <div>
-                <p class="eye">MLBPA</p>
-                <p>Flatly reject a salary cap in any year, calling it an "owner protection plan."</p>
-              </div>
-            </div>
-          </article>
-          <article class="issue">
-            <p class="eye">Big 4 · 2 of 4</p>
-            <h4>Revenue Split &amp; Luxury Tax</h4>
-            <div class="pov">
-              <div>
-                <p class="eye">Owners</p>
-                <p>Want baseball revenue split 50-50 with players, paired with the cap and floor.</p>
-              </div>
-              <div>
-                <p class="eye">MLBPA</p>
-                <p>Dispute that the owners' split math gives players half; want the luxury-tax threshold raised from $244M to $300M in 2027.</p>
-              </div>
-            </div>
-          </article>
-          <article class="issue">
-            <p class="eye">Big 4 · 3 of 4</p>
-            <h4>Local TV Pooling</h4>
-            <div class="pov">
-              <div>
-                <p class="eye">Owners</p>
-                <p>Want to pool all local TV and media revenue and split it evenly, but tie pooling to getting a salary cap.</p>
-              </div>
-              <div>
-                <p class="eye">MLBPA</p>
-                <p>Agreed Nov. 23 to pool all local media revenue equally, without a salary cap.</p>
-              </div>
-            </div>
-          </article>
-          <article class="issue">
-            <p class="eye">Big 4 · 4 of 4</p>
-            <h4>Player Pay &amp; Free Agency</h4>
-            <div class="pov">
-              <div>
-                <p class="eye">Owners</p>
-                <p>Offered a $1M minimum salary and a $65M pre-arbitration bonus pool, plus free agency after five years for players 30+, all tied to a cap.</p>
-              </div>
-              <div>
-                <p class="eye">MLBPA</p>
-                <p>Want a $1.5M minimum salary and a $180M pre-arbitration bonus pool, and back five-year free agency for players 30+ without a cap.</p>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <p class="cba-more">
-          <a class="btn-primary" href="cba.html#article">Read the full CBA article <span aria-hidden="true">&#8594;</span></a>
-        </p>
       </div>
     </section>
 
@@ -2221,6 +2253,27 @@ if (/[?&](room|mode|view)=/.test(location.search)) location.replace("app.html" +
 
       tick();
       setInterval(tick, 1000);
+    })();
+  </script>
+  <script>
+    /* 2026-12-30: open the collapsed Sources list before jumping to a cited source. */
+    (function () {
+      function openCited() {
+        var h = location.hash || '';
+        if (h.indexOf('#src-') !== 0) return;
+        var d = document.getElementById('cba-sources');
+        if (d) d.open = true;
+        var el = document.getElementById(h.slice(1));
+        if (el) el.scrollIntoView();
+      }
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href^="#src-"]');
+        if (!a) return;
+        var d = document.getElementById('cba-sources');
+        if (d) d.open = true;
+      });
+      window.addEventListener('hashchange', openCited);
+      openCited();
     })();
   </script>
 </body>
