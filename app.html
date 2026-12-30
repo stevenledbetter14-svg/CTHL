@@ -4628,7 +4628,7 @@ function renderTaxiPicks(){
       + val + '</div>';
   });
   const clockBadge = !on
-    ? '<span class="espn-status pre">STARTS AT PICK 251</span>'
+    ? ''
     : clock
       ? `<span class="espn-status live"><b>#${clock.pick}</b> ${cardEsc(ownerAbbr(clock.team))} ON CLOCK</span>`
       : '<span class="espn-status done">TAXI COMPLETE</span>';
