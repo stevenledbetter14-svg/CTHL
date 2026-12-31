@@ -1695,6 +1695,18 @@ body:has(#view-money.active) .mc-page{overflow:visible!important}
 @media screen and (min-width:1100px) and (max-width:1399px){
  #view-team .ts-active .ts-bench-compact .ts-bn-row{grid-template-columns:36px 210px 49px}
 }
+
+/* 2026-12-31: compact Projections Teams grid and cards. */
+#view-draft .draftgrid>.card:has(#teamCards){width:fit-content;max-width:100%;padding:10px}
+#view-draft .draftgrid>.card:has(#teamCards)>h2{margin-bottom:6px;padding-bottom:4px}
+#view-draft #teamCards{grid-template-columns:repeat(2,226px);gap:5px;width:457px;max-width:100%;margin:0}
+#view-draft #teamCards>.teamcard{padding:5px 9px;line-height:1.05}
+#view-draft #teamCards>.teamcard>b{line-height:1.05;margin:0;white-space:nowrap}
+#view-draft #teamCards .money,#view-draft #teamCards .tc-needs,#view-draft #teamCards .maxbid{line-height:1.05}
+#view-draft #teamCards>.teamcard>.hn{line-height:1.1;margin:0}
+@media(max-width:560px){
+ #view-draft #teamCards{grid-template-columns:minmax(0,226px);width:226px;max-width:100%}
+}
 </style>
 </head>
 <body>
