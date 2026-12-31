@@ -1436,18 +1436,18 @@ body:has(#view-money.active) .mc-page{overflow:visible!important}
   #view-list .dlcard{width:100%;max-width:1060px;margin:0 auto;padding:12px 10px}
   #view-list .dlteams{justify-content:center}
   #view-list .dlteam{font-size:14px}
-  #view-list .dlname{font-size:31px}
-  #view-list .dlcount{font-size:17px}
-  #view-list .dlsec{font-family:Barlow,var(--font);font-size:21px}
+  #view-list .dlname{font-size:33px}
+  #view-list .dlcount{font-size:18px}
+  #view-list .dlsec{font-family:Barlow,var(--font);font-size:23px}
   #view-list .dlhead,#view-list .dlcols{column-gap:12px}
   #view-list .dlhc,#view-list .dlrow{gap:4px;padding-left:1px;padding-right:1px}
-  #view-list .dlm{flex:0 0 38px}
-  #view-list .dlown{flex:0 0 80px}
+  #view-list .dlm{flex:0 0 39px}
+  #view-list .dlown{flex:0 0 65px}
   #view-list .dlhc .dlnm{font-weight:500}
-  #view-list .dlrow .dlnm{text-wrap:balance;font-size:20.5px;font-weight:500;line-height:1.15;white-space:normal;overflow-wrap:normal;text-overflow:clip}
-  #view-list .dlrow .dlm{font-size:17px}
-  #view-list .dlrow .dlown{font-size:16px;font-weight:500}
-  #view-list .dlhc .dlm,#view-list .dlhc .dlown{font-size:15px}
+  #view-list .dlrow .dlnm{text-wrap:balance;font-size:22px;font-weight:500;line-height:1.15;white-space:normal;overflow-wrap:normal;text-overflow:clip}
+  #view-list .dlrow .dlm{font-size:17.5px}
+  #view-list .dlrow .dlown{font-size:17px;font-weight:500}
+  #view-list .dlhc .dlm,#view-list .dlhc .dlown{font-size:16px}
 }
 </style>
 </head>
@@ -3167,7 +3167,7 @@ const POOL_COLS={
 const POOL_ASC=new Set(['name','team','owner','elig','ERA','BB','rank']);   // these read better low-to-high
 // Short display names for the Owner column only — Teams grid, Money Check,
 // and everywhere else keep the full team name.
-const OWNER_ABBR={'Never Catch Up':'Catch Up','Money Bags':'Money','Fruitdaloom':'Fruit','Sisolak & Son':'Sis & Son'};
+const OWNER_ABBR={'Never Catch Up':'CatchUp','Money Bags':'Money','Fruitdaloom':'Fruit','Sisolak & Son':'SisnSon','Sweathogs':'Hogs'};
 const ownerAbbr=t=>OWNER_ABBR[t]||t;
 function poolSet(k,v){
   if(k==='mode'){
