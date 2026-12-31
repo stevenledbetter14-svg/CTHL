@@ -1614,6 +1614,24 @@ if (/[?&](room|mode|view)=/.test(location.search)) location.replace("app.html" +
     color: #d6dde5;
   }
   #cba .cba-prose p.cba-lede { font-size: 18px; color: #e6ebf0; margin-bottom: 8px; }
+  #cba .cba-prose ul.cba-points {
+    list-style: disc outside;
+    margin: 28px 0 32px;
+    padding: 0 0 0 28px;
+    color: #d6dde5;
+    overflow-wrap: break-word;
+  }
+  #cba .cba-prose ul.cba-points > li {
+    display: list-item;
+    margin: 0;
+    padding: 0 0 0 8px;
+    font-size: 17.5px;
+    line-height: 1.7;
+    color: #d6dde5;
+  }
+  #cba .cba-prose ul.cba-points > li + li { margin-top: 28px; }
+  #cba .cba-prose ul.cba-points > li::marker { color: #f2a277; }
+
   #cba .cba-prose strong { color: #ffffff; }
   #cba .cba-sub { margin-top: 52px; }
   #cba .cba-sub h3 {
@@ -1719,6 +1737,9 @@ if (/[?&](room|mode|view)=/.test(location.search)) location.replace("app.html" +
     #cba .cba-media-grid { grid-template-columns: 1fr; gap: 12px; }
     #cba .cba-sub { margin-top: 40px; }
     #cba .cba-prose p { font-size: 17px; }
+    #cba .cba-prose ul.cba-points { margin: 24px 0 28px; padding-left: 22px; }
+    #cba .cba-prose ul.cba-points > li { padding-left: 4px; font-size: 17px; line-height: 1.65; }
+    #cba .cba-prose ul.cba-points > li + li { margin-top: 24px; }
     #cba .kalshi-card { padding: 16px 14px 14px; }
     #cba .kalshi-q { font-size: 16px; }
     #reads .winter-grid > .feature-card { grid-column: auto; }
@@ -1913,8 +1934,15 @@ if (/[?&](room|mode|view)=/.test(location.search)) location.replace("app.html" +
           <div class="cba-prose">
             <h3>3. The Zero-Sum Game</h3>
             <p>You'll hear the term <strong>"zero-sum game"</strong> throughout this lockout. It means the pie is fixed: every dollar one player gets comes directly out of another player's pocket.</p>
-            <p>That's why the MLB Players Association isn't biting on the owners' proposed <strong>$258M</strong> hard salary cap, <strong>$180M</strong> floor, and "50-50" revenue split.<sup class="cba-cite"><a href="#src-1" aria-label="Source 1">1</a></sup><sup class="cba-cite"><a href="#src-13" aria-label="Source 13">13</a></sup> Players simply don't trust the accounting. MLB tells Congress players take home less than half of league revenue—framing a 50-50 cap as a raise—while the union says players already clear <strong>55%</strong> today, making a 50% cap a pay cut, not a raise.<sup class="cba-cite"><a href="#src-19" aria-label="Source 19">19</a></sup> Worse, the union argues MLB's "50-50" pool carves out stadium real estate and franchise sales while counting ~$21M per team in benefits overhead inside the cap.<sup class="cba-cite"><a href="#src-20" aria-label="Source 20">20</a></sup><sup class="cba-cite"><a href="#src-21" aria-label="Source 21">21</a></sup></p>
-            <p>Mets player rep <strong>Marcus Semien</strong> put it bluntly on Dec. 2: "we're literally being told false information to try and get us to accept a salary cap," adding later that "a zero-sum game would be a step in the wrong direction."<sup class="cba-cite"><a href="#src-15" aria-label="Source 15">15</a></sup><sup class="cba-cite"><a href="#src-22" aria-label="Source 22">22</a></sup> Maryland native and former slugger <strong>Mark Teixeira</strong>—sworn into Congress on Jan. 3—called cap talks a "fool's errand" until an independent firm like PwC or Ernst &amp; Young audits the owners' numbers ("prove it"), and summed up the zero-sum squeeze: "the Mark Teixeiras of the world get crushed by salary caps... Younger players need to get paid more, but you can't do that at the expense of our star players."<sup class="cba-cite"><a href="#src-23" aria-label="Source 23">23</a></sup><sup class="cba-cite"><a href="#src-24" aria-label="Source 24">24</a></sup> On Dec. 23, MLB told Congress it had lost money for seven straight seasons while still refusing to turn over team-by-team financials.<sup class="cba-cite"><a href="#src-16" aria-label="Source 16">16</a></sup></p>
+
+            <p>Owners argue a <strong>$258M</strong> hard cap, <strong>$180M</strong> floor, and "50-50" revenue split—similar to the NFL, NBA, and NHL—would lift small-market payrolls and guarantee players half of future media growth.<sup class="cba-cite"><a href="#src-1" aria-label="Source 1">1</a></sup><sup class="cba-cite"><a href="#src-25" aria-label="Source 25">25</a></sup> From the <strong>players' union</strong> perspective, three issues keep players from entertaining those numbers:</p>
+
+            <ul class="cba-points">
+              <li><strong>They see it as a pay cut, not a raise:</strong> MLB tells Congress players take home less than half of league revenue, framing 50-50 as a bump—while the union says players already clear <strong>55%</strong> today.<sup class="cba-cite"><a href="#src-13" aria-label="Source 13">13</a></sup><sup class="cba-cite"><a href="#src-19" aria-label="Source 19">19</a></sup> The union also argues MLB's proposed "50-50" pool deducts stadium and operating costs up front, carves out stadium-area real estate and franchise-value gains, and counts ~$21M per team in benefits overhead inside the cap.<sup class="cba-cite"><a href="#src-20" aria-label="Source 20">20</a></sup><sup class="cba-cite"><a href="#src-21" aria-label="Source 21">21</a></sup></li>
+              <li><strong>Locking in a cap before the TV deal:</strong> Under MLB's 7-year proposal (2027–2033), the cap and floor would rise with post-2028 TV revenue—but a permanent hard cap and individual max salaries (~$39M–$41M) would start in <strong>2028</strong>, a full year before that media deal is even negotiated.<sup class="cba-cite"><a href="#src-25" aria-label="Source 25">25</a></sup> The union contends an uncapped market lets players capture more than half of that growth without giving owners a permanent cap.</li>
+              <li><strong>Skepticism over the league's numbers:</strong> Mets player rep <strong>Marcus Semien</strong> said players are "literally being told false information to try and get us to accept a salary cap," adding that "a zero-sum game would be a step in the wrong direction."<sup class="cba-cite"><a href="#src-15" aria-label="Source 15">15</a></sup><sup class="cba-cite"><a href="#src-22" aria-label="Source 22">22</a></sup> Maryland native and former slugger <strong>Mark Teixeira</strong>—sworn into Congress on Jan. 3—called cap talks a "fool's errand" until an independent firm like PwC or Ernst &amp; Young audits the owners' math ("prove it"), and summed up the player view: "the Mark Teixeiras of the world get crushed by salary caps... Younger players need to get paid more, but you can't do that at the expense of our star players."<sup class="cba-cite"><a href="#src-23" aria-label="Source 23">23</a></sup><sup class="cba-cite"><a href="#src-24" aria-label="Source 24">24</a></sup> On Dec. 23, MLB told Congress it had lost money for seven straight seasons; the union countered that MLB did not provide team-by-team financials.<sup class="cba-cite"><a href="#src-16" aria-label="Source 16">16</a></sup></li>
+            </ul>
+
             <p>Kalshi traders give both a hard cap and a salary floor less than a 50% chance.<sup class="cba-cite"><a href="#src-12" aria-label="Source 12">12</a></sup></p>
           </div>
           <div class="kalshi-grid cba-kalshi-grid">
@@ -2000,6 +2028,7 @@ if (/[?&](room|mode|view)=/.test(location.search)) location.replace("app.html" +
             <li id="src-22">CBS News Great Question, Dec. 22, 2026 — <a href="https://www.youtube.com/watch?v=GzhgQvdE3sE" target="_blank" rel="noopener">Marcus Semien on the zero-sum game</a></li>
             <li id="src-23">Front Office Sports, Dec. 28, 2026 — <a href="https://frontofficesports.com/article/mark-teixeira-congress-mlb-lockout/" target="_blank" rel="noopener">Mark Teixeira calls cap talks a "fool's errand" without an independent audit</a></li>
             <li id="src-24">Sports Business Journal, Dec. 30, 2026 — <a href="https://www.sportsbusinessjournal.com/Articles/2026/12/30/politicians-split-on-taking-sides-or-backing-off-mlb-antitrust-exemption/" target="_blank" rel="noopener">Teixeira on MLB salary cap and star players</a>; Sportskeeda, Dec. 2026 — <a href="https://www.sportskeeda.com/baseball/news-the-mark-teixeira-world-get-crushed-yankees-legend-gives-honest-views-mlb-salary-cap" target="_blank" rel="noopener">"the Mark Teixeiras of the world get crushed by salary caps"</a></li>
+            <li id="src-25">MLB.com, "Level the Playing Field: How It Works" — <a href="https://www.mlb.com/level-the-playing-field/how-it-works" target="_blank" rel="noopener">7-year (2027–2033) cap/floor, 50-50 revenue split, and centralized media proposal</a>; SportBusiness, Nov. 26, 2026 — <a href="https://www.sportbusiness.com/news/lockout-fight-threatens-mlb-rights-reset/" target="_blank" rel="noopener">stadium-cost deductions and 2028 cap start</a></li>
           </ol>
         </details>
       </div>
