@@ -1597,10 +1597,106 @@ body:has(#view-money.active) .mc-page{overflow:visible!important}
 }
 
 /* 2026-12-31: Projections Teams cards show Left and Needs together. */
-#teamCards .tc-leftrow{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-width:0}
+#teamCards .tc-leftrow{display:flex;align-items:baseline;justify-content:flex-start;gap:24px;min-width:0}
 #teamCards .tc-pair,#teamCards .tc-maxrow{white-space:nowrap}
 #teamCards .tc-needs{font-size:26px;font-weight:800;color:#0f172a;white-space:nowrap}
 #teamCards > .teamcard > .hn{white-space:nowrap}
+
+/* 2026-12-31: separate pitcher $ and IP; tighter, larger Team Summary tables. */
+#view-team .ts-active .ts-pit{--tpl:56px minmax(200px,3fr) repeat(2,minmax(0,1fr)) repeat(6,minmax(0,1fr))}
+@media(min-width:901px) and (max-width:1099px){
+ #view-team .ts-pit{--tpl:48px minmax(180px,2fr) repeat(8,minmax(0,1fr))}
+}
+@media(min-width:561px) and (max-width:900px){
+ #view-team .ts-pit{--tpl:36px minmax(0,2fr) repeat(8,minmax(0,1fr))}
+ #view-team .ts-hit .tshead>div,#view-team .ts-pit .tshead>div{padding-left:2px;padding-right:2px}
+}
+
+@media screen and (min-width:1100px){
+ body:has(#view-team.active) main{padding-left:10px;padding-right:10px}
+ #view-team{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
+ #view-team>.card{padding:14px 12px 16px}
+ #view-team .ts-active{display:flex;justify-content:center;align-items:flex-start;gap:16px}
+ #view-team .ts-active>.ts-col{flex:0 0 auto;width:auto}
+ #view-team .ts-active .ts-hit{
+   --tpl:38px 250px 52px 58px 48px 40px 48px 40px 54px;
+   --band:288px 340px;
+ }
+ #view-team .ts-active .ts-pit{
+   --tpl:38px 250px 52px 60px 36px 38px 46px 42px 56px 56px;
+   --band:288px 386px;
+ }
+ #view-team .ts-active .ts-hit,#view-team .ts-active .ts-pit{width:max-content;max-width:100%}
+ #view-team .ts-active .ts-hit .tsrow,#view-team .ts-active .ts-pit .tsrow{grid-template-columns:var(--tpl);column-gap:0;padding-left:2px;padding-right:2px}
+ #view-team .ts-active .ts-hit .tsband,#view-team .ts-active .ts-pit .tsband{grid-template-columns:var(--band);padding-left:0;padding-right:0}
+ #view-team .ts-active .tsband span{font-size:19px;padding:6px 8px}
+ #view-team .ts-active .ts-hit .tshead>div,#view-team .ts-active .ts-pit .tshead>div{font-size:16px;font-weight:800;color:#0f172a;letter-spacing:0;padding:7px 3px}
+ #view-team .ts-active .ts-hit .tshead>.num,#view-team .ts-active .ts-pit .tshead>.num{justify-content:center;text-align:center}
+ #view-team .ts-active .ts-hit .tsrow>.num,#view-team .ts-active .ts-pit .tsrow>.num{font-size:20px;font-weight:700;color:#0f172a;padding:5px 2px;justify-content:center;white-space:nowrap}
+ #view-team .ts-active .ts-hit .tshead>.num,#view-team .ts-active .ts-pit .tshead>.num{font-size:16px;font-weight:800;padding:7px 1px}
+ #view-team .ts-active .ts-hit .tstot .num,#view-team .ts-active .ts-pit .tstot .num{font-size:20px;font-weight:800;color:var(--navy)}
+ #view-team .ts-active .ts-hit .slot,#view-team .ts-active .ts-pit .slot{font-size:16px;font-weight:800;color:#0f172a;letter-spacing:0;padding:4px 3px}
+ #view-team .ts-active .ts-hit .tspl,#view-team .ts-active .ts-pit .tspl{gap:4px;padding:5px 3px;font-size:20px}
+ #view-team .ts-active .ts-hit .tspl .nm,#view-team .ts-active .ts-pit .tspl .nm{font-size:21px;font-weight:700;line-height:1.15;color:#0f172a;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:normal}
+ #view-team .ts-active .ts-hit .tspl .sub,#view-team .ts-active .ts-pit .tspl .sub{font-size:14px;line-height:1.2;color:#334155;letter-spacing:0;white-space:normal}
+ #view-team .ts-active .ts-hit .tspl img,#view-team .ts-active .ts-hit .tspl .abbr,
+ #view-team .ts-active .ts-pit .tspl img,#view-team .ts-active .ts-pit .tspl .abbr{width:20px;height:20px;flex:0 0 20px}
+ #view-team .ts-active .ts-hit .tspl .lock,#view-team .ts-active .ts-pit .tspl .lock{font-size:13px}
+ #view-team .ts-active .ts-hit .tsbody .tsrow,#view-team .ts-active .ts-pit .tsbody .tsrow{min-height:42px}
+ #view-team .ts-active .ts-hit .tsbody .tsrow.empty,#view-team .ts-active .ts-pit .tsbody .tsrow.empty{min-height:40px}
+ #view-team .ts-active .ts-hit .tsbody .tsrow.empty .tspl,#view-team .ts-active .ts-pit .tsbody .tsrow.empty .tspl{font-size:17px;padding:5px 3px;color:#475569}
+ #view-team .ts-active .tstot .slot{color:var(--navy)}
+
+ #view-team .ts-active .ts-bench-compact{width:100%}
+ #view-team .ts-active .ts-bench-compact .ts-bn-row{grid-template-columns:48px minmax(0,1fr) 64px}
+ #view-team .ts-active .ts-bench-compact .tspl .nm{font-size:20px;color:#0f172a}
+ #view-team .ts-active .ts-bench-compact .tshead>div{font-size:16px;color:#0f172a}
+ #view-team .ts-active .ts-bench-compact .tsbody .num,#view-team .ts-active .ts-bench-compact .tstot .num{font-size:19px}
+ #view-team .ts-active .ts-bench-compact .ts-bn-hint{font-size:14px}
+}
+@media screen and (min-width:1100px) and (max-width:1399px){
+ #view-team .ts-active{gap:12px}
+ #view-team>.card{padding:12px 8px}
+ #view-team .ts-active .ts-hit{
+   --tpl:36px 210px 49px 54px 45px 38px 45px 37px 50px;
+   --band:246px 318px;
+ }
+ #view-team .ts-active .ts-pit{
+   --tpl:36px 210px 49px 57px 34px 36px 43px 40px 52px 52px;
+   --band:246px 363px;
+ }
+ #view-team .ts-active .ts-hit .tspl .nm,#view-team .ts-active .ts-pit .tspl .nm{font-size:19px}
+ #view-team .ts-active .ts-hit .tsrow>.num,#view-team .ts-active .ts-pit .tsrow>.num,
+ #view-team .ts-active .ts-hit .tstot .num,#view-team .ts-active .ts-pit .tstot .num{font-size:18px}
+ #view-team .ts-active .ts-hit .tshead>div,#view-team .ts-active .ts-pit .tshead>div,
+ #view-team .ts-active .ts-hit .tshead>.num,#view-team .ts-active .ts-pit .tshead>.num{font-size:15px}
+ #view-team .ts-active .ts-hit .slot,#view-team .ts-active .ts-pit .slot{font-size:15px}
+ #view-team .ts-active .ts-hit .tspl .sub,#view-team .ts-active .ts-pit .tspl .sub{font-size:13px}
+}
+@media screen and (min-width:1100px) and (max-width:1279px){
+ #view-team .ts-active{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
+}
+@media screen and (max-width:560px){
+ #view-team .ts-pit{--tpl:24px minmax(0,1.4fr) repeat(8,minmax(0,1fr))}
+ #view-team .ts-pit .tsrow{grid-template-columns:24px .95fr 1.2fr .75fr .8fr 1fr .85fr 1.15fr 1.2fr;padding-left:2px;padding-right:2px}
+ #view-team .ts-hit .tsrow,#view-team .ts-pit .tsrow{width:100%}
+ #view-team .ts-hit .tshead>div,#view-team .ts-pit .tshead>div{font-size:11px;color:#0f172a;letter-spacing:0;padding:4px 0;text-align:center;justify-content:center}
+ #view-team .ts-hit .tshead>.tspl,#view-team .ts-pit .tshead>.tspl{text-align:left}
+ #view-team .ts-hit .tsbody .num,#view-team .ts-pit .tsbody .num{font-size:13px;font-weight:700;color:#0f172a;padding:4px 0;justify-content:center}
+ #view-team .ts-hit .tstot .num,#view-team .ts-pit .tstot .num{font-size:13px;padding:4px 0;justify-content:center}
+ #view-team .ts-hit .slot,#view-team .ts-pit .slot{font-size:10px;letter-spacing:0;padding-left:1px;padding-right:0;color:#334155}
+ #view-team .ts-hit .tspl .nm,#view-team .ts-pit .tspl .nm{font-size:16px;white-space:normal;overflow:visible;text-overflow:clip}
+ #view-team .ts-hit .tspl .sub,#view-team .ts-pit .tspl .sub{color:#334155}
+}
+
+@media screen and (min-width:1100px){
+ #view-team .ts-active .ts-hit .tshead>.tspl,#view-team .ts-active .ts-pit .tshead>.tspl{padding-left:10px}
+ #view-team .ts-active .slot:first-child{justify-content:flex-start}
+ #view-team .ts-active .ts-bench-compact .ts-bn-row{grid-template-columns:38px 250px 52px}
+}
+@media screen and (min-width:1100px) and (max-width:1399px){
+ #view-team .ts-active .ts-bench-compact .ts-bn-row{grid-template-columns:36px 210px 49px}
+}
 </style>
 </head>
 <body>
@@ -4246,7 +4342,7 @@ function renderTeamSummary(){
   function pitSec(groups, rows, withTot){
     const t={W:0,SV:0,IP:0,ER:0,SO:0,BB:0,$:0};
     const head='<div class="slot">Pos</div><div class="tspl">Player</div>'
-      + num('$/IP','div')+num('W')+num('SV')+num('K')+num('BB')+num('ERA')+num('K/BB');
+      + num('$','div')+num('IP')+num('W')+num('SV')+num('K')+num('BB')+num('ERA')+num('K/BB');
     let body='';
     rows.forEach(({label,p,pid,slot,noClick})=>{
       if(p){
@@ -4255,13 +4351,13 @@ function renderTeamSummary(){
       }
       const kbb = p ? tsP(p,'KBB') : null;
       body+=rowOpen(label,p,pid,slot,noClick)
-        + (p ? num('$'+p.price+'/'+tsP(p,'IP'),'div')+num(tsP(p,'W'))+num(tsP(p,'SV'))+num(tsP(p,'SO'))+num(tsP(p,'BB'))
+        + (p ? num('$'+p.price,'div')+num(tsP(p,'IP'))+num(tsP(p,'W'))+num(tsP(p,'SV'))+num(tsP(p,'SO'))+num(tsP(p,'BB'))
                +num(fmtEra(tsP(p,'ERA')))+num(kbb==null?'—':(+kbb).toFixed(2))
-             : num('','div')+num('')+num('')+num('')+num('')+num('')+num(''))
+             : num('','div')+num('')+num('')+num('')+num('')+num('')+num('')+num(''))
         + '</div>';
     });
     const tot = withTot ? '<div class="slot">TOT</div><div class="tspl"></div>'
-      + num('$'+t.$+'/'+(Math.round(t.IP*10)/10),'div')+num(t.W)+num(t.SV)+num(t.SO)+num(t.BB)
+      + num('$'+t.$,'div')+num(Math.round(t.IP*10)/10)+num(t.W)+num(t.SV)+num(t.SO)+num(t.BB)
       + num(t.IP?(t.ER*9/t.IP).toFixed(2):'—')+num(t.BB?(t.SO/t.BB).toFixed(2):'—') : '';
     return sec('ts-pit',groups,head,body,tot);
   }
