@@ -656,6 +656,22 @@
   @media (min-width: 1360px) {
     .cs-sheet { column-count: 4; column-gap: 12px; }
   }
+
+  /* 2026-12-31: centered, larger high-contrast desktop Cheat Sheet. */
+  @media screen and (min-width:1100px){
+    .cs-main{width:100%;max-width:1180px;margin:0 auto;padding:14px 0 48px;box-sizing:border-box}
+    .cs-filter-bar{width:100%;max-width:1180px;margin:0 auto;padding-left:0;padding-right:0;box-sizing:border-box}
+    .cs-sheet{column-count:3;column-gap:12px}
+    .cs-group-hdr{font-size:22px;line-height:1.2;padding:4px 6px;letter-spacing:.5px;align-items:baseline}
+    .cs-group-cnt{font-size:16px;color:#fff;font-weight:700}
+    .cs-row{flex-wrap:wrap;align-items:baseline;gap:2px 4px;padding:4px 2px;min-height:32px}
+    .cs-aav{flex:0 0 38px;margin-right:5px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:18px;font-weight:700;text-align:right;padding:0;font-variant-numeric:tabular-nums}
+    .cs-name{flex:1 1 auto;min-width:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:21px;font-weight:600;line-height:1.2;letter-spacing:0;color:#0f172a;white-space:normal;overflow:visible;overflow-wrap:normal;text-overflow:clip}
+    .cs-ktag{flex:0 0 auto;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:15px;font-weight:700;line-height:1.2;padding:1px 4px;white-space:nowrap}
+    .cs-meta{flex:0 0 auto;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:15px;font-weight:600;line-height:1.2;color:#1f2937;white-space:nowrap;margin-left:auto}
+    .cs-row.taken{opacity:1}
+    .cs-row.taken .cs-name{color:#B3261E}
+  }
 </style>
 </head>
 <body>
@@ -742,15 +758,15 @@
   </div>
 
   <!-- Read-only Winter Reads guide: seed defaults + read-only GET of live room picks (zero writes) -->
-  <script src="data/seed-2027.js?v=2026.12.31-2"></script>
-  <script src="data/aav-2027.js?v=2026.12.31-2"></script>
-  <script src="data/adp-2027.js?v=2026.12.31-2"></script>
-  <script src="data/writeups-2027.js?v=2026.12.31-2"></script>
-  <script src="data/bio-2027.js?v=2026.12.31-2"></script>
-  <script src="data/cards-2027.js?v=2026.12.31-2"></script>
-  <script src="data/future-stars-2027.js?v=2026.12.31-2"></script>
-  <script src="data/cheatsheet-core.js?v=2026.12.31-2"></script>
-  <script src="data/logos.js?v=2026.12.31-2"></script>
+  <script src="data/seed-2027.js?v=2026.12.31-3"></script>
+  <script src="data/aav-2027.js?v=2026.12.31-3"></script>
+  <script src="data/adp-2027.js?v=2026.12.31-3"></script>
+  <script src="data/writeups-2027.js?v=2026.12.31-3"></script>
+  <script src="data/bio-2027.js?v=2026.12.31-3"></script>
+  <script src="data/cards-2027.js?v=2026.12.31-3"></script>
+  <script src="data/future-stars-2027.js?v=2026.12.31-3"></script>
+  <script src="data/cheatsheet-core.js?v=2026.12.31-3"></script>
+  <script src="data/logos.js?v=2026.12.31-3"></script>
     <script>
   (function(){
     'use strict';

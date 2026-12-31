@@ -7,12 +7,12 @@
 <title>CTHL 2027</title>
 <style>
 /* Card-back faces only (2026-11-28). The rest of the app stays on --font. */
-@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.31-2') format('woff2')}
-@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.31-2') format('woff2')}
-@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.31-2') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.31-2') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.31-2') format('woff2')}
-@font-face{font-family:'Lobster Two';font-style:italic;font-weight:700;font-display:swap;src:url('data/fonts/LobsterTwo-BoldItalic.woff2?v=2026.12.31-2') format('woff2')}
+@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.31-3') format('woff2')}
+@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.31-3') format('woff2')}
+@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.31-3') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.31-3') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.31-3') format('woff2')}
+@font-face{font-family:'Lobster Two';font-style:italic;font-weight:700;font-display:swap;src:url('data/fonts/LobsterTwo-BoldItalic.woff2?v=2026.12.31-3') format('woff2')}
 :root{
   --bg:#f2f3f5; --panel:#ffffff; --panel2:#f4f6f8; --line:#d9dbde;
   --text:#232323; --dim:#757678; --accent:#004ace; --navy:#00259e; --link:#3787d9;
@@ -1453,6 +1453,154 @@ body:has(#view-money.active) .mc-page{overflow:visible!important}
   #view-list .dlrow.sold .dlown{color:#0b2a6f}
   #view-list .dlrow.sold:hover{background:#dce6f6}
 }
+
+/* 2026-12-31: larger, high-contrast Money Check and Pick Log. */
+#view-money .mc-page{min-width:0;max-width:100%;box-sizing:border-box}
+#view-money .mc-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;width:100%;min-width:0;padding-bottom:8px;margin-bottom:10px}
+#view-money .mc-page>.mc-head>h2{font-size:28px;font-weight:800;line-height:1.2;color:#0f172a;margin:0;padding:0;max-width:100%}
+#view-money .mc-head #moneyFoot{flex:0 1 auto;min-width:0;max-width:100%;margin:0;padding:0 2px 0 0;font-size:24px;font-weight:600;line-height:1.3;color:#111827;white-space:normal;overflow:visible;overflow-wrap:break-word;text-align:right;margin-left:auto}
+#view-money .mc-cards{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:10px 0 20px}
+#view-money .mc-card{flex:0 0 calc((100% - 36px)/4);min-width:0;padding:12px 14px}
+#view-money .mc-cname{font-size:28px;font-weight:800;line-height:1.15;margin-bottom:10px;padding-bottom:6px;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
+#view-money .mc-primary{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) minmax(0,1.1fr);gap:8px;align-items:start;margin-bottom:10px}
+#view-money .mc-needs{align-items:center} #view-money .mc-max{align-items:flex-end}
+#view-money .mc-stat .v{font-size:38px;font-weight:800;line-height:1.1;white-space:nowrap}
+#view-money .mc-left .v{font-size:38px;color:#126b2d}
+#view-money .mc-needs .v{font-size:38px;color:#0f172a}
+#view-money .mc-max .v{font-size:38px;color:#b91c1c}
+#view-money .mc-stat .k{font-size:17px;font-weight:700;line-height:1.2;letter-spacing:0;color:#1f2937;margin-top:3px;white-space:nowrap}
+#view-money .mc-sub{font-size:21px;font-weight:600;line-height:1.25;color:#111827;white-space:normal;overflow:visible;text-overflow:clip;border-top:1px solid #e5e9f0;padding-top:6px}
+#view-money .mc-sub b{color:#000;font-weight:800}
+#view-money .mc-page>h2.mc-logh{font-size:28px;font-weight:800;line-height:1.2;color:#0f172a;margin-bottom:10px;padding-bottom:6px}
+#view-money #logCount{font-size:21px;font-weight:600;color:#1f2937}
+#view-money .mc-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:auto;gap:10px 12px}
+#view-money .mc-th{font-size:23px;font-weight:800;line-height:1.2;padding:6px 8px;white-space:normal;overflow:visible;text-overflow:clip}
+#view-money .mc-cell{font-size:20px;font-weight:600;line-height:1.25;color:#111827;padding:6px 10px;gap:8px;white-space:normal;overflow:visible;text-overflow:clip}
+#view-money .mc-cell .mc-nm{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
+#view-money .mc-cell .mc-pr{font-weight:800;color:#0f172a}
+#view-money .mc-cell .lock{font-size:15px}
+#view-money .mc-cname .pill{font-size:16px;vertical-align:middle}
+@media(min-width:1025px) and (max-width:1366px){
+  #view-money .mc-page>.mc-head>h2,#view-money .mc-page>h2.mc-logh{font-size:26px}
+  #view-money .mc-head #moneyFoot{font-size:22px}
+  #view-money .mc-card{padding:10px 12px}
+  #view-money .mc-cname{font-size:26px}
+  #view-money .mc-primary{gap:6px}
+  #view-money .mc-stat .v,#view-money .mc-left .v,#view-money .mc-needs .v,#view-money .mc-max .v{font-size:34px}
+  #view-money .mc-stat .k{font-size:16px}
+  #view-money .mc-sub{font-size:20px}
+  #view-money .mc-th{font-size:22px}
+  #view-money .mc-cell{font-size:19px;padding:5px 8px;gap:6px}
+}
+@media(min-width:561px) and (max-width:1024px){
+  #view-money .mc-head #moneyFoot{font-size:21px}
+  #view-money .mc-card{flex-basis:calc((100% - 12px)/2)}
+  #view-money .mc-board{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+  #view-money .mc-page{padding:10px}
+  #view-money .mc-head{align-items:flex-start;gap:6px}
+  #view-money .mc-page>.mc-head>h2,#view-money .mc-page>h2.mc-logh{font-size:24px}
+  #view-money .mc-head #moneyFoot{flex:1 1 100%;margin:0;text-align:left;font-size:18px;padding-right:0}
+  #view-money .mc-cards{gap:10px;margin:8px 0 18px}
+  #view-money .mc-card{flex:1 1 100%;padding:10px 12px}
+  #view-money .mc-cname{font-size:24px;margin-bottom:8px;padding-bottom:5px}
+  #view-money .mc-primary{margin-bottom:8px}
+  #view-money .mc-stat .v,#view-money .mc-left .v,#view-money .mc-needs .v,#view-money .mc-max .v{font-size:34px}
+  #view-money .mc-stat .k{font-size:15px}
+  #view-money .mc-sub{font-size:19px;padding-top:5px}
+  #view-money #logCount{font-size:18px}
+  #view-money .mc-board{grid-template-columns:minmax(0,1fr);gap:10px}
+  #view-money .mc-th{font-size:21px}
+  #view-money .mc-cell{font-size:18px;padding:6px 8px}
+}
+
+/* 2026-12-31: align Draft List column labels and position headings on one baseline. */
+#view-list .dlhead{align-items:center}
+#view-list .dlhc{align-items:baseline}
+#view-list .dlhc>.dlm,#view-list .dlhc>.dlown,#view-list .dlhc>.dlnm{align-self:baseline;vertical-align:baseline;line-height:1.2;margin:0;padding-top:0;padding-bottom:0}
+
+/* 2026-12-31: centered, larger high-contrast desktop Cheat Sheet. */
+@media screen and (min-width:1100px){
+ #view-cheatsheet,#view-cheatsheet>.card,#view-cheatsheet .txcs-wrap{width:100%;max-width:1180px;margin-left:auto;margin-right:auto;box-sizing:border-box}
+ #view-cheatsheet .txcs-teams{justify-content:center}
+ #view-cheatsheet .txcs-title-row h3{font-size:24px;font-weight:800}
+ #view-cheatsheet .txcs-counts{font-size:16px;color:#1f2937}
+ #view-cheatsheet .txcs-counts .txcs-taken-n{color:#B3261E}
+ #view-cheatsheet .txcs-chip{font-size:14px}
+ #view-cheatsheet .txcs-hide{font-size:14px}
+ #view-cheatsheet .txcs-grid{column-count:3;column-gap:12px;padding:8px 6px}
+ #view-cheatsheet .txcs-hdr{font-size:22px;line-height:1.2;padding:4px 6px;align-items:baseline}
+ #view-cheatsheet .txcs-hdr span:last-child{font-size:16px;color:#fff;font-weight:700}
+ #view-cheatsheet .txcs-row{flex-wrap:wrap;align-items:baseline;gap:2px 4px;padding:4px 2px;min-height:32px}
+ #view-cheatsheet .txcs-aav{flex:0 0 38px;margin-right:5px;font-family:var(--font);font-size:18px;font-weight:700;text-align:right;padding:0;font-variant-numeric:tabular-nums}
+ #view-cheatsheet .txcs-name{flex:1 1 auto;min-width:0;font-family:var(--font);font-size:21px;font-weight:600;line-height:1.2;color:#0f172a;white-space:normal;overflow:visible;overflow-wrap:normal;text-overflow:clip}
+ #view-cheatsheet .txcs-tag{margin-left:2px;flex:0 0 auto;font-family:var(--font);font-size:15px;font-weight:700;line-height:1.2;padding:1px 4px;white-space:nowrap}
+ #view-cheatsheet .txcs-meta{flex:0 0 auto;font-family:var(--font);font-size:15px;font-weight:600;line-height:1.2;color:#1f2937;white-space:nowrap;margin-left:auto}
+ #view-cheatsheet .txcs-row.taken{opacity:1}
+ #view-cheatsheet .txcs-row.taken .txcs-name{color:#B3261E}
+}
+
+/* 2026-12-31: centered, larger high-contrast desktop Standings. */
+@media screen and (min-width:1100px){
+ #view-standings{width:fit-content;max-width:1240px;margin-left:auto;margin-right:auto}
+ #view-standings>.card{padding:14px 16px}
+ #view-standings>.card>h2{font-size:30px;font-weight:800;color:#0f172a;line-height:1.2}
+ #view-standings #standSub{font-size:20px;font-weight:600;color:#1f2937}
+ #view-standings>.card>p{font-size:18px!important;font-weight:600;color:#1f2937;line-height:1.3}
+ #view-standings .espn-st-block{width:fit-content;max-width:100%;margin:0 auto 24px}
+ #view-standings .espn-st-block:last-child{margin-bottom:0}
+ #view-standings .espn-st-title{font-size:26px;font-weight:900;color:var(--navy);line-height:1.2}
+ #view-standings .espn-st-tbl{width:100%;table-layout:auto}
+ #view-standings .espn-st-tbl th,#view-standings .espn-st-tbl td{padding:9px 10px;white-space:nowrap;line-height:1.2;vertical-align:middle}
+ #view-standings .espn-st-tbl thead th{font-size:18px;font-weight:800;color:#0f172a;letter-spacing:0}
+ #view-standings .espn-st-tbl thead tr.st-grp th{font-size:18px;padding:7px 10px;color:#0f172a;letter-spacing:.3px}
+ #view-standings .espn-st-tbl td.st-rk,#view-standings .espn-st-tbl th.st-rk{width:auto}
+ #view-standings .espn-st-tbl td.st-rk{font-size:22px;font-weight:900;color:#0f172a}
+ #view-standings .espn-st-tbl td.st-tm{font-size:25px;font-weight:800;color:var(--navy);padding-right:18px}
+ #view-standings .espn-st-tbl .st-cnt{font-size:17px;font-weight:700;color:#1f2937;margin-left:10px}
+ #view-standings .espn-st-tbl td.st-num{font-size:23px;font-weight:700;color:#0f172a}
+ #view-standings .espn-st-tbl td.st-tot{font-size:27px;font-weight:900;color:var(--navy)}
+}
+@media screen and (max-width:760px){
+ #view-standings>.card{padding:10px}
+ #view-standings>.card>h2{font-size:22px;font-weight:800;color:#0f172a}
+ #view-standings #standSub{display:block;font-size:16px;font-weight:600;color:#1f2937;text-transform:none;letter-spacing:0;margin-top:3px}
+ #view-standings>.card>p{font-size:16px!important;font-weight:600;color:#1f2937;line-height:1.3}
+ #view-standings .espn-st-title{font-size:21px}
+ #view-standings .espn-st-rank{width:100%}
+ #view-standings .espn-st-rank th,#view-standings .espn-st-rank td{padding:7px 3px;line-height:1.2}
+ #view-standings .espn-st-rank th.st-rk{width:28px}
+ #view-standings .espn-st-rank thead th{font-size:11px;line-height:1.15;letter-spacing:0;white-space:normal;color:#0f172a;vertical-align:bottom}
+ #view-standings .espn-st-rank td.st-rk{font-size:16px;color:#0f172a}
+ #view-standings .espn-st-rank td.st-tm{font-size:16px;white-space:normal;line-height:1.15}
+ #view-standings .espn-st-rank .st-cnt{display:block;margin:2px 0 0;font-size:13px;color:#1f2937;white-space:nowrap}
+ #view-standings .espn-st-rank td.st-num{font-size:16px;color:#0f172a}
+ #view-standings .espn-st-rank td.st-tot{font-size:18px;color:var(--navy)}
+ #view-standings .espn-st-cats th,#view-standings .espn-st-cats td{padding:7px 8px}
+ #view-standings .espn-st-cats thead th{font-size:15px;color:#0f172a}
+ #view-standings .espn-st-cats td.st-rk{width:auto;font-size:16px;color:#0f172a}
+ #view-standings .espn-st-cats td.st-tm{font-size:17px}
+ #view-standings .espn-st-cats td.st-num{font-size:17px;color:#0f172a}
+}
+
+/* 2026-12-31: keep large Money Check cards readable on narrower laptops. */
+@media(min-width:1025px) and (max-width:1099px){
+ #view-money .mc-card{flex-basis:calc((100% - 12px)/2)}
+ #view-money .mc-board{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media screen and (max-width:760px){
+ #view-standings>.card{padding:10px 6px}
+ #view-standings .espn-st-rank th.st-rk,#view-standings .espn-st-rank td.st-rk{width:24px;padding-left:1px;padding-right:1px}
+ #view-standings .espn-st-rank thead th.st-num,#view-standings .espn-st-rank td.st-num{text-align:center;padding-left:4px;padding-right:4px}
+ #view-standings .espn-st-rank thead th{font-family:'Barlow Condensed','Arial Narrow',var(--font);font-size:14px;line-height:1.1}
+}
+
+/* 2026-12-31: Projections Teams cards show Left and Needs together. */
+#teamCards .tc-leftrow{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-width:0}
+#teamCards .tc-pair,#teamCards .tc-maxrow{white-space:nowrap}
+#teamCards .tc-needs{font-size:26px;font-weight:800;color:#0f172a;white-space:nowrap}
+#teamCards > .teamcard > .hn{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1749,24 +1897,24 @@ body:has(#view-money.active) .mc-page{overflow:visible!important}
      club logos, card write-ups) lives in data/*.js: one plain script each, loaded in order
      before the app. Every ?v= below must equal APP_VER: bump them together on
      each deploy so a browser never runs new code on an old cached data file. -->
-<script src="data/seed-2027.js?v=2026.12.31-2"></script>
-<script src="data/aav-2027.js?v=2026.12.31-2"></script>
-<script src="data/adp-2027.js?v=2026.12.31-2"></script>
-<script src="data/cards-2027.js?v=2026.12.31-2"></script>
-<script src="data/keepers-2027.js?v=2026.12.31-2"></script>
-<script src="data/rotoid.js?v=2026.12.31-2"></script>
-<script src="data/logos.js?v=2026.12.31-2"></script>
-<script src="data/writeups-2027.js?v=2026.12.31-2"></script>
-<script src="data/bio-2027.js?v=2026.12.31-2"></script>
-<script src="data/prospects-2027.js?v=2026.12.31-2"></script>
-<script src="data/future-stars-2027.js?v=2026.12.31-2"></script>
-<script src="data/cheatsheet-core.js?v=2026.12.31-2"></script>
+<script src="data/seed-2027.js?v=2026.12.31-3"></script>
+<script src="data/aav-2027.js?v=2026.12.31-3"></script>
+<script src="data/adp-2027.js?v=2026.12.31-3"></script>
+<script src="data/cards-2027.js?v=2026.12.31-3"></script>
+<script src="data/keepers-2027.js?v=2026.12.31-3"></script>
+<script src="data/rotoid.js?v=2026.12.31-3"></script>
+<script src="data/logos.js?v=2026.12.31-3"></script>
+<script src="data/writeups-2027.js?v=2026.12.31-3"></script>
+<script src="data/bio-2027.js?v=2026.12.31-3"></script>
+<script src="data/prospects-2027.js?v=2026.12.31-3"></script>
+<script src="data/future-stars-2027.js?v=2026.12.31-3"></script>
+<script src="data/cheatsheet-core.js?v=2026.12.31-3"></script>
 <script>
 /* App build stamp (footer). Bump APP_VER on every deployed build: open pages
    fetch index.html now and then, and a different APP_VER shows the "New
    version" banner. Independent of SEED_VER, which is about the player pool.
    The data <script> tags above carry ?v=<APP_VER>: change them with it. */
-const APP_VER = '2026.12.31-2';
+const APP_VER = '2026.12.31-3';
 document.documentElement.style.setProperty('--card-tex', 'url("data/topps-cardboard-texture-2026-12-03.webp?v=' + APP_VER + '")');
 const APP_BUILT = '2026-12-31';
 /* Data-file guard (2026-11-16). If a data file is missing, failed to load or
@@ -3360,10 +3508,11 @@ function renderTeams(){
     const m=maxBid(t);
     const has=S.settings.slots-m.slotsLeft;
     const d=document.createElement('div'); d.className='teamcard';
-    d.innerHTML=`<b title="${t}">${t}</b>`+
-      `<span class="money">$${m.left}</span> <span class="lbl">left</span><br>`+
-      `<span class="maxbid">$${Math.max(m.max,0)}</span> <span class="lbl">max</span><br>`+
-      `<span class="hn">Has ${has} · Needs ${m.slotsLeft}</span>`;
+    d.innerHTML='<b title="'+t+'">'+t+'</b>'+
+      '<div class="tc-leftrow"><span class="tc-pair"><span class="money">$'+m.left+'</span> <span class="lbl">left</span></span>'+
+      '<span class="tc-pair"><span class="tc-needs">'+m.slotsLeft+'</span> <span class="lbl">needs</span></span></div>'+
+      '<div class="tc-maxrow"><span class="maxbid">$'+Math.max(m.max,0)+'</span> <span class="lbl">max</span></div>'+
+      '<div class="hn">Has '+has+'</div>';
     g.appendChild(d);
   });
 }

@@ -79,7 +79,7 @@
   /* 2026-12-23 (Steven): keeper tags on both cheat sheets read
      lock + keeper salary + abbreviated CTHL owner, e.g. "🔒 $34 Domers".
      Same abbreviations the app uses (OWNER_ABBR in app.html). */
-  const OWNER_ABBR = {'Never Catch Up':'Catch Up','Money Bags':'Money','Fruitdaloom':'Fruit','Sisolak & Son':'Sis & Son'};
+  const OWNER_ABBR = {'Never Catch Up':'CatchUp','Money Bags':'Money','Fruitdaloom':'Fruit','Sisolak & Son':'SisnSon','Sweathogs':'Hogs'};
   function ownerAbbr(t){ return OWNER_ABBR[t] || t || ''; }
   function keeperInfoMap(seed){
     const m = new Map();
