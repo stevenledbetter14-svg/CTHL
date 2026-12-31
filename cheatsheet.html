@@ -158,6 +158,7 @@
     color: rgba(245, 239, 230, 0.86);
     max-width: 680px;
   }
+  .cs-sub-print { display: none; }
   .cs-meta-stamp {
     font-family: var(--mono);
     font-size: 11.5px;
@@ -589,15 +590,26 @@
   }
 
   /* ================= PRINT (§3.8) ================= */
+  @page { size: Letter portrait; margin: 0.4in; }
   @media print {
-    .site-header, .cs-filter-wrap, .cs-modal-backdrop, .cs-meta-stamp { display: none !important; }
-    body { background: #fff; color: #000; }
-    .cs-masthead { background: #fff; color: #000; border-bottom: 2px solid #000; padding: 8px 0; }
-    .cs-title, .cs-sub, .cs-eyebrow { color: #000; }
-    .cs-main { padding: 8px 0; }
-    .cs-sheet { column-count: 3; column-gap: 10px; column-rule: 0.5pt solid #999; }
-    .cs-group-hdr { background: #111; color: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .cs-row { font-size: 9pt; padding: 1.5pt 2pt; }
+    html, body { background: #fff; color: var(--ink); overflow: visible; }
+    html, body, body * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    .site-header, .mast-banner, .cs-filter-wrap, .cs-modal-backdrop, .cs-meta-stamp, footer, .site-footer, .cs-sub-screen { display: none !important; }
+    .cs-sub-print { display: inline; }
+    .cs-masthead {
+      background: linear-gradient(135deg, var(--navy) 0%, #142B3E 60%, var(--green-deep) 100%);
+      color: var(--cream-text);
+      border-bottom: 3px solid var(--orange);
+      padding: 9px 14px 8px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .cs-masthead-inner > div:first-child { width: 100%; display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 18px; }
+    .cs-title { color: #FFFDF8; grid-column: 1; grid-row: 1 / span 2; font-size: 27px; margin: 0; }
+    .cs-eyebrow { color: var(--orange-bright); grid-column: 2; grid-row: 1; text-align: right; font-size: 9.5px; margin: 0 0 3px; }
+    .cs-sub { color: var(--cream-text); grid-column: 2; grid-row: 2; text-align: right; font-size: 10.5px; max-width: none; }
+    .cs-sub-print .print-kept { color: #FFB4AB; font-weight: 700; }
+    .cs-sub-print .print-star { color: #F2C94C; font-weight: 700; }
   }
 
     .cthl-val-strip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 14px;padding:9px 12px;border-radius:8px;background:#f4f0e6;border:1px solid rgba(11,31,58,.12);font-family:var(--sans);font-size:13px;color:#0b1f3a}
@@ -698,19 +710,28 @@
  #csSheet .cs-row .cs-meta{margin-left:auto}
 }
 @media print{
- .cs-main{max-width:none;width:100%;padding:8px 0}
- #csSheet.cs-printing{display:block}
- #csSheet .cs-print-page{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:10px;align-items:start;break-inside:avoid;page-break-inside:avoid;margin:0 0 12px}
+ .cs-main{max-width:none;width:100%;padding:9px 0 0;margin:0}
+ #csSheet.cs-printing{display:block;grid-template-columns:none}
+ #csSheet .cs-print-page{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:10px;align-items:stretch;break-inside:avoid;page-break-inside:avoid;margin:0}
  #csSheet .cs-print-page+.cs-print-page{break-before:page;page-break-before:always}
- #csSheet .cs-print-page .cs-ranked-col+.cs-ranked-col::before{left:-5px;border-color:#999}
- #csSheet .cs-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 2px;padding:2px 1px;min-height:0;break-inside:avoid;page-break-inside:avoid}
- #csSheet .cs-row .cs-rank{flex-basis:14px;width:14px;font-size:9px;color:#64748b}
- #csSheet .cs-aav{flex:0 0 24px;margin:0 2px 0 0;font-size:12px}
- #csSheet .cs-name{flex:1 1 auto;min-width:0;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:14px;line-height:1.15;white-space:normal;overflow-wrap:normal}
- #csSheet .cs-meta{font-family:var(--sans);font-size:10px;margin-left:auto}
- #csSheet .cs-ktag{font-family:var(--sans);font-size:10px;padding:0 2px}
- #csSheet .cs-group-hdr{font-size:14px;line-height:1.2;letter-spacing:.2px;padding:3px 4px;margin:7px 0 2px;background:#111;color:#fff}
- #csSheet .cs-group-cnt{font-size:10px;color:#fff}
+ #csSheet .cs-print-page .cs-ranked-col+.cs-ranked-col::before{left:-5px;border-color:var(--border-light)}
+ #csSheet .cs-row{
+   display:grid;grid-template-columns:18px 29px minmax(0,1fr) auto;
+   align-items:baseline;gap:1px 2px;padding:2px 2px;min-height:0;
+   font-size:12px;line-height:1.15;background:transparent;color:var(--ink);
+   break-inside:avoid;page-break-inside:avoid;overflow:visible
+ }
+ #csSheet .cs-row .cs-rank{grid-column:1;grid-row:1;width:18px;font-size:11px;line-height:1;color:#475569}
+ #csSheet .cs-row .cs-aav{grid-column:2;grid-row:1;width:29px;margin:0 3px 0 0;font-family:var(--sans);font-size:12px;font-weight:700;line-height:1.15;color:var(--green);padding:0}
+ #csSheet .cs-row .cs-name{grid-column:3;grid-row:1;min-width:0;padding-left:2px;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:14px;line-height:1.15;white-space:normal;overflow:visible;overflow-wrap:break-word;text-overflow:clip}
+ #csSheet .cs-row .cs-meta{grid-column:4;grid-row:1;font-family:var(--sans);font-size:9.5px;line-height:1.15;font-weight:500;margin:0 0 0 2px;text-align:right;color:var(--ink-muted);white-space:nowrap}
+ #csSheet .cs-row.taken{opacity:1}
+ #csSheet .cs-row.taken .cs-name{color:#B3261E;text-decoration:line-through;text-decoration-color:#B3261E;text-decoration-thickness:1px}
+ #csSheet .cs-row.taken .cs-aav{color:#8C5450}
+ #csSheet .cs-row .cs-ktag{grid-column:3 / -1;grid-row:2;justify-self:start;max-width:100%;font-family:var(--sans);font-size:9.5px;line-height:1.15;padding:0 3px;white-space:normal;background:#FDECEA;color:#B3261E;border:1px solid rgba(179,38,30,.28)}
+ #csSheet .cs-row .cs-fsm{margin-left:3px}
+ #csSheet .cs-group-hdr{font-size:13px;line-height:1.2;letter-spacing:.2px;padding:3px 5px;margin:7px 0 2px;background:var(--navy);color:#FFFDF8;border-left:3px solid var(--orange);break-inside:avoid;break-after:avoid;page-break-after:avoid}
+ #csSheet .cs-group-cnt{font-size:10px;color:#F4C3A8}
  #csSheet .cs-group-hdr:first-child{margin-top:0}
 }
 </style>
@@ -744,7 +765,7 @@
       <div>
         <p class="cs-eyebrow">Winter Reads &middot; Offseason 2026&ndash;27</p>
         <h1 class="cs-title">CTHL Cheat Sheet</h1>
-        <p class="cs-sub">All players in the player pool by position. Tap any name to read his full offseason profile.</p>
+        <p class="cs-sub"><span class="cs-sub-screen">All players in the player pool by position. Tap any name to read his full offseason profile.</span><span class="cs-sub-print">American League &middot; Dec 31, 2026 &nbsp;|&nbsp; <span class="print-kept">Red names: projected keepers</span> &nbsp;|&nbsp; <span class="print-star">&#9733; Future Star</span></span></p>
       </div>
       <div class="cs-meta-stamp">Full Player Pool &middot; Read-Only Offseason Guide</div>
     </div>
@@ -1074,6 +1095,217 @@
         }
       }).catch(() => {});
     }
+  })();
+  </script>
+  <script>
+  /* Standalone Cheat Sheet: paginate print output using the actual print row heights,
+     leaving room for the title on the first page. The shared renderer restores the screen view after printing. */
+  (function(){
+    'use strict';
+    const host = document.getElementById('csSheet');
+    let active = false;
+    window.addEventListener('beforeprint', function(){
+      if(active || !host.classList.contains('cs-printing')) return;
+      active = true;
+      const groups = [];
+      const flat = [];
+      let group = null;
+      host.querySelectorAll('.cs-group-hdr, .cs-row').forEach(function(el){
+        if(el.classList.contains('cs-group-hdr')){
+          const key = el.getAttribute('data-group');
+          const title = el.children[0].textContent;
+          if(!group || group.key !== key || !title.endsWith(' (cont.)')){
+            group = {
+              key: key,
+              label: title.replace(/ \(cont\.\)$/, '').replace(/ · \d+(?:–\d+)?$/, ''),
+              count: el.children[1] ? el.children[1].textContent : ''
+            };
+            groups.push(group);
+          }
+        } else if(group){
+          flat.push({ row: el, group: groups.length - 1, rank: Number(el.querySelector('.cs-rank').textContent) });
+        }
+      });
+      if(!flat.length) return;
+
+      // US Letter with 0.4in margins. Keep a small safety margin for print rounding.
+      const pageHeight = 10.2 * 96 - 8;
+      const pageWidth = 7.7 * 96;
+      const gap = 10;
+      const colWidth = (pageWidth - gap * 2) / 3;
+
+      function header(start, end){
+        const first = flat[start], last = flat[end - 1], g = groups[first.group];
+        const h = document.createElement('div');
+        h.className = 'cs-group-hdr';
+        h.setAttribute('data-group', g.key);
+        h.setAttribute('data-start', String(first.rank));
+        h.setAttribute('data-end', String(last.rank));
+        const label = document.createElement('span');
+        const range = first.rank === last.rank ? String(first.rank) : first.rank + '–' + last.rank;
+        const continued = start > 0 && flat[start - 1].group === first.group;
+        label.textContent = g.label + ' · ' + range + (continued ? ' (cont.)' : '');
+        const count = document.createElement('span');
+        count.className = 'cs-group-cnt';
+        count.textContent = g.count;
+        h.append(label, count);
+        return h;
+      }
+      function columns(cuts){
+        const frag = document.createDocumentFragment();
+        for(let c = 0; c < cuts.length - 1; c++){
+          const col = document.createElement('div');
+          col.className = 'cs-ranked-col';
+          let i = cuts[c];
+          while(i < cuts[c + 1]){
+            let j = i + 1;
+            while(j < cuts[c + 1] && flat[j].group === flat[i].group) j++;
+            col.appendChild(header(i, j));
+            for(let r = i; r < j; r++) col.appendChild(flat[r].row);
+            i = j;
+          }
+          frag.appendChild(col);
+        }
+        return frag;
+      }
+
+      // Measure at the printed column width.
+      const measurements = flat.map(function(){ return 0; });
+      let topHeader = 25, midHeader = 32;
+      // Temporarily collect existing measurements before moving rows.
+      const originalCols = [...host.querySelectorAll('.cs-ranked-col')];
+      originalCols.forEach(function(col){ col.style.width = colWidth + 'px'; });
+      flat.forEach(function(x, i){ measurements[i] = x.row.getBoundingClientRect().height; });
+      host.querySelectorAll('.cs-group-hdr').forEach(function(h){
+        const cs = getComputedStyle(h);
+        const height = h.getBoundingClientRect().height + (parseFloat(cs.marginTop)||0) + (parseFloat(cs.marginBottom)||0);
+        if(h === h.parentElement.firstElementChild) topHeader = Math.max(topHeader, height);
+        else midHeader = Math.max(midHeader, height);
+      });
+      originalCols.forEach(function(col){ col.style.width = ''; });
+
+      const mast = document.querySelector('.cs-masthead').getBoundingClientRect().height;
+      const main = document.querySelector('.cs-main');
+      const mainCs = getComputedStyle(main);
+      const firstHeight = pageHeight - mast - (parseFloat(mainCs.paddingTop)||0) - (parseFloat(mainCs.paddingBottom)||0);
+
+      const prefix = [0];
+      flat.forEach(function(x, i){
+        const h = measurements[i] || (x.row.classList.contains('taken') ? 36 : 22);
+        prefix.push(prefix[i] + h + ((i > 0 && flat[i-1].group !== x.group) ? midHeader : 0));
+      });
+      function height(a, b){
+        if(a >= b) return 0;
+        const between = a > 0 && flat[a-1].group !== flat[a].group ? midHeader : 0;
+        return prefix[b] - prefix[a] - between + topHeader;
+      }
+
+      function partition(a, b, k){
+        if(k === 1) return { cuts:[a,b], max:height(a,b) };
+        // Dynamic programming finds a balanced partition using a small number of columns.
+        const inf = Infinity;
+        let prev = new Map([[a, {max:0, cost:0, cuts:[a]}]]);
+        for(let c=0;c<k;c++){
+          const next = new Map();
+          const entries = [...prev.entries()];
+          const loEnd = c === k-1 ? b : a+c+1;
+          const hiEnd = c === k-1 ? b : b-(k-c-1);
+          // Iterate starts and expand ends; stop expanding once the column exceeds the page.
+          for(const [start, state] of entries){
+            for(let end=start+1; end<=hiEnd; end++){
+              const h=height(start,end);
+              if(h > pageHeight) break;
+              if(end < loEnd) continue;
+              const max=Math.max(state.max,h);
+              const cost=state.cost+h*h;
+              const existing=next.get(end);
+              if(!existing || cost < existing.cost) next.set(end,{max:max,cost:cost,cuts:state.cuts.concat(end)});
+            }
+          }
+          prev=next;
+        }
+        return prev.get(b) || {cuts:[a,b],max:inf};
+      }
+
+      function fitCount(start, available){
+        // Binary search the largest end that can fit into three columns.
+        let lo=start, hi=flat.length;
+        while(lo<hi){
+          const mid=Math.ceil((lo+hi)/2);
+          if(sumFit(start,mid,available)) lo=mid; else hi=mid-1;
+        }
+        return Math.max(start+1,lo);
+      }
+      // Greedy left-to-right filling determines whether a range fits, independent of balancing.
+      function sumFit(start,end,available){
+        let cols=1, current=0;
+        for(let i=start;i<end;i++){
+          let add=measurements[i] || 22;
+          if(current===0) add += topHeader;
+          else if(flat[i-1].group !== flat[i].group) add += midHeader;
+          if(current+add > available && current>0){
+            cols++;
+            current=(measurements[i]||22)+topHeader;
+            if(cols>3) return false;
+          } else current += add;
+        }
+        return true;
+      }
+
+      // Determine the number of pages greedily, then distribute content more evenly.
+      const greedy=[];
+      for(let start=0;start<flat.length;){
+        const end=fitCount(start,greedy.length===0?firstHeight:pageHeight);
+        greedy.push([start,end]);
+        start=end;
+      }
+      let ranges=greedy;
+      if(greedy.length>1){
+        // Spread the last page's content across earlier pages without creating extra pages.
+        const pageCount=greedy.length;
+        const total=prefix[flat.length];
+        const balanced=[];
+        let start=0, ok=true;
+        for(let p=0;p<pageCount;p++){
+          if(p===pageCount-1){ balanced.push([start,flat.length]); break; }
+          const avail=p===0?firstHeight:pageHeight;
+          const remainingWeight=total-prefix[start];
+          let remainingAvail=0;
+          for(let q=p;q<pageCount;q++) remainingAvail += q===0?firstHeight:pageHeight;
+          const target=prefix[start]+remainingWeight*(avail/remainingAvail);
+          let end=start+1;
+          while(end<flat.length && prefix[end+1]<=target) end++;
+          const maxEnd=fitCount(start,avail);
+          end=Math.min(end,maxEnd);
+          // Prefer ending at a position boundary when one is close.
+          for(let delta=0;delta<=4;delta++){
+            const candidates=[end-delta,end+delta];
+            const found=candidates.find(function(v){return v>start && v<flat.length && v<=maxEnd && flat[v-1].group!==flat[v].group;});
+            if(found!==undefined){end=found;break;}
+          }
+          balanced.push([start,end]);
+          start=end;
+        }
+        balanced.forEach(function(r,p){
+          if(r[0]>=r[1] || !sumFit(r[0],r[1],p===0?firstHeight:pageHeight)) ok=false;
+        });
+        if(ok) ranges=balanced;
+      }
+
+      const result=document.createDocumentFragment();
+      ranges.forEach(function(r){
+        const a=r[0],b=r[1],n=b-a;
+        const k=n<=12?1:(n<=24?2:3);
+        let part=partition(a,b,k);
+        const page=document.createElement('div');
+        page.className='cs-print-page';
+        page.appendChild(columns(part.cuts));
+        result.appendChild(page);
+      });
+      host.innerHTML='';
+      host.appendChild(result);
+    });
+    window.addEventListener('afterprint',function(){active=false;});
   })();
   </script>
 </body>

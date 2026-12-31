@@ -531,6 +531,10 @@ if (/[?&](room|mode|view)=/.test(location.search)) location.replace("app.html" +
     background: var(--border-light);
   }
   .pdf-grid, .soon-row { margin-top: 0; }
+  .reads-grid.pdf-grid { grid-template-columns: 1fr; }
+  @media (min-width: 761px) {
+    .reads-grid.pdf-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
   .winter-grid { margin-bottom: 40px; }
   .winter-card { border-top-color: var(--orange); }
   .winter-card .badge {
@@ -2041,7 +2045,7 @@ if (/[?&](room|mode|view)=/.test(location.search)) location.replace("app.html" +
           <div>
             <p class="eyebrow">League Documents &amp; Offseason Prep</p>
             <h2 id="reads-title" class="section-title">Winter reads &amp; printable PDFs</h2>
-            <p class="section-lede">Before the auction gavel drops: three winter reads — the player profiles for all players in the player pool in the CTHL Cheat Sheet, the American League Team Outlooks, and Future Stars — plus the printable Draft List and Keeper List PDFs.</p>
+            <p class="section-lede">Before the auction gavel drops: three winter reads — the player profiles for all players in the player pool in the CTHL Cheat Sheet, the American League Team Outlooks, and Future Stars — plus the printable Draft List, Keeper List, and Cheat Sheet PDFs.</p>
           </div>
         </div>
 
@@ -2111,6 +2115,16 @@ if (/[?&](room|mode|view)=/.test(location.search)) location.replace("app.html" +
             <h3>2027 Keeper List</h3>
             <p class="k-stat">Official 2027 CTHL keeper sheet across all 10 teams for offseason reference.</p>
             <a class="pdf-btn" href="docs/CTHL-2027-Keeper-List.pdf" target="_blank" rel="noopener">Open PDF &#8599;</a>
+          </article>
+
+          <article class="read-card">
+            <div class="read-meta">
+              <span class="badge">PDF</span>
+              <p class="mono-date">Dec 31, 2026</p>
+            </div>
+            <h3>2027 Cheat Sheet</h3>
+            <p class="k-stat">Full-color printable AL Cheat Sheet with players ranked by position for Draft Day.</p>
+            <a class="pdf-btn" href="docs/CTHL-2027-Cheat-Sheet.pdf" target="_blank" rel="noopener">Open PDF &#8599;</a>
           </article>
         </div>
 
