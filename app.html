@@ -7,12 +7,12 @@
 <title>CTHL 2027</title>
 <style>
 /* Card-back faces only (2026-11-28). The rest of the app stays on --font. */
-@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.31-3') format('woff2')}
-@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.31-3') format('woff2')}
-@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.31-3') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.31-3') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.31-3') format('woff2')}
-@font-face{font-family:'Lobster Two';font-style:italic;font-weight:700;font-display:swap;src:url('data/fonts/LobsterTwo-BoldItalic.woff2?v=2026.12.31-3') format('woff2')}
+@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.31-4') format('woff2')}
+@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.31-4') format('woff2')}
+@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.31-4') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.31-4') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.31-4') format('woff2')}
+@font-face{font-family:'Lobster Two';font-style:italic;font-weight:700;font-display:swap;src:url('data/fonts/LobsterTwo-BoldItalic.woff2?v=2026.12.31-4') format('woff2')}
 :root{
   --bg:#f2f3f5; --panel:#ffffff; --panel2:#f4f6f8; --line:#d9dbde;
   --text:#232323; --dim:#757678; --accent:#004ace; --navy:#00259e; --link:#3787d9;
@@ -1707,6 +1707,35 @@ body:has(#view-money.active) .mc-page{overflow:visible!important}
 @media(max-width:560px){
  #view-draft #teamCards{grid-template-columns:minmax(0,226px);width:226px;max-width:100%}
 }
+
+/* 2026-12-31: shared explicit Cheat Sheet columns and positional ranks. */
+#view-cheatsheet #txCsGrid.cs-ranked{display:grid;grid-template-columns:minmax(0,1fr);column-count:auto;column-rule:0;align-items:stretch}
+#view-cheatsheet #txCsGrid.cs-ranked[data-cs-tracks="2"]{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
+#view-cheatsheet #txCsGrid.cs-ranked[data-cs-tracks="3"],#view-cheatsheet #txCsGrid.cs-ranked .cs-print-page{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:12px}
+#txCsGrid .cs-ranked-col{position:relative;min-width:0;display:flow-root}
+#txCsGrid .cs-ranked-col+.cs-ranked-col::before{content:"";position:absolute;top:0;bottom:0;left:-7px;border-left:1px solid #ddd6c7;pointer-events:none}
+#view-cheatsheet #txCsGrid .txcs-hdr{gap:4px;break-after:avoid;page-break-after:avoid}
+#view-cheatsheet #txCsGrid .txcs-hdr>span:first-child{min-width:0}
+#view-cheatsheet #txCsGrid .txcs-hdr>span:last-child{flex-shrink:0}
+#view-cheatsheet #txCsGrid .txcs-row .cs-rank{display:inline-block;flex:0 0 21px;width:21px;text-align:right;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:12px;font-weight:500;line-height:1;color:#64748b;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media screen and (min-width:1100px){
+ #view-cheatsheet #txCsGrid .txcs-row.txcs-row{column-gap:3px;padding-left:1px;padding-right:1px}
+ #view-cheatsheet #txCsGrid .txcs-row .txcs-aav{flex:0 0 32px;margin-right:3px}
+}
+@media screen and (max-width:767.98px){
+ #view-cheatsheet #txCsGrid.cs-ranked{grid-template-columns:minmax(0,1fr)}
+}
+
+@media print{
+ #txCsGrid.cs-ranked{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #txCsGrid .txcs-row{break-inside:avoid;page-break-inside:avoid}
+}
+@media screen and (max-width:1099.98px){
+ #view-cheatsheet #txCsGrid .txcs-row.txcs-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 3px;padding-left:2px;padding-right:2px}
+ #view-cheatsheet #txCsGrid .txcs-row .txcs-aav{flex:0 0 31px;margin-right:3px;padding:0}
+ #view-cheatsheet #txCsGrid .txcs-row .txcs-name{flex:1 0 auto;min-width:0;max-width:100%;white-space:normal;overflow-wrap:normal}
+ #view-cheatsheet #txCsGrid .txcs-row .txcs-meta{margin-left:auto}
+}
 </style>
 </head>
 <body>
@@ -2003,24 +2032,24 @@ body:has(#view-money.active) .mc-page{overflow:visible!important}
      club logos, card write-ups) lives in data/*.js: one plain script each, loaded in order
      before the app. Every ?v= below must equal APP_VER: bump them together on
      each deploy so a browser never runs new code on an old cached data file. -->
-<script src="data/seed-2027.js?v=2026.12.31-3"></script>
-<script src="data/aav-2027.js?v=2026.12.31-3"></script>
-<script src="data/adp-2027.js?v=2026.12.31-3"></script>
-<script src="data/cards-2027.js?v=2026.12.31-3"></script>
-<script src="data/keepers-2027.js?v=2026.12.31-3"></script>
-<script src="data/rotoid.js?v=2026.12.31-3"></script>
-<script src="data/logos.js?v=2026.12.31-3"></script>
-<script src="data/writeups-2027.js?v=2026.12.31-3"></script>
-<script src="data/bio-2027.js?v=2026.12.31-3"></script>
-<script src="data/prospects-2027.js?v=2026.12.31-3"></script>
-<script src="data/future-stars-2027.js?v=2026.12.31-3"></script>
-<script src="data/cheatsheet-core.js?v=2026.12.31-3"></script>
+<script src="data/seed-2027.js?v=2026.12.31-4"></script>
+<script src="data/aav-2027.js?v=2026.12.31-4"></script>
+<script src="data/adp-2027.js?v=2026.12.31-4"></script>
+<script src="data/cards-2027.js?v=2026.12.31-4"></script>
+<script src="data/keepers-2027.js?v=2026.12.31-4"></script>
+<script src="data/rotoid.js?v=2026.12.31-4"></script>
+<script src="data/logos.js?v=2026.12.31-4"></script>
+<script src="data/writeups-2027.js?v=2026.12.31-4"></script>
+<script src="data/bio-2027.js?v=2026.12.31-4"></script>
+<script src="data/prospects-2027.js?v=2026.12.31-4"></script>
+<script src="data/future-stars-2027.js?v=2026.12.31-4"></script>
+<script src="data/cheatsheet-core.js?v=2026.12.31-4"></script>
 <script>
 /* App build stamp (footer). Bump APP_VER on every deployed build: open pages
    fetch index.html now and then, and a different APP_VER shows the "New
    version" banner. Independent of SEED_VER, which is about the player pool.
    The data <script> tags above carry ?v=<APP_VER>: change them with it. */
-const APP_VER = '2026.12.31-3';
+const APP_VER = '2026.12.31-4';
 document.documentElement.style.setProperty('--card-tex', 'url("data/topps-cardboard-texture-2026-12-03.webp?v=' + APP_VER + '")');
 const APP_BUILT = '2026-12-31';
 /* Data-file guard (2026-11-16). If a data file is missing, failed to load or
@@ -4842,7 +4871,7 @@ function renderTaxiList(){
   const onlyFS = !!txCsState.onlyFS;
   const fsSet = txCsFsSet();
 
-  let html = '';
+  const sheetGroups = [];
   let shownCount = 0;
   for(const g of pool.groups){
     if(pos && g.key !== pos) continue;
@@ -4855,21 +4884,24 @@ function renderTaxiList(){
     });
     if(!rows.length) continue;
     shownCount += rows.length;
-    html += '<div class="txcs-hdr"><span>' + cardEsc(g.label) + '</span><span>' + rows.length + '</span></div>';
+    const sheetGroup = { key: g.key, label: g.label, rows: [] };
+    sheetGroups.push(sheetGroup);
     for(const item of rows){
       const tk = taken.get(item.id);
       const aavStr = item.aav > 0 ? ('$' + item.aav) : '';
       const tagHtml = tk ? '<span class="txcs-tag"' + (tk.keeper ? ' title="Keeper"' : '') + '>' + cardEsc(tk.tag) + (tk.abbr ? ' ' + cardEsc(tk.abbr) : '') + '</span>' : '';
       const metaStr = item.otherElig ? (item.team + '·' + item.otherElig) : item.team;
-      html += '<button type="button" class="txcs-row' + (tk ? ' taken' : '') + '" data-id="' + cardEsc(item.id) + '">'
+      const rowHtml = '<button type="button" class="txcs-row' + (tk ? ' taken' : '') + '" data-id="' + cardEsc(item.id) + '">'
+        + CS.rankHTML(item)
         + '<span class="txcs-aav">' + cardEsc(aavStr) + '</span>'
         + '<span class="txcs-name">' + cardEsc(item.name) + (fsSet.has(item.id) ? CTHL_CS.fsMarkHTML() : '') + '</span>'
         + tagHtml
         + '<span class="txcs-meta">' + cardEsc(metaStr) + '</span>'
         + '</button>';
+      sheetGroup.rows.push({ item, html: rowHtml, tall: !!tk });
     }
   }
-  grid.innerHTML = html;
+  CS.renderSheet(grid, sheetGroups, { header: 'txcs-hdr', row: 'txcs-row', topHeader: 38.39, midHeader: 50.39 });
   const emptyEl = $('txCsEmpty');
   if(emptyEl) emptyEl.hidden = shownCount > 0;
 }

@@ -174,6 +174,7 @@
     const orderedGroups = POS_GROUPS.map(g => {
       const list = groups.get(g.key) || [];
       list.sort(cmp);
+      list.forEach((item, i) => { item.rank = i + 1; });
       return { key: g.key, label: g.label, players: list };
     });
 
@@ -254,7 +255,355 @@
     return '<span class="cs-fsm" title="Future Star" aria-label="Future Star">&#9733;</span>';
   }
 
+  /* Shared ranked Cheat Sheet: stable positional ranks and explicit balanced columns. */
+  const sheetStates = new Map();
+  const sheetMobile = global.matchMedia ? global.matchMedia('(min-width: 768px)') : null;
+  const sheetDesktop = global.matchMedia ? global.matchMedia('(min-width: 1024px)') : null;
+  let sheetPrinting = false;
+
+  function sheetTracks(){
+    if(sheetPrinting) return 3;
+    if(sheetDesktop && sheetDesktop.matches) return 3;
+    if(sheetMobile && sheetMobile.matches) return 2;
+    return 1;
+  }
+
+  function sheetPartition(flat, start, end, k, st){
+    const n = end - start;
+    if(k <= 1 || n <= 1) return [start, end];
+    k = Math.min(k, n);
+
+    const q = new Float64Array(n + 1);
+    const begin = new Float64Array(n);
+    for(let i = 0; i < n; i++){
+      const x = flat[start + i];
+      const w = st.weights.get(x.id) || st.defaultRow;
+      // q[i+1] accumulates the cost when this player follows another in the same column.
+      const followsHeader = (start + i > 0 && flat[start + i - 1].g === x.g) ? 0 : st.midHeader;
+      q[i + 1] = q[i] + w + followsHeader;
+      begin[i] = st.topHeader + w - q[i + 1];
+    }
+    const H = (a, b) => begin[a] + q[b];
+
+    let best = null;
+    let bestScore = Infinity;
+    const consider = cuts => {
+      let min = Infinity, max = 0;
+      for(let c = 0; c < cuts.length - 1; c++){
+        const h = H(cuts[c], cuts[c + 1]);
+        if(h < min) min = h;
+        if(h > max) max = h;
+      }
+      const score = max - min;
+      if(score < bestScore){
+        bestScore = score;
+        best = cuts.slice();
+      }
+    };
+
+    if(k === 2){
+      for(let i = 1; i < n; i++) consider([0, i, n]);
+    } else {
+      // Initialize near proportional boundaries, then explore a bounded window.
+      const approx = [];
+      for(let i = 0; i < n; i++){
+        const x = flat[start + i];
+        const w = st.weights.get(x.id) || st.defaultRow;
+        approx.push((approx[i - 1] || 0) + w + ((i === 0 || flat[start + i - 1].g !== x.g) ? st.midHeader : 0));
+      }
+      const total = approx[n - 1];
+      const near = fraction => {
+        let i = 1;
+        while(i < n - 1 && approx[i] < total * fraction) i++;
+        return i;
+      };
+      const c1 = Math.max(1, Math.min(n - 2, near(1 / 3)));
+      const c2 = Math.max(c1 + 1, Math.min(n - 1, near(2 / 3)));
+      const radius = Math.max(12, Math.ceil(n * .08));
+      const lo1 = Math.max(1, c1 - radius), hi1 = Math.min(n - 2, c1 + radius);
+      const lo2 = Math.max(2, c2 - radius), hi2 = Math.min(n - 1, c2 + radius);
+      for(let i = lo1; i <= hi1; i++){
+        for(let j = Math.max(i + 1, lo2); j <= hi2; j++) consider([0, i, j, n]);
+      }
+      if(!best) consider([0, c1, c2, n]);
+
+      // Expand locally if the optimum lies at the edge of the initial window.
+      let improved = true;
+      while(improved){
+        improved = false;
+        const prev = best.slice();
+        const prevScore = bestScore;
+        for(const d1 of [-1, 0, 1]){
+          for(const d2 of [-1, 0, 1]){
+            const i = prev[1] + d1, j = prev[2] + d2;
+            if(i >= 1 && j > i && j < n) consider([0, i, j, n]);
+          }
+        }
+        if(bestScore < prevScore) improved = true;
+      }
+    }
+    return best.map(i => start + i);
+  }
+
+  function sheetColumnsHTML(st, flat, cuts){
+    let html = '';
+    for(let c = 0; c < cuts.length - 1; c++){
+      html += '<div class="cs-ranked-col">';
+      let i = cuts[c];
+      while(i < cuts[c + 1]){
+        const first = flat[i];
+        let j = i + 1;
+        while(j < cuts[c + 1] && flat[j].g === first.g) j++;
+        const last = flat[j - 1];
+        const g = st.groups[first.g];
+        const range = first.rank === last.rank ? String(first.rank) : (first.rank + '–' + last.rank);
+        const continued = i > 0 && flat[i - 1].g === first.g;
+        const title = escHtml(g.label) + ' · ' + range + (continued ? ' (cont.)' : '');
+        html += '<div class="' + st.opts.header + '" data-group="' + escHtml(g.key) + '"'
+          + ' data-start="' + first.rank + '" data-end="' + last.rank + '">'
+          + '<span>' + title + '</span><span' + (st.opts.countClass ? ' class="' + st.opts.countClass + '"' : '') + '>'
+          + g.rows.length + '</span></div>';
+        for(let r = i; r < j; r++) html += flat[r].html;
+        i = j;
+      }
+      html += '</div>';
+    }
+    return html;
+  }
+
+  function sheetLayoutKey(){
+    return sheetPrinting ? 'print' : String(sheetTracks());
+  }
+
+  function paintSheet(host, st){
+    const flat = st.flat;
+    const tracks = sheetTracks();
+    st.layout = sheetLayoutKey();
+    host.classList.add('cs-ranked');
+    host.setAttribute('data-cs-tracks', String(tracks));
+
+    if(!flat.length){
+      host.innerHTML = '';
+      st.cuts = [];
+      return;
+    }
+
+    let k = tracks;
+    if(k > 1){
+      if(flat.length <= 12) k = 1;
+      else if(flat.length <= 24) k = Math.min(k, 2);
+    }
+
+    if(sheetPrinting && st.opts.printPages){
+      // Paginate into short three-column blocks so each printed page starts with position headers.
+      let html = '';
+      let start = 0;
+      const capacity = 900;
+      while(start < flat.length){
+        let end = start;
+        let sum = 0;
+        const limit = capacity * 3 - st.topHeader * 3 - 60;
+        while(end < flat.length){
+          const x = flat[end];
+          const rowH = 23;
+          const add = rowH + ((end === start || flat[end - 1].g !== x.g) ? 32 : 0);
+          if(end > start && sum + add > limit) break;
+          sum += add;
+          end++;
+        }
+        const remaining = flat.length - end;
+        if(remaining > 0 && remaining < 6) end = flat.length;
+        const pst = { ...st, weights: new Map(flat.slice(start, end).map(x => [x.id, 23])), defaultRow: 30, topHeader: 27, midHeader: 32 };
+        const pk = Math.min(3, end - start <= 12 ? 1 : (end - start <= 24 ? 2 : 3));
+        const cuts = sheetPartition(flat, start, end, pk, pst);
+        html += '<div class="cs-print-page">' + sheetColumnsHTML(st, flat, cuts) + '</div>';
+        start = end;
+      }
+      host.classList.add('cs-printing');
+      host.innerHTML = html;
+      st.cuts = [];
+      return;
+    }
+
+    host.classList.remove('cs-printing');
+    const cuts = sheetPartition(flat, 0, flat.length, k, st);
+    if(!st.painted || st.dirty || !sameCuts(st.cuts, cuts) || st.paintedLayout !== st.layout){
+      host.innerHTML = sheetColumnsHTML(st, flat, cuts);
+    }
+    st.cuts = cuts;
+    st.painted = true;
+    st.dirty = false;
+    st.paintedLayout = st.layout;
+
+    if(k <= 1 || sheetPrinting || !host.getClientRects().length){
+      st.needsMeasure = k > 1 && !sheetPrinting;
+      return;
+    }
+
+    // Measure rendered rows and headers so wrapped badges and fonts are included in balancing.
+    let changed = false;
+    for(const row of host.querySelectorAll('.' + st.opts.row)){
+      const h = row.getBoundingClientRect().height;
+      if(h > 0){
+        const id = row.dataset.id;
+        if(Math.abs((st.weights.get(id) || 0) - h) > .25){
+          if(Math.abs((st.weights.get(id) || st.defaultRow) - h) > .25) changed = true;
+          st.weights.set(id, h);
+        }
+      }
+    }
+    const top = host.querySelector('.cs-ranked-col > :first-child');
+    const mid = [...host.querySelectorAll('.cs-ranked-col > *')].find(e => e.classList.contains(st.opts.header) && e.previousElementSibling);
+    const outer = e => {
+      const s = getComputedStyle(e);
+      return e.getBoundingClientRect().height + (parseFloat(s.marginTop) || 0) + (parseFloat(s.marginBottom) || 0);
+    };
+    if(top){
+      const h = outer(top);
+      if(h > 0 && Math.abs(h - st.topHeader) > .25){ st.topHeader = h; changed = true; }
+    }
+    if(mid){
+      const h = outer(mid);
+      if(h > 0 && Math.abs(h - st.midHeader) > .25){ st.midHeader = h; changed = true; }
+    }
+    st.needsMeasure = false;
+    if(changed){
+      const next = sheetPartition(flat, 0, flat.length, k, st);
+      if(!sameCuts(cuts, next)){
+        const active = document.activeElement;
+        const focusId = active && host.contains(active) ? active.dataset.id : null;
+        host.innerHTML = sheetColumnsHTML(st, flat, next);
+        st.cuts = next;
+        if(focusId){
+          const replacement = [...host.querySelectorAll('[data-id]')].find(e => e.dataset.id === focusId);
+          if(replacement) replacement.focus({ preventScroll: true });
+        }
+      }
+    }
+  }
+
+  function sameCuts(a, b){
+    return !!a && !!b && a.length === b.length && a.every((v, i) => v === b[i]);
+  }
+
+  function listenMedia(mq, fn){
+    if(!mq) return;
+    if(mq.addEventListener) mq.addEventListener('change', fn);
+    else if(mq.addListener) mq.addListener(fn);
+  }
+
+  function initSheetListeners(){
+    if(initSheetListeners.done) return;
+    initSheetListeners.done = true;
+    const relayout = force => {
+      for(const [host, st] of sheetStates){
+        if(!force && st.layout === sheetLayoutKey()) continue;
+        st.dirty = true;
+        st.weights.clear();
+        paintSheet(host, st);
+      }
+    };
+    listenMedia(sheetMobile, () => relayout(false));
+    listenMedia(sheetDesktop, () => relayout(false));
+
+    let resizeTimer = null;
+    global.addEventListener('resize', () => {
+      if(sheetPrinting) return;
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        for(const [host, st] of sheetStates){
+          if(st.layout !== sheetLayoutKey()){
+            st.dirty = true;
+            st.weights.clear();
+            paintSheet(host, st);
+          } else if(host.getClientRects().length && Math.abs(st.width - host.clientWidth) > 1){
+            st.width = host.clientWidth;
+            paintSheet(host, st);
+          }
+        }
+      }, 120);
+    });
+
+    global.addEventListener('beforeprint', () => {
+      if(sheetPrinting) return;
+      sheetPrinting = true;
+      for(const [host, st] of sheetStates){
+        st.savedScreen = { weights: new Map(st.weights), topHeader: st.topHeader, midHeader: st.midHeader };
+        st.dirty = true;
+        paintSheet(host, st);
+      }
+    });
+    global.addEventListener('afterprint', () => {
+      if(!sheetPrinting) return;
+      sheetPrinting = false;
+      for(const [host, st] of sheetStates){
+        if(st.savedScreen) Object.assign(st, st.savedScreen);
+        st.savedScreen = null;
+        st.dirty = true;
+        paintSheet(host, st);
+      }
+    });
+    if(document.fonts && document.fonts.ready){
+      document.fonts.ready.then(() => {
+        for(const [host, st] of sheetStates) if(!sheetPrinting) paintSheet(host, st);
+      });
+    }
+  }
+
+  function renderSheet(host, groups, opts){
+    initSheetListeners();
+    let st = sheetStates.get(host);
+    if(!st){
+      st = {
+        opts,
+        weights: new Map(),
+        defaultRow: 34.19,
+        topHeader: opts.topHeader || 38.39,
+        midHeader: opts.midHeader || 50.39,
+        width: 0
+      };
+      sheetStates.set(host, st);
+      if(typeof ResizeObserver !== 'undefined'){
+        const observer = new ResizeObserver(() => {
+          if(sheetPrinting || !host.getClientRects().length) return;
+          const width = host.clientWidth;
+          if(st.needsMeasure || (st.width && Math.abs(st.width - width) > 1)){
+            st.width = width;
+            paintSheet(host, st);
+          } else {
+            st.width = width;
+          }
+        });
+        observer.observe(host);
+      }
+    }
+    st.groups = groups.filter(g => g.rows.length);
+    st.flat = [];
+    st.groups.forEach((g, gi) => {
+      for(const row of g.rows){
+        st.flat.push({ id: String(row.item.id), rank: row.item.rank, g: gi, html: row.html, tall: !!row.tall });
+      }
+    });
+    st.dirty = true;
+
+    // Keep focus on the same player if a live update replaces the sheet.
+    const active = document.activeElement;
+    const focusId = active && host.contains(active) && active.dataset ? active.dataset.id : null;
+    paintSheet(host, st);
+    if(focusId){
+      const replacement = [...host.querySelectorAll('[data-id]')].find(e => e.dataset.id === focusId);
+      if(replacement && replacement !== document.activeElement) replacement.focus({ preventScroll: true });
+    }
+    if(host.getClientRects().length) st.width = host.clientWidth;
+  }
+
+  function rankHTML(item){
+    return '<span class="cs-rank" title="Positional rank" aria-label="Positional rank ' + escHtml(item.rank) + '">' + escHtml(item.rank) + '</span>';
+  }
+
   global.CTHL_CS = {
+    renderSheet,
+    rankHTML,
     futureStarIds,
     fsMarkHTML,
     POS_GROUPS,

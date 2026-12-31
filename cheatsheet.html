@@ -672,6 +672,47 @@
     .cs-row.taken{opacity:1}
     .cs-row.taken .cs-name{color:#B3261E}
   }
+
+/* 2026-12-31: shared explicit Cheat Sheet columns and positional ranks. */
+#csSheet.cs-ranked{display:grid;grid-template-columns:minmax(0,1fr);column-count:auto;column-rule:0;align-items:stretch}
+#csSheet.cs-ranked[data-cs-tracks="2"]{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
+#csSheet.cs-ranked[data-cs-tracks="3"],#csSheet.cs-ranked .cs-print-page{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:12px}
+#csSheet .cs-ranked-col{position:relative;min-width:0;display:flow-root}
+#csSheet .cs-ranked-col+.cs-ranked-col::before{content:"";position:absolute;top:0;bottom:0;left:-7px;border-left:1px solid #DDD3C1;pointer-events:none}
+#csSheet .cs-group-hdr{gap:4px;break-after:avoid;page-break-after:avoid}
+#csSheet .cs-group-hdr>span:first-child{min-width:0}
+#csSheet .cs-group-hdr>span:last-child{flex-shrink:0}
+#csSheet .cs-row .cs-rank{display:inline-block;flex:0 0 21px;width:21px;text-align:right;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:12px;font-weight:500;line-height:1;color:#64748b;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media screen and (min-width:1100px){
+ #csSheet .cs-row.cs-row{column-gap:3px;padding-left:1px;padding-right:1px}
+ #csSheet .cs-row .cs-aav{flex:0 0 32px;margin-right:3px}
+}
+@media screen and (max-width:767.98px){
+ #csSheet.cs-ranked{grid-template-columns:minmax(0,1fr)}
+}
+
+@media screen and (max-width:1099.98px){
+ #csSheet .cs-row.cs-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 3px;padding-left:2px;padding-right:2px}
+ #csSheet .cs-row .cs-aav{flex:0 0 31px;margin-right:3px;padding:0}
+ #csSheet .cs-row .cs-name{flex:1 0 auto;min-width:0;max-width:100%;white-space:normal;overflow-wrap:normal}
+ #csSheet .cs-row .cs-meta{margin-left:auto}
+}
+@media print{
+ .cs-main{max-width:none;width:100%;padding:8px 0}
+ #csSheet.cs-printing{display:block}
+ #csSheet .cs-print-page{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:10px;align-items:start;break-inside:avoid;page-break-inside:avoid;margin:0 0 12px}
+ #csSheet .cs-print-page+.cs-print-page{break-before:page;page-break-before:always}
+ #csSheet .cs-print-page .cs-ranked-col+.cs-ranked-col::before{left:-5px;border-color:#999}
+ #csSheet .cs-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 2px;padding:2px 1px;min-height:0;break-inside:avoid;page-break-inside:avoid}
+ #csSheet .cs-row .cs-rank{flex-basis:14px;width:14px;font-size:9px;color:#64748b}
+ #csSheet .cs-aav{flex:0 0 24px;margin:0 2px 0 0;font-size:12px}
+ #csSheet .cs-name{flex:1 1 auto;min-width:0;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:14px;line-height:1.15;white-space:normal;overflow-wrap:normal}
+ #csSheet .cs-meta{font-family:var(--sans);font-size:10px;margin-left:auto}
+ #csSheet .cs-ktag{font-family:var(--sans);font-size:10px;padding:0 2px}
+ #csSheet .cs-group-hdr{font-size:14px;line-height:1.2;letter-spacing:.2px;padding:3px 4px;margin:7px 0 2px;background:#111;color:#fff}
+ #csSheet .cs-group-cnt{font-size:10px;color:#fff}
+ #csSheet .cs-group-hdr:first-child{margin-top:0}
+}
 </style>
 </head>
 <body>
@@ -758,15 +799,15 @@
   </div>
 
   <!-- Read-only Winter Reads guide: seed defaults + read-only GET of live room picks (zero writes) -->
-  <script src="data/seed-2027.js?v=2026.12.31-3"></script>
-  <script src="data/aav-2027.js?v=2026.12.31-3"></script>
-  <script src="data/adp-2027.js?v=2026.12.31-3"></script>
-  <script src="data/writeups-2027.js?v=2026.12.31-3"></script>
-  <script src="data/bio-2027.js?v=2026.12.31-3"></script>
-  <script src="data/cards-2027.js?v=2026.12.31-3"></script>
-  <script src="data/future-stars-2027.js?v=2026.12.31-3"></script>
-  <script src="data/cheatsheet-core.js?v=2026.12.31-3"></script>
-  <script src="data/logos.js?v=2026.12.31-3"></script>
+  <script src="data/seed-2027.js?v=2026.12.31-4"></script>
+  <script src="data/aav-2027.js?v=2026.12.31-4"></script>
+  <script src="data/adp-2027.js?v=2026.12.31-4"></script>
+  <script src="data/writeups-2027.js?v=2026.12.31-4"></script>
+  <script src="data/bio-2027.js?v=2026.12.31-4"></script>
+  <script src="data/cards-2027.js?v=2026.12.31-4"></script>
+  <script src="data/future-stars-2027.js?v=2026.12.31-4"></script>
+  <script src="data/cheatsheet-core.js?v=2026.12.31-4"></script>
+  <script src="data/logos.js?v=2026.12.31-4"></script>
     <script>
   (function(){
     'use strict';
@@ -825,7 +866,7 @@
     function renderGrid(){
       const qn = CS.norm(state.q.trim());
       flatVisible = [];
-      let html = '';
+      const sheetGroups = [];
 
       for(const g of pool.groups){
         if(state.pos && g.key !== state.pos) continue;
@@ -837,7 +878,8 @@
         });
         if(!rows.length) continue;
 
-        html += '<div class="cs-group-hdr" data-group="' + esc(g.key) + '"><span>' + esc(g.label) + '</span><span class="cs-group-cnt">' + rows.length + '</span></div>';
+        const sheetGroup = { key: g.key, label: g.label, rows: [] };
+        sheetGroups.push(sheetGroup);
         for(const item of rows){
           flatVisible.push(item);
           const meta = item.otherElig
@@ -845,16 +887,17 @@
             : esc(item.team);
           const kept = keeperSet.has(item.id);
           const aavStr = item.aav > 0 ? ('$' + item.aav) : '';
-          html += '<button type="button" class="cs-row' + (kept ? ' taken' : '') + '" data-id="' + esc(item.id) + '" aria-label="Read profile: ' + esc(item.name) + (kept ? ' (projected keeper)' : '') + '">'
+          const rowHtml = '<button type="button" class="cs-row' + (kept ? ' taken' : '') + '" data-id="' + esc(item.id) + '" aria-label="Read profile: ' + esc(item.name) + (kept ? ' (projected keeper)' : '') + '">'
+            + CS.rankHTML(item)
             + '<span class="cs-aav">' + esc(aavStr) + '</span>'
             + '<span class="cs-name">' + esc(item.name) + (fsSet.has(item.id) ? CS.fsMarkHTML() : '') + '</span>'
             + (kept ? '<span class="cs-ktag" title="Projected keeper">' + esc(CS.keeperTagText(keeperInfo.get(item.id))) + '</span>' : '')
             + '<span class="cs-meta">' + meta + '</span>'
             + '</button>';
+          sheetGroup.rows.push({ item, html: rowHtml, tall: kept });
         }
       }
-
-      $sheet.innerHTML = html;
+      CS.renderSheet($sheet, sheetGroups, { header: 'cs-group-hdr', row: 'cs-row', countClass: 'cs-group-cnt', topHeader: 37.39, midHeader: 47.39, printPages: true });
       $empty.hidden = flatVisible.length > 0;
       $count.textContent = flatVisible.length + ' of ' + pool.total + ' players';
     }
