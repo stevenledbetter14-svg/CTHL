@@ -7,12 +7,12 @@
 <title>CTHL 2027</title>
 <style>
 /* Card-back faces only (2026-11-28). The rest of the app stays on --font. */
-@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.31-1') format('woff2')}
-@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.31-1') format('woff2')}
-@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.31-1') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.31-1') format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.31-1') format('woff2')}
-@font-face{font-family:'Lobster Two';font-style:italic;font-weight:700;font-display:swap;src:url('data/fonts/LobsterTwo-BoldItalic.woff2?v=2026.12.31-1') format('woff2')}
+@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-normal-100-900-latin.woff2?v=2026.12.31-2') format('woff2')}
+@font-face{font-family:Archivo;font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url('data/fonts/Archivo-italic-100-900-latin.woff2?v=2026.12.31-2') format('woff2')}
+@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url('data/fonts/Barlow-normal-500-latin.woff2?v=2026.12.31-2') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-700-latin.woff2?v=2026.12.31-2') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url('data/fonts/BarlowCondensed-normal-800-latin.woff2?v=2026.12.31-2') format('woff2')}
+@font-face{font-family:'Lobster Two';font-style:italic;font-weight:700;font-display:swap;src:url('data/fonts/LobsterTwo-BoldItalic.woff2?v=2026.12.31-2') format('woff2')}
 :root{
   --bg:#f2f3f5; --panel:#ffffff; --panel2:#f4f6f8; --line:#d9dbde;
   --text:#232323; --dim:#757678; --accent:#004ace; --navy:#00259e; --link:#3787d9;
@@ -39,10 +39,12 @@ header h1{grid-area:title;font-size:20px;color:#fff;white-space:nowrap;text-tran
 #hdrMark.bad{color:#ff3b3b;text-shadow:0 0 1px #fff}
 #hdrRoom{display:block;font-size:11px;letter-spacing:3px;font-weight:800;opacity:.9;line-height:1.1;margin-top:1px}
 #hdrRoom[hidden]{display:none}
-#hdrHome{display:inline-flex;align-items:center;margin-left:10px;padding:3px 10px;border:1px solid rgba(255,255,255,.48);border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.3px;text-transform:none;color:#fff;text-decoration:none;background:rgba(255,255,255,.12);vertical-align:middle;line-height:1.2;transition:background .15s}
-#hdrHome:hover,#hdrHome:focus-visible{background:rgba(255,255,255,.26);outline:none}
 /* 2026-11-16: build stamp + "new version" banner (never reloads by itself) */
 #verStamp{text-align:center;font-size:11px;color:var(--dim);padding:14px 8px 18px}
+.footer-home{text-align:center;padding:12px 8px 0;border-top:1px solid var(--line)}
+.footer-home+ #verStamp{padding-top:6px}
+#footerHome{font-size:14px;font-weight:700;color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+#footerHome:hover,#footerHome:focus-visible{color:var(--accent)}
 #verBanner{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:200;
   background:var(--navy);color:#fff;border:2px solid #fff;border-radius:8px;padding:9px 16px;
   font-weight:700;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer}
@@ -1427,11 +1429,31 @@ body:has(#view-money.active) .mc-page{overflow:visible!important}
   .espn-st-tbl.espn-st-rank .st-tm{padding-right:28px}
   .espn-st-tbl.espn-st-rank .st-num{padding-left:14px;padding-right:14px}
 }
+
+/* 2026-12-31: centered, tighter desktop Draft List with larger type. */
+@media screen and (min-width:1100px){
+  #view-list{width:100%;max-width:1060px;margin:0 auto}
+  #view-list .dlcard{width:100%;max-width:1060px;margin:0 auto;padding:12px 10px}
+  #view-list .dlteams{justify-content:center}
+  #view-list .dlteam{font-size:14px}
+  #view-list .dlname{font-size:31px}
+  #view-list .dlcount{font-size:17px}
+  #view-list .dlsec{font-family:Barlow,var(--font);font-size:21px}
+  #view-list .dlhead,#view-list .dlcols{column-gap:12px}
+  #view-list .dlhc,#view-list .dlrow{gap:4px;padding-left:1px;padding-right:1px}
+  #view-list .dlm{flex:0 0 38px}
+  #view-list .dlown{flex:0 0 80px}
+  #view-list .dlhc .dlnm{font-weight:500}
+  #view-list .dlrow .dlnm{text-wrap:balance;font-size:20.5px;font-weight:500;line-height:1.15;white-space:normal;overflow-wrap:normal;text-overflow:clip}
+  #view-list .dlrow .dlm{font-size:17px}
+  #view-list .dlrow .dlown{font-size:16px;font-weight:500}
+  #view-list .dlhc .dlm,#view-list .dlhc .dlown{font-size:15px}
+}
 </style>
 </head>
 <body>
 <header>
-  <h1 id="hdrTitle">⚾ <span id="hdrMark">CTHL</span> 2027 <a id="hdrHome" href="./" title="Back to CTHL Landing Page">← Home</a><span id="hdrRoom" hidden>DIAMOND</span>
+  <h1 id="hdrTitle">⚾ <span id="hdrMark">CTHL</span> 2027 <span id="hdrRoom" hidden>DIAMOND</span>
   </h1>
   <nav id="nav"></nav>
   <div id="meter"></div>
@@ -1612,6 +1634,7 @@ body:has(#view-money.active) .mc-page{overflow:visible!important}
 </div>
 
 </main>
+<div class="footer-home"><a id="footerHome" href="./" target="_blank" rel="noopener" title="Back to CTHL Landing Page">← CTHL Landing Page</a></div>
 <footer id="verStamp"></footer>
 <div id="taxiBottomLine" class="espn-bl" role="region" aria-label="Taxi Draft Score Bug Ticker"></div>
 <div id="verBanner" role="button" tabindex="0" hidden onclick="location.reload()">New version available. Tap to reload.</div>
@@ -1722,24 +1745,24 @@ body:has(#view-money.active) .mc-page{overflow:visible!important}
      club logos, card write-ups) lives in data/*.js: one plain script each, loaded in order
      before the app. Every ?v= below must equal APP_VER: bump them together on
      each deploy so a browser never runs new code on an old cached data file. -->
-<script src="data/seed-2027.js?v=2026.12.31-1"></script>
-<script src="data/aav-2027.js?v=2026.12.31-1"></script>
-<script src="data/adp-2027.js?v=2026.12.31-1"></script>
-<script src="data/cards-2027.js?v=2026.12.31-1"></script>
-<script src="data/keepers-2027.js?v=2026.12.31-1"></script>
-<script src="data/rotoid.js?v=2026.12.31-1"></script>
-<script src="data/logos.js?v=2026.12.31-1"></script>
-<script src="data/writeups-2027.js?v=2026.12.31-1"></script>
-<script src="data/bio-2027.js?v=2026.12.31-1"></script>
-<script src="data/prospects-2027.js?v=2026.12.31-1"></script>
-<script src="data/future-stars-2027.js?v=2026.12.31-1"></script>
-<script src="data/cheatsheet-core.js?v=2026.12.31-1"></script>
+<script src="data/seed-2027.js?v=2026.12.31-2"></script>
+<script src="data/aav-2027.js?v=2026.12.31-2"></script>
+<script src="data/adp-2027.js?v=2026.12.31-2"></script>
+<script src="data/cards-2027.js?v=2026.12.31-2"></script>
+<script src="data/keepers-2027.js?v=2026.12.31-2"></script>
+<script src="data/rotoid.js?v=2026.12.31-2"></script>
+<script src="data/logos.js?v=2026.12.31-2"></script>
+<script src="data/writeups-2027.js?v=2026.12.31-2"></script>
+<script src="data/bio-2027.js?v=2026.12.31-2"></script>
+<script src="data/prospects-2027.js?v=2026.12.31-2"></script>
+<script src="data/future-stars-2027.js?v=2026.12.31-2"></script>
+<script src="data/cheatsheet-core.js?v=2026.12.31-2"></script>
 <script>
 /* App build stamp (footer). Bump APP_VER on every deployed build: open pages
    fetch index.html now and then, and a different APP_VER shows the "New
    version" banner. Independent of SEED_VER, which is about the player pool.
    The data <script> tags above carry ?v=<APP_VER>: change them with it. */
-const APP_VER = '2026.12.31-1';
+const APP_VER = '2026.12.31-2';
 document.documentElement.style.setProperty('--card-tex', 'url("data/topps-cardboard-texture-2026-12-03.webp?v=' + APP_VER + '")');
 const APP_BUILT = '2026-12-31';
 /* Data-file guard (2026-11-16). If a data file is missing, failed to load or
