@@ -1432,22 +1432,26 @@ body:has(#view-money.active) .mc-page{overflow:visible!important}
 
 /* 2026-12-31: centered, tighter desktop Draft List with larger type. */
 @media screen and (min-width:1100px){
-  #view-list{width:100%;max-width:1060px;margin:0 auto}
-  #view-list .dlcard{width:100%;max-width:1060px;margin:0 auto;padding:12px 10px}
+  #view-list{width:100%;max-width:1180px;margin:0 auto}
+  #view-list .dlcard{width:100%;max-width:1180px;margin:0 auto;padding:12px 10px}
   #view-list .dlteams{justify-content:center}
-  #view-list .dlteam{font-size:14px}
-  #view-list .dlname{font-size:33px}
-  #view-list .dlcount{font-size:18px}
-  #view-list .dlsec{font-family:Barlow,var(--font);font-size:23px}
+  #view-list .dlteam{font-size:15px}
+  #view-list .dlname{font-size:36px;color:#0f172a}
+  #view-list .dlcount{font-size:19px;font-weight:500;color:#1f2937}
+  #view-list .dlsec{font-family:Barlow,var(--font);font-size:25px;color:#0f172a}
   #view-list .dlhead,#view-list .dlcols{column-gap:12px}
   #view-list .dlhc,#view-list .dlrow{gap:4px;padding-left:1px;padding-right:1px}
-  #view-list .dlm{flex:0 0 39px}
-  #view-list .dlown{flex:0 0 65px}
-  #view-list .dlhc .dlnm{font-weight:500}
-  #view-list .dlrow .dlnm{text-wrap:balance;font-size:22px;font-weight:500;line-height:1.15;white-space:normal;overflow-wrap:normal;text-overflow:clip}
-  #view-list .dlrow .dlm{font-size:17.5px}
-  #view-list .dlrow .dlown{font-size:17px;font-weight:500}
-  #view-list .dlhc .dlm,#view-list .dlhc .dlown{font-size:16px}
+  #view-list .dlm{flex:0 0 43px}
+  #view-list .dlown{flex:0 0 71px}
+  #view-list .dlhc .dlnm{font-weight:700;color:#0f172a}
+  #view-list .dlrow .dlnm{text-wrap:balance;font-size:24px;font-weight:600;color:#0f172a;line-height:1.15;white-space:normal;overflow-wrap:normal;text-overflow:clip}
+  #view-list .dlrow .dlm{font-size:19px;font-weight:700;color:#0f172a}
+  #view-list .dlrow .dlown{font-size:18.5px;font-weight:600;color:#0f172a}
+  #view-list .dlhc .dlm,#view-list .dlhc .dlown{font-size:17px;font-weight:600;color:#1f2937}
+  #view-list .dlrow.sold .dlnm,#view-list .dlrow.sold .dlown{font-weight:700}
+  #view-list .dlrow.sold{background:#e8effa}
+  #view-list .dlrow.sold .dlown{color:#0b2a6f}
+  #view-list .dlrow.sold:hover{background:#dce6f6}
 }
 </style>
 </head>
