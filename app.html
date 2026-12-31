@@ -1596,9 +1596,7 @@ body:has(#view-money.active) .mc-page{overflow:visible!important}
  #view-standings .espn-st-rank thead th{font-family:'Barlow Condensed','Arial Narrow',var(--font);font-size:14px;line-height:1.1}
 }
 
-/* 2026-12-31: Projections Teams cards show Left and Needs together. */
-#teamCards .tc-leftrow{display:flex;align-items:baseline;justify-content:flex-start;gap:24px;min-width:0}
-#teamCards .tc-pair,#teamCards .tc-maxrow{white-space:nowrap}
+/* 2026-12-31: Projections Teams cards show Needs directly under Left. */
 #teamCards .tc-needs{font-size:26px;font-weight:800;color:#0f172a;white-space:nowrap}
 #teamCards > .teamcard > .hn{white-space:nowrap}
 
@@ -3605,9 +3603,9 @@ function renderTeams(){
     const has=S.settings.slots-m.slotsLeft;
     const d=document.createElement('div'); d.className='teamcard';
     d.innerHTML='<b title="'+t+'">'+t+'</b>'+
-      '<div class="tc-leftrow"><span class="tc-pair"><span class="money">$'+m.left+'</span> <span class="lbl">left</span></span>'+
-      '<span class="tc-pair"><span class="tc-needs">'+m.slotsLeft+'</span> <span class="lbl">needs</span></span></div>'+
-      '<div class="tc-maxrow"><span class="maxbid">$'+Math.max(m.max,0)+'</span> <span class="lbl">max</span></div>'+
+      '<span class="money">$'+m.left+'</span> <span class="lbl">left</span><br>'+
+      '<span class="tc-needs">'+m.slotsLeft+'</span> <span class="lbl">needs</span><br>'+
+      '<span class="maxbid">$'+Math.max(m.max,0)+'</span> <span class="lbl">max</span>'+
       '<div class="hn">Has '+has+'</div>';
     g.appendChild(d);
   });
