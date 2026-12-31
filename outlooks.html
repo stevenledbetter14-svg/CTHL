@@ -228,6 +228,22 @@
   /* Dec 24 PM polish: page title kept for screen readers; the masthead banner carries it visually */
   .cs-masthead-inner > div:first-child { flex: 1 1 0; min-width: 0; }
   .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  /* Dec 31: AL Team Outlooks v4 — free-agency groups, salary lists, sources */
+  .ol-body p.ol-datanote { font-size: 14px; color: var(--ink-muted); border-left: 3px solid var(--orange); padding: 2px 0 2px 12px; }
+  .ol-body ul.ol-top { margin-top: 4px; }
+  .ol-body p.ol-sub { margin: 12px 0 4px; font-family: var(--cond); font-weight: 700; font-size: 15.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--navy); }
+  .ol-body .ol-label .ol-label-src { font-family: var(--sans); font-weight: 500; font-size: 12.5px; letter-spacing: 0.02em; text-transform: none; color: var(--ink-muted); }
+  .ol-fa { margin: 0 0 10px; padding: 8px 12px 4px; border: 1px solid var(--border-light); border-left: 4px solid var(--green); border-radius: 5px; background: #FFFDF8; }
+  .ol-fa-loss { border-left-color: var(--brick); }
+  .ol-fa-frozen { border-left-color: var(--orange); }
+  .ol-fa p.ol-sub { margin-top: 0; }
+  .ol-fa ul { margin-bottom: 6px; }
+  .ol-body li.ol-none { color: var(--ink-muted); font-style: italic; }
+  .ol-body ul.ol-sal { columns: 2; column-gap: 28px; }
+  .ol-body ul.ol-sal li { break-inside: avoid; }
+  .ol-body p.ol-sources { margin: 10px 0 6px; font-size: 12.5px; line-height: 1.5; color: var(--ink-muted); }
+  .ol-body p.ol-sources span { font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; font-size: 11.5px; }
+  @media (max-width: 699px) { .ol-body ul.ol-sal { columns: 1; } }
 </style>
 </head>
 <body>
@@ -261,7 +277,7 @@
         <p class="cs-eyebrow">Winter Reads &middot; Offseason 2026&ndash;27</p>
         <h1 class="cs-title sr-only">AL Team Outlooks 2027</h1>
         <p class="cs-sub">MLB GM &amp; Business-of-Baseball Perspective on all 15 American League clubs.</p>
-        <p class="ol-note">2027 payroll figures are estimates during the lockout and will change with post-lockout moves.</p>
+        <p class="ol-note"><strong>Data &amp; Payroll Note:</strong> 2027 payroll figures, top salaries, arbitration estimates, and contract terms are sourced from FanGraphs RosterResource (pulled 2026-12-31, MLB Lockout Day 30) and will update once post-lockout transactions resume.</p>
       </div>
       <div class="cs-meta-stamp">15 AL Clubs &middot; AL East &middot; AL Central &middot; AL West</div>
     </div>
@@ -279,105 +295,138 @@
     <article class="ol-body" id="overview">
 <h2 id="league-business-amp-valuation-overview" class="ol-div">League Business &amp; Valuation Overview</h2>
 <p>MLB ownership has been a lucrative long-term asset. Forbes valued the average MLB franchise at $233M in 2000 and $2.9B in 2026, more than 12 times as much, and even after inflation the 2000 average would be about $457 million in October 2026 dollars. The table below shows what the current ownership of each American League club paid and what Forbes valued the franchise at in 2026.</p>
-<p><strong>15 AL Clubs: Purchase Price to 2026 Forbes Value</strong></p>
+<p class="ol-datanote"><strong>Data &amp; Payroll Note:</strong> 2027 payroll figures, top salaries, arbitration estimates, and contract terms are sourced from FanGraphs RosterResource (pulled 2026-12-31, MLB Lockout Day 30) and will update once post-lockout transactions resume.</p>
+<p><strong>15 AL Clubs: 2026 Record, 2027 Payroll, Purchase Price &amp; 2026 Forbes Value</strong></p>
 <div class="ol-tablewrap"><table>
 <thead>
 <tr>
 <th>Team</th>
-<th>Year bought</th>
-<th>Price paid</th>
-<th>2026 Forbes value</th>
+<th>2026 W-L</th>
+<th>2027 Est. Cash (#)</th>
+<th>2027 Est. CBT (#)</th>
+<th>Purchase Price</th>
+<th>2026 Forbes Value</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Baltimore Orioles (BAL)</td>
-<td>2024</td>
-<td>$1.725B (prior Angelos: $173M in 1993)</td>
+<td><strong>Baltimore Orioles (BAL)</strong></td>
+<td>79-82 (4th, AL East; 161 G)</td>
+<td>$162M (#16)</td>
+<td>$202M (#14)</td>
+<td>$1.725B (prior Angelos: $173M in 1993) (2024)</td>
 <td>$2.1B</td>
 </tr>
 <tr>
-<td>Boston Red Sox (BOS)</td>
-<td>2002</td>
-<td>$660M ($700M EV incl. $40M debt &amp; 80% NESN)</td>
+<td><strong>Boston Red Sox (BOS)</strong></td>
+<td>87-75 (3rd, AL East)</td>
+<td>$219M (#9)</td>
+<td>$261M (#7)</td>
+<td>$660M ($700M EV incl. $40M debt &amp; 80% NESN) (2002)</td>
 <td>$5.25B</td>
 </tr>
 <tr>
-<td>New York Yankees (NYY)</td>
-<td>1973</td>
-<td>$10M headline ($8.7M-$8.8M net after CBS kept parking/real estate)</td>
+<td><strong>New York Yankees (NYY)</strong></td>
+<td>93-68 (2nd, AL East; 161 G)</td>
+<td>$317M (#3)</td>
+<td>$336M (#3)</td>
+<td>$10M headline ($8.7M-$8.8M net after CBS kept parking/real estate) (1973)</td>
 <td>$8.5B</td>
 </tr>
 <tr>
-<td>Tampa Bay Rays (TBR)</td>
-<td>2025</td>
-<td>$1.7B (prior Sternberg: ~$200M in 2004/2005)</td>
+<td><strong>Tampa Bay Rays (TBR)</strong></td>
+<td>98-64 (1st, AL East)</td>
+<td>$116M (#23)</td>
+<td>$136M (#23)</td>
+<td>$1.7B (prior Sternberg: ~$200M in 2004/2005) (2025)</td>
 <td>$1.7B</td>
 </tr>
 <tr>
-<td>Toronto Blue Jays (TOR)</td>
-<td>2000</td>
-<td>$140M USD ($160M CAD/~$112M USD for 80% in 2000 + $25M CAD for 20% in 2004)</td>
+<td><strong>Toronto Blue Jays (TOR)</strong></td>
+<td>79-83 (5th, AL East)</td>
+<td>$290M (#5)</td>
+<td>$290M (#6)</td>
+<td>$140M USD ($160M CAD/~$112M USD for 80% in 2000 + $25M CAD for 20% in 2004) (2000)</td>
 <td>$2.5B</td>
 </tr>
 <tr>
-<td>Chicago White Sox (CHW)</td>
-<td>1981</td>
-<td>$20M (some sources $19M)</td>
+<td><strong>Chicago White Sox (CHW)</strong></td>
+<td>84-78 (2nd, AL Central)</td>
+<td>$125M (#22)</td>
+<td>$147M (#22)</td>
+<td>$20M (some sources $19M) (1981)</td>
 <td>$1.94B</td>
 </tr>
 <tr>
-<td>Cleveland Guardians (CLE)</td>
-<td>1999</td>
-<td>$323M (agreed Nov 1999, closed Feb 2000)</td>
+<td><strong>Cleveland Guardians (CLE)</strong></td>
+<td>85-77 (1st, AL Central)</td>
+<td>$134M (#21)</td>
+<td>$150M (#21)</td>
+<td>$323M (agreed Nov 1999, closed Feb 2000) (1999)</td>
 <td>$1.68B</td>
 </tr>
 <tr>
-<td>Detroit Tigers (DET)</td>
-<td>1992</td>
-<td>$82M (some accounts $85M)</td>
+<td><strong>Detroit Tigers (DET)</strong></td>
+<td>76-86 (4th, AL Central)</td>
+<td>$191M (#11)</td>
+<td>$225M (#9)</td>
+<td>$82M (some accounts $85M) (1992)</td>
 <td>$1.8B</td>
 </tr>
 <tr>
-<td>Kansas City Royals (KCR)</td>
-<td>2020</td>
-<td>$1.0B (agreed Aug 2019, approved Nov 2019, closed Jan 2020)</td>
+<td><strong>Kansas City Royals (KCR)</strong></td>
+<td>69-93 (5th, AL Central)</td>
+<td>$135M (#20)</td>
+<td>$160M (#19)</td>
+<td>$1.0B (agreed Aug 2019, approved Nov 2019, closed Jan 2020) (2020)</td>
 <td>$1.64B</td>
 </tr>
 <tr>
-<td>Minnesota Twins (MIN)</td>
-<td>1984</td>
-<td>$44M</td>
+<td><strong>Minnesota Twins (MIN)</strong></td>
+<td>77-85 (3rd, AL Central)</td>
+<td>$165M (#15)</td>
+<td>$206M (#13)</td>
+<td>$44M (1984)</td>
 <td>$1.71B</td>
 </tr>
 <tr>
-<td>Athletics (ATH)</td>
-<td>2005</td>
-<td>$180M</td>
+<td><strong>Athletics (ATH)</strong></td>
+<td>64-98 (4th, AL West)</td>
+<td>$91M (#27)</td>
+<td>$127M (#27)</td>
+<td>$180M (2005)</td>
 <td>$2.0B</td>
 </tr>
 <tr>
-<td>Houston Astros (HOU)</td>
-<td>2011</td>
-<td>$615M net ($680M less $65M MLB AL-move rebate; Forbes/SBJ cite $610M)</td>
+<td><strong>Houston Astros (HOU)</strong></td>
+<td>81-81 (1st, AL West)</td>
+<td>$224M (#8)</td>
+<td>$221M (#11)</td>
+<td>$615M net ($680M less $65M MLB AL-move rebate; Forbes/SBJ cite $610M) (2011)</td>
 <td>$3.2B</td>
 </tr>
 <tr>
-<td>Los Angeles Angels (LAA)</td>
-<td>2003</td>
-<td>$183.5M (often rounded to $184M)</td>
+<td><strong>Los Angeles Angels (LAA)</strong></td>
+<td>62-100 (5th, AL West)</td>
+<td>$110M (#24)</td>
+<td>$131M (#25)</td>
+<td>$183.5M (often rounded to $184M) (2003)</td>
 <td>$2.8B</td>
 </tr>
 <tr>
-<td>Seattle Mariners (SEA)</td>
-<td>2016</td>
-<td>$661M</td>
+<td><strong>Seattle Mariners (SEA)</strong></td>
+<td>76-86 (3rd, AL West)</td>
+<td>$146M (#17)</td>
+<td>$178M (#17)</td>
+<td>$661M (2016)</td>
 <td>$2.35B</td>
 </tr>
 <tr>
-<td>Texas Rangers (TEX)</td>
-<td>2010</td>
-<td>$593M (Aug 2010 bankruptcy auction incl. debt)</td>
+<td><strong>Texas Rangers (TEX)</strong></td>
+<td>80-82 (2nd, AL West)</td>
+<td>$188M (#12)</td>
+<td>$220M (#12)</td>
+<td>$593M (Aug 2010 bankruptcy auction incl. debt) (2010)</td>
 <td>$2.7B</td>
 </tr>
 </tbody>
@@ -388,524 +437,987 @@
 <img src="assets/team-bal-2027.jpg" alt="Baltimore Orioles 2027 outlook banner" width="1920" height="800" loading="lazy" decoding="async">
 </picture>
 <h3 id="bal" class="ol-team has-banner">Baltimore Orioles (BAL)</h3>
-<p class="ol-label">Front Office</p>
+<ul class="ol-top">
+<li><strong>2026 Record:</strong> 79-82 (4th, AL East; 161 G) (Missed playoffs)</li>
+<li><strong>Draft Note:</strong> Baltimore's college-bat approach (Jackson Holliday went first overall in 2022 and debuted in 2024; Dylan Beavers debuted in 2025) gave way in 2026 to high-school upside with seventh-overall pick OF Eric Booth Jr.</li>
+</ul>
+<p class="ol-label">Front Office &amp; Ownership</p>
 <ul>
 <li><strong>Owner:</strong> David Rubenstein (Baltimore Orioles LP; minority partners include Cal Ripken Jr.)</li>
 <li><strong>President of Baseball Operations:</strong> Mike Elias</li>
 <li><strong>GM:</strong> Jared Banner</li>
-<li><strong>Who makes the final baseball call:</strong> Mike Elias, President of Baseball Operations. Banner is the GM under him.</li>
-<li><strong>Ownership involvement:</strong> Rubenstein retained Elias and promoted him to President of Baseball Operations before 2025, and funded major free-agent signings. Elias hired Banner as GM in October 2026.</li>
+<li><strong>Final Baseball Call:</strong> Mike Elias, President of Baseball Operations. Banner is the GM under him.</li>
 <li><strong>Manager (2027):</strong> Craig Albernaz (returning, Year 2)</li>
-<li><strong>Payroll stance:</strong> holding steady</li>
+<li><strong>Ownership &amp; Forbes Valuation:</strong> Purchased 2024 for $1.725B (prior Angelos: $173M in 1993); 2026 Forbes valuation <strong>$2.1B</strong> (1.22x the purchase price over 2 years).</li>
 </ul>
-<p class="ol-label">Ownership &amp; Forbes Valuation</p>
+<p class="ol-label">2026–27 Offseason Free Agency</p>
+<div class="ol-fa ol-fa-sign"><p class="ol-sub">Signings</p><ul>
+<li>SP Freddy Peralta (5-yr/$125M, 2027–31; $25M AAV)</li>
+<li>OF Luis Robert Jr. (re-signed 1-yr/$12M, 2027)</li>
+</ul></div>
+<div class="ol-fa ol-fa-loss"><p class="ol-sub">Losses</p><ul>
+<li>SP Trevor Rogers (CHC, 5-yr/$120M)</li>
+<li>OF Leody Taveras (NYM)</li>
+<li>OF Heston Kjerstad (LAD, MiLB w/ NRI)</li>
+</ul></div>
+<div class="ol-fa ol-fa-frozen"><p class="ol-sub">Unsigned / Frozen at Lockout</p><ul>
+<li>SP Chris Bassitt</li>
+<li>SP Zach Eflin</li>
+<li>RP Keegan Akin</li>
+<li>RP Andrew Kittredge</li>
+<li>1B Ryan Mountcastle</li>
+</ul></div>
+<p class="ol-label">2027 Player Payroll Breakdown <span class="ol-label-src">(FanGraphs RosterResource)</span></p>
 <ul>
-<li><strong>Bought:</strong> 2024 for $1.725B (prior Angelos: $173M in 1993)</li>
-<li><strong>Forbes valuation (2026):</strong> $2.1B</li>
-<li><strong>Return:</strong> 1.22x the purchase price over 2 years</li>
+<li><strong>2027 Projected Payroll:</strong> <strong>$162M Cash</strong> (#16 MLB) / <strong>$202M CBT</strong> (#14 MLB) — Holding steady (-$1M cash, -$13M CBT vs. 2026 final) (2026 final: $163M cash / $215M CBT).</li>
 </ul>
-<p class="ol-label">Team Snapshot</p>
+<p class="ol-sub">Top 2027 Salaries</p>
+<ul class="ol-sal">
+<li>1B Pete Alonso — $33.5M ($31.0M AAV)</li>
+<li>SP Freddy Peralta — $25.0M ($25.0M AAV)</li>
+<li>OF Tyler O'Neill — $16.5M ($16.5M AAV)</li>
+<li>SS Gunnar Henderson — $14.1M (est. Arb 2)</li>
+<li>RP Ryan Helsley — $14.0M ($14.0M AAV)</li>
+</ul>
 <ul>
-<li><strong>2025:</strong> 75-87 (5th, AL East) — Missed playoffs</li>
-<li><strong>2026:</strong> 79-82 (4th, AL East; 161 G) — Missed playoffs</li>
-<li><strong>Payroll (cash / CBT):</strong> 2025 $160.1M / $175.8M · 2026 $162.9M / $215.0M · 2027 est. $162.3M / $201.8M — <strong>holding steady</strong></li>
-<li><strong>Key FA signings:</strong> 2025-26: 1B Pete Alonso (5-yr/$155M); 2025-26: SP Chris Bassitt (1-yr/$18.5M + $500K incentives); 2025-26: RP Ryan Helsley (2-yr/$28M w/ 2027 opt-out); 2025-26: SP Zach Eflin (re-signed 1-yr); 2025-26: OF Leody Taveras (1-yr); 2026-27 pre-lockout: SP Freddy Peralta (5-yr/$125M); 2026-27 pre-lockout: OF Luis Robert Jr. (re-signed 1-yr/$12M)</li>
-<li><strong>Key FA losses:</strong> 2025-26: SS Jorge Mateo (ATL); 2025-26: SP Tomoyuki Sugano (COL); 2025-26: C Gary Sánchez (MIL); 2026-27 pre-lockout: SP Trevor Rogers (CHC, 5-yr/$120M); 2026-27 pre-lockout: OF Leody Taveras (NYM)</li>
-<li><strong>Unsigned / frozen at lockout:</strong> RP Keegan Akin; SP Chris Bassitt; SP Zach Eflin; RP Andrew Kittredge; OF Heston Kjerstad; 1B Ryan Mountcastle</li>
-<li><strong>Draft (2022–2026):</strong> Baltimore's college-bat approach (Jackson Holliday went first overall in 2022 and debuted in 2024; Dylan Beavers debuted in 2025) gave way in 2026 to high-school upside with seventh-overall pick OF Eric Booth Jr.</li>
+<li><strong>Payroll Structure:</strong> 76.9% guaranteed / 12.6% arbitration / 10.5% pre-arbitration; $89M committed for 2028 ($102M for 2029), leaving ample room below luxury-tax thresholds.</li>
+</ul>
+<p class="ol-label">Extensions (2026 In-Season &amp; 2026–27 Offseason)</p>
+<ul>
+<li><strong>Kyle Bradish (SP):</strong> 5-yr/$90M ($18.0M AAV; $10.0M in 2027) (2027–31; signed July 2026 (in-season)) — Locked in a front-line rotation piece through age 34 after his post-surgery return.</li>
+<li><strong>Yennier Cano (RP):</strong> 2-yr/$7.5M + 2029 club option ($10M) (2027–28 (2029 opt); signed July 2026 (in-season)) — Buys out late arbitration years with a team-friendly club option for 2029.</li>
+<li><strong>Shane Baz (SP):</strong> 5-yr/$68M ($13.6M AAV; $7.8M in 2027) (2026–30; signed March 2026 (Spring Training)) — Bought out remaining arbitration years plus free agency through 2030.</li>
+</ul>
+<p class="ol-label">Key 2027 Expiring Contracts &amp; Opt-Outs</p>
+<ul>
+<li><strong>Tyler O'Neill (OF, $16.5M — Free Agent):</strong> Final year of his 3-yr/$49.5M deal after declining his 2026 opt-out; a healthy power year restores his market.</li>
+<li><strong>Ryan Helsley (RP, $14.0M — Free Agent):</strong> Exercised his 2027 player option to finish his 2-yr/$28M deal; Baltimore's primary late-inning bridge to free agency.</li>
+<li><strong>Luis Robert Jr. (OF, $12.0M — Free Agent):</strong> Returned on a 1-yr/$12M pillow contract to rebuild value in center field before hitting the 2027–28 market.</li>
+<li><strong>Félix Bautista (RP, $2.35M (Arb 3) — Free Agent):</strong> Final arbitration season on an agreed $2.35M salary; his 2027 workload and stuff determine whether Baltimore tries to retain him.</li>
 </ul>
 <p class="ol-label">GM Outlook</p>
-<p>Baltimore is controlled by David Rubenstein's group, which includes Hall of Famer Cal Ripken Jr. among its minority partners and bought the club in 2024 for $1.725B. Forbes valued the franchise at $2.1B in 2026. On the field, the club went 75-87 in 2025 and 79-82 in 2026, missing the playoffs both years, while 2027 cash payroll holds steady at an estimated $162.3M. The chain of command runs from Rubenstein to President of Baseball Operations Mike Elias to GM Jared Banner, hired in October 2026, to manager Craig Albernaz, back for Year 2.</p>
-<p>Long known for drafting college bats, Baltimore took Jackson Holliday first overall in 2022 and watched him debut in 2024, then shifted toward high-school upside in 2026 by taking outfielder Eric Booth Jr. seventh overall. In free agency, the club added Pete Alonso (5-yr/$155M), Chris Bassitt, and Ryan Helsley before 2026, then signed Freddy Peralta (5-yr/$125M) and re-signed Luis Robert Jr. (1-yr/$12M) before the lockout. It lost Trevor Rogers to the Cubs (5-yr/$120M). Frozen by the lockout are unsigned free agents Keegan Akin, Bassitt, Zach Eflin, Andrew Kittredge, Heston Kjerstad, and Ryan Mountcastle.</p>
-<p>Baltimore enters 2027 trying to turn a young core and two expensive veteran additions into an AL East contender, with Banner framing the job as having to put it all together. The defining front-office question once the lockout lifts is whether Elias and Banner finish the roster with the outfielder and left-handed relief help they said they would seek, while keeping cash payroll essentially flat. Ownership's backing of Elias, including funding the Alonso and Peralta deals, gives the front office room to make those additions.</p>
+<p>Baltimore's 2026–27 pre-lockout offseason centered on replacing departing lefty Trevor Rogers (who left for the Cubs on a 5-yr/$120M deal) at the top of the rotation. President of Baseball Operations Mike Elias and newly hired GM Jared Banner answered quickly by signing Freddy Peralta to a 5-yr/$125M contract and bringing back Luis Robert Jr. on a 1-yr/$12M prove-it deal, while keeping 2027 projected cash payroll virtually flat at $162M (16th in MLB; $202M CBT, 14th).</p>
+<p>Just as significant was Baltimore's aggressive 2026 extension run to stabilize its pitching core: Shane Baz signed a 5-yr/$68M deal in March 2026, followed in July by in-season extensions for Kyle Bradish (5-yr/$90M, 2027–31) and Yennier Cano (2-yr/$7.5M plus a $10M 2029 club option). Those commitments pair with Pete Alonso ($33.5M in 2027) and Samuel Basallo to give the Orioles $89M already on the 2028 books while still keeping Gunnar Henderson ($14.1M est. arb), Jordan Westburg, Colton Cowser, and Jackson Holliday under cost control.</p>
+<p>The 2027 roster carries a major wave of expiring money: Tyler O'Neill ($16.5M), Ryan Helsley ($14.0M after exercising his player option), Luis Robert Jr. ($12.0M), and final-year arbitration closer Félix Bautista ($2.35M) all reach free agency next winter. When the lockout lifts, Elias and Banner still have payroll headroom to add left-handed bullpen depth and outfield insurance after Chris Bassitt, Zach Eflin, Keegan Akin, and Andrew Kittredge all hit the market unsigned.</p>
+<p class="ol-sources"><span>Sources:</span> FanGraphs RosterResource — 2027 Baltimore Orioles Payroll &amp; Payroll Breakdown (pulled 2026-12-31) · FanGraphs RosterResource — 2027 Free Agent Tracker (pulled 2026-12-31) · MLB Trade Rumors — Kyle Bradish (Jul 2026), Yennier Cano (Jul 2026), Shane Baz (Mar 2026) extensions · MLB Stats API (2026 records) &amp; Forbes Franchise Valuations (2026)</p>
 <picture class="ol-team-banner">
 <source srcset="assets/team-bos-2027.webp" type="image/webp">
 <img src="assets/team-bos-2027.jpg" alt="Boston Red Sox 2027 outlook banner" width="1920" height="800" loading="lazy" decoding="async">
 </picture>
 <h3 id="bos" class="ol-team has-banner">Boston Red Sox (BOS)</h3>
-<p class="ol-label">Front Office</p>
+<ul class="ol-top">
+<li><strong>2026 Record:</strong> 87-75 (3rd, AL East) (Lost ALWC 2-0 to NYY)</li>
+<li><strong>Draft Note:</strong> Under Craig Breslow, Boston leaned on college talent with big-league readiness — C Kyle Teel (2023, MLB 2025), R2 LHP Payton Tolle (2024, MLB 2025), and RF Braden Montgomery (2024, MLB 2026) — and followed with college arms Kyson Witherspoon and Marcus Phillips in 2025 and SS Jake Schaffner in 2026.</li>
+</ul>
+<p class="ol-label">Front Office &amp; Ownership</p>
 <ul>
 <li><strong>Owner:</strong> John W. Henry / Fenway Sports Group LLC</li>
 <li><strong>President of Baseball Operations:</strong> Craig Breslow</li>
 <li><strong>GM:</strong> Vacant</li>
-<li><strong>Who makes the final baseball call:</strong> Craig Breslow, President of Baseball Operations. The GM seat is vacant.</li>
-<li><strong>Ownership involvement:</strong> Henry, Tom Werner, and Sam Kennedy hired Breslow as Chief Baseball Officer in October 2023, exercised his 2029-2030 options in September 2026, and made him President of Baseball Operations in November 2026.</li>
+<li><strong>Final Baseball Call:</strong> Craig Breslow, President of Baseball Operations. The GM seat is vacant.</li>
 <li><strong>Manager (2027):</strong> Chad Tracy (permanent, 3-yr deal 2027-29)</li>
-<li><strong>Payroll stance:</strong> adding</li>
+<li><strong>Ownership &amp; Forbes Valuation:</strong> Purchased 2002 for $660M ($700M EV incl. $40M debt &amp; 80% NESN); 2026 Forbes valuation <strong>$5.25B</strong> (7.95x the purchase price over 24 years).</li>
 </ul>
-<p class="ol-label">Ownership &amp; Forbes Valuation</p>
+<p class="ol-label">2026–27 Offseason Free Agency</p>
+<div class="ol-fa ol-fa-sign"><p class="ol-sub">Signings</p><ul>
+<li>1B/OF Jake Bauers (4-yr/$58M, 2027–30; $14.5M AAV)</li>
+<li>SP/RP Aaron Civale (1-yr/$4M + 2028 $8M club option)</li>
+</ul></div>
+<div class="ol-fa ol-fa-loss"><p class="ol-sub">Losses</p><ul>
+<li>SP Sonny Gray (MIN, 2-yr/$55M)</li>
+<li>SP Patrick Sandoval (COL, 3-yr/$42M)</li>
+<li>INF Isiah Kiner-Falefa (ATH, 1-yr/$6M)</li>
+<li>C Connor Wong (PIT)</li>
+</ul></div>
+<div class="ol-fa ol-fa-frozen"><p class="ol-sub">Unsigned / Frozen at Lockout</p><ul>
+<li class="ol-none">None (key 2026 free agents signed elsewhere prior to lockout)</li>
+</ul></div>
+<p class="ol-label">2027 Player Payroll Breakdown <span class="ol-label-src">(FanGraphs RosterResource)</span></p>
 <ul>
-<li><strong>Bought:</strong> 2002 for $660M ($700M EV incl. $40M debt &amp; 80% NESN)</li>
-<li><strong>Forbes valuation (2026):</strong> $5.25B</li>
-<li><strong>Return:</strong> 7.95x the purchase price over 24 years</li>
+<li><strong>2027 Projected Payroll:</strong> <strong>$219M Cash</strong> (#9 MLB) / <strong>$261M CBT</strong> (#7 MLB) — Expanding (+$16M cash, -$11M CBT vs. 2026 final) (2026 final: $203M cash / $272M CBT).</li>
 </ul>
-<p class="ol-label">Team Snapshot</p>
+<p class="ol-sub">Top 2027 Salaries</p>
+<ul class="ol-sal">
+<li>SP Garrett Crochet — $28.7M ($28.3M AAV)</li>
+<li>SS Trevor Story — $25.0M ($23.3M AAV)</li>
+<li>DH/OF Masataka Yoshida — $18.6M ($18.0M AAV)</li>
+<li>1B/C Willson Contreras — $17.0M ($21.25M AAV)</li>
+<li>1B/OF Jake Bauers — $16.0M ($14.5M AAV)</li>
+</ul>
 <ul>
-<li><strong>2025:</strong> 89-73 (3rd, AL East) — Lost ALWC 2-1 to NYY</li>
-<li><strong>2026:</strong> 87-75 (3rd, AL East) — Lost ALWC 2-0 to NYY</li>
-<li><strong>Payroll (cash / CBT):</strong> 2025 $208.9M / $246.5M · 2026 $203.4M / $271.8M · 2027 est. $218.7M / $260.6M — <strong>adding</strong></li>
-<li><strong>Key FA signings:</strong> 2025-26: SP Ranger Suárez (5-yr/$130M); 2025-26: INF Isiah Kiner-Falefa (1-yr); 2025-26: RP Danny Coulombe (1-yr); 2025-26: 2B Brendan Rodgers (MiLB); 2025-26: RP Tommy Kahnle (MiLB); 2026-27 pre-lockout: 1B Jake Bauers (4-yr/$58M); 2026-27 pre-lockout: SP/RP Aaron Civale (1-yr/$4M)</li>
-<li><strong>Key FA losses:</strong> 2025-26: 3B Alex Bregman (CHC, 5-yr/$175M); 2025-26: SP/RP Steven Matz (TBR); 2025-26: SP Dustin May (STL); 2025-26: OF Rob Refsnyder (SEA); 2025-26: RP Liam Hendriks (MIN); 2025-26: 1B Nathaniel Lowe (CIN); 2026-27 pre-lockout: SP Sonny Gray (MIN, 2-yr/$55M); 2026-27 pre-lockout: SP Patrick Sandoval (COL); 2026-27 pre-lockout: INF Isiah Kiner-Falefa (ATH, 1-yr/$6M); 2026-27 pre-lockout: C Connor Wong (PIT)</li>
-<li><strong>Unsigned / frozen at lockout:</strong> None listed</li>
-<li><strong>Draft (2022–2026):</strong> Under Craig Breslow, Boston leaned on college talent with big-league readiness — C Kyle Teel (2023, MLB 2025), R2 LHP Payton Tolle (2024, MLB 2025), and RF Braden Montgomery (2024, MLB 2026) — and followed with college arms Kyson Witherspoon and Marcus Phillips in 2025 and SS Jake Schaffner in 2026.</li>
+<li><strong>Payroll Structure:</strong> 80.2% guaranteed / 17.4% arbitration / 2.3% pre-arbitration; $125M committed for 2028 and 2029, sitting above recent first-tier CBT territory at $261M CBT.</li>
+</ul>
+<p class="ol-label">Extensions (2026 In-Season &amp; 2026–27 Offseason)</p>
+<ul>
+<li><strong>None.</strong> None in 2026 in-season or 2026–27 offseason (Garrett Crochet, Roman Anthony, and Kristian Campbell signed prior to 2026).</li>
+</ul>
+<p class="ol-label">Key 2027 Expiring Contracts &amp; Opt-Outs</p>
+<ul>
+<li><strong>Trevor Story (SS, $25.0M — $25M Club Option):</strong> Final guaranteed year of his 6-yr/$140M deal; Boston holds a $25M decision for 2028.</li>
+<li><strong>Masataka Yoshida (DH/OF, $18.6M — Free Agent):</strong> Last season of his 5-yr/$90M contract, clearing significant DH/outfield payroll next winter.</li>
+<li><strong>Willson Contreras (1B/C, $17.0M — $20M Club Option):</strong> Final guaranteed year of his 5-yr/$88.5M contract with a $20M club option for 2028.</li>
+<li><strong>Aroldis Chapman (RP, $13.0M — Free Agent):</strong> His 2027 vesting option vested automatically; enters his walk year anchoring the back of the bullpen.</li>
+<li><strong>Adley Rutschman (C, $9.1M (est. Arb 3) — Free Agent):</strong> Final arbitration year before free agency — the biggest extension or walk-year decision on Boston's roster.</li>
+<li><strong>Tanner Houck (SP, $4.1M (est. Arb 3) — Free Agent):</strong> Reaches free agency after 2027; alongside Garrett Whitlock ($8.25M, $10.5M 2028 club opt), gives Boston key pitching decisions.</li>
 </ul>
 <p class="ol-label">GM Outlook</p>
-<p>Boston is owned by John W. Henry and Fenway Sports Group, who bought the club in 2002 for $660M ($700M enterprise value). Forbes valued the franchise at $5.25B in 2026. President &amp; CEO Sam Kennedy said in August 2026 that the Henry family is never selling. On the field, Boston went 89-73 in 2025 and 87-75 in 2026, losing the Wild Card Series to the Yankees both years, and 2027 cash payroll is projected to rise $15.3M to $218.7M. The chain of command runs from ownership to President of Baseball Operations Craig Breslow, whose title changed from Chief Baseball Officer in November 2026, with the GM seat vacant, to manager Chad Tracy, who replaced the fired Alex Cora and signed a three-year deal.</p>
-<p>Since Breslow took over, Boston has leaned on college players with big-league readiness: Kyle Teel (2023) and Payton Tolle (2024) debuted in 2025, Braden Montgomery (2024) debuted in 2026, and the club took college arms Kyson Witherspoon and Marcus Phillips in 2025 and shortstop Jake Schaffner in 2026. Boston signed Ranger Suárez (5-yr/$130M) before 2026 after losing Alex Bregman to the Cubs (5-yr/$175M). Before the lockout it added Jake Bauers (4-yr/$58M) and Aaron Civale (1-yr/$4M), while Sonny Gray left for Minnesota (2-yr/$55M), along with Patrick Sandoval, Isiah Kiner-Falefa, and Connor Wong.</p>
-<p>Boston heads into 2027 as an upper-tier spender with a new permanent manager and confidence in its rotation, aiming to get past the Wild Card round. The defining front-office question once the lockout lifts is how Breslow resolves Trevor Story's uncertain future at shortstop and whether the club fills the open GM role.</p>
+<p>After consecutive Wild Card Series losses to the Yankees, Boston pushed projected 2027 cash payroll up $16M to $219M (9th in MLB; $261M CBT, 7th), though pre-lockout free-agent activity was selective. Chief Baseball Officer Craig Breslow committed 4-yr/$58M to left-handed bat Jake Bauers and added veteran arm Aaron Civale on a 1-yr/$4M deal with an $8M club option, while watching Sonny Gray (MIN, 2-yr/$55M) and Patrick Sandoval (COL, 3-yr/$42M) depart in free agency.</p>
+<p>Boston signed no player extensions during the 2026 season or pre-lockout window, leaning instead on the long-term deals already in place for Garrett Crochet ($28.7M in 2027), Ranger Suárez ($15.6M in 2027 before jumping to $30.6M in 2028), Brayan Bello, Roman Anthony, Kristian Campbell, and Ceddanne Rafaela. With 80.2% of payroll tied to guaranteed deals and only 2.3% in pre-arbitration, the roster is firmly in its win-now phase.</p>
+<p>A huge chunk of veteran money reaches a crossroads after 2027: Masataka Yoshida ($18.6M), Aroldis Chapman ($13.0M), and final-year arbitration players Adley Rutschman ($9.1M est.) and Tanner Houck ($4.1M est.) are all slated for free agency, while Trevor Story ($25M), Willson Contreras ($20M), and Garrett Whitlock ($10.5M) hold 2028 club options. Post-lockout, Boston's top priorities are back-of-rotation depth to offset Gray and Sandoval and deciding whether to pursue a long-term deal with Rutschman.</p>
+<p class="ol-sources"><span>Sources:</span> FanGraphs RosterResource — 2027 Boston Red Sox Payroll &amp; Payroll Breakdown (pulled 2026-12-31) · FanGraphs RosterResource — 2027 Free Agent Tracker (pulled 2026-12-31) · MLB Stats API (2026 records) &amp; Forbes Franchise Valuations (2026)</p>
 <picture class="ol-team-banner">
 <source srcset="assets/team-nyy-2027.webp" type="image/webp">
 <img src="assets/team-nyy-2027.jpg" alt="New York Yankees 2027 outlook banner" width="1920" height="800" loading="lazy" decoding="async">
 </picture>
 <h3 id="nyy" class="ol-team has-banner">New York Yankees (NYY)</h3>
-<p class="ol-label">Front Office</p>
+<ul class="ol-top">
+<li><strong>2026 Record:</strong> 93-68 (2nd, AL East; 161 G) (Won ALWC 2-0 vs BOS; Lost ALDS 3-0 to TBR)</li>
+<li><strong>Draft Note:</strong> Picking late in the first round, New York paired toolsy athletes with SEC arms: CF Spencer Jones (2022) and SS George Lombard Jr. (2023) both debuted in 2026, R2 RHP Drew Thorpe (2024 debut) became a trade chip, and 2026 brought LHP Hunter Dietz (Arkansas).</li>
+</ul>
+<p class="ol-label">Front Office &amp; Ownership</p>
 <ul>
 <li><strong>Owner:</strong> Hal Steinbrenner (Yankee Global Enterprises)</li>
 <li><strong>GM:</strong> Brian Cashman (SVP &amp; GM)</li>
-<li><strong>Who makes the final baseball call:</strong> Brian Cashman, SVP &amp; GM. The GM reports directly to ownership.</li>
-<li><strong>Ownership involvement:</strong> George Steinbrenner hired Cashman as GM in February 1998. Hal Steinbrenner signed him to a new deal for his 30th season in 2027.</li>
+<li><strong>Final Baseball Call:</strong> Brian Cashman, SVP &amp; GM. The GM reports directly to ownership.</li>
 <li><strong>Manager (2027):</strong> Aaron Boone (returning, Year 10, expiring contract)</li>
-<li><strong>Payroll stance:</strong> adding</li>
+<li><strong>Ownership &amp; Forbes Valuation:</strong> Purchased 1973 for $10M headline ($8.7M-$8.8M net after CBS kept parking/real estate); 2026 Forbes valuation <strong>$8.5B</strong> (850x the purchase price over 53 years).</li>
 </ul>
-<p class="ol-label">Ownership &amp; Forbes Valuation</p>
+<p class="ol-label">2026–27 Offseason Free Agency</p>
+<div class="ol-fa ol-fa-sign"><p class="ol-sub">Signings</p><ul>
+<li>2B/1B Luis Arraez (3-yr/$45M, 2027–29; $15.0M AAV)</li>
+<li>RP David Bednar (re-signed 1-yr/$23.15M Qualifying Offer)</li>
+<li>RP Jonathan Loáisiga (2-yr/$19M + 2029 $9.5M club option)</li>
+<li>RP Paul Blackburn (re-signed 2-yr/$14M, 2027–28)</li>
+<li>RP Brent Suter (1-yr/$4M + 2028 $3.5M club option)</li>
+<li>RP Tim Hill (re-signed 1-yr/$2.25M + 2028 $2.5M club option)</li>
+<li>OF Victor Robles (MiLB)</li>
+</ul></div>
+<div class="ol-fa ol-fa-loss"><p class="ol-sub">Losses</p><ul>
+<li>2B Jazz Chisholm Jr. (TOR, 2-yr/$34.5M)</li>
+<li>1B Paul Goldschmidt (NYM, 1-yr/$8M)</li>
+<li>SP Luis Gil (DET, 1-yr/$2.3M)</li>
+<li>LHP Ryan Yarbrough (CHC)</li>
+</ul></div>
+<div class="ol-fa ol-fa-frozen"><p class="ol-sub">Unsigned / Frozen at Lockout</p><ul>
+<li>OF Trent Grisham</li>
+<li>INF Amed Rosario</li>
+<li>RP Fernando Cruz</li>
+<li>RP Michael Fulmer</li>
+<li>RP John Schreiber</li>
+</ul></div>
+<p class="ol-label">2027 Player Payroll Breakdown <span class="ol-label-src">(FanGraphs RosterResource)</span></p>
 <ul>
-<li><strong>Bought:</strong> 1973 for $10M headline ($8.7M-$8.8M net after CBS kept parking/real estate)</li>
-<li><strong>Forbes valuation (2026):</strong> $8.5B</li>
-<li><strong>Return:</strong> 850x the purchase price over 53 years</li>
+<li><strong>2027 Projected Payroll:</strong> <strong>$317M Cash</strong> (#3 MLB) / <strong>$336M CBT</strong> (#3 MLB) — Expanding slightly (+$7M cash, flat CBT vs. 2026 final) (2026 final: $310M cash / $336M CBT).</li>
 </ul>
-<p class="ol-label">Team Snapshot</p>
+<p class="ol-sub">Top 2027 Salaries</p>
+<ul class="ol-sal">
+<li>OF/1B Cody Bellinger — $42.5M ($44.75M AAV)</li>
+<li>OF Aaron Judge — $40.0M ($40.0M AAV)</li>
+<li>SP Gerrit Cole — $36.0M ($36.0M AAV)</li>
+<li>SP Max Fried — $31.5M ($27.25M AAV)</li>
+<li>SP Carlos Rodón — $27.8M ($27.0M AAV)</li>
+</ul>
 <ul>
-<li><strong>2025:</strong> 94-68 (2nd, AL East) — Won ALWC 2-1 vs BOS; Lost ALDS 3-1 to TOR</li>
-<li><strong>2026:</strong> 93-68 (2nd, AL East; 161 G) — Won ALWC 2-0 vs BOS; Lost ALDS 3-0 to TBR</li>
-<li><strong>Payroll (cash / CBT):</strong> 2025 $296.3M / $317.3M · 2026 $310.1M / $335.8M · 2027 est. $316.6M / $336.4M — <strong>adding</strong></li>
-<li><strong>Key FA signings:</strong> 2025-26: OF Cody Bellinger (re-signed 5-yr/$162.5M w/ opt-outs); 2025-26: OF Trent Grisham (re-signed QO); 2025-26: SP Ryan Yarbrough (re-signed 1-yr); 2025-26: 1B Paul Goldschmidt (re-signed 1-yr); 2025-26: INF Amed Rosario (re-signed 1-yr); 2025-26: SP Paul Blackburn (re-signed 1-yr); 2026-27 pre-lockout: 2B Luis Arraez (3-yr/$45M); 2026-27 pre-lockout: RP David Bednar (re-signed 1-yr/$23.15M QO); 2026-27 pre-lockout: RP Jonathan Loáisiga (2-yr/$18M); 2026-27 pre-lockout: RP Paul Blackburn (re-signed 2-yr/$12M); 2026-27 pre-lockout: RP Brent Suter (1-yr/$4M); 2026-27 pre-lockout: RP Tim Hill (re-signed 1-yr/$2.25M); 2026-27 pre-lockout: OF Victor Robles (MiLB)</li>
-<li><strong>Key FA losses:</strong> 2025-26: RP Devin Williams (NYM, 3-yr/$50M+); 2025-26: RP Luke Weaver (NYM); 2025-26: RP Mark Leiter Jr. (ATH); 2025-26: RP Ian Hamilton (ATL); 2025-26: RP Jonathan Loáisiga (ARI); 2025-26: OF Austin Slater (DET); 2026-27 pre-lockout: 2B Jazz Chisholm Jr. (TOR, 1-yr/$20M + opt); 2026-27 pre-lockout: SP Luis Gil (DET, 1-yr/$2.3M); 2026-27 pre-lockout: 1B Paul Goldschmidt (NYM, 1-yr); 2026-27 pre-lockout: LHP Ryan Yarbrough (CHC)</li>
-<li><strong>Unsigned / frozen at lockout:</strong> RP Fernando Cruz; RP Michael Fulmer; OF Trent Grisham; INF Amed Rosario; RP John Schreiber</li>
-<li><strong>Draft (2022–2026):</strong> Picking late in the first round, New York paired toolsy athletes with SEC arms: CF Spencer Jones (2022) and SS George Lombard Jr. (2023) both debuted in 2026, R2 RHP Drew Thorpe (2024 debut) became a trade chip, and 2026 brought LHP Hunter Dietz (Arkansas).</li>
+<li><strong>Payroll Structure:</strong> 87.4% guaranteed / 9.1% arbitration / 3.5% pre-arbitration; $203M committed for 2028, firmly in top-tier luxury-tax territory behind only the Dodgers and Mets.</li>
+</ul>
+<p class="ol-label">Extensions (2026 In-Season &amp; 2026–27 Offseason)</p>
+<ul>
+<li><strong>None.</strong> None in 2026 in-season or 2026–27 offseason.</li>
+</ul>
+<p class="ol-label">Key 2027 Expiring Contracts &amp; Opt-Outs</p>
+<ul>
+<li><strong>Cody Bellinger (OF/1B, $42.5M — Opt-Out after 2027 (or 2028)):</strong> Front-loaded 5-yr/$162.5M deal drops to $25.8M in 2028, giving him a high-stakes opt-out decision after 2027.</li>
+<li><strong>Giancarlo Stanton (DH, $25.0M — $25M Club Option):</strong> Final guaranteed year of his 13-yr/$325M contract; New York can buy out the 2028 option to reset DH.</li>
+<li><strong>David Bednar (RP, $23.15M — Free Agent):</strong> Accepted the $23.15M Qualifying Offer and hits unrestricted free agency without QO attachment next winter.</li>
+<li><strong>Ryan McMahon (3B, $16.0M — Free Agent):</strong> Final season of his 6-yr/$70M contract, leaving third base open after 2027.</li>
+<li><strong>Luis García Jr. (2B/INF, $11.0M (est. Arb 3) — Free Agent):</strong> Final arbitration year; alongside Clarke Schmidt ($4.5M est. Arb 3), reaches free agency after 2027.</li>
 </ul>
 <p class="ol-label">GM Outlook</p>
-<p>The Yankees have been owned by the Steinbrenner family since George Steinbrenner's group bought the club in 1973 for a $10M headline price. Forbes valued the franchise at an MLB-high $8.5B in 2026. Hal Steinbrenner said in October 2026 the family has no intention of selling after a $2.6B financing and minority-equity deal with Apollo Sports Capital in August 2026. New York won 94 games in 2025 and 93 in 2026 but lost in the ALDS both years, and 2027 cash payroll is projected to rise $6.6M to $316.6M. The chain of command runs from Hal Steinbrenner directly to Brian Cashman, SVP &amp; GM, with no separate President of Baseball Operations, so the GM reports directly to ownership, and then to manager Aaron Boone, back for a 10th season on an expiring contract.</p>
-<p>New York keeps drafting late in the first round, yet Spencer Jones (2022) and George Lombard Jr. (2023) both reached the majors in 2026, and second-rounder Drew Thorpe served as a trade chip. Before 2026 the club re-signed Cody Bellinger (5-yr/$162.5M) and lost reliever Devin Williams to the Mets. Before the lockout it added contact bat Luis Arraez (3-yr/$45M), re-signed David Bednar on a $23.15M qualifying offer, and brought back Jonathan Loáisiga (2-yr/$18M). Jazz Chisholm Jr. left for Toronto, and Luis Gil, Paul Goldschmidt, and Ryan Yarbrough also departed. Unsigned at the lockout: Fernando Cruz, Michael Fulmer, Trent Grisham, Amed Rosario, and John Schreiber.</p>
-<p>New York enters 2027 as a big-spending contender that has stalled in the Division Series two years running, with an owner demanding more in October. The defining front-office question once the lockout lifts is whether Cashman can finish the bullpen, which he called the club's main priority, and how ownership handles Boone's expiring contract.</p>
+<p>The Yankees spent aggressively before the lockout to rebuild their bullpen and replace Jazz Chisholm Jr. (who signed a 2-yr/$34.5M deal with Toronto). Brian Cashman brought in contact machine Luis Arraez on a 3-yr/$45M contract, saw closer David Bednar accept the $23.15M Qualifying Offer, and layered in Jonathan Loáisiga (2-yr/$19M), Paul Blackburn (2-yr/$14M), Brent Suter (1-yr/$4M), and Tim Hill (1-yr/$2.25M). That pushed 2027 projected cash payroll to $317M (3rd in MLB) and CBT payroll to $336M (3rd).</p>
+<p>New York executed no player extensions in 2026, as 87.4% of its payroll is already locked into guaranteed veteran contracts led by Cody Bellinger ($42.5M), Aaron Judge ($40.0M), Gerrit Cole ($36.0M), Max Fried ($31.5M), and Carlos Rodón ($27.8M). With $203M already committed for 2028, every marginal roster decision carries heavy luxury-tax surcharges.</p>
+<p>Still, meaningful payroll relief arrives after 2027: Giancarlo Stanton ($25.0M, $25M club option), David Bednar ($23.15M), Ryan McMahon ($16.0M), Luis García Jr. ($11.0M est. arb), and Clarke Schmidt ($4.5M est. arb) all come off the books or hit club options, while Bellinger holds an opt-out after 2027. Once the lockout ends, New York's remaining holes are outfield depth (with Trent Grisham unsigned) and right-handed bench bats.</p>
+<p class="ol-sources"><span>Sources:</span> FanGraphs RosterResource — 2027 New York Yankees Payroll &amp; Payroll Breakdown (pulled 2026-12-31) · FanGraphs RosterResource — 2027 Free Agent Tracker (pulled 2026-12-31) · MLB Stats API (2026 records) &amp; Forbes Franchise Valuations (2026)</p>
 <picture class="ol-team-banner">
 <source srcset="assets/team-tbr-2027.webp" type="image/webp">
 <img src="assets/team-tbr-2027.jpg" alt="Tampa Bay Rays 2027 outlook banner" width="1920" height="800" loading="lazy" decoding="async">
 </picture>
 <h3 id="tbr" class="ol-team has-banner">Tampa Bay Rays (TBR)</h3>
-<p class="ol-label">Front Office</p>
+<ul class="ol-top">
+<li><strong>2026 Record:</strong> 98-64 (1st, AL East) (Won ALDS 3-0 vs NYY; Won ALCS 4-2 vs CLE; Lost World Series 4-1 to MIL)</li>
+<li><strong>Draft Note:</strong> Tampa Bay keeps replenishing with high-upside prep position players — 1B Xavier Isaac (2022), OF Theo Gillen (2024), SS Daniel Pierce (2025), and No. 2 overall SS Grady Emerson plus SS Taj Marchand (2026) — building on a pitching pipeline that produced Shane McClanahan, Taj Bradley, and Joe Ryan from the 2018 draft alone.</li>
+</ul>
+<p class="ol-label">Front Office &amp; Ownership</p>
 <ul>
 <li><strong>Owner:</strong> Patrick Zalupski (Tampa Bay Rays Ltd. / Dream Finders Homes)</li>
 <li><strong>President of Baseball Operations:</strong> Erik Neander</li>
 <li><strong>GM:</strong> Vacant</li>
-<li><strong>Who makes the final baseball call:</strong> Erik Neander, President of Baseball Operations. The GM seat is vacant.</li>
-<li><strong>Ownership involvement:</strong> Zalupski's group retained and backed Neander without interference while pursuing a new ballpark and a future top-15 payroll.</li>
+<li><strong>Final Baseball Call:</strong> Erik Neander, President of Baseball Operations. The GM seat is vacant.</li>
 <li><strong>Manager (2027):</strong> Kevin Cash (returning)</li>
-<li><strong>Payroll stance:</strong> adding</li>
+<li><strong>Ownership &amp; Forbes Valuation:</strong> Purchased 2025 for $1.7B (prior Sternberg: ~$200M in 2004/2005); 2026 Forbes valuation <strong>$1.7B</strong> (about even with the purchase price after 1 year).</li>
 </ul>
-<p class="ol-label">Ownership &amp; Forbes Valuation</p>
+<p class="ol-label">2026–27 Offseason Free Agency</p>
+<div class="ol-fa ol-fa-sign"><p class="ol-sub">Signings</p><ul>
+<li>SP Matthew Boyd (1-yr/$13M, 2027)</li>
+<li>SP Jeffrey Springs (1-yr/$4M, 2027)</li>
+<li>SP Zack Littell (MiLB)</li>
+</ul></div>
+<div class="ol-fa ol-fa-loss"><p class="ol-sub">Losses</p><ul>
+<li>SP Freddy Peralta (BAL, 5-yr/$125M)</li>
+<li>SP Nick Martinez (CHW, 2-yr/$44M)</li>
+<li>OF Cedric Mullins (TEX, 1-yr/$3.75M)</li>
+<li>RP Cole Sulser (CIN, 1-yr/$1.25M)</li>
+<li>2B Gavin Lux (CIN)</li>
+</ul></div>
+<div class="ol-fa ol-fa-frozen"><p class="ol-sub">Unsigned / Frozen at Lockout</p><ul>
+<li>2B Nick Madrigal</li>
+<li>SS Jorge Mateo</li>
+</ul></div>
+<p class="ol-label">2027 Player Payroll Breakdown <span class="ol-label-src">(FanGraphs RosterResource)</span></p>
 <ul>
-<li><strong>Bought:</strong> 2025 for $1.7B (prior Sternberg: ~$200M in 2004/2005)</li>
-<li><strong>Forbes valuation (2026):</strong> $1.7B</li>
-<li><strong>Return:</strong> about even with the purchase price after 1 year</li>
+<li><strong>2027 Projected Payroll:</strong> <strong>$116M Cash</strong> (#23 MLB) / <strong>$136M CBT</strong> (#23 MLB) — Expanding (+$26M cash, +$26M CBT vs. 2026 final under new ownership) (2026 final: $90M cash / $110M CBT).</li>
 </ul>
-<p class="ol-label">Team Snapshot</p>
+<p class="ol-sub">Top 2027 Salaries</p>
+<ul class="ol-sal">
+<li>SP Drew Rasmussen — $18.0M ($20.0M AAV)</li>
+<li>SP Matthew Boyd — $13.0M ($13.0M AAV)</li>
+<li>1B/DH Yandy Díaz — $13.0M ($13.0M AAV)</li>
+<li>SP/RP Steven Matz — $7.5M ($7.5M AAV)</li>
+<li>SP Shane McClanahan — $6.6M (est. Arb 3)</li>
+</ul>
 <ul>
-<li><strong>2025:</strong> 77-85 (4th, AL East) — Missed playoffs</li>
-<li><strong>2026:</strong> 98-64 (1st, AL East) — Won ALDS 3-0 vs NYY; Won ALCS 4-2 vs CLE; Lost World Series 4-1 to MIL</li>
-<li><strong>Payroll (cash / CBT):</strong> 2025 $78.9M / $98.9M · 2026 $89.9M / $110.5M · 2027 est. $116.0M / $135.7M — <strong>adding</strong></li>
-<li><strong>Key FA signings:</strong> 2025-26: SP/RP Steven Matz (2-yr); 2025-26: SP/RP Nick Martinez (1-yr); 2025-26: OF Cedric Mullins (1-yr); 2025-26: OF Jake Fraley (re-signed 1-yr); 2026-27 pre-lockout: SP Matthew Boyd (1-yr/$13M); 2026-27 pre-lockout: SP Jeffrey Springs (1-yr); 2026-27 pre-lockout: SP Zack Littell (MiLB); Contract: SP Drew Rasmussen $20M club option exercised for 2027</li>
-<li><strong>Key FA losses:</strong> 2025-26: RP Pete Fairbanks (MIA, 1-yr); 2025-26: SP Adrian Houser (SFG); 2025-26: UTIL Christopher Morel (MIA); 2026-27 pre-lockout: SP Freddy Peralta (BAL, 5-yr/$125M); 2026-27 pre-lockout: SP Nick Martinez (CHW, 2-yr/$44M); 2026-27 pre-lockout: OF Cedric Mullins (TEX, 1-yr/$3.75M); 2026-27 pre-lockout: RP Cole Sulser (CIN, 1-yr/$1.25M); 2026-27 pre-lockout: 2B Gavin Lux (CIN)</li>
-<li><strong>Unsigned / frozen at lockout:</strong> 2B Nick Madrigal; SS Jorge Mateo</li>
-<li><strong>Draft (2022–2026):</strong> Tampa Bay keeps replenishing with high-upside prep position players — 1B Xavier Isaac (2022), OF Theo Gillen (2024), SS Daniel Pierce (2025), and No. 2 overall SS Grady Emerson plus SS Taj Marchand (2026) — building on a pitching pipeline that produced Shane McClanahan, Taj Bradley, and Joe Ryan from the 2018 draft alone.</li>
+<li><strong>Payroll Structure:</strong> 52.6% guaranteed / 36.7% arbitration / 10.8% pre-arbitration; only $17M committed for 2028 ($25M for 2029), giving Tampa Bay maximum flexibility.</li>
+</ul>
+<p class="ol-label">Extensions (2026 In-Season &amp; 2026–27 Offseason)</p>
+<ul>
+<li><strong>Drew Rasmussen (SP):</strong> 3-yr/$60M ($20.0M AAV; $18M in 2027, $17M in 2028, $25M in 2029) (2027–29; signed November 2026 (2026–27 offseason, pre-lockout)) — Replaces his final control years and anchors Tampa Bay's rotation as the club's highest-paid player.</li>
+</ul>
+<p class="ol-label">Key 2027 Expiring Contracts &amp; Opt-Outs</p>
+<ul>
+<li><strong>Yandy Díaz (1B/DH, $13.0M — Free Agent):</strong> His 2027 vesting option vested automatically (500+ 2026 PA); enters his walk year as the lineup's on-base anchor.</li>
+<li><strong>Matthew Boyd (SP, $13.0M — Free Agent):</strong> Signed a 1-yr/$13M prove-it deal to stabilize the rotation and serve as a potential midseason trade chip or QO candidate.</li>
+<li><strong>Steven Matz (SP/RP, $7.5M — Free Agent):</strong> Final year of his 2-yr/$15M deal; versatile lefty arm headed to free agency after 2027.</li>
+<li><strong>Shane McClanahan (SP, $6.6M (est. Arb 3) — Free Agent):</strong> Final arbitration season before free agency; headlines a massive expiring pitching group alongside Griffin Jax ($5.7M est.), Tyler Wells ($4.0M est.), Jeffrey Springs ($4.0M), and Garrett Cleavinger ($3.7M est.).</li>
 </ul>
 <p class="ol-label">GM Outlook</p>
-<p>Tampa Bay is owned by Patrick Zalupski's group, which bought the Rays in 2025 for $1.7B. Forbes valued the franchise at $1.7B in 2026. The club jumped from 77-85 in 2025 to 98-64 and the AL pennant in 2026, losing the World Series to Milwaukee, and 2027 cash payroll is projected to rise $26.1M to $116.0M as ownership eyes a top-15 payroll. The chain of command runs from Zalupski to President of Baseball Operations Erik Neander, with the GM title vacant, to manager Kevin Cash.</p>
-<p>The Rays keep stocking the system with high-upside prep position players, including Xavier Isaac, Theo Gillen, Daniel Pierce, and No. 2 overall pick Grady Emerson in 2026. Rather than cutting costs after a deep run, they exercised Drew Rasmussen's $20M club option for 2027, a franchise-record single-season salary, and plan to keep the core intact. Before the lockout they signed Matthew Boyd (1-yr/$13M) and Jeffrey Springs (1-yr) and added Zack Littell on a minor-league deal. They lost Freddy Peralta to Baltimore (5-yr/$125M), Nick Martinez to the White Sox (2-yr/$44M), and Cedric Mullins, Cole Sulser, and Gavin Lux. Nick Madrigal and Jorge Mateo were unsigned at the lockout.</p>
-<p>Tampa Bay enters 2027 as the defending AL champion with a rising payroll and a core it wants to keep together; Neander said the club is returning a lot of this group. The defining front-office question once the lockout lifts is whether the new money can turn a near-miss into a title while offsetting the rotation losses of Peralta and Martinez.</p>
+<p>Under new owner Patrick Zalupski, Tampa Bay bumped projected 2027 cash payroll by $26M to $116M (23rd in MLB; $136M CBT, 23rd) — still bottom-third league-wide, but a meaningful step up from 2026's $90M. Pre-lockout, Erik Neander absorbed the free-agent departures of Freddy Peralta (BAL, 5-yr/$125M), Nick Martinez (CHW, 2-yr/$44M), and Cedric Mullins (TEX) by signing left-handers Matthew Boyd (1-yr/$13M) and Jeffrey Springs (1-yr/$4M) plus Zack Littell on a minor-league deal.</p>
+<p>The headline move of Tampa Bay's winter was extending Drew Rasmussen for 3-yr/$60M (2027–29) in November 2026, making him the lone multi-year veteran anchor on a payroll that is only 52.6% guaranteed and carries just $17M in 2028 commitments. With 36.7% of payroll sitting in arbitration, the Rays remain built around cost-controlled talent and short-term veteran bridges.</p>
+<p>Nearly the entire veteran core expires after 2027: Yandy Díaz ($13.0M), Matthew Boyd ($13.0M), Steven Matz ($7.5M), Jeffrey Springs ($4.0M), and Taylor Walls ($3.1M) all hit free agency alongside four key final-year arbitration pitchers — Shane McClanahan ($6.6M est.), Griffin Jax ($5.7M est.), Tyler Wells ($4.0M est.), and Garrett Cleavinger ($3.7M est.). Post-lockout, Neander has plenty of room to add an outfield bat or middle-infield depth.</p>
+<p class="ol-sources"><span>Sources:</span> FanGraphs RosterResource — 2027 Tampa Bay Rays Payroll &amp; Payroll Breakdown (pulled 2026-12-31) · FanGraphs RosterResource — 2027 Free Agent Tracker (pulled 2026-12-31) · MLB Trade Rumors — Drew Rasmussen 3-yr/$60M extension (Nov 2026) · MLB Stats API (2026 records) &amp; Forbes Franchise Valuations (2026)</p>
 <picture class="ol-team-banner">
 <source srcset="assets/team-tor-2027.webp" type="image/webp">
 <img src="assets/team-tor-2027.jpg" alt="Toronto Blue Jays 2027 outlook banner" width="1920" height="800" loading="lazy" decoding="async">
 </picture>
 <h3 id="tor" class="ol-team has-banner">Toronto Blue Jays (TOR)</h3>
-<p class="ol-label">Front Office</p>
+<ul class="ol-top">
+<li><strong>2026 Record:</strong> 79-83 (5th, AL East) (Missed playoffs)</li>
+<li><strong>Draft Note:</strong> Toronto moved from polished college players toward higher-upside prep athletes — LHP Brandon Barriera (2022), SS Arjun Nimmala (2023), and SS JoJo Parker (2025) — while 2024 first-round college arm Trey Yesavage reached MLB in 2025.</li>
+</ul>
+<p class="ol-label">Front Office &amp; Ownership</p>
 <ul>
 <li><strong>Owner:</strong> Rogers Communications (Exec Chair Edward Rogers)</li>
-<li><strong>President &amp; CEO:</strong> Mark Shapiro</li>
 <li><strong>GM:</strong> Ross Atkins (EVP &amp; GM)</li>
-<li><strong>Who makes the final baseball call:</strong> Mark Shapiro, President &amp; CEO, sits above GM Ross Atkins. Shapiro is not titled President of Baseball Operations.</li>
-<li><strong>Ownership involvement:</strong> Edward Rogers hired Shapiro in August 2015, and Shapiro hired Atkins in December 2015. Rogers kept both despite a 15-win drop from the 2025 AL pennant to last place in 2026.</li>
+<li><strong>Final Baseball Call:</strong> Mark Shapiro, President &amp; CEO, sits above GM Ross Atkins. Shapiro is not titled President of Baseball Operations.</li>
 <li><strong>Manager (2027):</strong> John Schneider (returning; under contract through 2028)</li>
-<li><strong>Payroll stance:</strong> holding steady</li>
+<li><strong>Ownership &amp; Forbes Valuation:</strong> Purchased 2000 for $140M USD ($160M CAD/~$112M USD for 80% in 2000 + $25M CAD for 20% in 2004); 2026 Forbes valuation <strong>$2.5B</strong> (17.86x the purchase price over 26 years).</li>
 </ul>
-<p class="ol-label">Ownership &amp; Forbes Valuation</p>
+<p class="ol-label">2026–27 Offseason Free Agency</p>
+<div class="ol-fa ol-fa-sign"><p class="ol-sub">Signings</p><ul>
+<li>RP Adrian Morejón (5-yr/$115M, 2027–31; deferrals lower AAV to $22.6M)</li>
+<li>SP Kaima Taira (5-yr/$80M, 2027–31; opt-out after 2029)</li>
+<li>2B/3B Jazz Chisholm Jr. (2-yr/$34.5M, 2027–28; 2028 player opt / $40M club opt if declined)</li>
+</ul></div>
+<div class="ol-fa ol-fa-loss"><p class="ol-sub">Losses</p><ul>
+<li>SP Shane Bieber (SDP, 1-yr/$6M)</li>
+<li>OF Myles Straw (KCR, 1-yr/$4.5M)</li>
+<li>OF Davis Schneider (DET, MiLB)</li>
+</ul></div>
+<div class="ol-fa ol-fa-frozen"><p class="ol-sub">Unsigned / Frozen at Lockout</p><ul>
+<li>DH/OF George Springer</li>
+<li>SP Max Scherzer</li>
+<li>SP Jameson Taillon</li>
+<li>SP Patrick Corbin</li>
+<li>RP Yimi García</li>
+<li>RP Paul Sewald</li>
+<li>INF Luis Urías</li>
+</ul></div>
+<p class="ol-label">2027 Player Payroll Breakdown <span class="ol-label-src">(FanGraphs RosterResource)</span></p>
 <ul>
-<li><strong>Bought:</strong> 2000 for $140M USD ($160M CAD/~$112M USD for 80% in 2000 + $25M CAD for 20% in 2004)</li>
-<li><strong>Forbes valuation (2026):</strong> $2.5B</li>
-<li><strong>Return:</strong> 17.86x the purchase price over 26 years</li>
+<li><strong>2027 Projected Payroll:</strong> <strong>$290M Cash</strong> (#5 MLB) / <strong>$290M CBT</strong> (#6 MLB) — Expanding slightly in cash (+$6M cash, -$25M CBT vs. 2026 final) (2026 final: $284M cash / $315M CBT).</li>
 </ul>
-<p class="ol-label">Team Snapshot</p>
+<p class="ol-sub">Top 2027 Salaries</p>
+<ul class="ol-sal">
+<li>1B Vladimir Guerrero Jr. — $40.2M ($35.7M AAV)</li>
+<li>SP Dylan Cease — $33.3M ($27.0M AAV)</li>
+<li>SP José Berríos — $24.7M ($18.7M AAV)</li>
+<li>2B/SS Andrés Giménez — $23.6M ($19.4M AAV)</li>
+<li>OF Anthony Santander — $21.0M ($14.3M AAV)</li>
+</ul>
 <ul>
-<li><strong>2025:</strong> 94-68 (1st, AL East) — Won ALDS 3-1 vs NYY; Won ALCS 4-3 vs SEA; Lost World Series 4-3 to LAD</li>
-<li><strong>2026:</strong> 79-83 (5th, AL East) — Missed playoffs</li>
-<li><strong>Payroll (cash / CBT):</strong> 2025 $258.4M / $283.2M · 2026 $284.0M / $314.7M · 2027 est. $290.0M / $290.1M — <strong>holding steady</strong></li>
-<li><strong>Key FA signings:</strong> 2025-26: SP Dylan Cease (7-yr/$210M); 2025-26: 3B Kazuma Okamoto (4-yr/$60M + $5M bonus); 2025-26: RP Tyler Rogers (3-yr/$37M + opt); 2025-26: SP Cody Ponce (3-yr/$30M); 2025-26: SP Max Scherzer (re-signed 1-yr); 2026-27 pre-lockout: RP Adrian Morejón (5-yr/$115M, record RP guarantee); 2026-27 pre-lockout: SP Kaima Taira (5-yr/$80M w/ opt-out); 2026-27 pre-lockout: 2B Jazz Chisholm Jr. (1-yr/$20M + player opt)</li>
-<li><strong>Key FA losses:</strong> 2025-26: SS Bo Bichette (NYM, 3-yr/$126M); 2025-26: SP Chris Bassitt (BAL, 1-yr/$18.5M); 2025-26: RP Seranthony Domínguez (CHW, 2-yr/$20M); 2025-26: INF Isiah Kiner-Falefa (BOS, 1-yr); 2025-26: 1B Ty France (SDP); 2026-27 pre-lockout: SP Shane Bieber (SDP, 1-yr/$6M); 2026-27 pre-lockout: OF Myles Straw (KCR, 1-yr/$4.5M); 2026-27 pre-lockout: OF Davis Schneider (DET, MiLB)</li>
-<li><strong>Unsigned / frozen at lockout:</strong> DH George Springer; SP Max Scherzer; SP Jameson Taillon; SP Patrick Corbin; RP Yimi García; RP Paul Sewald; INF Luis Urías</li>
-<li><strong>Draft (2022–2026):</strong> Toronto moved from polished college players toward higher-upside prep athletes — LHP Brandon Barriera (2022), SS Arjun Nimmala (2023), and SS JoJo Parker (2025) — while 2024 first-round college arm Trey Yesavage reached MLB in 2025.</li>
+<li><strong>Payroll Structure:</strong> 86.3% guaranteed / 9.4% arbitration / 4.3% pre-arbitration; $232M committed for 2028 and $182M for 2029 — the heaviest multi-year commitment in the AL.</li>
+</ul>
+<p class="ol-label">Extensions (2026 In-Season &amp; 2026–27 Offseason)</p>
+<ul>
+<li><strong>None.</strong> No player extensions in 2026 in-season or 2026–27 offseason (GM Ross Atkins and manager John Schneider were extended in March 2026; Vladimir Guerrero Jr. and Alejandro Kirk signed in 2025).</li>
+</ul>
+<p class="ol-label">Key 2027 Expiring Contracts &amp; Opt-Outs</p>
+<ul>
+<li><strong>Anthony Santander (OF/DH, $21.0M — Opt-Out after 2027):</strong> Can opt out of the final two years of his 5-yr/$92.5M deal after 2027, though Toronto can void it by exercising his 2030 club option.</li>
+<li><strong>Jazz Chisholm Jr. (2B/3B, $18.5M — $16M Player Option ($40M Club Option if declined)):</strong> Unique two-way option structure after 2027 lets Chisholm test free agency — unless Toronto triggers a $40M club option to keep him.</li>
 </ul>
 <p class="ol-label">GM Outlook</p>
-<p>Toronto is owned by Rogers Communications, led by Executive Chair Edward Rogers; Rogers bought 80% of the club in 2000 and the remaining 20% in 2004, for a total purchase price listed at $140M USD. Forbes valued the franchise at $2.5B in 2026. The club fell from 94-68 and the 2025 AL pennant to 79-83 and last in the AL East in 2026, while 2027 cash payroll holds near record levels at an estimated $290.0M. The chain of command runs from Edward Rogers to President &amp; CEO Mark Shapiro to EVP &amp; GM Ross Atkins to manager John Schneider, under contract through 2028, all kept in place.</p>
-<p>Toronto has shifted from polished college players toward higher-upside prep athletes such as Brandon Barriera, Arjun Nimmala, and JoJo Parker, while 2024 college arm Trey Yesavage reached MLB in 2025. After the pennant, the club signed Dylan Cease (7-yr/$210M) and Kazuma Okamoto, and lost Bo Bichette to the Mets (3-yr/$126M). Before the lockout it signed Adrian Morejón (5-yr/$115M), the highest-paid reliever in MLB history, Kaima Taira (5-yr/$80M), and Jazz Chisholm Jr. (1-yr/$20M). Shane Bieber, Myles Straw, and Davis Schneider departed. Unsigned at the lockout: George Springer, Max Scherzer, Jameson Taillon, Patrick Corbin, Yimi García, Paul Sewald, and Luis Urías.</p>
-<p>Toronto enters 2027 resisting a teardown, with Atkins saying the club will look to add to its offense and starting pitching after a season in which it never gained offensive momentum. The defining front-office question once the lockout lifts is whether more offense, and a return to star form from Vladimir Guerrero Jr., can reverse a 15-win collapse without a major change in spending.</p>
+<p>Toronto was the American League's most aggressive pre-lockout spender, committing $229.5M across three headline free-agent deals: reliever Adrian Morejón (5-yr/$115M with deferrals), Japanese right-hander Kaima Taira (5-yr/$80M with a 2029 opt-out), and infielder Jazz Chisholm Jr. (2-yr/$34.5M). Even with George Springer, Max Scherzer, Jameson Taillon, and Yimi García coming off the books unsigned at lockout, projected 2027 cash payroll rose to $290M (5th in MLB; $290M CBT, 6th).</p>
+<p>Ross Atkins did not add any new player extensions in 2026 after locking up Vladimir Guerrero Jr. ($40.2M in 2027) and Alejandro Kirk previously, and ownership rewarded Atkins and manager John Schneider with extensions in March 2026. The roster is built for sustained contention with 86.3% guaranteed money and an AL-high $232M already committed for 2028 across Guerrero, Dylan Cease, Morejón, Andrés Giménez, José Berríos, Taira, Kazuma Okamoto, Tyler Rogers, Kirk, and Cody Ponce.</p>
+<p>Unlike most AL rivals, Toronto has almost no straight expiring contracts in 2027 — instead, its key offseason pivots are opt-out clauses for Anthony Santander ($21.0M; can opt out after 2027 unless voided via his 2030 club option) and Jazz Chisholm Jr. ($18.5M; $16M player option / $40M club option). Once the lockout lifts, Toronto's remaining task is filling out bench and bullpen depth around its star-heavy core.</p>
+<p class="ol-sources"><span>Sources:</span> FanGraphs RosterResource — 2027 Toronto Blue Jays Payroll &amp; Payroll Breakdown (pulled 2026-12-31) · FanGraphs RosterResource — 2027 Free Agent Tracker (pulled 2026-12-31) · MLB Trade Rumors — Ross Atkins &amp; John Schneider extensions (Mar 2026) · MLB Stats API (2026 records) &amp; Forbes Franchise Valuations (2026)</p>
 <h2 id="al-central" class="ol-div">AL Central</h2>
 <picture class="ol-team-banner">
 <source srcset="assets/team-chw-2027.webp" type="image/webp">
 <img src="assets/team-chw-2027.jpg" alt="Chicago White Sox 2027 outlook banner" width="1920" height="800" loading="lazy" decoding="async">
 </picture>
 <h3 id="chw" class="ol-team has-banner">Chicago White Sox (CHW)</h3>
-<p class="ol-label">Front Office</p>
+<ul class="ol-top">
+<li><strong>2026 Record:</strong> 84-78 (2nd, AL Central) (Won ALWC 2-0 vs HOU; Lost ALDS 3-2 to CLE)</li>
+<li><strong>Draft Note:</strong> Chicago is rebuilding its pipeline around tall lefties Noah Schultz (2022) and Hagen Smith (2024), both of whom debuted in 2026, and premium shortstops, including Billy Carlson (2025) and No. 1 overall pick Roch Cholowsky of UCLA (2026).</li>
+</ul>
+<p class="ol-label">Front Office &amp; Ownership</p>
 <ul>
 <li><strong>Owner:</strong> Jerry Reinsdorf (Chicago White Sox Ltd.); Justin Ishbia owner-in-waiting</li>
 <li><strong>GM:</strong> Chris Getz (SVP &amp; GM)</li>
-<li><strong>Who makes the final baseball call:</strong> Chris Getz, SVP &amp; GM. The GM reports directly to ownership.</li>
-<li><strong>Ownership involvement:</strong> Reinsdorf promoted Getz to SVP &amp; GM in August 2023 without an external search. Getz reports to Reinsdorf as the club heads toward its handoff to Ishbia.</li>
+<li><strong>Final Baseball Call:</strong> Chris Getz, SVP &amp; GM. The GM reports directly to ownership.</li>
 <li><strong>Manager (2027):</strong> Will Venable (returning with entire coaching staff)</li>
-<li><strong>Payroll stance:</strong> adding</li>
+<li><strong>Ownership &amp; Forbes Valuation:</strong> Purchased 1981 for $20M (some sources $19M); 2026 Forbes valuation <strong>$1.94B</strong> (97x the purchase price over 45 years).</li>
 </ul>
-<p class="ol-label">Ownership &amp; Forbes Valuation</p>
+<p class="ol-label">2026–27 Offseason Free Agency</p>
+<div class="ol-fa ol-fa-sign"><p class="ol-sub">Signings</p><ul>
+<li>SP Dustin May (3-yr/$52.5M, 2027–29; $17.5M AAV)</li>
+<li>SP Nick Martinez (2-yr/$44M, 2027–28; $22.0M AAV)</li>
+<li>OF Tyrone Taylor (2-yr/$17M, 2027–28; $8.5M AAV)</li>
+</ul></div>
+<div class="ol-fa ol-fa-loss"><p class="ol-sub">Losses</p><ul>
+<li>OF Randal Grichuk (MIA, 1-yr/$5M)</li>
+<li>C Joey Bart (CHC)</li>
+</ul></div>
+<div class="ol-fa ol-fa-frozen"><p class="ol-sub">Unsigned / Frozen at Lockout</p><ul>
+<li>SP Erick Fedde</li>
+<li>RP Sean Newcomb</li>
+<li>OF Tommy Pham</li>
+<li>RP Trevor Richards</li>
+<li>C Jake Rogers</li>
+</ul></div>
+<p class="ol-label">2027 Player Payroll Breakdown <span class="ol-label-src">(FanGraphs RosterResource)</span></p>
 <ul>
-<li><strong>Bought:</strong> 1981 for $20M (some sources $19M)</li>
-<li><strong>Forbes valuation (2026):</strong> $1.94B</li>
-<li><strong>Return:</strong> 97x the purchase price over 45 years</li>
+<li><strong>2027 Projected Payroll:</strong> <strong>$125M Cash</strong> (#22 MLB) / <strong>$147M CBT</strong> (#22 MLB) — Expanding (+$31M cash, +$36M CBT vs. 2026 final) (2026 final: $94M cash / $111M CBT).</li>
 </ul>
-<p class="ol-label">Team Snapshot</p>
+<p class="ol-sub">Top 2027 Salaries</p>
+<ul class="ol-sal">
+<li>SP Nick Martinez — $22.0M ($22.0M AAV)</li>
+<li>SP Dustin May — $17.5M ($17.5M AAV)</li>
+<li>1B/3B Munetaka Murakami — $17.5M ($17.0M AAV)</li>
+<li>OF Andrew Benintendi — $15.1M ($15.0M AAV)</li>
+<li>RP/SP Jordan Hicks — $12.5M ($12.5M AAV)</li>
+</ul>
 <ul>
-<li><strong>2025:</strong> 60-102 (5th, AL Central) — Missed playoffs</li>
-<li><strong>2026:</strong> 84-78 (2nd, AL Central) — Won ALWC 2-0 vs HOU; Lost ALDS 3-2 to CLE</li>
-<li><strong>Payroll (cash / CBT):</strong> 2025 $84.5M / $91.7M · 2026 $93.7M / $111.3M · 2027 est. $124.9M / $147.0M — <strong>adding</strong></li>
-<li><strong>Key FA signings:</strong> 2025-26: INF Munetaka Murakami (2-yr/$34M); 2025-26: RP Seranthony Domínguez (2-yr/$20M); 2025-26: SP Anthony Kay (2-yr/$12M + club opt); 2025-26: OF Austin Hays (1-yr); 2025-26: SP/RP Sean Newcomb (1-yr); 2025-26: SP/RP Erick Fedde (1-yr); 2026-27 pre-lockout: SP Dustin May (3-yr/$52.5M); 2026-27 pre-lockout: SP Nick Martinez (2-yr/$44M); 2026-27 pre-lockout: OF Tyrone Taylor (2-yr/$17M)</li>
-<li><strong>Key FA losses:</strong> 2025-26: SP Martín Pérez (ATL); 2025-26: RP Tyler Alexander (TEX); 2025-26: OF Mike Tauchman (NYM); 2025-26: OF Michael A. Taylor (retired); 2026-27 pre-lockout: OF Randal Grichuk (MIA, 1-yr/$5M); 2026-27 pre-lockout: C Joey Bart (CHC)</li>
-<li><strong>Unsigned / frozen at lockout:</strong> SP Erick Fedde; RP Sean Newcomb; OF Tommy Pham; RP Trevor Richards; C Jake Rogers</li>
-<li><strong>Draft (2022–2026):</strong> Chicago is rebuilding its pipeline around tall lefties Noah Schultz (2022) and Hagen Smith (2024), both of whom debuted in 2026, and premium shortstops, including Billy Carlson (2025) and No. 1 overall pick Roch Cholowsky of UCLA (2026).</li>
+<li><strong>Payroll Structure:</strong> 76.7% guaranteed / 8.9% arbitration / 14.4% pre-arbitration; $50M committed for 2028 and $18M for 2029, keeping long-term books clean.</li>
+</ul>
+<p class="ol-label">Extensions (2026 In-Season &amp; 2026–27 Offseason)</p>
+<ul>
+<li><strong>None.</strong> None in 2026 in-season or 2026–27 offseason (GM Chris Getz expressed interest in a long-term Munetaka Murakami deal in August 2026, but nothing was finalized before the lockout).</li>
+</ul>
+<p class="ol-label">Key 2027 Expiring Contracts &amp; Opt-Outs</p>
+<ul>
+<li><strong>Munetaka Murakami (1B/3B, $17.5M — Free Agent):</strong> Final year of his 2-yr/$34M deal; Chicago's top extension priority and biggest 2027–28 free-agent flight risk.</li>
+<li><strong>Andrew Benintendi (OF, $15.1M — Free Agent):</strong> Concludes his 5-yr/$75M contract, finally clearing Chicago's longest-running veteran obligation.</li>
+<li><strong>Jordan Hicks (RP/SP, $12.5M — Free Agent):</strong> Final season of his 4-yr/$44M deal; potential midseason trade chip if Chicago falls out of contention.</li>
+<li><strong>Anthony Kay (SP, $5.0M — $10M Mutual Option):</strong> Finishes the guaranteed portion of his 2-yr/$12M deal with a $10M mutual option for 2028.</li>
 </ul>
 <p class="ol-label">GM Outlook</p>
-<p>The White Sox are controlled by Jerry Reinsdorf, whose group bought the club in 1981 for a reported $20M. Forbes valued the franchise at $1.94B in 2026. Justin Ishbia is owner-in-waiting, with an option for Reinsdorf to sell controlling interest to him starting in 2029. Chicago jumped from 60-102 in 2025 to 84-78 and an ALDS appearance in 2026, and 2027 cash payroll is projected to rise $31.3M to $124.9M. The chain of command runs from Reinsdorf directly to Chris Getz, SVP &amp; GM, with no separate President of Baseball Operations, so the GM reports directly to ownership, and then to 2026 AL Manager of the Year Will Venable.</p>
-<p>Chicago is replenishing its pipeline with tall lefties Noah Schultz and Hagen Smith, both of whom debuted in 2026, and premium shortstops, capped by No. 1 overall pick Roch Cholowsky in 2026. Before 2026 the club signed Munetaka Murakami (2-yr/$34M) and Seranthony Domínguez (2-yr/$20M). Before the lockout it added Dustin May (3-yr/$52.5M), Nick Martinez (2-yr/$44M), and Tyrone Taylor (2-yr/$17M), while losing Randal Grichuk and Joey Bart. Erick Fedde, Sean Newcomb, Tommy Pham, Trevor Richards, and Jake Rogers were unsigned at the lockout. Getz also said Grant Taylor will move into the 2027 rotation while Hagen Smith stays in the bullpen.</p>
-<p>Chicago enters 2027 leaning into its breakthrough, with Getz calling starting pitching the top priority and also seeking outfield upgrades. The defining front-office question once the lockout lifts is whether the club can upgrade the quality of its rotation innings through free agency or trade to build on an ALDS run.</p>
+<p>The White Sox pivoted from tear-down mode to active spending before the lockout, lifting projected 2027 cash payroll by $31M to $125M (22nd in MLB; $147M CBT, 22nd). GM Chris Getz invested $113.5M in three multi-year free-agent deals — starters Dustin May (3-yr/$52.5M) and Nick Martinez (2-yr/$44M) plus defensive outfielder Tyrone Taylor (2-yr/$17M) — while losing only Randal Grichuk (MIA, 1-yr/$5M) and Joey Bart (CHC) from the 2026 roster.</p>
+<p>No player extensions were completed in 2026, though Getz publicly signaled interest in extending slugger Munetaka Murakami during the season. Because the roster still features 14.4% pre-arbitration payroll and only $50M committed for 2028, Chicago has preserved substantial financial flexibility as its young core matures.</p>
+<p>The 2027 season serves as a pivotal walk year for $50.1M in expiring veteran salaries: Murakami ($17.5M), Andrew Benintendi ($15.1M), Jordan Hicks ($12.5M), and Anthony Kay ($5.0M, $10M mutual option). Whether Getz locks up Murakami or flips expiring veterans at the deadline will define Chicago's next phase once baseball resumes.</p>
+<p class="ol-sources"><span>Sources:</span> FanGraphs RosterResource — 2027 Chicago White Sox Payroll &amp; Payroll Breakdown (pulled 2026-12-31) · FanGraphs RosterResource — 2027 Free Agent Tracker (pulled 2026-12-31) · MLB Trade Rumors — Chris Getz on Murakami extension interest (Aug 2026) · MLB Stats API (2026 records) &amp; Forbes Franchise Valuations (2026)</p>
 <picture class="ol-team-banner">
 <source srcset="assets/team-cle-2027.webp" type="image/webp">
 <img src="assets/team-cle-2027.jpg" alt="Cleveland Guardians 2027 outlook banner" width="1920" height="800" loading="lazy" decoding="async">
 </picture>
 <h3 id="cle" class="ol-team has-banner">Cleveland Guardians (CLE)</h3>
-<p class="ol-label">Front Office</p>
+<ul class="ol-top">
+<li><strong>2026 Record:</strong> 85-77 (1st, AL Central) (Won ALDS 3-2 vs CHW; Lost ALCS 4-2 to TBR)</li>
+<li><strong>Draft Note:</strong> Cleveland reliably develops solid everyday players and has added higher-ceiling college bats — RF Chase DeLauter (2022, MLB 2025), No. 1 overall pick 2B Travis Bazzana (2024, MLB 2026), and OF Jace LaViolette (2025) — plus SEC arm RHP Liam Peterson (2026); second-round LHP Parker Messick also debuted in 2025.</li>
+</ul>
+<p class="ol-label">Front Office &amp; Ownership</p>
 <ul>
 <li><strong>Owner:</strong> Paul Dolan (Dolan family); David Blitzer minority owner (25%)</li>
 <li><strong>President of Baseball Operations:</strong> Chris Antonetti</li>
 <li><strong>GM:</strong> Mike Chernoff</li>
-<li><strong>Who makes the final baseball call:</strong> Chris Antonetti, President of Baseball Operations. Chernoff is the GM under him.</li>
-<li><strong>Ownership involvement:</strong> Paul Dolan elevated Antonetti to President of Baseball Operations and Chernoff to GM in October 2015. The Dolan family's tight payroll discipline has defined the operating model ahead of Blitzer's post-2027 option.</li>
+<li><strong>Final Baseball Call:</strong> Chris Antonetti, President of Baseball Operations. Chernoff is the GM under him.</li>
 <li><strong>Manager (2027):</strong> Stephen Vogt (returning)</li>
-<li><strong>Payroll stance:</strong> adding</li>
+<li><strong>Ownership &amp; Forbes Valuation:</strong> Purchased 1999 for $323M (agreed Nov 1999, closed Feb 2000); 2026 Forbes valuation <strong>$1.68B</strong> (5.20x the purchase price over 27 years).</li>
 </ul>
-<p class="ol-label">Ownership &amp; Forbes Valuation</p>
+<p class="ol-label">2026–27 Offseason Free Agency</p>
+<div class="ol-fa ol-fa-sign"><p class="ol-sub">Signings</p><ul>
+<li>SP Foster Griffin (re-signed 3-yr/$48M, 2027–29; $16.0M AAV)</li>
+<li>SP Kris Bubic (1-yr/$17.5M, 2027)</li>
+</ul></div>
+<div class="ol-fa ol-fa-loss"><p class="ol-sub">Losses</p><ul>
+<li class="ol-none">None (no 2026 Guardians free agents signed elsewhere prior to lockout)</li>
+</ul></div>
+<div class="ol-fa ol-fa-frozen"><p class="ol-sub">Unsigned / Frozen at Lockout</p><ul>
+<li>1B Rhys Hoskins</li>
+<li>1B Nathaniel Lowe</li>
+<li>OF David Fry</li>
+<li>C Austin Hedges</li>
+<li>RP Shawn Armstrong</li>
+<li>RP Trevor Stephan</li>
+</ul></div>
+<p class="ol-label">2027 Player Payroll Breakdown <span class="ol-label-src">(FanGraphs RosterResource)</span></p>
 <ul>
-<li><strong>Bought:</strong> 1999 for $323M (agreed Nov 1999, closed Feb 2000)</li>
-<li><strong>Forbes valuation (2026):</strong> $1.68B</li>
-<li><strong>Return:</strong> 5.20x the purchase price over 27 years</li>
+<li><strong>2027 Projected Payroll:</strong> <strong>$134M Cash</strong> (#21 MLB) / <strong>$150M CBT</strong> (#21 MLB) — Expanding sharply (+$47M cash, +$47M CBT vs. 2026 final) (2026 final: $87M cash / $103M CBT).</li>
 </ul>
-<p class="ol-label">Team Snapshot</p>
+<p class="ol-sub">Top 2027 Salaries</p>
+<ul class="ol-sal">
+<li>3B José Ramírez — $25.0M ($20.8M AAV w/ deferrals)</li>
+<li>SP Kris Bubic — $17.5M ($17.5M AAV)</li>
+<li>SP Foster Griffin — $16.0M ($16.0M AAV)</li>
+<li>OF Steven Kwan — $11.3M (est. Arb 3)</li>
+<li>OF Jo Adell — $9.6M (est. Arb 3)</li>
+</ul>
 <ul>
-<li><strong>2025:</strong> 88-74 (1st, AL Central) — Lost ALWC 2-1 to DET</li>
-<li><strong>2026:</strong> 85-77 (1st, AL Central) — Won ALDS 3-2 vs CHW; Lost ALCS 4-2 to TBR</li>
-<li><strong>Payroll (cash / CBT):</strong> 2025 $101.8M / $125.8M · 2026 $86.9M / $103.1M · 2027 est. $134.1M / $150.0M — <strong>adding</strong></li>
-<li><strong>Key FA signings:</strong> 2025-26: RP Colin Holderman (1-yr); 2025-26: RP Shawn Armstrong (1-yr); 2025-26: 1B Rhys Hoskins (MiLB); 2026-27 pre-lockout: SP Foster Griffin (re-signed 3-yr/$48M); 2026-27 pre-lockout: SP Kris Bubic (1-yr/$17.5M)</li>
-<li><strong>Key FA losses:</strong> 2025-26: OF Lane Thomas (KCR); 2025-26: RP Sam Hentges (SFG); 2025-26: RP Jakob Junis (TEX); 2025-26: SP John Means (KCR); 2025-26: SP Triston McKenzie (SDP); 2025-26: OF Will Brennan (SFG); 2026-27 pre-lockout: No signed FA departures pre-lockout</li>
-<li><strong>Unsigned / frozen at lockout:</strong> RP Shawn Armstrong; OF David Fry; C Austin Hedges; 1B Rhys Hoskins; 1B Nathaniel Lowe; RP Trevor Stephan</li>
-<li><strong>Draft (2022–2026):</strong> Cleveland reliably develops solid everyday players and has added higher-ceiling college bats — RF Chase DeLauter (2022, MLB 2025), No. 1 overall pick 2B Travis Bazzana (2024, MLB 2026), and OF Jace LaViolette (2025) — plus SEC arm RHP Liam Peterson (2026); second-round LHP Parker Messick also debuted in 2025.</li>
+<li><strong>Payroll Structure:</strong> 51.9% guaranteed / 36.8% arbitration / 11.3% pre-arbitration; $52M committed for 2028, driven by just four guaranteed contracts.</li>
+</ul>
+<p class="ol-label">Extensions (2026 In-Season &amp; 2026–27 Offseason)</p>
+<ul>
+<li><strong>José Ramírez (3B):</strong> 7-yr/$175M total (2026–32; added 4 yrs/$106M onto prior deal, deferrals lower AAV to $20.8M) (2026–32; signed January 2026 (pre-2026 season; none in-season 2026 or 2026–27 offseason)) — Essentially ensures the franchise cornerstone finishes his career in Cleveland.</li>
+</ul>
+<p class="ol-label">Key 2027 Expiring Contracts &amp; Opt-Outs</p>
+<ul>
+<li><strong>Kris Bubic (SP, $17.5M — Free Agent):</strong> Signed a 1-yr/$17.5M deal to bolster the 2027 rotation before re-entering the market.</li>
+<li><strong>Steven Kwan (OF, $11.3M (est. Arb 3) — Free Agent):</strong> Final arbitration season before free agency; Cleveland's most urgent extension or trade-value decision.</li>
+<li><strong>Jo Adell (OF, $9.6M (est. Arb 3) — Free Agent):</strong> Enters his walk year in arbitration, giving Cleveland right-handed power on an expiring clock.</li>
 </ul>
 <p class="ol-label">GM Outlook</p>
-<p>Cleveland is controlled by Paul Dolan, whose father Larry bought the franchise for $323M (agreed November 1999, closed February 2000); Larry Dolan died in February 2025. Forbes's published table valued the franchise at $1.68B in 2026, up from a published $1.4B in 2025 (+14% as published). Minority owner David Blitzer, who bought 25% in 2022, can choose whether to become majority owner after the 2027 season. Cleveland won the AL Central in 2025 (88-74) and 2026 (85-77), reaching the ALCS in 2026, and 2027 cash payroll is projected to surge $47.2M to $134.1M. The chain of command runs from Dolan to President of Baseball Operations Chris Antonetti to GM Mike Chernoff to manager Stephen Vogt.</p>
-<p>Cleveland steadily develops solid everyday players and has added higher-ceiling college bats: Chase DeLauter debuted in 2025, and No. 1 overall pick Travis Bazzana debuted in 2026. The 2025-26 free-agent class was modest, led by Colin Holderman and Shawn Armstrong. Before the lockout the club re-signed Foster Griffin (3-yr/$48M) and signed Kris Bubic (1-yr/$17.5M), with no signed free-agent departures. Unsigned at the lockout: Shawn Armstrong, David Fry, Austin Hedges, Rhys Hoskins, Nathaniel Lowe, and Trevor Stephan.</p>
-<p>Cleveland enters 2027 with its championship window open and a much deeper rotation after adding two left-handers. The defining front-office question once the lockout lifts is how far the club goes with its promised payroll increase, alongside possible contract extensions for its core and an unsettled coaching staff, ahead of Blitzer's post-2027 ownership option.</p>
+<p>Cleveland surprised the division before the lockout by jumping projected 2027 cash payroll by $47M — from $87M to $134M (21st in MLB; $150M CBT, 21st). President of Baseball Operations Chris Antonetti and GM Mike Chernoff kept their own rotation intact by re-signing Foster Griffin to a 3-yr/$48M contract and adding lefty Kris Bubic on a 1-yr/$17.5M deal, with zero 2026 Guardians free agents departing for other clubs prior to the freeze.</p>
+<p>Cleveland's only 2026 extension came in January when franchise icon José Ramírez added four years and $106M to restructure into a 7-yr/$175M deal through 2032 ($25M in 2027). Beyond Ramírez, Griffin, Bubic, and Tanner Bibee ($7.4M in 2027), the Guardians have no other guaranteed contracts — leaving 36.8% of payroll in arbitration and only $52M committed for 2028.</p>
+<p>The 2027 walk-year spotlight falls squarely on left fielder Steven Kwan ($11.3M est. Arb 3) and outfielder Jo Adell ($9.6M est. Arb 3), who both reach free agency alongside Bubic ($17.5M) next winter. Once the lockout lifts, Cleveland still needs to sort out first base and bullpen depth after Rhys Hoskins, Nathaniel Lowe, David Fry, and Shawn Armstrong went unsigned.</p>
+<p class="ol-sources"><span>Sources:</span> FanGraphs RosterResource — 2027 Cleveland Guardians Payroll &amp; Payroll Breakdown (pulled 2026-12-31) · FanGraphs RosterResource — 2027 Free Agent Tracker (pulled 2026-12-31) · AP News / MLB Trade Rumors — José Ramírez 7-yr/$175M extension (Jan 2026) · MLB Stats API (2026 records) &amp; Forbes Franchise Valuations (2026)</p>
 <picture class="ol-team-banner">
 <source srcset="assets/team-det-2027.webp" type="image/webp">
 <img src="assets/team-det-2027.jpg" alt="Detroit Tigers 2027 outlook banner" width="1920" height="800" loading="lazy" decoding="async">
 </picture>
 <h3 id="det" class="ol-team has-banner">Detroit Tigers (DET)</h3>
-<p class="ol-label">Front Office</p>
+<ul class="ol-top">
+<li><strong>2026 Record:</strong> 76-86 (4th, AL Central) (Missed playoffs)</li>
+<li><strong>Draft Note:</strong> Under Scott Harris, Detroit bet on high-upside prep hitters from 2023 to 2025 — CF Max Clark and SS Kevin McGonigle (both 2023, both MLB 2026), SS Bryce Rainer (2024), and SS Jordan Yost and C Michael Oliveto (2025) — before taking college RHP Cameron Flukey in 2026.</li>
+</ul>
+<p class="ol-label">Front Office &amp; Ownership</p>
 <ul>
 <li><strong>Owner:</strong> Christopher Ilitch (Ilitch Holdings / Olympia Entertainment)</li>
 <li><strong>President of Baseball Operations:</strong> Scott Harris</li>
 <li><strong>GM:</strong> Jeff Greenberg</li>
-<li><strong>Who makes the final baseball call:</strong> Scott Harris, President of Baseball Operations. Greenberg is the GM under him.</li>
-<li><strong>Ownership involvement:</strong> Chris Ilitch hired Harris as President of Baseball Operations in September 2022. Harris hired Greenberg as GM in September 2023. Both report to Ilitch.</li>
+<li><strong>Final Baseball Call:</strong> Scott Harris, President of Baseball Operations. Greenberg is the GM under him.</li>
 <li><strong>Manager (2027):</strong> A.J. Hinch (returning)</li>
-<li><strong>Payroll stance:</strong> cutting</li>
+<li><strong>Ownership &amp; Forbes Valuation:</strong> Purchased 1992 for $82M (some accounts $85M); 2026 Forbes valuation <strong>$1.8B</strong> (21.95x the purchase price over 34 years).</li>
 </ul>
-<p class="ol-label">Ownership &amp; Forbes Valuation</p>
+<p class="ol-label">2026–27 Offseason Free Agency</p>
+<div class="ol-fa ol-fa-sign"><p class="ol-sub">Signings</p><ul>
+<li>SP Kevin Gausman (1-yr/$25M, 2027)</li>
+<li>RP Emilio Pagán (1-yr/$11.5M, 2027)</li>
+<li>SS/INF Ha-Seong Kim (1-yr/$5M, 2027)</li>
+<li>SP Luis Gil (1-yr/$2.3M, 2027)</li>
+<li>RP Jacob Waguespack (re-signed 1-yr/$1.3M, 2027)</li>
+</ul></div>
+<div class="ol-fa ol-fa-loss"><p class="ol-sub">Losses</p><ul>
+<li>2B Gleyber Torres (PHI, 1-yr/$12M)</li>
+<li>RP Kenley Jansen (SFG, 1-yr/$9M)</li>
+<li>Note: LHP Tarik Skubal was traded to LAD in Aug 2026 before signing a record 9-yr/$450M FA deal with NYM</li>
+</ul></div>
+<div class="ol-fa ol-fa-frozen"><p class="ol-sub">Unsigned / Frozen at Lockout</p><ul>
+<li>SP Jack Flaherty</li>
+<li>RP Tyler Kinley</li>
+<li>RP Burch Smith</li>
+<li>OF Matt Vierling</li>
+</ul></div>
+<p class="ol-label">2027 Player Payroll Breakdown <span class="ol-label-src">(FanGraphs RosterResource)</span></p>
 <ul>
-<li><strong>Bought:</strong> 1992 for $82M (some accounts $85M)</li>
-<li><strong>Forbes valuation (2026):</strong> $1.8B</li>
-<li><strong>Return:</strong> 21.95x the purchase price over 34 years</li>
+<li><strong>2027 Projected Payroll:</strong> <strong>$191M Cash</strong> (#11 MLB) / <strong>$225M CBT</strong> (#9 MLB) — Trimming modestly (-$14M cash, -$5M CBT vs. 2026 final) (2026 final: $205M cash / $230M CBT).</li>
 </ul>
-<p class="ol-label">Team Snapshot</p>
+<p class="ol-sub">Top 2027 Salaries</p>
+<ul class="ol-sal">
+<li>SP Framber Valdez — $47.5M ($36.5M AAV w/ deferrals)</li>
+<li>SP Kevin Gausman — $25.0M ($25.0M AAV)</li>
+<li>SS/INF Javier Báez — $24.0M ($23.3M AAV)</li>
+<li>RP Emilio Pagán — $11.5M ($11.5M AAV)</li>
+<li>SP Drew Anderson — $10.0M ($10.0M AAV)</li>
+</ul>
 <ul>
-<li><strong>2025:</strong> 87-75 (2nd, AL Central) — Won ALWC 2-1 vs CLE; Lost ALDS 3-2 to SEA</li>
-<li><strong>2026:</strong> 76-86 (4th, AL Central) — Missed playoffs</li>
-<li><strong>Payroll (cash / CBT):</strong> 2025 $155.8M / $181.4M · 2026 $205.0M / $229.8M · 2027 est. $191.4M / $224.8M — <strong>cutting</strong></li>
-<li><strong>Key FA signings:</strong> 2025-26: SP Framber Valdez (3-yr/$115M); 2025-26: SP Justin Verlander (1-yr); 2025-26: 2B Gleyber Torres (re-signed QO); 2025-26: RP Kenley Jansen (1-yr); 2025-26: RP Kyle Finnegan (re-signed 2-yr); 2025-26: SP Drew Anderson (1-yr); 2026-27 pre-lockout: SP Kevin Gausman (1-yr/$25M); 2026-27 pre-lockout: RP Emilio Pagán (1-yr/$11M); 2026-27 pre-lockout: SS Ha-Seong Kim (1-yr/$5M); 2026-27 pre-lockout: SP Luis Gil (1-yr/$2.3M); 2026-27 pre-lockout: RP Jacob Waguespack (re-signed 1-yr)</li>
-<li><strong>Key FA losses:</strong> 2025-26: RP Jason Foley (SFG); 2025-26: SP José Urquidy (PIT); 2025-26: SP Chris Paddack (MIA); 2025-26: RP Paul Sewald (ARI); 2025-26: RP Rafael Montero (NYY); 2025-26: RP Tommy Kahnle (BOS); 2026-27: LHP Tarik Skubal (traded to LAD Aug 2026; later signed 9-yr/$450M record deal with NYM); 2026-27 pre-lockout: 2B Gleyber Torres (PHI, 1-yr/$12M); 2026-27 pre-lockout: RP Kenley Jansen (SFG, 1-yr/$9M)</li>
-<li><strong>Unsigned / frozen at lockout:</strong> SP Jack Flaherty; RP Tyler Kinley; RP Burch Smith; OF Matt Vierling</li>
-<li><strong>Draft (2022–2026):</strong> Under Scott Harris, Detroit bet on high-upside prep hitters from 2023 to 2025 — CF Max Clark and SS Kevin McGonigle (both 2023, both MLB 2026), SS Bryce Rainer (2024), and SS Jordan Yost and C Michael Oliveto (2025) — before taking college RHP Cameron Flukey in 2026.</li>
+<li><strong>Payroll Structure:</strong> 74.3% guaranteed / 20.6% arbitration / 5.1% pre-arbitration; just $18M in base 2028 guaranteed commitments (excluding Framber Valdez's $35M player option), creating a massive payroll reset next winter.</li>
+</ul>
+<p class="ol-label">Extensions (2026 In-Season &amp; 2026–27 Offseason)</p>
+<ul>
+<li><strong>Troy Melton (SP):</strong> 6-yr/$46.5M ($7.75M AAV) + 2033 club option (2027–32 (2033 opt); signed November 2026 (2026–27 offseason, pre-lockout)) — Locks in a young rotation building block at $1.33M in both 2027 and 2028.</li>
+<li><strong>Kevin McGonigle (SS):</strong> 8-yr/$150M ($18.75M AAV; $2.75M in 2027) (2027–34; signed April 2026 (in-season)) — Signed early in his debut campaign before winning 2026 AL Rookie of the Year (earning Detroit a PPI draft pick).</li>
+</ul>
+<p class="ol-label">Key 2027 Expiring Contracts &amp; Opt-Outs</p>
+<ul>
+<li><strong>Framber Valdez (SP, $47.5M — $35M Player Option (2029 $40M Mutual Opt)):</strong> Collects a massive $47.5M cash salary in 2027 before deciding on a $35M player option for 2028.</li>
+<li><strong>Kevin Gausman (SP, $25.0M — Free Agent):</strong> 1-yr/$25M bridge ace signed to help offset the post-Skubal rotation gap.</li>
+<li><strong>Javier Báez (SS/INF, $24.0M — Free Agent):</strong> Final season of his 6-yr/$140M contract, finally freeing $24M in annual payroll after 2027.</li>
+<li><strong>Emilio Pagán (RP, $11.5M — Free Agent):</strong> Leads a wave of expiring 1-year arms and veterans including Drew Anderson ($10.0M), Kyle Finnegan ($8.0M, $10M mutual opt), Ha-Seong Kim ($5.0M), Zach McKinstry ($5.0M est. Arb 3), and Will Vest ($4.4M est. Arb 3).</li>
 </ul>
 <p class="ol-label">GM Outlook</p>
-<p>Detroit is controlled by Christopher Ilitch, who took over after his father Mike, who bought the Tigers in 1992 for $82M, died in 2017. Forbes valued the franchise at $1.8B in 2026. The club slipped from 87-75 and an ALDS berth in 2025 to 76-86 in 2026, and 2027 cash payroll is projected to fall $13.6M to $191.4M after the August 2026 trade of Tarik Skubal. The chain of command runs from Ilitch to President of Baseball Operations Scott Harris, whom Ilitch hired in September 2022, to GM Jeff Greenberg, hired by Harris in September 2023, to manager A.J. Hinch.</p>
-<p>Under Harris, Detroit drafted patient prep hitters, and Max Clark and Kevin McGonigle, both 2023 picks, debuted in 2026; the club took college arm Cameron Flukey in 2026. Before 2026 it signed Framber Valdez (3-yr/$115M). After trading Skubal, who later signed a 9-yr/$450M record deal with the Mets, Detroit pivoted to one-year deals before the lockout: Kevin Gausman ($25M), Emilio Pagán ($11M), Ha-Seong Kim ($5M), and Luis Gil ($2.3M). Gleyber Torres and Kenley Jansen departed. Jack Flaherty, Tyler Kinley, Burch Smith, and Matt Vierling were unsigned at the lockout.</p>
-<p>Detroit enters 2027 in a bridge year, building around young players rather than through free agency, as Harris has said, with one-year veterans supplementing the core. The defining front-office question once the lockout lifts is whether Harris, who acknowledged roster-building mistakes, uses the club's remaining payroll flexibility to add before the young core peaks.</p>
+<p>Detroit navigated the aftermath of trading Tarik Skubal to the Dodgers in August 2026 (before Skubal signed a 9-yr/$450M record deal with the Mets) by stacking high-upside one-year contracts prior to the lockout. President of Baseball Operations Scott Harris signed Kevin Gausman (1-yr/$25M), Emilio Pagán (1-yr/$11.5M), Ha-Seong Kim (1-yr/$5M), Luis Gil (1-yr/$2.3M), and Jacob Waguespack (1-yr/$1.3M), while Gleyber Torres (PHI, 1-yr/$12M) and Kenley Jansen (SFG, 1-yr/$9M) departed. Projected 2027 cash payroll trims slightly to $191M (11th in MLB; $225M CBT, 9th).</p>
+<p>Even as the short-term roster turns over, Detroit aggressively locked up its next-generation core in 2026. AL Rookie of the Year Kevin McGonigle signed an 8-yr/$150M extension in April 2026 (covering 2027–34), and right-hander Troy Melton followed with a 6-yr/$46.5M extension in November 2026 (2027–32 plus a 2033 club option) alongside Colt Keith's existing deal.</p>
+<p>No AL contender faces a cleaner 2028 payroll cliff than Detroit: Javier Báez ($24.0M), Gausman ($25.0M), Pagán ($11.5M), Drew Anderson ($10.0M), Kyle Finnegan ($8.0M, $10M mutual option), Ha-Seong Kim ($5.0M), Zach McKinstry ($5.0M est. arb), and Will Vest ($4.4M est. arb) all expire after 2027, while Framber Valdez ($47.5M in 2027) holds a $35M player option for 2028. That leaves Riley Greene ($9.3M est. arb) and Spencer Torkelson ($7.7M est. arb) one year from free agency and gives Harris huge post-lockout and 2028 flexibility.</p>
+<p class="ol-sources"><span>Sources:</span> FanGraphs RosterResource — 2027 Detroit Tigers Payroll &amp; Payroll Breakdown (pulled 2026-12-31) · FanGraphs RosterResource — 2027 Free Agent Tracker (pulled 2026-12-31) · MLB Trade Rumors — Kevin McGonigle (Apr 2026) &amp; Troy Melton (Nov 2026) extensions · MLB Stats API (2026 records) &amp; Forbes Franchise Valuations (2026)</p>
 <picture class="ol-team-banner">
 <source srcset="assets/team-kcr-2027.webp" type="image/webp">
 <img src="assets/team-kcr-2027.jpg" alt="Kansas City Royals 2027 outlook banner" width="1920" height="800" loading="lazy" decoding="async">
 </picture>
 <h3 id="kcr" class="ol-team has-banner">Kansas City Royals (KCR)</h3>
-<p class="ol-label">Front Office</p>
+<ul class="ol-top">
+<li><strong>2026 Record:</strong> 69-93 (5th, AL Central) (Missed playoffs)</li>
+<li><strong>Draft Note:</strong> Kansas City's pipeline has been star-or-bust beyond Bobby Witt Jr.; 2024 sixth-overall pick RF Jac Caglianone debuted in 2025, and 2026 brought CF Zion Rose (Louisville) sixth overall and RHP Taylor Rabe (Ole Miss).</li>
+</ul>
+<p class="ol-label">Front Office &amp; Ownership</p>
 <ul>
 <li><strong>Owner:</strong> John Sherman (Kansas City Royals Baseball Corp.; ownership group includes Patrick Mahomes)</li>
 <li><strong>GM:</strong> J.J. Picollo (EVP &amp; GM)</li>
-<li><strong>Who makes the final baseball call:</strong> J.J. Picollo, EVP &amp; GM. The GM reports directly to ownership.</li>
-<li><strong>Ownership involvement:</strong> Sherman promoted Picollo to GM in September 2021 and EVP &amp; GM in September 2022, and extended him through 2030 in February 2025. Picollo reports directly to Sherman.</li>
+<li><strong>Final Baseball Call:</strong> J.J. Picollo, EVP &amp; GM. The GM reports directly to ownership.</li>
 <li><strong>Manager (2027):</strong> Matt Quatraro (returning; 3-yr extension)</li>
-<li><strong>Payroll stance:</strong> cutting</li>
+<li><strong>Ownership &amp; Forbes Valuation:</strong> Purchased 2020 for $1.0B (agreed Aug 2019, approved Nov 2019, closed Jan 2020); 2026 Forbes valuation <strong>$1.64B</strong> (1.64x the purchase price over 6 years).</li>
 </ul>
-<p class="ol-label">Ownership &amp; Forbes Valuation</p>
+<p class="ol-label">2026–27 Offseason Free Agency</p>
+<div class="ol-fa ol-fa-sign"><p class="ol-sub">Signings</p><ul>
+<li>3B Alec Bohm (2-yr/$20M, 2027–28; $10.0M AAV)</li>
+<li>OF Myles Straw (1-yr/$4.5M, 2027)</li>
+<li>RP Caleb Thielbar (1-yr/$3.25M, 2027)</li>
+<li>RP Craig Kimbrel (re-signed 1-yr/$1.5M, 2027)</li>
+<li>OF Austin Slater (MiLB)</li>
+</ul></div>
+<div class="ol-fa ol-fa-loss"><p class="ol-sub">Losses</p><ul>
+<li>RP Carlos Estévez (SFG, MiLB)</li>
+</ul></div>
+<div class="ol-fa ol-fa-frozen"><p class="ol-sub">Unsigned / Frozen at Lockout</p><ul>
+<li>2B Jonathan India</li>
+<li>OF Kyle Isbel</li>
+<li>C Luke Maile</li>
+<li>INF Josh Rojas</li>
+</ul></div>
+<p class="ol-label">2027 Player Payroll Breakdown <span class="ol-label-src">(FanGraphs RosterResource)</span></p>
 <ul>
-<li><strong>Bought:</strong> 2020 for $1.0B (agreed Aug 2019, approved Nov 2019, closed Jan 2020)</li>
-<li><strong>Forbes valuation (2026):</strong> $1.64B</li>
-<li><strong>Return:</strong> 1.64x the purchase price over 6 years</li>
+<li><strong>2027 Projected Payroll:</strong> <strong>$135M Cash</strong> (#20 MLB) / <strong>$160M CBT</strong> (#19 MLB) — Trimming (-$13M cash, -$27M CBT vs. 2026 final) (2026 final: $148M cash / $187M CBT).</li>
 </ul>
-<p class="ol-label">Team Snapshot</p>
+<p class="ol-sub">Top 2027 Salaries</p>
+<ul class="ol-sal">
+<li>SP Seth Lugo — $21.5M ($23.0M AAV)</li>
+<li>SS Bobby Witt Jr. — $19.7M ($26.25M AAV)</li>
+<li>SP Michael Wacha — $14.0M ($17.0M AAV)</li>
+<li>C/1B Salvador Perez — $12.5M ($11.3M AAV w/ deferrals)</li>
+<li>3B Alec Bohm — $9.5M ($10.0M AAV)</li>
+</ul>
 <ul>
-<li><strong>2025:</strong> 82-80 (3rd, AL Central) — Missed playoffs</li>
-<li><strong>2026:</strong> 69-93 (5th, AL Central) — Missed playoffs</li>
-<li><strong>Payroll (cash / CBT):</strong> 2025 $139.9M / $181.4M · 2026 $148.1M / $187.1M · 2027 est. $134.8M / $159.7M — <strong>cutting</strong></li>
-<li><strong>Key FA signings:</strong> 2025-26: OF Lane Thomas (1-yr); 2025-26: OF Starling Marte (1-yr); 2025-26: RP Alex Lange (1-yr); 2025-26: SP John Means (MiLB); 2025-26: RP Eli Morgan (MiLB); 2026-27 pre-lockout: 3B Alec Bohm (2-yr/$20M); 2026-27 pre-lockout: OF Myles Straw (1-yr/$4.5M); 2026-27 pre-lockout: RP Caleb Thielbar (1-yr/$3.25M); 2026-27 pre-lockout: RP Craig Kimbrel (re-signed 1-yr); 2026-27 pre-lockout: OF Austin Slater (MiLB); Trade: acquired SP Bryce Miller (and two other MLB pitchers) from SEA for 3B Maikel Garcia</li>
-<li><strong>Key FA losses:</strong> 2025-26: OF Mike Yastrzemski (ATL); 2025-26: SP Michael Lorenzen (COL); 2025-26: OF MJ Melendez (NYM); 2025-26: RP Hunter Harvey (CHC); 2025-26: RP Taylor Clarke (ARI); 2025-26: 2B Adam Frazier (LAA); 2026-27 pre-lockout: RP Carlos Estévez (SFG, MiLB); Trade: 3B Maikel Garcia to SEA</li>
-<li><strong>Unsigned / frozen at lockout:</strong> 2B Jonathan India; C Luke Maile; INF Josh Rojas; OF Kyle Isbel</li>
-<li><strong>Draft (2022–2026):</strong> Kansas City's pipeline has been star-or-bust beyond Bobby Witt Jr.; 2024 sixth-overall pick RF Jac Caglianone debuted in 2025, and 2026 brought CF Zion Rose (Louisville) sixth overall and RHP Taylor Rabe (Ole Miss).</li>
+<li><strong>Payroll Structure:</strong> 78.1% guaranteed / 12.2% arbitration / 9.7% pre-arbitration; only $45M committed for 2028 ($36M for 2029), centered on Bobby Witt Jr.</li>
+</ul>
+<p class="ol-label">Extensions (2026 In-Season &amp; 2026–27 Offseason)</p>
+<ul>
+<li><strong>None.</strong> None in 2026 in-season or 2026–27 offseason (Vinnie Pasquantino's 2-yr/$11.1M arb-avoiding deal and Salvador Perez's 2-yr/$25M deal were signed prior to the 2026 season; Maikel Garcia was traded to SEA).</li>
+</ul>
+<p class="ol-label">Key 2027 Expiring Contracts &amp; Opt-Outs</p>
+<ul>
+<li><strong>Seth Lugo (SP, $21.5M — $20M Vesting Option ($17M Club Option if unmet)):</strong> Highest-paid Royal in 2027; his 2028 status hinges on innings/health vesting thresholds or a $17M club decision.</li>
+<li><strong>Michael Wacha (SP, $14.0M — $14M Club Option):</strong> Final guaranteed year of his 3-yr/$51M deal with a straightforward $14M club option for 2028.</li>
+<li><strong>Salvador Perez (C/1B, $12.5M — Free Agent):</strong> Final season of his 2-yr/$25M contract; franchise legend enters age-37 walk year.</li>
+<li><strong>Myles Straw / Reliever Trio (OF / RP, $4.5M / $3.25M / $2.5M / $1.5M — Free Agents):</strong> Myles Straw ($4.5M), Caleb Thielbar ($3.25M), Tony Gonsolin ($2.5M after 2027 club opt exercised), Craig Kimbrel ($1.5M), and Nate Pearson ($2.0M est. Arb 3) all expire after 2027.</li>
 </ul>
 <p class="ol-label">GM Outlook</p>
-<p>Kansas City is owned by John Sherman's group, which includes Chiefs quarterback Patrick Mahomes, who joined as a part-owner in July 2020; the group bought the club for about $1.0B (closed January 2020). Forbes valued the franchise at $1.64B in 2026. The club slid from 82-80 in 2025 to 69-93 in 2026, while 2027 cash payroll is projected to fall $13.3M to $134.8M, even as Sherman said in August 2026 the club was freeing up money to invest. The chain of command runs from Sherman directly to J.J. Picollo, EVP &amp; GM, with no separate President of Baseball Operations, so the GM reports directly to ownership, and then to manager Matt Quatraro.</p>
-<p>Kansas City's pipeline has been star-or-bust beyond Bobby Witt Jr., though 2024 sixth-overall pick Jac Caglianone debuted in 2025. Picollo traded Maikel Garcia to Seattle for starter Bryce Miller and other pitchers, then signed Alec Bohm (2-yr/$20M) to fill third base, plus Myles Straw, Caleb Thielbar, and Craig Kimbrel on short deals. Carlos Estévez left for San Francisco on a minor-league deal. Jonathan India, Luke Maile, Josh Rojas, and Kyle Isbel were unsigned at the lockout.</p>
-<p>Kansas City enters 2027 retooling on the fly, with Picollo saying the club does not need to start over but must improve on the margins. The defining front-office question once the lockout lifts is whether Picollo's promise to be aggressive in acquisitions, without aggressive payroll spending, turns freed-up money into a rebound.</p>
+<p>Kansas City reshaped its roster before the lockout while trimming projected 2027 cash payroll by $13M to $135M (20th in MLB; $160M CBT, 19th). After dealing third baseman Maikel Garcia to Seattle for starter Bryce Miller and two additional MLB pitchers, GM J.J. Picollo filled the hot corner in free agency with Alec Bohm (2-yr/$20M) and added low-cost veteran depth in Myles Straw (1-yr/$4.5M), Caleb Thielbar (1-yr/$3.25M), and Craig Kimbrel (1-yr/$1.5M), with Carlos Estévez (SFG, MiLB) the only notable free-agent departure.</p>
+<p>The Royals signed no new extensions in 2026, keeping Bobby Witt Jr. ($19.7M in 2027, rising to $30.7M in 2028) as the lone long-term pillar alongside arbitration-controlled lefty Cole Ragans ($7.58M in 2027, Arb 3 in 2028) and first baseman Vinnie Pasquantino ($6.9M in 2027, entering final arbitration in 2028).</p>
+<p>Significant veteran rotation and lineup decisions loom after 2027: Salvador Perez ($12.5M) reaches free agency, Seth Lugo ($21.5M) carries a $20M vesting / $17M club option, and Michael Wacha ($14.0M) holds a $14M club option. With only $45M committed for 2028 and Jonathan India and Kyle Isbel still unsigned at lockout, Picollo has room post-lockout to add an outfield bat or middle-infield piece.</p>
+<p class="ol-sources"><span>Sources:</span> FanGraphs RosterResource — 2027 Kansas City Royals Payroll &amp; Payroll Breakdown (pulled 2026-12-31) · FanGraphs RosterResource — 2027 Free Agent Tracker (pulled 2026-12-31) · MLB Stats API (2026 records) &amp; Forbes Franchise Valuations (2026)</p>
 <picture class="ol-team-banner">
 <source srcset="assets/team-min-2027.webp" type="image/webp">
 <img src="assets/team-min-2027.jpg" alt="Minnesota Twins 2027 outlook banner" width="1920" height="800" loading="lazy" decoding="async">
 </picture>
 <h3 id="min" class="ol-team has-banner">Minnesota Twins (MIN)</h3>
-<p class="ol-label">Front Office</p>
+<ul class="ol-top">
+<li><strong>2026 Record:</strong> 77-85 (3rd, AL Central) (Missed playoffs)</li>
+<li><strong>Draft Note:</strong> Minnesota blends high-floor college up-the-middle hitters with prep upside, and five of its 2022–2024 first- and second-round picks reached MLB by 2026: Brooks Lee, Connor Prielipp, Walker Jenkins, Luke Keaschall, and Kaelen Culpepper; 2026 brought No. 3 overall pick C Vahn Lackey (Georgia Tech).</li>
+</ul>
+<p class="ol-label">Front Office &amp; Ownership</p>
 <ul>
 <li><strong>Owner:</strong> Pohlad family (Tom Pohlad, principal owner / Executive Chair)</li>
 <li><strong>GM:</strong> Jeremy Zoll (GM / head of baseball ops)</li>
-<li><strong>Who makes the final baseball call:</strong> Jeremy Zoll, GM and head of baseball operations. The GM reports directly to ownership.</li>
-<li><strong>Ownership involvement:</strong> After President of Baseball Operations Derek Falvey and Tom Pohlad parted ways in January 2026, Zoll became sole head of baseball operations, reporting directly to Pohlad. Pohlad backed a roughly $190M pre-lockout spending push.</li>
+<li><strong>Final Baseball Call:</strong> Jeremy Zoll, GM and head of baseball operations. The GM reports directly to ownership.</li>
 <li><strong>Manager (2027):</strong> Derek Shelton (returning, Year 2)</li>
-<li><strong>Payroll stance:</strong> adding</li>
+<li><strong>Ownership &amp; Forbes Valuation:</strong> Purchased 1984 for $44M; 2026 Forbes valuation <strong>$1.71B</strong> (38.86x the purchase price over 42 years).</li>
 </ul>
-<p class="ol-label">Ownership &amp; Forbes Valuation</p>
+<p class="ol-label">2026–27 Offseason Free Agency</p>
+<div class="ol-fa ol-fa-sign"><p class="ol-sub">Signings</p><ul>
+<li>SP Sonny Gray (2-yr/$55M, 2027–28; 2028 $30M player opt, 2029 $27.5M mutual opt)</li>
+<li>C Ryan Jeffers (re-signed 1-yr/$23.15M Qualifying Offer)</li>
+<li>RP Kevin Ginkel (2-yr/$18M, 2027–28; $9.0M AAV)</li>
+<li>UTIL Edmundo Sosa (2-yr/$17.5M, 2027–28; 2028 $10M player opt)</li>
+<li>RP Steven Okert (1-yr/$5M + 2028 $7.5M club option)</li>
+</ul></div>
+<div class="ol-fa ol-fa-loss"><p class="ol-sub">Losses</p><ul>
+<li>RP Anthony Banda (ARI, MiLB)</li>
+</ul></div>
+<div class="ol-fa ol-fa-frozen"><p class="ol-sub">Unsigned / Frozen at Lockout</p><ul>
+<li>SP Bailey Ober</li>
+<li>OF Trevor Larnach</li>
+<li>OF Matt Wallner</li>
+<li>1B Josh Bell</li>
+<li>RP A.J. Minter</li>
+<li>RP Taylor Rogers</li>
+</ul></div>
+<p class="ol-label">2027 Player Payroll Breakdown <span class="ol-label-src">(FanGraphs RosterResource)</span></p>
 <ul>
-<li><strong>Bought:</strong> 1984 for $44M</li>
-<li><strong>Forbes valuation (2026):</strong> $1.71B</li>
-<li><strong>Return:</strong> 38.86x the purchase price over 42 years</li>
+<li><strong>2027 Projected Payroll:</strong> <strong>$165M Cash</strong> (#15 MLB) / <strong>$206M CBT</strong> (#13 MLB) — Expanding sharply (+$54M cash, +$72M CBT vs. 2026 final) (2026 final: $111M cash / $134M CBT).</li>
 </ul>
-<p class="ol-label">Team Snapshot</p>
+<p class="ol-sub">Top 2027 Salaries</p>
+<ul class="ol-sal">
+<li>C Ryan Jeffers — $23.15M ($23.15M AAV)</li>
+<li>SP Pablo López — $21.75M ($18.4M AAV)</li>
+<li>SP Sonny Gray — $20.0M ($27.5M AAV)</li>
+<li>OF Byron Buxton — $15.1M ($14.3M AAV)</li>
+<li>RP Jeff Hoffman — $12.7M ($12.7M AAV)</li>
+</ul>
 <ul>
-<li><strong>2025:</strong> 70-92 (4th, AL Central) — Missed playoffs</li>
-<li><strong>2026:</strong> 77-85 (3rd, AL Central) — Missed playoffs</li>
-<li><strong>Payroll (cash / CBT):</strong> 2025 $136.6M / $153.9M · 2026 $111.3M / $134.2M · 2027 est. $164.9M / $206.4M — <strong>adding</strong></li>
-<li><strong>Key FA signings:</strong> 2025-26: C Victor Caratini (2-yr/$14M); 2025-26: 1B Josh Bell (1-yr + mutual opt); 2025-26: RP Taylor Rogers (1-yr); 2025-26: RP Liam Hendriks (MiLB); 2025-26: RP Andrew Chafin (MiLB); 2026-27 pre-lockout: SP Sonny Gray (2-yr/$55M w/ opt-out); 2026-27 pre-lockout: C Ryan Jeffers (re-signed 1-yr/$23.15M QO); 2026-27 pre-lockout: RP Kevin Ginkel (2-yr/$18M); 2026-27 pre-lockout: UTIL Edmundo Sosa (2-yr/$17.5M); 2026-27 pre-lockout: RP Steven Okert (1-yr + club opt); Extension: Taj Bradley (5-yr/$72M)</li>
-<li><strong>Key FA losses:</strong> 2025-26: C Christian Vázquez (HOU); 2026-27 pre-lockout: RP Anthony Banda (ARI)</li>
-<li><strong>Unsigned / frozen at lockout:</strong> 1B Josh Bell; OF Trevor Larnach; RP A.J. Minter; SP Bailey Ober; RP Taylor Rogers; OF Matt Wallner</li>
-<li><strong>Draft (2022–2026):</strong> Minnesota blends high-floor college up-the-middle hitters with prep upside, and five of its 2022–2024 first- and second-round picks reached MLB by 2026: Brooks Lee, Connor Prielipp, Walker Jenkins, Luke Keaschall, and Kaelen Culpepper; 2026 brought No. 3 overall pick C Vahn Lackey (Georgia Tech).</li>
+<li><strong>Payroll Structure:</strong> 76.5% guaranteed / 13.9% arbitration / 9.7% pre-arbitration; only $54M committed for 2028 ($16M for 2029) before player options.</li>
+</ul>
+<p class="ol-label">Extensions (2026 In-Season &amp; 2026–27 Offseason)</p>
+<ul>
+<li><strong>Taj Bradley (SP):</strong> 5-yr/$72M ($14.4M AAV; $2.4M in 2027, $7.4M in 2028, $11.4M in 2029) (2027–31; signed December 2026 (2026–27 offseason, just before lockout)) — Secures a young rotation cornerstone through 2031 at team-friendly early salaries.</li>
+</ul>
+<p class="ol-label">Key 2027 Expiring Contracts &amp; Opt-Outs</p>
+<ul>
+<li><strong>Ryan Jeffers (C, $23.15M — Free Agent):</strong> Accepted the $23.15M Qualifying Offer and reaches unrestricted free agency after 2027.</li>
+<li><strong>Pablo López (SP, $21.75M — Free Agent):</strong> Final season of his 4-yr/$73.5M extension; headlines a massive potential rotation exodus next winter.</li>
+<li><strong>Sonny Gray (SP, $20.0M — $30M Player Option (2029 $27.5M Mutual Opt)):</strong> Can opt out after 2027 or lock in $30M for 2028.</li>
+<li><strong>Jeff Hoffman (RP, $12.7M — Free Agent):</strong> Final year of his 3-yr/$33M deal anchoring the late innings.</li>
+<li><strong>Joe Ryan (SP, $9.6M (est. Arb 3) — Free Agent):</strong> Final arbitration year before free agency — alongside Dean Kremer ($6.5M est. Arb 3), Victor Caratini ($6.5M, $12M mutual opt), and Edmundo Sosa ($7.5M, $10M player opt).</li>
 </ul>
 <p class="ol-label">GM Outlook</p>
-<p>Minnesota is owned by the Pohlad family, which bought the Twins in 1984 for $44M; founder Carl Pohlad died in 2009, and Tom Pohlad is now principal owner and Executive Chair. Forbes valued the franchise at $1.71B in 2026, and the family pulled the club off the market and added three minority investors in December 2025. The club went 70-92 in 2025 and 77-85 in 2026, and 2027 cash payroll is projected to jump $53.6M (+48%) to $164.9M. The chain of command runs from Tom Pohlad directly to Jeremy Zoll, GM and sole head of baseball operations since Derek Falvey's January 2026 departure, so the GM reports directly to ownership, and then to manager Derek Shelton.</p>
-<p>Minnesota's drafts have produced well, with Brooks Lee, Walker Jenkins, Luke Keaschall, and others reaching MLB by 2026, and catcher Vahn Lackey taken third overall in 2026. Before the lockout, Zoll signed Sonny Gray (2-yr/$55M) and others and extended Taj Bradley (5-yr/$72M). Even as Pohlad and Zoll pushed 2027 cash payroll up $53.6M (+48%) to $164.9M, the club non-tendered outfielders Trevor Larnach and Matt Wallner on November 20, 2026. Larnach was projected for a $6.3M arbitration salary and had arthroscopic left wrist surgery in November; Wallner posted a .551 OPS in 34 MLB games in 2026 after a May option to Triple-A. Removing both from the 40-man roster opened outfield opportunities for younger players such as Jenkins, Emmanuel Rodriguez, and Alan Roden. Larnach, Wallner, and four others were unsigned at the lockout.</p>
-<p>Minnesota enters 2027 with new ownership money behind a stated goal of fielding a roster with a legitimate chance to win the division. The defining front-office question once the lockout lifts is whether Zoll keeps spending to finish the roster, with Byron Buxton staying put after Zoll worked to shut down trade rumors. Whether the young left-handed hitters now in line for outfield time produce is part of that question.</p>
+<p>Minnesota posted the American League's largest year-over-year payroll jump before the lockout, surging $54M from $111M to an estimated $165M in 2027 cash payroll (15th in MLB; $206M CBT, 13th). GM Jeremy Zoll reunited with Sonny Gray on a 2-yr/$55M deal, retained catcher Ryan Jeffers via the $23.15M Qualifying Offer, and added Kevin Ginkel (2-yr/$18M), Edmundo Sosa (2-yr/$17.5M), and Steven Okert (1-yr/$5M) while losing only minor-league signee Anthony Banda.</p>
+<p>Just before the December 2 freeze, Minnesota also locked up starter Taj Bradley on a 5-yr/$72M extension (2027–31) that costs only $2.4M in 2027 and $7.4M in 2028. That deal provides essential long-term rotation stability alongside Byron Buxton ($15.1M through 2028), especially with only $54M in base guaranteed commitments on the 2028 books.</p>
+<p>The 2027 season is an all-in window before a huge wave of free agency hits Target Field: Ryan Jeffers ($23.15M), Pablo López ($21.75M), Jeff Hoffman ($12.7M), Joe Ryan ($9.6M est. Arb 3), and Dean Kremer ($6.5M est. Arb 3) all expire after 2027, while Sonny Gray ($30M) and Edmundo Sosa ($10M) hold 2028 player options. Post-lockout, Zoll still has outfield and corner-bat holes to address with Trevor Larnach, Matt Wallner, Bailey Ober, and Josh Bell unsigned.</p>
+<p class="ol-sources"><span>Sources:</span> FanGraphs RosterResource — 2027 Minnesota Twins Payroll &amp; Payroll Breakdown (pulled 2026-12-31) · FanGraphs RosterResource — 2027 Free Agent Tracker (pulled 2026-12-31) · MLB Trade Rumors — Taj Bradley 5-yr/$72M extension (Dec 2026) · MLB Stats API (2026 records) &amp; Forbes Franchise Valuations (2026)</p>
 <h2 id="al-west" class="ol-div">AL West</h2>
 <picture class="ol-team-banner">
 <source srcset="assets/team-ath-2027.webp" type="image/webp">
 <img src="assets/team-ath-2027.jpg" alt="Athletics 2027 outlook banner" width="1920" height="800" loading="lazy" decoding="async">
 </picture>
 <h3 id="ath" class="ol-team has-banner">Athletics (ATH)</h3>
-<p class="ol-label">Front Office</p>
+<ul class="ol-top">
+<li><strong>2026 Record:</strong> 64-98 (4th, AL West) (Missed playoffs)</li>
+<li><strong>Draft Note:</strong> The Athletics favor polished college position players who reach MLB quickly: SS Jacob Wilson (2023, MLB 2024) and 1B Nick Kurtz (2024, MLB 2025) became core pieces, C Daniel Susac and 3B Tommy White debuted in 2026, and 2025–26 brought LHP Jamie Arnold and OF Drew Burress.</li>
+</ul>
+<p class="ol-label">Front Office &amp; Ownership</p>
 <ul>
 <li><strong>Owner:</strong> John J. Fisher (Oakland Athletics LP)</li>
 <li><strong>President of Baseball Operations:</strong> Taylor Smith</li>
 <li><strong>GM:</strong> Cam Castro</li>
-<li><strong>Who makes the final baseball call:</strong> Taylor Smith, President of Baseball Operations. Castro is the GM under him.</li>
-<li><strong>Ownership involvement:</strong> Fisher parted ways with longtime GM David Forst in August 2026 and hired Smith and Castro in October-November 2026. Both report to ownership under Fisher's low-payroll mandate through the Las Vegas transition.</li>
+<li><strong>Final Baseball Call:</strong> Taylor Smith, President of Baseball Operations. Castro is the GM under him.</li>
 <li><strong>Manager (2027):</strong> Mark Kotsay (returning; under contract through 2028)</li>
-<li><strong>Payroll stance:</strong> holding steady</li>
+<li><strong>Ownership &amp; Forbes Valuation:</strong> Purchased 2005 for $180M; 2026 Forbes valuation <strong>$2.0B</strong> (11.11x the purchase price over 21 years).</li>
 </ul>
-<p class="ol-label">Ownership &amp; Forbes Valuation</p>
+<p class="ol-label">2026–27 Offseason Free Agency</p>
+<div class="ol-fa ol-fa-sign"><p class="ol-sub">Signings</p><ul>
+<li>INF Isiah Kiner-Falefa (1-yr/$6M + 2028 $9M club option)</li>
+</ul></div>
+<div class="ol-fa ol-fa-loss"><p class="ol-sub">Losses</p><ul>
+<li>SP Jeffrey Springs (TBR, 1-yr/$4M)</li>
+</ul></div>
+<div class="ol-fa ol-fa-frozen"><p class="ol-sub">Unsigned / Frozen at Lockout</p><ul>
+<li>C Jonah Heim</li>
+<li>2B Jeff McNeil</li>
+<li>RP Mark Leiter Jr.</li>
+</ul></div>
+<p class="ol-label">2027 Player Payroll Breakdown <span class="ol-label-src">(FanGraphs RosterResource)</span></p>
 <ul>
-<li><strong>Bought:</strong> 2005 for $180M</li>
-<li><strong>Forbes valuation (2026):</strong> $2.0B</li>
-<li><strong>Return:</strong> 11.11x the purchase price over 21 years</li>
+<li><strong>2027 Projected Payroll:</strong> <strong>$91M Cash</strong> (#27 MLB) / <strong>$127M CBT</strong> (#27 MLB) — Trimming slightly (-$4M cash, -$20M CBT vs. 2026 final) (2026 final: $95M cash / $147M CBT).</li>
 </ul>
-<p class="ol-label">Team Snapshot</p>
+<p class="ol-sub">Top 2027 Salaries</p>
+<ul class="ol-sal">
+<li>SP Luis Severino — $22.0M ($22.3M AAV)</li>
+<li>OF/DH Brent Rooker — $14.0M ($12.0M AAV)</li>
+<li>C Shea Langeliers — $8.7M (est. Arb 2)</li>
+<li>1B/OF Tyler Soderstrom — $6.4M ($12.3M AAV)</li>
+<li>OF Lawrence Butler — $5.4M ($9.4M AAV)</li>
+</ul>
 <ul>
-<li><strong>2025:</strong> 76-86 (4th, AL West) — Missed playoffs</li>
-<li><strong>2026:</strong> 64-98 (4th, AL West) — Missed playoffs</li>
-<li><strong>Payroll (cash / CBT):</strong> 2025 $79.4M / $118.2M · 2026 $95.4M / $146.7M · 2027 est. $90.5M / $127.1M — <strong>holding steady</strong></li>
-<li><strong>Key FA signings:</strong> 2025-26: SP Aaron Civale (1-yr); 2025-26: RP Mark Leiter Jr. (1-yr); 2025-26: RP Scott Barlow (1-yr); 2026-27 pre-lockout: INF Isiah Kiner-Falefa (1-yr/$6M)</li>
-<li><strong>Key FA losses:</strong> 2025-26: SP/RP Sean Newcomb (CHW); 2025-26: OF JJ Bleday (CIN); 2026-27 pre-lockout: SP Jeffrey Springs (TBR)</li>
-<li><strong>Unsigned / frozen at lockout:</strong> 2025-26: RP José Leclerc; 2025-26: RP Scott McGough; 2026-27: C Jonah Heim; 2026-27: RP Mark Leiter Jr.; 2026-27: 2B Jeff McNeil</li>
-<li><strong>Draft (2022–2026):</strong> The Athletics favor polished college position players who reach MLB quickly: SS Jacob Wilson (2023, MLB 2024) and 1B Nick Kurtz (2024, MLB 2025) became core pieces, C Daniel Susac and 3B Tommy White debuted in 2026, and 2025–26 brought LHP Jamie Arnold and OF Drew Burress.</li>
+<li><strong>Payroll Structure:</strong> 61.6% guaranteed / 17.0% arbitration / 21.4% pre-arbitration; $40M committed for 2028 ($51M for 2029) as the club's young core extensions ramp up.</li>
+</ul>
+<p class="ol-label">Extensions (2026 In-Season &amp; 2026–27 Offseason)</p>
+<ul>
+<li><strong>Tyler Soderstrom (1B/OF):</strong> 7-yr/$86M ($12.3M AAV; $6.4M in 2027) + 2033 club option (2026–32 (2033 opt); signed January 2026 (pre-2026 season; none in-season 2026 or 2026–27 offseason)) — Locks in a middle-of-the-order left-handed bat through the move to Las Vegas.</li>
+<li><strong>Jacob Wilson (SS):</strong> 7-yr/$70M ($10.0M AAV; $2.9M in 2027) + 2033 club option (2026–32 (2033 opt); signed January 2026 (pre-2026 season; none in-season 2026 or 2026–27 offseason)) — Secures the Athletics' contact-hitting shortstop on an escalating long-term deal.</li>
+</ul>
+<p class="ol-label">Key 2027 Expiring Contracts &amp; Opt-Outs</p>
+<ul>
+<li><strong>Luis Severino (SP, $22.0M — Free Agent):</strong> Exercised his 2027 player option to finish his 3-yr/$67M contract; accounts for nearly a quarter of the entire payroll and comes off the books after 2027.</li>
+<li><strong>Isiah Kiner-Falefa (INF, $4.5M — $9M Club Option):</strong> Utility bridge signing with a $9M club option for 2028.</li>
 </ul>
 <p class="ol-label">GM Outlook</p>
-<p>The Athletics are controlled by John J. Fisher, who bought the club in 2005 for $180M. Forbes valued the franchise at $2.0B in 2026. Harbinger Sports Partners took a minority stake in July 2026 to help fund the $2B Las Vegas ballpark. The club slipped from 76-86 in 2025 to 64-98 in 2026, and 2027 cash payroll is projected to dip $4.9M to $90.5M, still the lowest in the AL. The chain of command runs from Fisher to President of Baseball Operations Taylor Smith and GM Cam Castro, both hired in October-November 2026 after longtime GM David Forst departed, and then to manager Mark Kotsay, under contract through 2028.</p>
-<p>The Athletics favor polished college position players who reach the majors quickly: Jacob Wilson (2023) debuted in 2024, Nick Kurtz (2024) debuted in 2025, and Daniel Susac and Tommy White debuted in 2026. Free agency has stayed modest, with one-year deals for Aaron Civale, Mark Leiter Jr., and Scott Barlow before 2026, and Isiah Kiner-Falefa (1-yr/$6M) before the lockout. Jeffrey Springs left for Tampa Bay. Jonah Heim, Leiter Jr., and Jeff McNeil were unsigned at the lockout.</p>
-<p>The Athletics enter 2027 in the final stretch of their Sacramento stay before Las Vegas in 2028, where Fisher has signaled higher spending. The defining front-office question for Smith and Castro once the lockout lifts is how quickly they can improve a pitching staff that is the club's clear need while bridging to the new ballpark.</p>
+<p>The Athletics stayed quiet ahead of the lockout, signing utility infielder Isiah Kiner-Falefa to a 1-yr/$6M deal (with a $9M 2028 club option) while watching lefty Jeffrey Springs sign with Tampa Bay (1-yr/$4M). Projected 2027 cash payroll sits at $91M (27th in MLB; $127M CBT, 27th), down $4M from 2026's final mark as the franchise continues bridging toward its Las Vegas ballpark.</p>
+<p>Rather than chasing short-term free agents, GM David Forst's defining work was locking up his young position-player core in January 2026 with seven-year extensions for Tyler Soderstrom (7-yr/$86M) and Jacob Wilson (7-yr/$70M) alongside existing long-term deals for Brent Rooker and Lawrence Butler. With 21.4% of payroll still in pre-arbitration and $40M committed for 2028, the offense is cost-controlled for years.</p>
+<p>Only one large veteran obligation expires after 2027: starter Luis Severino ($22.0M after exercising his player option), whose departure will clear nearly a quarter of current cash payroll. When the lockout lifts, Forst's clearest needs are starting pitching depth and catching/bullpen reinforcement with Jonah Heim, Jeff McNeil, and Mark Leiter Jr. unsigned.</p>
+<p class="ol-sources"><span>Sources:</span> FanGraphs RosterResource — 2027 Athletics Payroll &amp; Payroll Breakdown (pulled 2026-12-31) · FanGraphs RosterResource — 2027 Free Agent Tracker (pulled 2026-12-31) · MLB Trade Rumors — Tyler Soderstrom &amp; Jacob Wilson extensions (Jan 2026) · MLB Stats API (2026 records) &amp; Forbes Franchise Valuations (2026)</p>
 <picture class="ol-team-banner">
 <source srcset="assets/team-hou-2027.webp" type="image/webp">
 <img src="assets/team-hou-2027.jpg" alt="Houston Astros 2027 outlook banner" width="1920" height="800" loading="lazy" decoding="async">
 </picture>
 <h3 id="hou" class="ol-team has-banner">Houston Astros (HOU)</h3>
-<p class="ol-label">Front Office</p>
+<ul class="ol-top">
+<li><strong>2026 Record:</strong> 81-81 (1st, AL West) (Lost ALWC 2-0 to CHW)</li>
+<li><strong>Draft Note:</strong> Houston's pipeline was compressed after it lost 2021 draft picks as sign-stealing punishment, but mid-round products Jeremy Peña and Hunter Brown earned development credit, and college picks Drew Gilbert, Jacob Melton (both 2022), and Brice Matthews (2023) all debuted in 2025.</li>
+</ul>
+<p class="ol-label">Front Office &amp; Ownership</p>
 <ul>
 <li><strong>Owner:</strong> Jim Crane (Crane Capital Group)</li>
 <li><strong>GM:</strong> Randy Flores (GM)</li>
-<li><strong>Who makes the final baseball call:</strong> Randy Flores, GM. The GM reports directly to owner Jim Crane.</li>
-<li><strong>Ownership involvement:</strong> Crane parted ways with GM Dana Brown in August 2026, oversaw baseball operations himself for a time, and hired Flores as GM on October 30, 2026. Flores reports directly to Crane.</li>
+<li><strong>Final Baseball Call:</strong> Randy Flores, GM. The GM reports directly to owner Jim Crane.</li>
 <li><strong>Manager (2027):</strong> Brad Ausmus (hired Nov 11, 2026)</li>
-<li><strong>Payroll stance:</strong> cutting</li>
+<li><strong>Ownership &amp; Forbes Valuation:</strong> Purchased 2011 for $615M net ($680M less $65M MLB AL-move rebate; Forbes/SBJ cite $610M); 2026 Forbes valuation <strong>$3.2B</strong> (5.20x the purchase price over 15 years).</li>
 </ul>
-<p class="ol-label">Ownership &amp; Forbes Valuation</p>
+<p class="ol-label">2026–27 Offseason Free Agency</p>
+<div class="ol-fa ol-fa-sign"><p class="ol-sub">Signings</p><ul>
+<li class="ol-none">None (pre-lockout)</li>
+</ul></div>
+<div class="ol-fa ol-fa-loss"><p class="ol-sub">Losses</p><ul>
+<li>RP Bryan Abreu (SDP, 3-yr/$37.5M)</li>
+<li>OF Daulton Varsho (PHI, 1-yr/$12M)</li>
+<li>RP Steven Okert (MIN, 1-yr/$5M)</li>
+<li>RP Ryan Weiss (SDP, 1-yr)</li>
+<li>RP Enyel De Los Santos (CIN)</li>
+<li>1B LaMonte Wade Jr. (ARI)</li>
+<li>OF Taylor Trammell (ATL)</li>
+</ul></div>
+<div class="ol-fa ol-fa-frozen"><p class="ol-sub">Unsigned / Frozen at Lockout</p><ul>
+<li>C Christian Vázquez</li>
+</ul></div>
+<p class="ol-label">2027 Player Payroll Breakdown <span class="ol-label-src">(FanGraphs RosterResource)</span></p>
 <ul>
-<li><strong>Bought:</strong> 2011 for $615M net ($680M less $65M MLB AL-move rebate; Forbes/SBJ cite $610M)</li>
-<li><strong>Forbes valuation (2026):</strong> $3.2B</li>
-<li><strong>Return:</strong> 5.20x the purchase price over 15 years</li>
+<li><strong>2027 Projected Payroll:</strong> <strong>$224M Cash</strong> (#8 MLB) / <strong>$221M CBT</strong> (#11 MLB) — Trimming (-$16M cash, -$15M CBT vs. 2026 final) (2026 final: $240M cash / $236M CBT).</li>
 </ul>
-<p class="ol-label">Team Snapshot</p>
+<p class="ol-sub">Top 2027 Salaries</p>
+<ul class="ol-sal">
+<li>2B Jose Altuve — $33.0M ($25.0M AAV)</li>
+<li>3B/SS Carlos Correa — $31.8M ($31.2M AAV)</li>
+<li>DH/OF Yordan Alvarez — $26.8M ($19.2M AAV)</li>
+<li>SP Cristian Javier — $21.4M ($12.8M AAV)</li>
+<li>1B Christian Walker — $20.0M ($20.0M AAV)</li>
+</ul>
 <ul>
-<li><strong>2025:</strong> 87-75 (2nd, AL West) — Missed playoffs</li>
-<li><strong>2026:</strong> 81-81 (1st, AL West) — Lost ALWC 2-0 to CHW</li>
-<li><strong>Payroll (cash / CBT):</strong> 2025 $224.2M / $238.3M · 2026 $239.9M / $235.9M · 2027 est. $224.2M / $221.4M — <strong>cutting</strong></li>
-<li><strong>Key FA signings:</strong> 2025-26: SP Tatsuya Imai (3-yr/$54M guaranteed, up to $63M); 2025-26: SP Ryan Weiss (1-yr); 2025-26: C Christian Vázquez (MiLB); 2026-27 pre-lockout: None listed pre-lockout</li>
-<li><strong>Key FA losses:</strong> 2025-26: SP Framber Valdez (DET, 3-yr/$115M); 2025-26: 3B Ramón Urías (STL); 2025-26: C Victor Caratini (MIN, 2-yr/$14M); 2025-26: RP Craig Kimbrel (NYM); 2025-26: 2B Brendan Rodgers (BOS); 2026-27 pre-lockout: RP Bryan Abreu (SDP, 3-yr/$37.5M); 2026-27 pre-lockout: OF Daulton Varsho (PHI, 1-yr/$12M); 2026-27 pre-lockout: RP Ryan Weiss (SDP, 1-yr); 2026-27 pre-lockout: RP Enyel De Los Santos (CIN); 2026-27 pre-lockout: RP Steven Okert (MIN, 1-yr + opt); 2026-27 pre-lockout: 1B LaMonte Wade Jr. (ARI); 2026-27 pre-lockout: OF Taylor Trammell (ATL)</li>
-<li><strong>Unsigned / frozen at lockout:</strong> C Christian Vázquez</li>
-<li><strong>Draft (2022–2026):</strong> Houston's pipeline was compressed after it lost 2021 draft picks as sign-stealing punishment, but mid-round products Jeremy Peña and Hunter Brown earned development credit, and college picks Drew Gilbert, Jacob Melton (both 2022), and Brice Matthews (2023) all debuted in 2025.</li>
+<li><strong>Payroll Structure:</strong> 78.0% guaranteed / 15.8% arbitration / 6.1% pre-arbitration; commitments drop sharply to $79M in 2028 and $13M in 2029, creating a major post-2027 inflection point.</li>
+</ul>
+<p class="ol-label">Extensions (2026 In-Season &amp; 2026–27 Offseason)</p>
+<ul>
+<li><strong>None.</strong> None in 2026 in-season or 2026–27 offseason.</li>
+</ul>
+<p class="ol-label">Key 2027 Expiring Contracts &amp; Opt-Outs</p>
+<ul>
+<li><strong>Cristian Javier (SP, $21.4M — Free Agent):</strong> Final year of his 5-yr/$64M extension at its peak cash salary; hits free agency after 2027.</li>
+<li><strong>Christian Walker (1B, $20.0M — Free Agent):</strong> Concludes his 3-yr/$60M contract, opening first base for 2028.</li>
+<li><strong>Tatsuya Imai (SP, $18.0M — $18M Player Option):</strong> Exercised his 2027 player option and holds another $18M player option for 2028.</li>
+<li><strong>Isaac Paredes (3B/INF, $13.35M — Free Agent):</strong> Houston exercised his 2027 club option to finish his 2-yr/$22.7M deal; enters his walk year.</li>
+<li><strong>Jeremy Peña (SS, $13.1M (est. Arb 3) — Free Agent):</strong> Final arbitration year before free agency — Houston's most consequential extension or free-agent retention call.</li>
 </ul>
 <p class="ol-label">GM Outlook</p>
-<p>Houston is owned by Jim Crane, who bought the Astros in 2011 for $615M net ($680M less a $65M rebate for moving to the AL). Forbes valued the franchise at $3.2B in 2026. Houston missed the playoffs at 87-75 in 2025, then won the AL West at 81-81 in 2026 before being swept in the Wild Card Series, and 2027 cash payroll is projected to fall $15.7M to $224.2M. The chain of command runs from Crane directly to GM Randy Flores, whom Crane personally hired on October 30, 2026, with no separate President of Baseball Operations, so the GM reports directly to ownership, and then to manager Brad Ausmus, hired November 11.</p>
-<p>Houston's pipeline was compressed after it lost 2021 draft picks as sign-stealing punishment, though mid-round products Jeremy Peña and Hunter Brown and quick college debuts from Drew Gilbert, Jacob Melton, and Brice Matthews offered credit. Before 2026 the club signed Tatsuya Imai (3-yr/$54M guaranteed) and lost Framber Valdez to Detroit (3-yr/$115M). Houston signed no major-league free agents before the lockout and lost Bryan Abreu (3-yr/$37.5M), Daulton Varsho, Ryan Weiss, Enyel De Los Santos, Steven Okert, LaMonte Wade Jr., and Taylor Trammell. Christian Vázquez was unsigned at the lockout.</p>
-<p>Houston enters 2027 with a new GM and manager, and Crane insists it is not a full teardown. Flores said there was no mandate behind the quiet winter. The defining front-office question once the lockout lifts is how Flores handles a thinning roster and the long-term decisions on the veteran core while staying under the luxury tax.</p>
+<p>Houston stood pat on free-agent signings before the lockout while watching seven contributors depart elsewhere — most notably setup stalwart Bryan Abreu (SDP, 3-yr/$37.5M), outfielder Daulton Varsho (PHI, 1-yr/$12M), and lefty Steven Okert (MIN, 1-yr/$5M). That exodus trimmed projected 2027 cash payroll by $16M to $224M (8th in MLB; $221M CBT, 11th), keeping Jim Crane comfortably below recent luxury-tax thresholds.</p>
+<p>GM Dana Brown finalized no extensions during 2026 despite ongoing chatter around shortstop Jeremy Peña and starter Hunter Brown ($6.8M est. arb). Instead, 78.0% of payroll remains concentrated in guaranteed veteran deals led by Jose Altuve ($33.0M in 2027 before dropping to $13.0M in 2028), Carlos Correa ($31.8M), Yordan Alvarez ($26.8M), and Josh Hader ($19.0M).</p>
+<p>A massive wave of expiring money arrives after 2027: Cristian Javier ($21.4M), Christian Walker ($20.0M), Isaac Paredes ($13.35M), Jeremy Peña ($13.1M est. Arb 3), and Peter Lambert ($4.6M est. Arb 3) all hit free agency, while starter Tatsuya Imai ($18.0M) holds a 2028 player option. Once the lockout lifts, Houston urgently needs bullpen arms to replace Abreu and Okert plus outfield depth after losing Varsho.</p>
+<p class="ol-sources"><span>Sources:</span> FanGraphs RosterResource — 2027 Houston Astros Payroll &amp; Payroll Breakdown (pulled 2026-12-31) · FanGraphs RosterResource — 2027 Free Agent Tracker (pulled 2026-12-31) · MLB Stats API (2026 records) &amp; Forbes Franchise Valuations (2026)</p>
 <picture class="ol-team-banner">
 <source srcset="assets/team-laa-2027.webp" type="image/webp">
 <img src="assets/team-laa-2027.jpg" alt="Los Angeles Angels 2027 outlook banner" width="1920" height="800" loading="lazy" decoding="async">
 </picture>
 <h3 id="laa" class="ol-team has-banner">Los Angeles Angels (LAA)</h3>
-<p class="ol-label">Front Office</p>
+<ul class="ol-top">
+<li><strong>2026 Record:</strong> 62-100 (5th, AL West) (Missed playoffs)</li>
+<li><strong>Draft Note:</strong> The Angels rushed college first-rounders Zach Neto (2022), Nolan Schanuel (2023), and Christian Moore (2024) to MLB within about a year of being drafted, then took RHP Tyler Bremner second overall in 2025 and prep OF Jared Grindlinger in 2026.</li>
+</ul>
+<p class="ol-label">Front Office &amp; Ownership</p>
 <ul>
 <li><strong>Owner:</strong> Arte Moreno (outgoing), with Stan Kroenke / Kroenke Sports &amp; Entertainment pending MLB approval</li>
 <li><strong>President of Baseball Operations:</strong> Vacant, pending the Kroenke sale</li>
 <li><strong>GM:</strong> Vacant, pending the Kroenke sale</li>
-<li><strong>Who makes the final baseball call:</strong> Vacant. Both baseball-operations seats are open pending the Kroenke sale.</li>
-<li><strong>Ownership involvement:</strong> The ownership transition froze baseball operations. Minasian was fired in June 2026, and interim GM Mozeliak left December 11, 2026. The baseball-operations and manager jobs stay vacant until Kroenke's group closes and installs its own leadership.</li>
+<li><strong>Final Baseball Call:</strong> Vacant. Both baseball-operations seats are open pending the Kroenke sale.</li>
 <li><strong>Manager (2027):</strong> Vacant, pending the Kroenke sale</li>
-<li><strong>Payroll stance:</strong> cutting</li>
+<li><strong>Ownership &amp; Forbes Valuation:</strong> Purchased 2003 for $183.5M (often rounded to $184M); 2026 Forbes valuation <strong>$2.8B</strong> (15.26x the purchase price over 23 years).</li>
 </ul>
-<p class="ol-label">Ownership &amp; Forbes Valuation</p>
+<p class="ol-label">2026–27 Offseason Free Agency</p>
+<div class="ol-fa ol-fa-sign"><p class="ol-sub">Signings</p><ul>
+<li class="ol-none">None (pre-lockout; front office on hold pending Arte Moreno's agreed sale to Stan Kroenke)</li>
+</ul></div>
+<div class="ol-fa ol-fa-loss"><p class="ol-sub">Losses</p><ul>
+<li>3B Yoán Moncada (CHC)</li>
+<li>RP Robert Stephenson (LAD)</li>
+</ul></div>
+<div class="ol-fa ol-fa-frozen"><p class="ol-sub">Unsigned / Frozen at Lockout</p><ul>
+<li>C Travis d'Arnaud</li>
+<li>2B Adam Frazier</li>
+</ul></div>
+<p class="ol-label">2027 Player Payroll Breakdown <span class="ol-label-src">(FanGraphs RosterResource)</span></p>
 <ul>
-<li><strong>Bought:</strong> 2003 for $183.5M (often rounded to $184M)</li>
-<li><strong>Forbes valuation (2026):</strong> $2.8B</li>
-<li><strong>Return:</strong> 15.26x the purchase price over 23 years</li>
-<li><strong>Pending sale:</strong> Stan Kroenke agreed in September 2026 to buy majority control for a reported $4.0B-$4.5B (MLB approval expected early January 2027).</li>
+<li><strong>2027 Projected Payroll:</strong> <strong>$110M Cash</strong> (#24 MLB) / <strong>$131M CBT</strong> (#25 MLB) — Slashing sharply (-$73M cash, -$67M CBT vs. 2026 final) (2026 final: $183M cash / $198M CBT).</li>
 </ul>
-<p class="ol-label">Team Snapshot</p>
+<p class="ol-sub">Top 2027 Salaries</p>
+<ul class="ol-sal">
+<li>OF/DH Mike Trout — $37.1M ($35.5M AAV)</li>
+<li>SP Yusei Kikuchi — $21.0M ($21.0M AAV)</li>
+<li>SS Zach Neto — $9.8M (est. Arb 2)</li>
+<li>SP Reid Detmers — $7.5M (est. Arb 2)</li>
+</ul>
 <ul>
-<li><strong>2025:</strong> 72-90 (5th, AL West) — Missed playoffs</li>
-<li><strong>2026:</strong> 62-100 (5th, AL West) — Missed playoffs</li>
-<li><strong>Payroll (cash / CBT):</strong> 2025 $206.1M / $223.3M · 2026 $183.4M / $198.1M · 2027 est. $109.5M / $130.6M — <strong>cutting</strong></li>
-<li><strong>Key FA signings:</strong> 2025-26: RP Kirby Yates (1-yr); 2025-26: SP Alek Manoah (1-yr/$1.95M); 2025-26: 3B Yoán Moncada (re-signed 1-yr); 2025-26: RP Drew Pomeranz (1-yr); 2025-26: RP Jordan Romano (1-yr); 2025-26: RP Brent Suter (1-yr); 2026-27 pre-lockout: None listed pre-lockout (front office on hold pending Kroenke sale approval)</li>
-<li><strong>Key FA losses:</strong> 2025-26: RP Kenley Jansen (DET); 2025-26: SP Kyle Hendricks (retired); 2025-26: INF Luis Rengifo (MIL); 2025-26: RP Luis García (NYM); 2025-26: RP Andrew Chafin (MIN); 2026-27 pre-lockout: 3B Yoán Moncada (CHC); 2026-27 pre-lockout: RP Robert Stephenson (LAD)</li>
-<li><strong>Unsigned / frozen at lockout:</strong> C Travis d'Arnaud; 2B Adam Frazier</li>
-<li><strong>Draft (2022–2026):</strong> The Angels rushed college first-rounders Zach Neto (2022), Nolan Schanuel (2023), and Christian Moore (2024) to MLB within about a year of being drafted, then took RHP Tyler Bremner second overall in 2025 and prep OF Jared Grindlinger in 2026.</li>
+<li><strong>Payroll Structure:</strong> 53.1% guaranteed / 31.6% arbitration / 15.3% pre-arbitration; just $37M committed for 2028–30 (Mike Trout alone), giving incoming ownership an almost completely clean ledger.</li>
+</ul>
+<p class="ol-label">Extensions (2026 In-Season &amp; 2026–27 Offseason)</p>
+<ul>
+<li><strong>None.</strong> None in 2026 in-season or 2026–27 offseason.</li>
+</ul>
+<p class="ol-label">Key 2027 Expiring Contracts &amp; Opt-Outs</p>
+<ul>
+<li><strong>Yusei Kikuchi (SP, $21.0M — Free Agent):</strong> Final year of his 3-yr/$63M contract — the lone expiring guaranteed salary on the roster and an obvious midseason trade candidate if the Angels struggle.</li>
 </ul>
 <p class="ol-label">GM Outlook</p>
-<p>The Angels are in the middle of an ownership change: Arte Moreno, who bought the club in 2003 for $183.5M, agreed in September 2026 to sell majority control to Stan Kroenke for a reported $4.0B-$4.5B, pending MLB approval expected in early January 2027. Forbes valued the franchise at $2.8B in 2026. The club fell from 72-90 in 2025 to 62-100 in 2026, and 2027 cash payroll is projected to plunge $73.8M to $109.5M. Both baseball-operations seats, President of Baseball Operations and GM, and the manager's job are vacant until Kroenke's group closes and installs its own leadership.</p>
-<p>The Angels rushed college first-rounders Zach Neto, Nolan Schanuel, and Christian Moore to the majors quickly, though their broader pipeline has been thin. Before 2026 they signed mostly one-year deals, including Kirby Yates, Alek Manoah, and a returning Yoán Moncada. They signed no free agents before the lockout while on hold for the sale, and lost Moncada to the Cubs and Robert Stephenson to the Dodgers. Travis d'Arnaud and Adam Frazier were unsigned at the lockout.</p>
-<p>The Angels enter 2027 in a holding pattern, with only Mike Trout and Yusei Kikuchi on guaranteed deals and a clean payroll slate. The defining front-office question is who Kroenke hires to lead baseball operations and manage, and whether the new regime rebuilds or spends once the sale closes and the lockout lifts. Until then, the Kroenke sale price, well above Forbes's $2.8B estimate, shows how much buyers will pay for a franchise even after a 100-loss season.</p>
+<p>Los Angeles was effectively frozen before the lockout even began, making zero free-agent signings as Arte Moreno's agreed sale of the franchise to Rams owner Stan Kroenke awaited MLB approval. With Yoán Moncada (CHC) and Robert Stephenson (LAD) departing and older veteran money rolling off, projected 2027 cash payroll plunged by $73M — from $183M to $110M (24th in MLB; $131M CBT, 25th).</p>
+<p>No extensions were signed in 2026, leaving the Angels with only two guaranteed contracts on the entire roster: Mike Trout ($37.1M annually through 2030) and Yusei Kikuchi ($21.0M). Nearly half the payroll sits in arbitration (31.6%) and pre-arbitration (15.3%), led by shortstop Zach Neto ($9.8M est.) and lefty Reid Detmers ($7.5M est.).</p>
+<p>Kikuchi ($21.0M) is the club's only notable expiring contract after 2027, meaning Kroenke's incoming ownership group inherits just $37M in 2028 guaranteed commitments. Once both the lockout and the ownership transfer clear, the Angels will have vast payroll space to rebuild the rotation, bullpen, and infield corners around Neto and Trout.</p>
+<p class="ol-sources"><span>Sources:</span> FanGraphs RosterResource — 2027 Los Angeles Angels Payroll &amp; Payroll Breakdown (pulled 2026-12-31) · FanGraphs RosterResource — 2027 Free Agent Tracker (pulled 2026-12-31) · MLB Trade Rumors — Arte Moreno agreed sale to Stan Kroenke (2026) · MLB Stats API (2026 records) &amp; Forbes Franchise Valuations (2026)</p>
 <picture class="ol-team-banner">
 <source srcset="assets/team-sea-2027.webp" type="image/webp">
 <img src="assets/team-sea-2027.jpg" alt="Seattle Mariners 2027 outlook banner" width="1920" height="800" loading="lazy" decoding="async">
 </picture>
 <h3 id="sea" class="ol-team has-banner">Seattle Mariners (SEA)</h3>
-<p class="ol-label">Front Office</p>
+<ul class="ol-top">
+<li><strong>2026 Record:</strong> 76-86 (3rd, AL West) (Missed playoffs)</li>
+<li><strong>Draft Note:</strong> Seattle is regarded as the game's most reliable drafting club, with homegrown Logan Gilbert, Cal Raleigh, George Kirby, and Bryan Woo followed by 2B Cole Young (2022, MLB 2025), SS Colt Emerson (2023, MLB 2026), and LHP Kade Anderson (2025, MLB 2026).</li>
+</ul>
+<p class="ol-label">Front Office &amp; Ownership</p>
 <ul>
 <li><strong>Owner:</strong> John W. Stanton (Baseball Club of Seattle LP / First Avenue Entertainment)</li>
 <li><strong>President of Baseball Operations:</strong> Jerry Dipoto</li>
 <li><strong>GM:</strong> Justin Hollander (EVP &amp; GM)</li>
-<li><strong>Who makes the final baseball call:</strong> Jerry Dipoto, President of Baseball Operations. Hollander is the GM under him.</li>
-<li><strong>Ownership involvement:</strong> Dipoto was hired as GM in September 2015 and promoted to President of Baseball Operations in September 2021 under Stanton. Hollander was named GM in October 2022. Stanton voiced frustration after 2026 but retained both.</li>
+<li><strong>Final Baseball Call:</strong> Jerry Dipoto, President of Baseball Operations. Hollander is the GM under him.</li>
 <li><strong>Manager (2027):</strong> Jason Kanzler (hired Nov 4, 2026)</li>
-<li><strong>Payroll stance:</strong> cutting</li>
+<li><strong>Ownership &amp; Forbes Valuation:</strong> Purchased 2016 for $661M; 2026 Forbes valuation <strong>$2.35B</strong> (3.56x the purchase price over 10 years).</li>
 </ul>
-<p class="ol-label">Ownership &amp; Forbes Valuation</p>
+<p class="ol-label">2026–27 Offseason Free Agency</p>
+<div class="ol-fa ol-fa-sign"><p class="ol-sub">Signings</p><ul>
+<li>1B Carlos Santana (MiLB)</li>
+</ul></div>
+<div class="ol-fa ol-fa-loss"><p class="ol-sub">Losses</p><ul>
+<li>OF/1B Luke Raley (non-tendered; TEX, 1-yr/$3.25M)</li>
+<li>OF Victor Robles (NYY, MiLB)</li>
+</ul></div>
+<div class="ol-fa ol-fa-frozen"><p class="ol-sub">Unsigned / Frozen at Lockout</p><ul>
+<li>OF Randy Arozarena (declined $23.15M QO)</li>
+<li>SS J.P. Crawford</li>
+<li>OF Taylor Ward</li>
+<li>RP Hoby Milner</li>
+</ul></div>
+<p class="ol-label">2027 Player Payroll Breakdown <span class="ol-label-src">(FanGraphs RosterResource)</span></p>
 <ul>
-<li><strong>Bought:</strong> 2016 for $661M</li>
-<li><strong>Forbes valuation (2026):</strong> $2.35B</li>
-<li><strong>Return:</strong> 3.56x the purchase price over 10 years</li>
+<li><strong>2027 Projected Payroll:</strong> <strong>$146M Cash</strong> (#17 MLB) / <strong>$178M CBT</strong> (#17 MLB) — Trimming (-$21M cash, -$24M CBT vs. 2026 final) (2026 final: $167M cash / $202M CBT).</li>
 </ul>
-<p class="ol-label">Team Snapshot</p>
+<p class="ol-sub">Top 2027 Salaries</p>
+<ul class="ol-sal">
+<li>OF Julio Rodríguez — $20.2M ($17.4M AAV)</li>
+<li>1B Josh Naylor — $17.3M ($18.5M AAV)</li>
+<li>SP Logan Gilbert — $15.4M (est. Arb 3)</li>
+<li>C Cal Raleigh — $13.7M ($17.5M AAV)</li>
+<li>RP Seranthony Domínguez — $10.5M ($10.0M AAV)</li>
+</ul>
 <ul>
-<li><strong>2025:</strong> 90-72 (1st, AL West) — Won ALDS 3-2 vs DET; Lost ALCS 4-3 to TOR</li>
-<li><strong>2026:</strong> 76-86 (3rd, AL West) — Missed playoffs</li>
-<li><strong>Payroll (cash / CBT):</strong> 2025 $166.5M / $196.0M · 2026 $166.9M / $202.3M · 2027 est. $145.9M / $178.1M — <strong>cutting</strong></li>
-<li><strong>Key FA signings:</strong> 2025-26: 1B Josh Naylor (re-signed 5-yr/$92.5M); 2025-26: OF Rob Refsnyder (1-yr); 2025-26: C Andrew Knizner (1-yr); 2025-26: C Mitch Garver (re-signed MiLB); 2026-27 pre-lockout: 1B Carlos Santana (MiLB); Trade: acquired 3B Maikel Garcia from KCR (sent SP Bryce Miller); Trade: acquired José Caballero</li>
-<li><strong>Key FA losses:</strong> 2025-26: 2B Jorge Polanco (NYM, 2-yr/$40M); 2025-26: 3B Eugenio Suárez (CIN, 1-yr/$15M + opt); 2025-26: RP Caleb Ferguson (CIN); 2025-26: RP Gregory Santos (SFG); 2026-27 pre-lockout: OF Victor Robles (NYY, MiLB); 2026-27 pre-lockout: OF Luke Raley (TEX, 1-yr/$2.05M); Trade: SP Bryce Miller to KCR</li>
-<li><strong>Unsigned / frozen at lockout:</strong> OF Randy Arozarena (declined QO); SS J.P. Crawford; RP Hoby Milner; OF Taylor Ward</li>
-<li><strong>Draft (2022–2026):</strong> Seattle is regarded as the game's most reliable drafting club, with homegrown Logan Gilbert, Cal Raleigh, George Kirby, and Bryan Woo followed by 2B Cole Young (2022, MLB 2025), SS Colt Emerson (2023, MLB 2026), and LHP Kade Anderson (2025, MLB 2026).</li>
+<li><strong>Payroll Structure:</strong> 55.4% guaranteed / 36.3% arbitration / 8.3% pre-arbitration; $86M committed for 2028 ($92M for 2029) across an extended young core.</li>
+</ul>
+<p class="ol-label">Extensions (2026 In-Season &amp; 2026–27 Offseason)</p>
+<ul>
+<li><strong>Colt Emerson (SS/INF):</strong> 8-yr/$95M ($11.9M AAV; $3.0M in 2027, $10.0M in 2028) + 2034 club option (2026–33 (2034 opt); signed March 2026 (Spring Training)) — Record prospect guarantee locking in Seattle's future shortstop through at least 2033.</li>
+</ul>
+<p class="ol-label">Key 2027 Expiring Contracts &amp; Opt-Outs</p>
+<ul>
+<li><strong>Logan Gilbert (SP, $15.4M (est. Arb 3) — Free Agent):</strong> Final arbitration year before hitting free agency — Seattle's marquee retention or extension priority.</li>
+<li><strong>Seranthony Domínguez (RP, $10.5M — $12M Mutual Option):</strong> Finishes his 2-yr/$20M deal with a $12M mutual option for 2028.</li>
+<li><strong>Andrés Muñoz (RP, $8.0M — $10M Club Option):</strong> Seattle exercised his 2027 option and holds a bargain $10M club option for 2028.</li>
+<li><strong>Brendan Donovan (UTIL, $6.1M (est. Arb 3) — Free Agent):</strong> Enters his final arbitration season alongside lefty reliever Gabe Speier ($3.3M est. Arb 3).</li>
 </ul>
 <p class="ol-label">GM Outlook</p>
-<p>Seattle is controlled by John W. Stanton, whose group bought Nintendo's majority stake in 2016 for $661M; the club itself was bought in 1992 for $106M. Forbes valued the franchise at $2.35B in 2026. The club fell from 90-72 and the 2025 AL West title to 76-86 in 2026, and estimated 2027 cash payroll is $145.9M, down $21.1M as of December 18. The chain of command runs from Stanton to President of Baseball Operations Jerry Dipoto to EVP &amp; GM Justin Hollander to first-time manager Jason Kanzler, hired November 4.</p>
-<p>Seattle is regarded as the game's most reliable drafting club, with Cole Young, Colt Emerson, and Kade Anderson all reaching the majors recently. Before 2026 it re-signed Josh Naylor (5-yr/$92.5M). This winter its major moves were trades, acquiring Maikel Garcia and José Caballero while sending Bryce Miller to Kansas City; its only pre-lockout free-agent signing was Carlos Santana on a minor-league deal. Luke Raley left for Texas. Randy Arozarena declined a qualifying offer, and he, J.P. Crawford, Hoby Milner, and Taylor Ward were unsigned at the lockout.</p>
-<p>Seattle enters 2027 trying to rebound from a 14-win drop with a player-development-minded manager. The defining front-office question once the lockout lifts is how Dipoto finishes the roster, since he said Seattle was not looking to add another bat and would look at free agency or other trades after dealing from the rotation.</p>
+<p>Seattle did its heavy lifting before the lockout via trade rather than free agency, dealing starter Bryce Miller (plus two MLB pitchers) to Kansas City for third baseman Maikel Garcia (signed through 2030) and acquiring utilityman José Caballero. On the free-agent side, the Mariners added only Carlos Santana on a minor-league deal while non-tendering Luke Raley (who signed with Texas for 1-yr/$3.25M) and watching Randy Arozarena (who declined the $23.15M QO), J.P. Crawford, and Taylor Ward hit the lockout unsigned. Projected 2027 cash payroll stands at $146M (17th in MLB; $178M CBT, 17th), down $21M from 2026.</p>
+<p>President of Baseball Operations Jerry Dipoto made one major extension play in 2026, signing top prospect Colt Emerson to an 8-yr/$95M contract in March 2026 ($3.0M in 2027). Combined with Julio Rodríguez ($20.2M), Josh Naylor ($17.3M), Cal Raleigh ($13.7M), and newly acquired Maikel Garcia ($7.2M), Seattle has $86M committed for 2028 while still carrying 36.3% of its 2027 payroll in arbitration.</p>
+<p>The 2027 walk-year headline is ace right-hander Logan Gilbert ($15.4M est. Arb 3), who reaches free agency next winter alongside Brendan Donovan ($6.1M est. Arb 3) and Gabe Speier ($3.3M est. Arb 3), while Andrés Muñoz ($8.0M, $10M club option) and Seranthony Domínguez ($10.5M, $12M mutual option) hold 2028 options. Post-lockout, Seattle has room to add a corner outfield bat to replace Arozarena and Ward.</p>
+<p class="ol-sources"><span>Sources:</span> FanGraphs RosterResource — 2027 Seattle Mariners Payroll &amp; Payroll Breakdown (pulled 2026-12-31) · FanGraphs RosterResource — 2027 Free Agent Tracker (pulled 2026-12-31) · MLB Trade Rumors — Colt Emerson 8-yr/$95M extension (Mar 2026) &amp; Luke Raley non-tender (Nov 2026) · MLB Stats API (2026 records) &amp; Forbes Franchise Valuations (2026)</p>
 <picture class="ol-team-banner">
 <source srcset="assets/team-tex-2027.webp" type="image/webp">
 <img src="assets/team-tex-2027.jpg" alt="Texas Rangers 2027 outlook banner" width="1920" height="800" loading="lazy" decoding="async">
 </picture>
 <h3 id="tex" class="ol-team has-banner">Texas Rangers (TEX)</h3>
-<p class="ol-label">Front Office</p>
+<ul class="ol-top">
+<li><strong>2026 Record:</strong> 80-82 (2nd, AL West) (Missed playoffs)</li>
+<li><strong>Draft Note:</strong> Texas is a rebounding draft room: RHP Kumar Rocker (2022, No. 3) debuted in 2024, LF Wyatt Langford (2023, No. 4) hit immediately in 2024, and 2025 first-round SS Gavin Fien was later traded to Washington for MacKenzie Gore; 2026 brought prep LHP Gio Rojas.</li>
+</ul>
+<p class="ol-label">Front Office &amp; Ownership</p>
 <ul>
 <li><strong>Owner:</strong> Ray Davis (Rangers Baseball Express)</li>
 <li><strong>President of Baseball Operations:</strong> Chris Young</li>
 <li><strong>GM:</strong> Ross Fenstermaker</li>
-<li><strong>Who makes the final baseball call:</strong> Chris Young, President of Baseball Operations. Fenstermaker is the GM under him.</li>
-<li><strong>Ownership involvement:</strong> Davis hired Young as GM in December 2020 and promoted him to President of Baseball Operations in September 2024. Fenstermaker was named GM in November 2024. Davis has stood by Young through three straight playoff misses.</li>
+<li><strong>Final Baseball Call:</strong> Chris Young, President of Baseball Operations. Fenstermaker is the GM under him.</li>
 <li><strong>Manager (2027):</strong> Skip Schumaker (returning, Year 2)</li>
-<li><strong>Payroll stance:</strong> holding steady</li>
+<li><strong>Ownership &amp; Forbes Valuation:</strong> Purchased 2010 for $593M (Aug 2010 bankruptcy auction incl. debt); 2026 Forbes valuation <strong>$2.7B</strong> (4.55x the purchase price over 16 years).</li>
 </ul>
-<p class="ol-label">Ownership &amp; Forbes Valuation</p>
+<p class="ol-label">2026–27 Offseason Free Agency</p>
+<div class="ol-fa ol-fa-sign"><p class="ol-sub">Signings</p><ul>
+<li>SP Shota Imanaga (3-yr/$45M, 2027–29 + 2030 mutual opt; deferrals lower AAV to $16.8M per FanGraphs RosterResource)</li>
+<li>OF Cedric Mullins (1-yr/$3.75M, 2027)</li>
+<li>OF/1B Luke Raley (1-yr/$3.25M, 2027; Arb 3 eligible in 2028)</li>
+<li>RP Joe Jiménez (MiLB)</li>
+</ul></div>
+<div class="ol-fa ol-fa-loss"><p class="ol-sub">Losses</p><ul>
+<li class="ol-none">None (no 2026 Rangers free agents signed elsewhere prior to lockout)</li>
+</ul></div>
+<div class="ol-fa ol-fa-frozen"><p class="ol-sub">Unsigned / Frozen at Lockout</p><ul>
+<li>DH Joc Pederson</li>
+<li>SP Jordan Montgomery</li>
+<li>SP Cal Quantrill</li>
+<li>SP Trevor Williams</li>
+<li>C Kyle Higashioka</li>
+<li>C Elias Díaz</li>
+<li>RP Jalen Beeks</li>
+<li>RP José Buttó</li>
+<li>RP Jakob Junis</li>
+<li>RP Tyler Alexander</li>
+</ul></div>
+<p class="ol-label">2027 Player Payroll Breakdown <span class="ol-label-src">(FanGraphs RosterResource)</span></p>
 <ul>
-<li><strong>Bought:</strong> 2010 for $593M (Aug 2010 bankruptcy auction incl. debt)</li>
-<li><strong>Forbes valuation (2026):</strong> $2.7B</li>
-<li><strong>Return:</strong> 4.55x the purchase price over 16 years</li>
+<li><strong>2027 Projected Payroll:</strong> <strong>$188M Cash</strong> (#12 MLB) / <strong>$220M CBT</strong> (#12 MLB) — Holding steady (flat cash, +$9M CBT vs. 2026 final) (2026 final: $188M cash / $211M CBT).</li>
 </ul>
-<p class="ol-label">Team Snapshot</p>
+<p class="ol-sub">Top 2027 Salaries</p>
+<ul class="ol-sal">
+<li>SP Jacob deGrom — $37.0M ($37.0M AAV)</li>
+<li>SS Corey Seager — $31.5M ($32.5M AAV)</li>
+<li>SP Nathan Eovaldi — $24.0M ($25.0M AAV)</li>
+<li>OF Brandon Nimmo — $20.5M ($20.25M AAV)</li>
+<li>SP MacKenzie Gore — $8.7M (est. Arb 3)</li>
+</ul>
 <ul>
-<li><strong>2025:</strong> 81-81 (3rd, AL West) — Missed playoffs</li>
-<li><strong>2026:</strong> 80-82 (2nd, AL West) — Missed playoffs</li>
-<li><strong>Payroll (cash / CBT):</strong> 2025 $225.0M / $237.9M · 2026 $188.0M / $211.0M · 2027 est. $187.5M / $219.7M — <strong>holding steady</strong></li>
-<li><strong>Key FA signings:</strong> 2025-26: C Danny Jansen (2-yr); 2025-26: SP Jordan Montgomery (1-yr); 2025-26: RP Chris Martin (re-signed 1-yr); 2025-26: RP Alexis Díaz (1-yr); 2025-26: RP Jakob Junis (1-yr); 2025-26: RP Jalen Beeks (1-yr); 2025-26: RP Tyler Alexander (1-yr); 2026-27 pre-lockout: LHP Shota Imanaga (3-yr/$51M); 2026-27 pre-lockout: OF Cedric Mullins (1-yr/$3.75M); 2026-27 pre-lockout: OF Luke Raley (1-yr/$2.05M); 2026-27 pre-lockout: RP Joe Jiménez (MiLB)</li>
-<li><strong>Key FA losses:</strong> 2025-26: OF Adolis García (PHI, 1-yr/$10M); 2025-26: SP Merrill Kelly (ARI); 2025-26: SP Tyler Mahle (SFG); 2025-26: C Jonah Heim (ATL); 2025-26: RP Phil Maton (CHC); 2025-26: RP Hoby Milner (CHC); 2025-26: RP Shawn Armstrong (CLE); 2025-26: RP Danny Coulombe (BOS); 2026-27 pre-lockout: No signed FA departures pre-lockout</li>
-<li><strong>Unsigned / frozen at lockout:</strong> 11 FAs unsigned at lockout, including DH Joc Pederson; SP Jordan Montgomery; C Kyle Higashioka; C Elias Díaz; RP Jalen Beeks; RP José Buttó; RP Jakob Junis; SP Cal Quantrill; SP Trevor Williams</li>
-<li><strong>Draft (2022–2026):</strong> Texas is a rebounding draft room: RHP Kumar Rocker (2022, No. 3) debuted in 2024, LF Wyatt Langford (2023, No. 4) hit immediately in 2024, and 2025 first-round SS Gavin Fien was later traded to Washington for MacKenzie Gore; 2026 brought prep LHP Gio Rojas.</li>
+<li><strong>Payroll Structure:</strong> 72.8% guaranteed / 20.3% arbitration / 6.9% pre-arbitration; commitments fall sharply to $71M in 2028 once deGrom's option and Eovaldi's contract resolve.</li>
+</ul>
+<p class="ol-label">Extensions (2026 In-Season &amp; 2026–27 Offseason)</p>
+<ul>
+<li><strong>None.</strong> None in 2026 in-season or 2026–27 offseason.</li>
+</ul>
+<p class="ol-label">Key 2027 Expiring Contracts &amp; Opt-Outs</p>
+<ul>
+<li><strong>Jacob deGrom (SP, $37.0M — $20M Club Option (up to $37M)):</strong> Final guaranteed year of his 5-yr/$185M deal; Texas holds a conditional 2028 club option starting at $20M.</li>
+<li><strong>Nathan Eovaldi (SP, $24.0M — Free Agent):</strong> Concludes his 3-yr/$75M contract at age 37, leaving a major rotation slot open for 2028.</li>
+<li><strong>MacKenzie Gore (SP, $8.7M (est. Arb 3) — Free Agent):</strong> Final arbitration year before free agency — a crucial extension or walk-year pivot for the rotation.</li>
+<li><strong>Danny Jansen (C, $8.0M — $8M Mutual Option):</strong> Finishes the guaranteed portion of his 2-yr/$14.5M deal alongside expiring outfielder Cedric Mullins ($3.75M).</li>
 </ul>
 <p class="ol-label">GM Outlook</p>
-<p>Texas is controlled by Ray Davis, who bought the Rangers out of bankruptcy in 2010 for $593M; Sportsology Capital Partners bought a minority stake in February 2026. Forbes valued the franchise at $2.7B in 2026. The club went 81-81 in 2025 and 80-82 in 2026, missing the playoffs for a third straight year since the 2023 title, and 2027 cash payroll is projected flat at $187.5M. The chain of command runs from Davis to President of Baseball Operations Chris Young to GM Ross Fenstermaker to manager Skip Schumaker.</p>
-<p>Texas has a rebounding draft room, with Wyatt Langford (2023) reaching MLB in 2024 and 2025 first-rounder Gavin Fien later traded for MacKenzie Gore. Before 2026 the club lost Adolis García, Jonah Heim, and several pitchers. Before the lockout it signed Shota Imanaga (3-yr/$51M) and outfielders Cedric Mullins ($3.75M) and Luke Raley ($2.05M), with no signed free-agent departures. Eleven free agents were unsigned at the lockout, including Joc Pederson and Jordan Montgomery.</p>
-<p>Texas enters 2027 with no rebuild planned, as Young pushes for a different-looking roster on a flat budget and says the club is near its limit without further trades. The defining front-office question once the lockout lifts is whether Texas moves core players, with Young saying it is more willing to listen to offers, and how it fills its last rotation spot.</p>
+<p>Texas kept projected 2027 cash payroll steady at $188M (12th in MLB; $220M CBT, 12th) while executing a targeted pre-lockout shopping list. President of Baseball Operations Chris Young headlined the winter by signing left-hander Shota Imanaga to a 3-yr/$45M contract (per FanGraphs RosterResource, backloaded with $7M in 2027 and a 2030 mutual option) and added value outfielders Cedric Mullins (1-yr/$3.75M) and Luke Raley (1-yr/$3.25M), while none of the club's 2026 free agents signed elsewhere before the freeze.</p>
+<p>The Rangers completed no player extensions in 2026, keeping their payroll top-heavy around four guaranteed veterans earning $20M+ in 2027: Jacob deGrom ($37.0M), Corey Seager ($31.5M), Nathan Eovaldi ($24.0M), and Brandon Nimmo ($20.5M). With 72.8% guaranteed money and 20.3% in arbitration, Texas is built to contend immediately without crossing luxury-tax thresholds.</p>
+<p>Nearly the entire rotation faces a post-2027 reckoning: deGrom ($37.0M) hits his 2028 club option ($20M base, up to $37M), Eovaldi ($24.0M) becomes a free agent, and MacKenzie Gore ($8.7M est. Arb 3) enters his walk year, alongside Danny Jansen ($8.0M, $8M mutual option) and Cedric Mullins ($3.75M). When the lockout lifts, Young still needs to rebuild the bullpen and DH/bench spots after ten veteran free agents — including Joc Pederson, Jordan Montgomery, and Kyle Higashioka — went unsigned.</p>
+<p class="ol-sources"><span>Sources:</span> FanGraphs RosterResource — 2027 Texas Rangers Payroll &amp; Payroll Breakdown (pulled 2026-12-31) · FanGraphs RosterResource — 2027 Free Agent Tracker (pulled 2026-12-31) · MLB Trade Rumors — Shota Imanaga &amp; Luke Raley signings (Nov 2026) · MLB Stats API (2026 records) &amp; Forbes Franchise Valuations (2026)</p>
     </article>
   </main>
 
