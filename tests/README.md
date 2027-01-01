@@ -35,6 +35,7 @@ node tools/build-ref-board.mjs --check   # exits 1 if the fixture is missing or 
 ## Other self-tests (in `tools/`)
 
 ```
+node scripts/check-offseason-il.js      # offseason IL activation guard; see below
 node tools/test-card-lines.mjs
 node tools/test-seed-safety.mjs
 node tools/test-data-split.mjs
@@ -47,3 +48,18 @@ node tools/test-bio-acq.mjs              # ACQ labels (Drafted / Trade from / Fr
 python3 tools/bio-build.py --check      # data/bio-2027.js is current
 node tools/test-keeper-aav-fallback.mjs   # un-kept keeper shows curve k, display only (3.6, 2026-11-20)
 ```
+
+## Offseason IL activation guard
+
+Run before every preview, and on every write-up draft or bulk import before approval:
+
+```sh
+node scripts/check-offseason-il.js
+node scripts/check-offseason-il.js /path/to/drafts.json
+```
+
+The default file is `data/writeups-2027.js`. The check scans both `text` (short card backs) and `textLong` (long-form profiles), including Future Stars, and exits nonzero when it flags content. It never rewrites text.
+
+Administrative offseason IL activations are not player notes. Keep raw transaction notes in the research bank. Retain actual health, rehab, playing-time, and winter ball updates. Only add a sentence to the guard's `ALLOWLIST` after reviewing it as legitimate.
+
+Import write-ups as field-level merges against the current commit, requiring the expected previous text. Produce a diff listing every changed player and field, and fail if an unlisted field changes.
